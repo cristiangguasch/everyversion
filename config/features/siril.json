@@ -1,0 +1,74 @@
+{
+  "slug": "siril",
+  "reviewed": "2026-11-28",
+  "best_for": "Amateur astrophotographers with a folder of raw night-sky frames, plus their darks and flats, who want to calibrate and stack them on Windows or Linux without paying for software.",
+  "description": "Siril is an image processing program built for astronomy by the Free-Astro team. It is written in C, with parts in C++, and its developers ask anyone who uses it in their work to cite a 2024 paper in the Journal of Open Source Software.\n\nYou load your light frames with their bias, dark and flat masters, and Siril calibrates them, aligns the stars and stacks hundreds or thousands of exposures into one cleaner image. After stacking you can crop, remove the background gradient, calibrate colors against star catalogs, deconvolve and stretch the histogram. It can also plate-solve an image to name the objects in it and measure how a star's brightness changes.",
+  "points": [
+    {
+      "title": "Windows here stops at 1.2.6",
+      "text": "The Windows listing keeps 3 versions, from 1.2.0 to 1.2.6 (January 2025), because that is where the winget package ends. Siril's own site already offers 1.4.5 for Windows, as an installer and a portable build. The Linux Flatpak listed here is 1.4.5, but only that one version."
+    },
+    {
+      "title": "No Mac version on this page",
+      "text": "Siril publishes Intel and Apple Silicon builds on its download page, but Homebrew has no cask for it, so this page has none. The 1.4.5 notes say the Mac packages need macOS Ventura 13 or later."
+    },
+    {
+      "title": "Two views of the Flatpak",
+      "text": "Siril's download page labels the Flathub package as third-party and puts a warning sign next to it. Flathub itself marks the listing as verified, with x86_64 and aarch64 builds. The project's own Linux download is an AppImage."
+    },
+    {
+      "title": "Installer or portable, your choice",
+      "text": "The Windows installer puts Siril in C:\\Program Files\\Siril for the whole machine. If you lack admin rights, the documentation points you to the portable zip; run siril.exe from its bin folder and do not move files inside it. From 1.4.2 the Windows builds use UCRT64, which raises the limit to 8192 files in one sequence."
+    },
+    {
+      "title": "Scripts expect a full set of calibration frames",
+      "text": "The bundled scripts automate the whole run, but they assume you shot darks, flats and flat-darks. With fewer files you have to edit a script, which is a plain text list of Siril commands. Version 1.4 adds Python scripting, and the separate Sirilic tool gives multi-session projects a graphical front end."
+    },
+    {
+      "title": "Built for planetary and lucky imaging too",
+      "text": "Siril reads SER videos directly and spreads its work across every CPU core, so the project says sequences of more than 60,000 frames are practical. You can register on all stars, on one star or on the nebula itself."
+    },
+    {
+      "title": "Plan for disk space",
+      "text": "Each preprocessing step writes a new sequence and Siril keeps all the intermediate files, so you can redo one step without starting over. The FAQ says it will never add commands to delete them; clear the process folder yourself."
+    },
+    {
+      "title": "Free under the GPL",
+      "text": "Siril is free software under GPL version 3 or later, as its source file headers state, so you can use it, change it and pass it on. Its site has a donation page and a shop if you want to support it."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Siril home",
+      "url": "https://siril.org/"
+    },
+    {
+      "label": "About Siril",
+      "url": "https://siril.org/about/"
+    },
+    {
+      "label": "Downloads",
+      "url": "https://siril.org/download/"
+    },
+    {
+      "label": "Siril 1.4.5 release notes",
+      "url": "https://siril.org/download/2026-10-28-siril-1-4-5/"
+    },
+    {
+      "label": "FAQ",
+      "url": "https://siril.org/faq/"
+    },
+    {
+      "label": "Installation on Windows",
+      "url": "https://siril.readthedocs.io/en/stable/installation/windows.html"
+    },
+    {
+      "label": "License",
+      "url": "https://gitlab.com/free-astro/siril/-/blob/master/LICENSE.md"
+    },
+    {
+      "label": "Flathub listing",
+      "url": "https://flathub.org/apps/org.siril.Siril"
+    }
+  ]
+}
