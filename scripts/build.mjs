@@ -15,7 +15,7 @@ import { fileURLToPath } from 'node:url';
 import { summarise } from './lib/summary.mjs';
 import { statsPage } from './lib/stats-page.mjs';
 import { CASK_REPO, caskDisabledSentence } from './lib/cask.mjs';
-import { loadFeatures, featuresHtml, featuresMd } from './lib/features.mjs';
+import { loadFeatures, featuresHtml, featuresMd, linkMentions } from './lib/features.mjs';
 import { loadWhatsNew, currentWhatsNew } from './lib/whatsnew.mjs';
 import { PLATFORM_PATHS } from './lib/platform-icons.mjs';
 import { aboutPage, apiPage, contactPage, legalHub, privacyPage, termsPage, cookiesPage, disclaimerPage, contentPage, securityPage, AUTHOR, AUTHOR_ID, PERSON } from './lib/pages.mjs';
@@ -45,10 +45,29 @@ const assetHash = (name) => createHash('sha256').update(readFileSync(join(ROOT, 
 let SEARCH_V = ''; // set in main(): hash of search.js + the search index, so browsers refetch both when either changes (the server caches them for days)
 let HAS_LINUX = false; // set in main(): the header links to /linux/ only when at least one app has a Linux build
 let RECS_BY_SLUG = new Map(); // filled in main(); lets pages link to other apps
+let PUB_GROUPS = new Map(); // filled in main(): publisher key -> { name, slugs (sorted by app name) }, for "More from" links
+
+// Publisher key and display name from the manifest's publisher ("Microsoft Corporation", "JetBrains s.r.o.", "KDE e.V.",
+// "The Wireshark developer community, https://…"): text before a comma or URL, with legal-form suffixes dropped, so
+// "Microsoft" and "Microsoft Corporation" land in one group.
+const PUB_SUFFIX = /[\s,]+(corporation|corp\.?|inc\.?|incorporated|llc|l\.l\.c\.|ltd\.?|limited|pty|s\.r\.o\.|gmbh|ag|ab|e\.v\.|co\.?|pbc|s\.a\.|b\.v\.)$/i;
+function publisherOf(rec) {
+  let n = String(rec.publisher || '').split(/,|https?:\/\//)[0].trim();
+  for (let prev; prev !== n; ) (prev = n), (n = n.replace(PUB_SUFFIX, '').trim());
+  return n ? { key: n.toLowerCase(), name: n } : null;
+}
 const WHATSNEW = loadWhatsNew(); // our own summary of the latest release (config/whatsnew/<slug>.json), checked by scripts/validate.mjs
 const FEATURES = loadFeatures();
 // The Overview text: our own (config/features/<slug>.json "description") when written, else the publisher's.
-const descOf = (rec) => FEATURES.get(rec.slug)?.description || rec.description; // hand-written notes inside Overview (config/features/<slug>.json), checked by scripts/validate.mjs
+const descOf = (rec) => FEATURES.get(rec.slug)?.description || rec.description;
+// The Overview body: description paragraphs, then the feature notes, with the first mention of each app in the notes' "links"
+// list linked to its page.
+function overviewHtml(rec) {
+  const feat = FEATURES.get(rec.slug);
+  const html = `${paragraphs(descOf(rec) || rec.summary)}${feat ? `\n${featuresHtml(feat, { esc, code: withCode })}` : ''}`;
+  const targets = (feat?.links || []).map((s) => RECS_BY_SLUG.get(s)).filter(Boolean).map((r) => ({ slug: r.slug, name: r.name }));
+  return targets.length ? linkMentions(html, targets, rec.name, esc) : html;
+} // hand-written notes inside Overview (config/features/<slug>.json), checked by scripts/validate.mjs
 const WINGET_REPO = 'https://github.com/microsoft/winget-pkgs';
 const PAGE_VERSIONS = 20; // versions rendered in HTML; the .json/.md twins carry everything we ingest
 const OLD_SPLIT = 25; // an app with more than this many old versions gets its own old-versions page
@@ -1335,16 +1354,39 @@ ${faqItems.map((f) => `<h3>${esc(f.q)}</h3>\n${f.a}`).join('\n')}
     return picked.slice(0, ALT_LIMIT).map((a) => RECS_BY_SLUG.get(a.slug)).filter(Boolean);
   })();
 
-  // Sidebar list of similar software, shared by the app page and its old-versions page.
-  const similarHtml = altRecs.length
-    ? `<div class="ov-similar">
+  // Other apps from the same publisher, not already listed as alternatives. Big publishers list the apps that follow this one
+  // alphabetically (wrapping round), so every member of the group gets links, not only the first few.
+  const pubRecs = (() => {
+    const p = publisherOf(rec);
+    const g = p && PUB_GROUPS.get(p.key);
+    if (!g || g.slugs.length < 2) return { name: '', recs: [] };
+    const at = g.slugs.indexOf(rec.slug);
+    const taken = new Set(altRecs.map((r) => r.slug));
+    const order = [...g.slugs.slice(at + 1), ...g.slugs.slice(0, at)].filter((s) => !taken.has(s));
+    return { name: g.name, recs: order.slice(0, ALT_LIMIT).map((s) => RECS_BY_SLUG.get(s)).filter(Boolean) };
+  })();
+
+  // Sidebar lists of related software, shared by the app page and its old-versions page.
+  const appList = (recs) => `<ul>
+${recs.map((r) => `<li><a href="/${r.slug}/">${gridIcon(r)}<span><span class="n">${esc(r.name)}</span><span class="v">${esc(r.latest_versions[platsOf(r)[0]])}</span></span></a></li>`).join('\n')}
+</ul>`;
+  const similarHtml = [
+    altRecs.length
+      ? `<div class="ov-similar">
 <h2>Alternatives to ${esc(rec.name)}</h2>
-<ul>
-${altRecs.map((r) => `<li><a href="/${r.slug}/">${gridIcon(r)}<span><span class="n">${esc(r.name)}</span><span class="v">${esc(r.latest_versions[platsOf(r)[0]])}</span></span></a></li>`).join('\n')}
-</ul>
+${appList(altRecs)}
 ${primaryCat.page ? `<p class="ov-cat"><a href="${catPath(primaryCat.slug)}">All ${primaryCat.count} ${esc(primaryCat.name)}</a></p>` : ''}
 </div>`
-    : '';
+      : '',
+    pubRecs.recs.length
+      ? `<div class="ov-similar">
+<h2>More from ${esc(pubRecs.name)}</h2>
+${appList(pubRecs.recs)}
+</div>`
+      : '',
+  ]
+    .filter(Boolean)
+    .join('\n');
 
   // Release series (custom sources that publish several series in parallel): one row per series still downloadable.
   const cap = (t) => (t ? t.charAt(0).toUpperCase() + t.slice(1) : '');
@@ -1382,7 +1424,7 @@ ${installerHtml}
 </section>`,
     descOf(rec) || rec.summary ? `<section id="overview" aria-labelledby="h-overview">
 <h2 id="h-overview">Overview</h2>
-${paragraphs(descOf(rec) || rec.summary)}${FEATURES.get(rec.slug) ? `\n${featuresHtml(FEATURES.get(rec.slug), { esc, code: withCode })}` : ''}
+${overviewHtml(rec)}
 </section>` : '',
     `<section id="details" aria-labelledby="h-details">
 <h2 id="h-details">${esc(rec.name)} at a glance</h2>
@@ -1974,6 +2016,16 @@ function main() {
     .sort((a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }));
   mergeVerification(recs);
   RECS_BY_SLUG = new Map(recs.map((r) => [r.slug, r]));
+  PUB_GROUPS = new Map();
+  for (const r of recs) {
+    const p = publisherOf(r);
+    if (!p) continue;
+    const g = PUB_GROUPS.get(p.key) || { names: new Map(), slugs: [] };
+    g.names.set(p.name, (g.names.get(p.name) || 0) + 1);
+    g.slugs.push(r.slug); // recs are sorted by name
+    PUB_GROUPS.set(p.key, g);
+  }
+  for (const g of PUB_GROUPS.values()) g.name = [...g.names].sort((a, b) => b[1] - a[1] || a[0].length - b[0].length)[0][0];
   SEARCH_V = createHash('sha256').update(readFileSync(join(ROOT, 'assets', 'search.js'))).update(JSON.stringify(searchIndexOf(recs))).digest('hex').slice(0, 10);
   HAS_LINUX = recs.some((r) => r.platforms.includes('linux')); // must be set before any page is written: the header is part of every page
   if (CATS) {

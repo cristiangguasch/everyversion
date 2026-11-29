@@ -10,6 +10,9 @@
 //     "description": "…",                                 optional: our own Overview text, 1 or 2 paragraphs (blank line between),
 //                                                          shown in place of the publisher's; repeats nothing from best_for or points
 //     "points": [{ "title": "…", "text": "…" }]          5 to 8 points; titles are free, so the structure differs per app
+//     "links": ["slug", …]                                optional: other apps on the site that the text names; the first
+//                                                          mention of each becomes a link to its page (reviewed by hand, since
+//                                                          names such as "Everything" or "Steam Deck" also match plain words)
 //     "sources": [{ "label": "…", "url": "https://…" }] }
 
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
@@ -31,8 +34,16 @@ export function loadFeatures() {
   return out;
 }
 
+const reEsc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+// An app name as a whole word: "Git" matches "Git client" but not "GitHub" or "git-annex".
+const mentionRe = (name) => new RegExp(`(?<![\\w-])${reEsc(name)}(?![\\w-])`, 'g');
+
+// The text the notes print, in page order: description, best_for, then the points.
+const featureText = (feat) => [feat.description || '', feat.best_for || '', ...(feat.points || []).map((p) => p.text || '')].join('\n');
+
 // Problems with one features file ([] when fine). `rec` is the app record it belongs to (or undefined when the slug is unknown).
-export function featureProblems(slug, feat, rec) {
+// `names` (slug -> app name) checks the "links" list; without it, links are not checked.
+export function featureProblems(slug, feat, rec, names) {
   const bad = [];
   const str = (x) => typeof x === 'string' && x.trim().length > 0;
   if (!rec) bad.push('no app with this slug');
@@ -57,7 +68,50 @@ export function featureProblems(slug, feat, rec) {
   for (const s of feat.sources || []) if (!str(s.label) || !/^https:\/\/[^\s]+$/.test(s.url || '')) bad.push(`bad source ${JSON.stringify(s)}`);
   const text = [feat.best_for, feat.description || '', ...(feat.points || []).flatMap((p) => [p.title, p.text])].join(' ');
   if (/\b(UNCONFIRMED|TODO|lorem)\b/i.test(text)) bad.push('contains a placeholder or UNCONFIRMED marker');
+  if (feat.links != null) {
+    if (!Array.isArray(feat.links)) bad.push('"links" must be a list of app slugs');
+    else {
+      if (new Set(feat.links).size !== feat.links.length) bad.push('"links" has a slug twice');
+      for (const l of feat.links) {
+        if (l === slug) bad.push(`"links" names the app itself (${l})`);
+        else if (names && !names.has(l)) bad.push(`"links": no app with slug ${l}`);
+        else if (names && !mentionRe(names.get(l)).test(featureText(feat))) bad.push(`"links": the text never names ${names.get(l)} (${l})`);
+      }
+    }
+  }
   return bad;
+}
+
+// Turns the first mention of each linked app into a link, in HTML the build already escaped. Text inside tags, <a> and <code>
+// is left alone, and so is a mention inside the page's own app name ("Notion" inside "Notion Calendar").
+// targets: [{ slug, name }]; esc: the build's HTML escaper, so names are matched as they appear in the HTML.
+export function linkMentions(html, targets, ownName, esc) {
+  for (const t of targets) {
+    const re = mentionRe(esc(t.name));
+    const own = ownName ? mentionRe(esc(ownName)) : null;
+    const parts = html.split(/(<[^>]+>)/);
+    let skip = 0; // inside <a> or <code>
+    let done = false;
+    for (let i = 0; i < parts.length && !done; i++) {
+      const p = parts[i];
+      if (p.startsWith('<')) {
+        if (/^<(a|code)[\s>]/i.test(p)) skip++;
+        else if (/^<\/(a|code)>/i.test(p)) skip = Math.max(0, skip - 1);
+        continue;
+      }
+      if (skip || !p) continue;
+      const ownSpans = own ? [...p.matchAll(own)].map((m) => [m.index, m.index + m[0].length]) : [];
+      for (const m of p.matchAll(re)) {
+        const a = m.index, b = a + m[0].length;
+        if (ownSpans.some(([x, y]) => a < y && b > x)) continue;
+        parts[i] = `${p.slice(0, a)}<a href="/${t.slug}/">${m[0]}</a>${p.slice(b)}`;
+        done = true;
+        break;
+      }
+    }
+    html = parts.join('');
+  }
+  return html;
 }
 
 // HTML that goes inside the Overview section, right after the description paragraphs. `code` lets `backticks` become <code>.

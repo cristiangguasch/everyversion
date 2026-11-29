@@ -82,9 +82,10 @@ for (const f of files) {
 
 // Editorial features sections (config/features/<slug>.json): shape, sources and a known app for each file.
 const features = loadFeatures();
+const appNames = new Map([...slugs].map((s) => [s, JSON.parse(readFileSync(join(dir, `${s}.json`), 'utf8')).name]));
 for (const [slug, feat] of features) {
   const rec = slugs.has(slug) ? JSON.parse(readFileSync(join(dir, `${slug}.json`), 'utf8')) : undefined;
-  for (const p of featureProblems(slug, feat, rec)) fail(`config/features/${slug}.json`, p);
+  for (const p of featureProblems(slug, feat, rec, appNames)) fail(`config/features/${slug}.json`, p);
 }
 
 // "What's new" summaries (config/whatsnew/<slug>.json): shape and a listed version. A summary for a version that is no

@@ -193,7 +193,7 @@ for (const a of apps) {
     const fd = JSON.parse(readFileSync(join(ROOT, 'config', 'features', `${a.slug}.json`), 'utf8')).description;
     if (fd) {
       const first = fd.split(/\n\s*\n/)[0].trim().slice(0, 60).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/'/g, '&#39;').replace(/"/g, '&quot;');
-      if (!overview.includes(first)) bad(a.slug, 'our own description is not shown in Overview');
+      if (!overview.replace(/<\/?a\b[^>]*>/g, '').includes(first)) bad(a.slug, 'our own description is not shown in Overview'); // app names in it may be links
       if (!readFileSync(join(DIST, a.slug, `${a.slug}.md`), 'utf8').includes(fd.split(/\n\s*\n/)[0].trim().slice(0, 60))) bad(a.slug, 'our own description is missing from the .md twin');
     }
   } else if (ul) bad(a.slug, 'Overview has feature bullets but no content file');

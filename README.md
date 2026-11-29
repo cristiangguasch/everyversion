@@ -224,8 +224,11 @@ Some app pages carry hand-written notes in the Overview section: a one-line "Bes
   "best_for": "one line, written for the reader: their system, their job, their problem",
   "description": "1 or 2 paragraphs, 350 to 750 characters"   shown in place of the publisher's description
   "points": [{ "title", "text" }],          5 to 8 bullets; titles are free, so the structure differs per app
+  "links": ["slug", …],                      optional: other apps on the site the text names; the first mention of each links to its page
   "sources": [{ "label", "url" }] }          the official pages the text is based on (https only); not shown on the page
 ```
+
+`links` is checked by hand: list an app only when the text means that app. "Steam Deck", "the project's Discord server", "Google Lens" or "Everything runs offline" name other things, so those stay unlinked. `npm run check` fails when a listed slug is unknown or its name is not in the text.
 
 Rules:
 
