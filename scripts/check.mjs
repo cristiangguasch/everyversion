@@ -99,7 +99,9 @@ for (const c of catPages) {
 }
 for (const a of apps) {
   const h = readFileSync(join(DIST, a.slug, 'index.html'), 'utf8');
-  const alt = /<div class="ov-similar">[\s\S]*?<\/div>/.exec(h)?.[0]; // the alternatives sidebar
+  const pub = /<div class="ov-similar">\s*<h2>More from [\s\S]*?<\/div>/.exec(h)?.[0]; // the "More from <publisher>" list
+  if (pub && [...pub.matchAll(/<li><a href="\/([^/"]+)\/"/g)].some((m) => m[1] === a.slug)) bad(a.slug, 'lists itself under More from');
+  const alt = /<div class="ov-similar">\s*<h2>Alternatives to [\s\S]*?<\/div>/.exec(h)?.[0]; // the alternatives sidebar
   if (!alt) continue;
   const links = [...alt.matchAll(/<li><a href="\/([^/"]+)\/"/g)].map((m) => m[1]);
   if (links.includes(a.slug)) bad(a.slug, 'lists itself as an alternative');

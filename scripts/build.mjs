@@ -1354,16 +1354,14 @@ ${faqItems.map((f) => `<h3>${esc(f.q)}</h3>\n${f.a}`).join('\n')}
     return picked.slice(0, ALT_LIMIT).map((a) => RECS_BY_SLUG.get(a.slug)).filter(Boolean);
   })();
 
-  // Other apps from the same publisher, not already listed as alternatives. Big publishers list the apps that follow this one
-  // alphabetically (wrapping round), so every member of the group gets links, not only the first few.
+  // Every other app from the same publisher, by name, except those already listed as alternatives. No limit: the sidebar
+  // scrolls with the page, so a long list (Microsoft, JetBrains) stays reachable.
   const pubRecs = (() => {
     const p = publisherOf(rec);
     const g = p && PUB_GROUPS.get(p.key);
     if (!g || g.slugs.length < 2) return { name: '', recs: [] };
-    const at = g.slugs.indexOf(rec.slug);
-    const taken = new Set(altRecs.map((r) => r.slug));
-    const order = [...g.slugs.slice(at + 1), ...g.slugs.slice(0, at)].filter((s) => !taken.has(s));
-    return { name: g.name, recs: order.slice(0, ALT_LIMIT).map((s) => RECS_BY_SLUG.get(s)).filter(Boolean) };
+    const taken = new Set([rec.slug, ...altRecs.map((r) => r.slug)]);
+    return { name: g.name, recs: g.slugs.filter((s) => !taken.has(s)).map((s) => RECS_BY_SLUG.get(s)).filter(Boolean) };
   })();
 
   // Sidebar lists of related software, shared by the app page and its old-versions page.
