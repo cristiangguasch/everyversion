@@ -1,7 +1,7 @@
 ---
 description: Refresh every app to its latest versions (winget, Homebrew, Flathub, custom sources), run every check, then deploy changed files with rsync
 argument-hint: (optional) winget IDs to refresh only those, comma-separated
-allowed-tools: Bash(npm run *), Bash(node scripts/*), Bash(node -e *), Bash(git status*), Bash(git diff*), Bash(git log*), Bash(rsync * --dry-run *)
+allowed-tools: Bash(npm run *), Bash(node scripts/*), Bash(node -e *), Bash(git status*), Bash(git diff*), Bash(git log*), Bash(curl -s *), Bash(rsync * --dry-run *), Edit(config/apps.txt), Edit(config/whatsnew/**)
 ---
 
 Refresh the apps on everyversion to their latest versions. Do not add or remove apps from `config/apps.txt`.
@@ -13,7 +13,7 @@ Scope: $ARGUMENTS
 ## 1. Snapshot
 
 - Run `git status --short` and note any files that are already modified, so they stay out of the commit later.
-- Save a snapshot of every app's `latest_versions` (from `data/apps/*.json`) to a file in the scratchpad, so you can compare it after the run.
+- Save a snapshot of every app's `latest_versions` and `license.name` (from `data/apps/*.json`) and of `data/icons.json` to files in the scratchpad, so you can compare them after the run.
 
 ## 2. Run the full process
 
@@ -30,10 +30,17 @@ Scope: $ARGUMENTS
 - When the new version's notes are empty or only a commit list, delete the stale file instead, and say so in the report.
 - Then run `npm run validate`, `npm run build` and `npm run check` again.
 
+## 2c. Check new icons and changed licenses
+
+- **Icons:** compare `data/icons.json` with the snapshot. For every app that now has a Logo.dev icon (`source: "logo-dev"`), look at `data/icons/<slug>.png` and follow /add-apps, step 4c: keep the app's own icon, and turn off company logos, wordmarks and banners with `logo=none`. Run `node scripts/logodevicons.mjs --missing` again for any domain that was still being indexed. If an app lost its icon, say so.
+- **Licenses:** compare `license.name` with the snapshot. For every app whose license changed, check the project's own LICENSE file as in /add-apps, step 4c. If the new value is wrong, set `license=` (and `license_url=`) in `config/apps.txt` and re-read the app with `npm run daily -- --only=<WingetId>`. Apps that already have `license=` keep their value; if their LICENSE file has changed since, update the key.
+- Then run `npm run og`, `npm run build` and `npm run check` again.
+
 ## 3. Report
 
 - Compare against the snapshot and list each app whose latest version changed: name, platform, old version → new version.
 - Say how many apps did not change.
+- List new Logo.dev icons (kept or turned off), apps that lost their icon, domains still being indexed, and licenses that changed (old → new, and whether you corrected them with `license=`).
 - For every changed app: hash result, signatures, VirusTotal rating. Call out anything MEDIUM or HIGH risk, with the engines and detection names. Do not change a rating by hand.
 - **Renamed apps:** look for apps whose publisher renamed them (a new PackageName, a new winget ID from the same publisher, or a rename on the publisher's site or in the release notes). List each one and, after I confirm, apply the rename rule: the URL never changes: keep the old slug (add `slug=<old-slug>` when the new name would make a different one), set `name=<New_Name> formerly=<Old_Name>` in `config/apps.txt` (`app.name` and `app.formerly` for a custom source), and the H1 and `<title>` of the app page and its old-versions page then read "New name (formerly Old name)". `npm run check` fails if they do not. When the rename came with a new winget ID, switch the line to the new ID and add `previous=<OldId>` so the old versions stay on the same page; then verify, link-check and look up the new installers on VirusTotal, and update the app's feature notes.
 - Say how many versions the supplement feeds added per app when that changed, and name any app whose latest version came from a feed rather than winget or Homebrew.

@@ -1,7 +1,7 @@
 ---
 description: Add N new winget apps, match Homebrew/Flathub/custom sources, write their feature notes, run every check, then deploy changed files with rsync
 argument-hint: <number of apps, e.g. 20>
-allowed-tools: Bash(npm run *), Bash(node scripts/*), Bash(git status*), Bash(git diff*), Bash(git log*), Bash(curl -s *), Bash(rsync * --dry-run *), WebFetch, WebSearch, Edit(config/features/**)
+allowed-tools: Bash(npm run *), Bash(node scripts/*), Bash(git status*), Bash(git diff*), Bash(git log*), Bash(curl -s *), Bash(rsync * --dry-run *), WebFetch, WebSearch, Edit(config/features/**), Edit(config/whatsnew/**), Edit(config/apps.txt)
 ---
 
 Add $ARGUMENTS new apps to everyversion. If no number was given, add 20.
@@ -52,9 +52,21 @@ Every new app whose latest version has release notes gets `config/whatsnew/<slug
 - **Our own words.** Never copy a sentence, no hype, American English. `"reviewed"` is today's date, `"source"` is the notes URL when there is one.
 - `npm run validate` and `npm run check` must pass with the summary showing on the page.
 
+## 4c. Check each new app's icon and license
+
+**Icon.** `data/icons.json` says where each new app's icon came from (`source`). The order is in README, "App icons": winget manifest, custom source, Flathub, the Mac app, Logo.dev, then the generic GitHub mark.
+
+- **Logo.dev icons** (`source: "logo-dev"`) are brand logos, so look at each one (open `data/icons/<slug>.png`). Keep it when it is the app's own icon. When it is a company logo (the maker's, not the app's), a wordmark or a banner that cannot be read at icon size, add `logo=none` to the app's line in `config/apps.txt`, delete its entry from `data/icons.json` and the file `data/icons/<slug>.png`, then run `node scripts/icons.mjs <slug>` and `node scripts/macicons.mjs --missing <slug>` so it falls back to the GitHub mark or no icon.
+- **"Still being indexed"**: Logo.dev indexes a domain the first time it is asked about it, which is usual for new apps. Run `node scripts/logodevicons.mjs --missing <slugs>` again a few minutes later, look at what it saved as above, then run `npm run og`, `npm run build` and `npm run check`.
+- **No icon or only the GitHub mark** because the homepage is a code host or shared with other apps: when the app has its own website, set `logo_domain=<domain>` on its line and run the Logo.dev script for it.
+- The app page credits Logo.dev in its footer by itself; `npm run check` fails if the credit is missing or misplaced.
+
+**License.** The license comes from the winget manifest's License field, which is sometimes wrong or out of date. Compare it with the project's own LICENSE or COPYING file (and a source file header for "or later"), or the publisher's license page for closed source. When they differ, add `license=<SPDX>` (underscores for spaces, e.g. `GPL-2.0-only_OR_GPL-3.0-only`) and, when the link should change, `license_url=<url>` to the app's line in `config/apps.txt`, then re-read that app with `npm run daily -- --only=<WingetId>` (it runs the full pipeline for that app, Homebrew and Flathub included). The price label follows the license.
+
 ## 5. Report
 
-- One line per new app: platforms, cask, Flathub ID, hash result, signatures, VirusTotal rating, and the feature-note count with its `best_for` line.
+- One line per new app: platforms, cask, Flathub ID, hash result, signatures, VirusTotal rating, icon source, and the feature-note count with its `best_for` line.
+- List the Logo.dev icons you kept and the ones you turned off with `logo=none`, any domains still being indexed, and every license you corrected with `license=` (old value, new value, the file that shows it).
 - Name any app whose notes came out thin (few official pages, only five points) so I can review it.
 - Call out anything MEDIUM or HIGH risk, with the engines and detection names, and do not change a rating by hand.
 - List failed downloads, new dead links and other problems, saying which belong to existing apps.
