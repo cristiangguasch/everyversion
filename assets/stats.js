@@ -217,7 +217,7 @@
    */
   const SRC = {
     '(app page)': 'Dark social',
-    '(home page)': 'Landed on the homepage: typed or bookmarked',
+    '(home page)': 'Homepage',
     '(other page)': 'No referrer',
     '(not set)': 'Not set',
     '(other sources)': 'Other sources',

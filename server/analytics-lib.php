@@ -266,19 +266,35 @@ function ev_source(array $e): string
 {
     $us = strtolower(preg_replace('/^www\./i', '', trim((string) ($e['us'] ?? ''))));
     if ($us !== '') {
-        return EV_SOURCE_DOMAINS[$us] ?? $us;
+        return ev_source_host(EV_SOURCE_DOMAINS[$us] ?? $us);
     }
     $r = strtolower(preg_replace('/^www\./i', '', (string) ($e['r'] ?? '')));
     if ($r !== '') {
-        return $r;
+        return ev_source_host($r);
     }
     return !empty($e['ck']) ? 'ad click (' . $e['ck'] . ')' : '(not set)';
+}
+
+/**
+ * One name for search engines that answer from many hosts: Google's country domains (google.com.hk, google.ca) are
+ * google.com, and every Bing host (cn.bing.com, bing.co.uk) is bing.com. Named Google services such as
+ * gemini.google.com and mail.google.com keep their own name, since they are other channels.
+ */
+function ev_source_host(string $h): string
+{
+    if (preg_match('/^google\.[a-z.]+$/', $h)) {
+        return 'google.com';
+    }
+    if (preg_match('/(^|\.)bing\.[a-z.]+$/', $h)) {
+        return 'bing.com';
+    }
+    return $h;
 }
 
 /** Add one day of raw events into a rollup array. */
 function ev_rollup_day(string $day): array
 {
-    $r = ['d' => $day, 'pv' => 0, 'uv' => 0, 'dl' => 0, 'direct_deep' => [0, 0, 0], 'apps' => [], 'slots' => [], 'platforms' => [], 'hosts' => [], 'countries' => [], 'browsers' => [], 'os' => [], 'devices' => [], 'referrers' => [], 'pages' => [], 'langs' => [], 'channels' => [], 'ch_src' => [], 'src_v' => 2, 'ai' => []];
+    $r = ['d' => $day, 'pv' => 0, 'uv' => 0, 'dl' => 0, 'direct_deep' => [0, 0, 0], 'apps' => [], 'slots' => [], 'platforms' => [], 'hosts' => [], 'countries' => [], 'browsers' => [], 'os' => [], 'devices' => [], 'referrers' => [], 'pages' => [], 'langs' => [], 'channels' => [], 'ch_src' => [], 'src_v' => 3, 'ai' => []];
     $file = ev_events_file($day);
     $fh = is_file($file) ? @fopen($file, 'r') : false;
     if (!$fh) {
@@ -397,8 +413,8 @@ function ev_rollup(string $day): array
             $c = json_decode((string) @file_get_contents($cache), true);
             // A rollup cached before channels and their sources were counted is made again while the raw events are
             // still kept.
-            // src_v 2: bare utm_source names (perplexity, openai) are listed under their domains.
-            if (is_array($c) && (($c['src_v'] ?? 0) >= 2 || !is_file(ev_events_file($day)))) {
+            // src_v 2: bare utm_source names (perplexity, openai) are listed under their domains. 3: Google and Bing hosts are one each.
+            if (is_array($c) && (($c['src_v'] ?? 0) >= 3 || !is_file(ev_events_file($day)))) {
                 return $c;
             }
         }
