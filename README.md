@@ -271,10 +271,18 @@ Each app page shows the app's own icon, kept in `data/icons/<slug>.<ext>`, with 
 2. for custom sources, the icon the source's config names
 3. the app's Flathub icon
 4. the icon inside the Mac app, taken from the Homebrew cask download (`scripts/macicons.mjs`)
-5. the Logo.dev logo of the app's own website domain (`scripts/logodevicons.mjs`)
-6. for GitHub projects, one generic GitHub mark
+5. the Microsoft Store icon, for apps listed in `config/msstore.json` (`scripts/storeicons.mjs`)
+6. the Logo.dev logo of the app's own website domain (`scripts/logodevicons.mjs`)
+7. for GitHub projects, one generic GitHub mark
 
 Nothing is generated: apps with none of these get no icon. SVG files are refused.
+
+The Microsoft Store icon comes from the Store's public product feed (`storeedgefd.dsx.mp.microsoft.com/v9.0/products/<id>`, the data behind apps.microsoft.com). An app goes into `config/msstore.json` only after its Store listing's website or publisher was checked against ours, and the script checks that again before saving, so a repackager's listing is never used. It takes the largest square image, clears a transparent or white border, puts back a small even margin and saves a 256 px PNG. `keep_top` drops the app name some Store images write under the icon.
+
+```bash
+node scripts/storeicons.mjs --missing --dry-run   # what it would save
+node scripts/storeicons.mjs --force <slug>        # fetch one again
+```
 
 Logo.dev is a last resort, because its logos are brand logos. The script uses the Logo.dev API with the secret key in `LOGODEV_SECRET` (in `.env`, never in a tracked file), downloads each logo once and keeps it. It never copies images from the img.logo.dev CDN, which Logo.dev's rules forbid. It skips code hosts such as github.com, domains shared by two or more of our apps (mozilla.org, jetbrains.com), and sources smaller than 64 px. In `config/apps.txt`, `logo=none` turns Logo.dev off for an app whose logo is a company logo, a wordmark or a banner, and `logo_domain=<domain>` picks the domain by hand. Logo.dev's free plan asks for a credit, so an app page whose own icon comes from Logo.dev links to Logo.dev in its footer. Other pages do not, even when a Logo.dev icon appears small in alternatives, listings or search suggestions. `npm run check` checks both.
 
@@ -299,11 +307,11 @@ node scripts/og.mjs --only=vlc --force       # remake one app's image
 node scripts/og.mjs --only=vlc --out=/tmp/og # preview without touching data/og
 ```
 
-### Screenshots (Flathub)
+### Screenshots (Flathub and Microsoft Store)
 
-Flathub is the only source we use that publishes screenshots, so app pages show the Linux version's screenshots, say so, and credit Flathub with a link.
+Flathub and the Microsoft Store are the sources we use that publish screenshots. Flathub comes first, so most app pages show the Linux version's screenshots, say so, and credit Flathub with a link. An app with none on Flathub but a Store listing in `config/msstore.json` shows the Windows version's screenshots from the Store's product feed, and credits the Microsoft Store. `"screenshots": false` on an app in that file keeps its Store icon but skips Store images that are adverts rather than the app.
 
-- **Fetching:** `scripts/screenshots.mjs` takes up to 8 screenshots per app from Flathub's API.
+- **Fetching:** `scripts/screenshots.mjs` takes up to 8 screenshots per app, in the source's own order.
 - **Storage:** each is saved as WebP (at most 1200px wide) in `data/screenshots/<slug>/`.
 - **Updates:** screenshots are fetched again only when Flathub's list changes (`--force` to refetch).
 - **On the page:** they sit in a row that scrolls with arrows, swipe or trackpad. `assets/gallery.js` adds a lightbox with arrow keys and Esc.

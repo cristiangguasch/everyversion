@@ -356,12 +356,14 @@ let OG = {};
 try {
   OG = JSON.parse(readFileSync(join(ROOT, 'data', 'og.json'), 'utf8'));
 } catch {}
-// Screenshots from Flathub (scripts/screenshots.mjs: data/screenshots/<slug>/screenshot-NN.webp, index in data/screenshots.json).
+// Screenshots from Flathub, or the Microsoft Store for apps without Flathub ones (scripts/screenshots.mjs: data/screenshots/<slug>/screenshot-NN.webp, index in data/screenshots.json).
 let SHOTS = {};
 try {
   SHOTS = JSON.parse(readFileSync(join(ROOT, 'data', 'screenshots.json'), 'utf8'));
 } catch {}
 const shotsOf = (rec) => (SHOTS[rec.slug]?.items || []).filter((it) => existsSync(join(ROOT, 'data', 'screenshots', rec.slug, it.file)));
+// Which build the screenshots show, and who to credit.
+const shotFrom = (rec) => (SHOTS[rec.slug]?.source === 'microsoft-store' ? { os: 'Windows', name: 'the Microsoft Store', short: 'Microsoft Store' } : { os: 'Linux', name: 'Flathub', short: 'Flathub' });
 const shotUrl = (rec, it) => `/${rec.slug}/${it.file}?v=${SHOTS[rec.slug].hash.slice(0, 8)}`;
 const CHEVRON = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
 function shotsHtml(rec) {
@@ -376,7 +378,7 @@ ${items.map((it, i) => `<li><a class="shot" href="${shotUrl(rec, it)}"${it.capti
 </ul>
 <button type="button" class="shots-btn shots-next" aria-label="Next screenshots"${n > 3 ? '' : ' hidden'}>${CHEVRON('M9 6l6 6-6 6')}</button>
 </div>
-<p class="shots-credit">Screenshots of the Linux version, from <a href="${esc(SHOTS[rec.slug].page)}">Flathub</a>.</p>
+<p class="shots-credit">Screenshots of the ${shotFrom(rec).os} version, from ${shotFrom(rec).name.startsWith('the ') ? 'the ' : ''}<a href="${esc(SHOTS[rec.slug].page)}">${shotFrom(rec).short}</a>.</p>
 </section>`;
 }
 const ogImage = (rec) => OG[rec.slug] && existsSync(join(ROOT, 'data', 'og', `${rec.slug}.png`))
@@ -644,7 +646,7 @@ function appPage(rec) {
     name: rec.name,
     url: canonical,
     ...(ICONS[rec.slug] && ICONS[rec.slug].source !== 'github-project' ? { image: `${SITE.url}/${rec.slug}/icon.${ICONS[rec.slug].ext}` } : {}), // the generic GitHub mark is not the app's own image
-    // Screenshots shown on the page (Linux version, from Flathub), as schema.org ImageObjects
+    // Screenshots shown on the page (Linux version from Flathub, or Windows version from the Microsoft Store), as schema.org ImageObjects
     ...(shotsOf(rec).length ? { screenshot: shotsOf(rec).map((it, i) => ({
       '@type': 'ImageObject',
       contentUrl: `${SITE.url}/${rec.slug}/${it.file}`,
@@ -652,8 +654,8 @@ function appPage(rec) {
       encodingFormat: 'image/webp',
       width: it.width,
       height: it.height,
-      caption: it.caption || `${rec.name} on Linux, screenshot ${i + 1}`,
-      creditText: 'Screenshot from Flathub',
+      caption: it.caption || `${rec.name} on ${shotFrom(rec).os}, screenshot ${i + 1}`,
+      creditText: `Screenshot from ${shotFrom(rec).name}`,
     })) } : {}),
     description: trunc(descOf(rec) || rec.summary || rec.name, 500),
     operatingSystem: plats.map((p) => OS_NAME[p]).join(', '),
@@ -1580,7 +1582,7 @@ ${body.slice(body.indexOf('<script>\ndocument.addEventListener'))}`;
     descOf(rec) ? `## Overview\n\n${descOf(rec)}\n` : '',
     FEATURES.get(rec.slug) ? featuresMd(FEATURES.get(rec.slug)) : '',
     (() => { const w = currentWhatsNew(WHATSNEW.get(rec.slug), rec); return w ? `## What’s new in ${w.version}\n\n${w.summary}\n` : ''; })(),
-    shots.length ? [`## Screenshots`, '', `Screenshots of the Linux version, from Flathub (${SHOTS[rec.slug].page}).`, '', ...shots.map((s, i) => `- [Screenshot ${i + 1}${s.caption ? `: ${s.caption}` : ''}](${s.url})`), ''].join('\n') : '',
+    shots.length ? [`## Screenshots`, '', `Screenshots of the ${shotFrom(rec).os} version, from ${shotFrom(rec).name} (${SHOTS[rec.slug].page}).`, '', ...shots.map((s, i) => `- [Screenshot ${i + 1}${s.caption ? `: ${s.caption}` : ''}](${s.url})`), ''].join('\n') : '',
     allCustom ? '## What the download is' : '## What the installer does',
     '',
     `| |${plats.map((p) => ` ${OS_NAME[p]} |`).join('')}`,
