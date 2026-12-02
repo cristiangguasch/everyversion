@@ -39,7 +39,7 @@
     "publisher": "https://dbeaver.io/",
     "support": "https://github.com/dbeaver/dbeaver/issues",
     "bug_tracker": "https://github.com/dbeaver/dbeaver/issues",
-    "release_notes": "https://github.com/dbeaver/dbeaver/releases/tag/26.2.5",
+    "release_notes": "https://github.com/dbeaver/dbeaver/releases/tag/26.3.0",
     "documentation": [
       {
         "label": "Documentation",
@@ -62,15 +62,94 @@
     "source": "derived-from-license"
   },
   "latest_versions": {
-    "windows": "26.2.5",
-    "macos": "26.2.5"
+    "windows": "26.3.0",
+    "macos": "26.3.0"
   },
-  "last_updated": "2026-11-15",
+  "last_updated": "2026-11-30",
   "versions_total": {
-    "windows": 197,
+    "windows": 198,
     "macos": 1
   },
   "versions": [
+    {
+      "platform": "windows",
+      "version": "26.3.0",
+      "release_date": "2026-11-30",
+      "release_notes": "Changes since 26.2.5:\n- Security:\n    - Updated the bundled Java runtime to address the Java4Shell vulnerability, which could allow remote code execution (CVE-2026-114938) (not fixed on Windows ARM64)\n    - Preserved technical identifiers and message delimiters in sanitized diagnostic archives\n- AI Assistant:\n    - Fixed automatic announcements of submitted messages and completed AI responses in JAWS on Windows\n    - Included index definitions when AI requests table details with indexes enabled\n    - Fixed input and output token counts for Ollama responses\n    - Added table and view name filtering, system-object visibility controls, and schema-level selection actions to AI context selection\n    - Fixed AI Chat taking focus from the previously active editor or view during startup\n- SQL Editor:\n    - Added controls for placing query results below or to the right of the SQL editor\n    - Added semantic highlighting, reference navigation, and outline support for EXPLAIN statements\n    - Fixed an intermittent error that prevented the SQL outline from updating\n    - Fixed a startup freeze in the Eclipse plugin when restoring a SQL editor with the Outline view open\n    - Fixed script import file masks matching filenames without the requested extension (thanks to @fizzbeom)\n- Metadata Editor:\n    - Fixed checkbox colors and Windows text-input borders in open object editors after switching themes\n- Data Editor:\n    - Added separate options to hide columns containing only NULL values, empty strings, or both\n    - Restored filter-history navigation after applying the first filter to results from SQL script execution\n    - Filter settings and filter-value dialogs now remain open while working with data, apply changes explicitly, and discard unapplied edits when closed\n    - Aligned plain-text results with text-editor color preferences and added a contrasting current-cell highlight\n    - Added theme-aware cell hover highlighting to plain-text results in grid and record modes\n    - Made the Apply button available on every tab of Result Set Order/Filter Settings\n    - Restored keyboard navigation and selection in the filter-history dropdown, including navigation to Manage filters\n- Data transfer:\n    - Fixed import transformation expressions reading the wrong source column when other columns were skipped (thanks to @fizzbeom)\n- Connectivity:\n    - Connection type settings now show the connection name in the dialog title (thanks to @fizzbeom)\n    - Restored the Test Connection button when creating a connection through Ctrl+N and the New Object wizard\n    - Shortened displayed authorization links to prevent oversized sign-in dialogs while preserving the complete URL for opening and copying\n    - Added mouse-wheel scrolling and fixed separators and overflow scroll buttons in connection category lists\n- Task Management:\n    - Native tool tasks now report a missing connection and prompt users to select another connection instead of failing with an unexpected error (thanks to @HMertly)\n    - Added a Create Task toolbar button, placed common task types first, and supplied unique default names for new tasks\n    - Added task renaming through the standard Rename command and configuration wizard, with validation of empty and duplicate names\n- Navigator:\n    - Fixed \"Link with editor\" for externally created non-SQL files in imported projects\n    - Fixed reopening newly created tables after renaming, saving, and reconnecting from their editors\n    - Displayed connections and folders directly under projects in the data source selector and limited automatic expansion to the active project\n    - Fixed moving connection folders to the project root by dropping them onto a root-level connection\n- Product configuration:\n    - Fixed excessive CPU usage while the Product Configuration dialog is open during startup\n- Miscellaneous:\n    - DBeaver now requires Java 25 to run\n    - Fixed metadata lookups and duplicate SQL LIMIT clauses when using a Turkish or Azerbaijani JVM locale (thanks to @SamuelAdigos)\n    - Read-only text now matches macOS dialog backgrounds, and task error colors update immediately in the task list and history\n    - Update controls now use blue backgrounds for minor releases and green backgrounds for major releases\n    - The update toolbar button now turns red when an applicable patch is available, even when the patch has no severity metadata\n- New drivers:\n    - Added the PolarDB-X driver (thanks to @uuz21181522)\n- Databases:\n    - Apache Kylin: Updated the driver documentation link in driver settings (thanks to @farisbasha)\n    - Apache Kyuubi: Fixed duplicate procedure nodes when multiple SQL function aliases share an implementation\n    - Db2: Fixed binary literals in SQL exports and generated INSERT statements (thanks to @adi567sin-beep)\n    - Dremio: Updated the driver documentation link in driver settings (thanks to @farisbasha)\n    - Greenplum: Fixed aggregate function DDL generation on legacy server versions\n    - H2: Updated driver icons to use the standard blue and the same logo at different sizes\n    - Informix: Fixed saving changes to NCHAR columns in the Data Editor (thanks to @koleo9am)\n    - Manticore Search: Added explicit pagination for table browsing and ordinary SELECT results instead of returning only the default 20 rows\n    - MySQL:\n        - Fixed false validation errors for built-in functions, including IF and GREATEST\n        - Opened string-backed date and time values in the text editor without calendar-conversion errors or changes to the global editor preference\n        - Updated the downloadable Windows native clients to version 8.0.46\n    - Oracle:\n        - Added SYSASM, SYSBACKUP, SYSDG, SYSKM, and SYSRAC to the connection role selector (thanks to @chiefgecko)\n        - Fixed false error highlighting for aliased ROWID references in generated UPDATE statements\n        - Fixed index DDL loading failures in Oracle 23 caused by the automatic metadata optimizer version setting\n        - Improved package metadata loading performance (thanks to @cypherbits)\n    - PostgreSQL:\n        - Added a \"Rows per INSERT\" setting for native backups using PostgreSQL 12 or newer clients\n        - Fixed alias resolution and autocomplete for queries containing ARRAY subqueries\n        - Fixed Explain Execution Plan for queries with leading or trailing comments (thanks to @SemTiOne)\n        - Fixed generated function DDL omitting WITH GRANT OPTION (thanks to @fizzbeom)\n        - Fixed generated table grants when privileges have different grant options (thanks to @yuki-nakano-520)\n        - Fixed Google Cloud SQL instance names being enclosed in square brackets when generating connection URLs in Host/Instance mode\n        - Fixed NOT NULL constraint syntax when copying tables\n        - Updated the downloadable Windows native clients to version 19.0\n    - Snowflake: Fixed an error when reading array values containing a trailing comma (thanks to @SamuelAdigos)\n    - SQL Server:\n        - Fixed clearing table, column, and procedure comments when checking existing comments failed or used a different database context (thanks to @ninadsutrave)\n        - Fixed filtered-index predicates missing from index properties and generated DDL\n        - Fixed names displayed for routine return parameters\n    - Vertica: Fixed SSL connections on Java 25 when using legacy SSL settings or the driver's default TLS mode\n- Localization:\n    - Expanded translations for application menus, settings, confirmation and error dialogs, and AI Chat\n    - Custom panel layouts are now preserved when changing the interface language and restarting\n    - Tips of the Day now follow the application language, with English fallback when a translation is unavailable",
+      "release_notes_url": "https://github.com/dbeaver/dbeaver/releases/tag/26.3.0",
+      "manifest_version": "1.28.0",
+      "manifest_dir": "manifests/d/DBeaver/DBeaver/Community/26.3.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "url": "https://github.com/dbeaver/dbeaver/releases/download/26.3.0/dbeaver-ce-26.3.0-windows-x86_64.exe",
+          "host": "github.com",
+          "filename": "dbeaver-ce-26.3.0-windows-x86_64.exe",
+          "sha256": "f424af7d2b86857f7ad5b10c070ca5260f8f6ef0d53196ed6433b1104630868d",
+          "product_code": "DBeaver (current user)",
+          "switches": {
+            "custom": "/currentuser"
+          },
+          "file_extensions": [
+            "sql"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://github.com/dbeaver/dbeaver/releases/download/26.3.0/dbeaver-ce-26.3.0-windows-x86_64.exe",
+          "host": "github.com",
+          "filename": "dbeaver-ce-26.3.0-windows-x86_64.exe",
+          "sha256": "f424af7d2b86857f7ad5b10c070ca5260f8f6ef0d53196ed6433b1104630868d",
+          "product_code": "DBeaver",
+          "switches": {
+            "custom": "/allusers"
+          },
+          "file_extensions": [
+            "sql"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "nullsoft",
+          "scope": "user",
+          "url": "https://github.com/dbeaver/dbeaver/releases/download/26.3.0/dbeaver-ce-26.3.0-windows-aarch64.exe",
+          "host": "github.com",
+          "filename": "dbeaver-ce-26.3.0-windows-aarch64.exe",
+          "sha256": "b387b616f80f48b234f2b97169bd81d469b7a96d1c198da85aeb947dda58a905",
+          "product_code": "DBeaver (current user)",
+          "switches": {
+            "custom": "/currentuser"
+          },
+          "file_extensions": [
+            "sql"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://github.com/dbeaver/dbeaver/releases/download/26.3.0/dbeaver-ce-26.3.0-windows-aarch64.exe",
+          "host": "github.com",
+          "filename": "dbeaver-ce-26.3.0-windows-aarch64.exe",
+          "sha256": "b387b616f80f48b234f2b97169bd81d469b7a96d1c198da85aeb947dda58a905",
+          "product_code": "DBeaver",
+          "switches": {
+            "custom": "/allusers"
+          },
+          "file_extensions": [
+            "sql"
+          ]
+        }
+      ]
+    },
     {
       "platform": "windows",
       "version": "26.2.5",
@@ -5592,82 +5671,26 @@
       ]
     },
     {
-      "platform": "windows",
-      "version": "22.2.0",
-      "release_date": "2022-09-04",
-      "release_notes_url": "https://github.com/dbeaver/dbeaver/releases/tag/22.2.0",
-      "manifest_version": "1.10.0",
-      "manifest_dir": "manifests/d/DBeaver/DBeaver/Community/22.2.0",
-      "installers": [
-        {
-          "platform": "windows",
-          "architecture": "x64",
-          "type": "nullsoft",
-          "scope": "user",
-          "locale": "en-US",
-          "url": "https://github.com/dbeaver/dbeaver/releases/download/22.2.0/dbeaver-ce-22.2.0-x86_64-setup.exe",
-          "host": "github.com",
-          "filename": "dbeaver-ce-22.2.0-x86_64-setup.exe",
-          "sha256": "ac5dda05cda8121bf5d63a51dcd9a22ba0fb2e0d6655d17fa92dbf55e9dde952",
-          "min_os_version": "10.0.0.0",
-          "install_modes": [
-            "interactive",
-            "silent"
-          ],
-          "switches": {
-            "custom": "/CURRENTUSER"
-          },
-          "upgrade_behavior": "install",
-          "file_extensions": [
-            "sql"
-          ]
-        },
-        {
-          "platform": "windows",
-          "architecture": "x64",
-          "type": "nullsoft",
-          "scope": "machine",
-          "locale": "en-US",
-          "url": "https://github.com/dbeaver/dbeaver/releases/download/22.2.0/dbeaver-ce-22.2.0-x86_64-setup.exe",
-          "host": "github.com",
-          "filename": "dbeaver-ce-22.2.0-x86_64-setup.exe",
-          "sha256": "ac5dda05cda8121bf5d63a51dcd9a22ba0fb2e0d6655d17fa92dbf55e9dde952",
-          "min_os_version": "10.0.0.0",
-          "install_modes": [
-            "interactive",
-            "silent"
-          ],
-          "switches": {
-            "custom": "/ALLUSERS"
-          },
-          "upgrade_behavior": "install",
-          "file_extensions": [
-            "sql"
-          ]
-        }
-      ]
-    },
-    {
       "platform": "macos",
-      "version": "26.2.5",
+      "version": "26.3.0",
       "installers": [
         {
           "platform": "macos",
           "architecture": "x64",
           "type": "dmg",
-          "url": "https://dbeaver.io/files/26.2.5/dbeaver-ce-26.2.5-macos-x86_64.dmg",
+          "url": "https://dbeaver.io/files/26.3.0/dbeaver-ce-26.3.0-macos-x86_64.dmg",
           "host": "dbeaver.io",
-          "filename": "dbeaver-ce-26.2.5-macos-x86_64.dmg",
-          "sha256": "760cbc064685536e0249fb18bb7568be624b6a2737d394c2b3b8a6aacfd9464c"
+          "filename": "dbeaver-ce-26.3.0-macos-x86_64.dmg",
+          "sha256": "50482819bc13f917c248f415d63c0a9731e85bff05c5e10b48803ff9149dc5dc"
         },
         {
           "platform": "macos",
           "architecture": "arm64",
           "type": "dmg",
-          "url": "https://dbeaver.io/files/26.2.5/dbeaver-ce-26.2.5-macos-aarch64.dmg",
+          "url": "https://dbeaver.io/files/26.3.0/dbeaver-ce-26.3.0-macos-aarch64.dmg",
           "host": "dbeaver.io",
-          "filename": "dbeaver-ce-26.2.5-macos-aarch64.dmg",
-          "sha256": "2d739a95bbc3bb2f9fada4863a9f11904b94ebb34673999915809f788e849d73"
+          "filename": "dbeaver-ce-26.3.0-macos-aarch64.dmg",
+          "sha256": "039e17ab96283211c8a649da4612036f305fe51978c84e4f7bf171cc95ec7eda"
         }
       ],
       "cask": {
@@ -5704,16 +5727,16 @@
       "source": "winget-pkgs",
       "platform": "windows",
       "repo": "https://github.com/microsoft/winget-pkgs",
-      "commit": "6581c2e6d1232e02fedb528e2ac8161089c09d39",
-      "retrieved_at": "2026-11-25T02:29:14.550Z",
+      "commit": "019c237a3b047212c4e414010ddd898a569bf56e",
+      "retrieved_at": "2026-12-02T00:47:15.304Z",
       "path": "manifests/d/DBeaver/DBeaver/Community"
     },
     {
       "source": "homebrew-cask",
       "platform": "macos",
       "repo": "https://github.com/Homebrew/homebrew-cask",
-      "commit": "938daf8436d579c6f0e53399fc0f495ae47e7b3c",
-      "retrieved_at": "2026-11-16T23:31:13.582Z",
+      "commit": "83400843380104202a2ff0f7cadbd43562a86a8d",
+      "retrieved_at": "2026-12-02T00:47:15.304Z",
       "path": "Casks/d/dbeaver-community.rb",
       "api_url": "https://formulae.brew.sh/api/cask/dbeaver-community.json"
     }

@@ -52,7 +52,7 @@
   },
   "last_updated": "2026-11-26",
   "versions_total": {
-    "windows": 214,
+    "windows": 215,
     "macos": 1
   },
   "versions": [
@@ -130,6 +130,47 @@
           "host": "github.com",
           "filename": "OllamaSetup.exe",
           "sha256": "ad2bb47aa969b21cf8dd81b2d9f9a6d5030270ed242ef55087118c37c510acc2",
+          "product_code": "{44E83376-CE68-45EB-8FC1-393500EB558C}_is1",
+          "upgrade_behavior": "install",
+          "commands": [
+            "ollama"
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "0.40.17",
+      "release_date": "2026-11-10",
+      "release_notes": "Inkling 2 Mini\nInkling 2 Mini from Thinking Machines is a 26B parameter model with 5.4B active.\nIts looped layers give it more computation per token than its size suggests, and it still fits on a Mac at about 20GB. It handles text and images, tool calls, and thinking, and scores 79.2% on SWE-Bench Verified).\nollama run inkling-2-mini\nNote: inkling-2-mini is supported on Apple silicon only in this release. PC support will follow in an upcoming release.\nWhat's Changed\n- ollama launch claude supports Claude Code's deferred tool loading, so MCP tools are loaded when needed instead of all at\n  once\n- Ollama on Apple silicon now serves multiple requests at once.\n- ollama launch opencode sets thinking options from the model's metadata\n- ollama launch pi refreshes Pi's model list after sign-in and passes along prompt arguments\n- ollama launch chatgpt --restore asks before switching an active profile and preserves existing settings and chat history;\n  quitting ChatGPT yourself now lets it exit through its own quit prompt\n- Running ollama with no arguments in a non-interactive shell prints help instead of erroring\n- Ctrl+C or Ctrl+G while in a multiline \"\"\" block leaves multiline mode instead of swallowing the next line\n- Changing the context shift setting no longer reloads the model\n- Vulkan now uses mmap for integrated GPUs, fixing Failed to allocate pinned memory load failures on shared-memory GPUs\n- On Windows iGPUs, partially offloaded models no longer fail to allocate the KV cache\n- Tool definitions passed through the API keep JSON schema keywords Ollama doesn't model instead of dropping them\n- Disabling thinking now maps to the model's lowest supported reasoning level rather than being ignored\n- Source builds can use prebuilt MLX-C and XGrammar binaries\n  Full Changelog: https://github.com/ollama/ollama/compare/v0.40.16...v0.40.17-rc3",
+      "release_notes_url": "https://github.com/ollama/ollama/releases/tag/v0.40.17",
+      "manifest_version": "1.28.0",
+      "manifest_dir": "manifests/o/Ollama/Ollama/0.40.17",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "inno",
+          "scope": "user",
+          "url": "https://github.com/ollama/ollama/releases/download/v0.40.17/OllamaSetup.exe",
+          "host": "github.com",
+          "filename": "OllamaSetup.exe",
+          "sha256": "2eeb9ff7ef83902b5d48562dbaf0af5489829c3d52435fb8067ddad23cb33c65",
+          "product_code": "{44E83376-CE68-45EB-8FC1-393500EB558C}_is1",
+          "upgrade_behavior": "install",
+          "commands": [
+            "ollama"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "inno",
+          "scope": "user",
+          "url": "https://github.com/ollama/ollama/releases/download/v0.40.17/OllamaSetup.exe",
+          "host": "github.com",
+          "filename": "OllamaSetup.exe",
+          "sha256": "2eeb9ff7ef83902b5d48562dbaf0af5489829c3d52435fb8067ddad23cb33c65",
           "product_code": "{44E83376-CE68-45EB-8FC1-393500EB558C}_is1",
           "upgrade_behavior": "install",
           "commands": [
@@ -2970,32 +3011,6 @@
       ]
     },
     {
-      "platform": "windows",
-      "version": "0.13.5",
-      "release_date": "2025-12-18",
-      "release_notes": "New Model\n- Google's FunctionGemma is now available on Ollama\nWhat's Changed\n- bert architecture models now run on Ollama's engine\n- Added built-in renderer & tool parsing capabilities for DeepSeek-V3.1\n- Fixed issue where nested properties in tools may not have been rendered properly\nNew Contributors\n- @familom made their first contribution in https://github.com/ollama/ollama/pull/13220\n- @nathannewyen made their first contribution in https://github.com/ollama/ollama/pull/13469\nFull Changelog: https://github.com/ollama/ollama/compare/v0.13.4...v0.13.5-rc1",
-      "release_notes_url": "https://github.com/ollama/ollama/releases/tag/v0.13.5",
-      "manifest_version": "1.10.0",
-      "manifest_dir": "manifests/o/Ollama/Ollama/0.13.5",
-      "installers": [
-        {
-          "platform": "windows",
-          "architecture": "x64",
-          "type": "inno",
-          "scope": "user",
-          "url": "https://github.com/ollama/ollama/releases/download/v0.13.5/OllamaSetup.exe",
-          "host": "github.com",
-          "filename": "OllamaSetup.exe",
-          "sha256": "0d9f4bdb263c0f4a0657e57141771884dc4ad17051bb8d6e5a81dc44388a039f",
-          "product_code": "{44E83376-CE68-45EB-8FC1-393500EB558C}_is1",
-          "upgrade_behavior": "install",
-          "commands": [
-            "ollama"
-          ]
-        }
-      ]
-    },
-    {
       "platform": "macos",
       "version": "0.40.19",
       "installers": [
@@ -3051,8 +3066,8 @@
       "source": "winget-pkgs",
       "platform": "windows",
       "repo": "https://github.com/microsoft/winget-pkgs",
-      "commit": "23d5e26649bf2a262641ce977526d458a19045cd",
-      "retrieved_at": "2026-11-27T23:46:49.298Z",
+      "commit": "019c237a3b047212c4e414010ddd898a569bf56e",
+      "retrieved_at": "2026-12-02T00:47:15.304Z",
       "path": "manifests/o/Ollama/Ollama"
     },
     {

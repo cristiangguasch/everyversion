@@ -28,7 +28,7 @@
     "support": "https://github.com/zaproxy/zaproxy/issues",
     "bug_tracker": "https://github.com/zaproxy/zaproxy/issues",
     "privacy": "https://checkmarx.com/legal/privacy-policy/",
-    "release_notes": "https://www.zaproxy.org/docs/desktop/releases/2.17.0/",
+    "release_notes": "https://github.com/zaproxy/zaproxy/releases/tag/v2.17.1",
     "documentation": [
       {
         "label": "Wiki",
@@ -48,17 +48,51 @@
     "source": "derived-from-license"
   },
   "latest_versions": {
-    "windows": "2.17.0",
-    "macos": "2.17.0",
-    "linux": "2.17.0"
+    "windows": "2.17.1",
+    "macos": "2.17.1",
+    "linux": "2.17.1"
   },
-  "last_updated": "2025-12-15",
+  "last_updated": "2026-11-29",
   "versions_total": {
-    "windows": 3,
+    "windows": 4,
     "macos": 1,
     "linux": 1
   },
   "versions": [
+    {
+      "platform": "windows",
+      "version": "2.17.1",
+      "release_date": "2026-11-29",
+      "release_notes": "This is a security release.\nJRE Update\nThe JRE included with the macOS releases has been updated to 17.0.21.1+2 to fix CVE-2026-114938, aka Java2Shell / Java4Shell.\nSoftware Signing\nThe Windows and macOS releases are now signed.",
+      "release_notes_url": "https://github.com/zaproxy/zaproxy/releases/tag/v2.17.1",
+      "manifest_version": "1.28.0",
+      "manifest_dir": "manifests/z/ZAP/ZAP/2.17.1",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "exe",
+          "url": "https://github.com/zaproxy/zaproxy/releases/download/v2.17.1/ZAP_2_17_1_windows.exe",
+          "host": "github.com",
+          "filename": "ZAP_2_17_1_windows.exe",
+          "sha256": "4032b5ce37e660bc54319d940ba91135482746035601eafee3dc718a91b2a29a",
+          "elevation_requirement": "elevatesSelf",
+          "install_modes": [
+            "silent"
+          ],
+          "switches": {
+            "silent": "-q",
+            "silent_with_progress": "-q"
+          },
+          "upgrade_behavior": "install",
+          "dependencies": {
+            "packages": [
+              "EclipseAdoptium.Temurin.17.JRE"
+            ]
+          }
+        }
+      ]
+    },
     {
       "platform": "windows",
       "version": "2.17.0",
@@ -196,25 +230,25 @@
     },
     {
       "platform": "macos",
-      "version": "2.17.0",
+      "version": "2.17.1",
       "installers": [
         {
           "platform": "macos",
           "architecture": "x64",
           "type": "dmg",
-          "url": "https://github.com/zaproxy/zaproxy/releases/download/v2.17.0/ZAP_2.17.0.dmg",
+          "url": "https://github.com/zaproxy/zaproxy/releases/download/v2.17.1/ZAP_2.17.1.dmg",
           "host": "github.com",
-          "filename": "ZAP_2.17.0.dmg",
-          "sha256": "a3d246125dd6e576036af8fb29f90377fc72a0a5df8c89c54711972b449582c7"
+          "filename": "ZAP_2.17.1.dmg",
+          "sha256": "c46cee2800a1889f955acc6fb699a94ebed7e1ab2ec064510487d316162226c0"
         },
         {
           "platform": "macos",
           "architecture": "arm64",
           "type": "dmg",
-          "url": "https://github.com/zaproxy/zaproxy/releases/download/v2.17.0/ZAP_2.17.0_aarch64.dmg",
+          "url": "https://github.com/zaproxy/zaproxy/releases/download/v2.17.1/ZAP_2.17.1_aarch64.dmg",
           "host": "github.com",
-          "filename": "ZAP_2.17.0_aarch64.dmg",
-          "sha256": "3b3c6c8b105a33cb2a7d718e7f9aa41418a6d8aae3887d94a42523b5eeac723b"
+          "filename": "ZAP_2.17.1_aarch64.dmg",
+          "sha256": "0a5828978d422b50b3c7b6a1c605a149d7c72b7019b4a1390a68ab8757f387b8"
         }
       ],
       "cask": {
@@ -224,6 +258,7 @@
         "cleanup": {
           "zap_paths": [
             "~/Library/Application Support/ZAP",
+            "~/Library/Preferences/org.zaproxy.addon.plist",
             "~/Library/Preferences/org.zaproxy.zap.plist"
           ]
         }
@@ -231,8 +266,8 @@
     },
     {
       "platform": "linux",
-      "version": "2.17.0",
-      "release_date": "2025-12-15",
+      "version": "2.17.1",
+      "release_date": "2026-11-29",
       "installers": [
         {
           "platform": "linux",
@@ -255,25 +290,21 @@
       "signature_checked": false
     }
   },
-  "homebrew_cask_disabled": {
-    "reason": "fails_gatekeeper_check",
-    "date": "2026-09-01"
-  },
   "provenance": [
     {
       "source": "winget-pkgs",
       "platform": "windows",
       "repo": "https://github.com/microsoft/winget-pkgs",
-      "commit": "b5471dcc3b6c320cc21a7c76da016ffa7fe18901",
-      "retrieved_at": "2026-11-13T13:08:36.198Z",
+      "commit": "019c237a3b047212c4e414010ddd898a569bf56e",
+      "retrieved_at": "2026-12-02T00:47:15.304Z",
       "path": "manifests/z/ZAP/ZAP"
     },
     {
       "source": "homebrew-cask",
       "platform": "macos",
       "repo": "https://github.com/Homebrew/homebrew-cask",
-      "commit": "192c285f7def9411a513489ff6687db1347ccab9",
-      "retrieved_at": "2026-11-13T13:08:36.198Z",
+      "commit": "83400843380104202a2ff0f7cadbd43562a86a8d",
+      "retrieved_at": "2026-12-02T00:47:15.304Z",
       "path": "Casks/z/zap.rb",
       "api_url": "https://formulae.brew.sh/api/cask/zap.json"
     },
@@ -281,10 +312,10 @@
       "source": "flathub",
       "platform": "linux",
       "repo": "https://github.com/flathub/org.zaproxy.ZAP",
-      "retrieved_at": "2026-11-13T13:08:39.843Z",
+      "retrieved_at": "2026-12-02T00:47:37.760Z",
       "path": "api/v2/appstream/org.zaproxy.ZAP",
       "api_url": "https://flathub.org/api/v2/appstream/org.zaproxy.ZAP",
-      "content_sha256": "dad7bbb81b8dc121336c04b9f50c118b3110b56aa2cdd36ec5907ff4fe93a806"
+      "content_sha256": "e462e7a8f8c29ea7981f3ff1727a1a6bb1e0f31a1a31f12e56b218f311cb0eda"
     }
   ],
   "flathub": {
@@ -306,8 +337,8 @@
       "System",
       "Security"
     ],
-    "download_size": 310145537,
-    "installed_size": 471160832,
+    "download_size": 319451778,
+    "installed_size": 480724480,
     "arches": [
       "x64"
     ]

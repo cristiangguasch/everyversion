@@ -26,7 +26,7 @@
     "homepage": "https://www.autohotkey.com/",
     "publisher": "https://www.autohotkey.com/",
     "support": "https://www.autohotkey.com/boards/",
-    "release_notes": "https://github.com/AutoHotkey/AutoHotkey/releases/tag/v2.0.32",
+    "release_notes": "https://github.com/AutoHotkey/AutoHotkey/releases/tag/v2.0.33",
     "documentation": [
       {
         "label": "Documentation",
@@ -44,13 +44,122 @@
     "source": "derived-from-license"
   },
   "latest_versions": {
-    "windows": "2.0.32"
+    "windows": "2.0.33"
   },
-  "last_updated": "2026-11-20",
+  "last_updated": "2026-11-29",
   "versions_total": {
-    "windows": 48
+    "windows": 49
   },
   "versions": [
+    {
+      "platform": "windows",
+      "version": "2.0.33",
+      "release_date": "2026-11-29",
+      "release_notes": "Several changes have been made in an effort to reduce malware false positives.\nAutoHotkey executable files depend on a number of C runtime functions which were originally statically linked into each file to avoid the need to install an additional Visual C++ runtime. AutoHotkey now links to the Universal CRT instead, which is pre-installed and updated as a system component on Windows 10 and later. For Windows 7, 8 and 8.1 systems, refer to C Runtime Library.\nNote: Windows 7, 8 and 8.1 systems require specific updates or an additional installation.\nThe getaddrinfo function is now linked statically rather than dynamically (an obsolete SDK header had been used for pre-XP compatibility).\nA_IsAdmin now checks token elevation directly instead of opening the service control manager (a roundabout approach compatible with OS versions which are no longer supported).\nThe base AutoHotkey executable file used to compile AutoHotkey_setup.exe has several features stripped out to reduce risk indicators which might contribute to false positives, such as functions associated with keylogging, screen capture, network access, clipboard access, debugger evasion or access token manipulation.\nOther changes:\nFixed #Include *resource to not query the file system.\nFixed characters with ordinal values between 0xFC00 and 0xFFFF incorrectly being treated as invalid when used at the start or end of a RegEx pattern or haystack [broken by v2.0.32].",
+      "release_notes_url": "https://github.com/AutoHotkey/AutoHotkey/releases/tag/v2.0.33",
+      "manifest_version": "1.28.0",
+      "manifest_dir": "manifests/a/AutoHotkey/AutoHotkey/2.0.33",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "exe",
+          "scope": "user",
+          "url": "https://github.com/AutoHotkey/AutoHotkey/releases/download/v2.0.33/AutoHotkey_2.0.33_setup.exe",
+          "host": "github.com",
+          "filename": "AutoHotkey_2.0.33_setup.exe",
+          "sha256": "1c732251b7fa979f243b49223c1fbde510ebce4c2ec54e0f85fb1625368095d8",
+          "product_code": "AutoHotkey",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "silent": "/silent",
+            "silent_with_progress": "/silent",
+            "install_location": "/installto \"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "ahk"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "exe",
+          "scope": "machine",
+          "url": "https://github.com/AutoHotkey/AutoHotkey/releases/download/v2.0.33/AutoHotkey_2.0.33_setup.exe",
+          "host": "github.com",
+          "filename": "AutoHotkey_2.0.33_setup.exe",
+          "sha256": "1c732251b7fa979f243b49223c1fbde510ebce4c2ec54e0f85fb1625368095d8",
+          "product_code": "AutoHotkey",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "silent": "/silent",
+            "silent_with_progress": "/silent",
+            "install_location": "/installto \"<INSTALLPATH>\"",
+            "custom": "/elevate"
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "ahk"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "exe",
+          "scope": "user",
+          "url": "https://github.com/AutoHotkey/AutoHotkey/releases/download/v2.0.33/AutoHotkey_2.0.33_setup.exe",
+          "host": "github.com",
+          "filename": "AutoHotkey_2.0.33_setup.exe",
+          "sha256": "1c732251b7fa979f243b49223c1fbde510ebce4c2ec54e0f85fb1625368095d8",
+          "product_code": "AutoHotkey",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "silent": "/silent",
+            "silent_with_progress": "/silent",
+            "install_location": "/installto \"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "ahk"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "exe",
+          "scope": "machine",
+          "url": "https://github.com/AutoHotkey/AutoHotkey/releases/download/v2.0.33/AutoHotkey_2.0.33_setup.exe",
+          "host": "github.com",
+          "filename": "AutoHotkey_2.0.33_setup.exe",
+          "sha256": "1c732251b7fa979f243b49223c1fbde510ebce4c2ec54e0f85fb1625368095d8",
+          "product_code": "AutoHotkey",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "silent": "/silent",
+            "silent_with_progress": "/silent",
+            "install_location": "/installto \"<INSTALLPATH>\"",
+            "custom": "/elevate"
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "ahk"
+          ]
+        }
+      ]
+    },
     {
       "platform": "windows",
       "version": "2.0.32",
@@ -4339,8 +4448,8 @@
       "source": "winget-pkgs",
       "platform": "windows",
       "repo": "https://github.com/microsoft/winget-pkgs",
-      "commit": "a3521d58a2ae914c6b621b42e99d1c3202f71b10",
-      "retrieved_at": "2026-11-21T13:24:55.658Z",
+      "commit": "019c237a3b047212c4e414010ddd898a569bf56e",
+      "retrieved_at": "2026-12-02T00:47:15.304Z",
       "path": "manifests/a/AutoHotkey/AutoHotkey"
     }
   ]
