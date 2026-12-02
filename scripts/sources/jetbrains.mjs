@@ -12,6 +12,7 @@
 
 const PACKAGES = [
   { key: 'windows', platform: 'windows', arch: 'x64', type: 'exe' },
+  { key: 'windows64', platform: 'windows', arch: 'x64', type: 'exe' }, // dotTrace: the x64 build sits under windows64, next to windowsARM64
   { key: 'windowsARM64', platform: 'windows', arch: 'arm64', type: 'exe' },
   { key: 'mac', platform: 'macos', arch: 'x64', type: 'dmg' },
   { key: 'macM1', platform: 'macos', arch: 'arm64', type: 'dmg' },
