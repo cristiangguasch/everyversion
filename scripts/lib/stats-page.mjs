@@ -53,7 +53,7 @@ ${section('l-pages', 'Page types')}
 ${section('l-langs', 'Browser languages')}
 </div>
 <p class="muted" id="updated"></p>
-<p class="muted">Bots and crawlers are left out, and so is anyone who has Do Not Track or Global Privacy Control switched on.</p>
+<p class="muted">Bots and crawlers are left out, and so is anyone who has Do Not Track or Global Privacy Control switched on. Since December 2, 2026 a page counts only once it has been on screen for 2 seconds or someone scrolls, points, touches or types, and browsers that report they are run by automation are left out; earlier days include some automated visits.</p>
 </article>
 <script src="/stats.js?v=${statsV}" defer></script>
 `;

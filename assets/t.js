@@ -1,7 +1,9 @@
 // First-party analytics beacon. No cookies, no storage, no third parties: it sends small events to /collect.php on this site.
-// Sends nothing when the visitor has Do Not Track or Global Privacy Control switched on.
+// Sends nothing when the visitor has Do Not Track or Global Privacy Control switched on, or when the browser says it is
+// driven by automation (navigator.webdriver).
 //
-//   pageview   once per page load
+//   pageview   once per page load, after the page has been on screen for 2 seconds or someone scrolls, points, touches
+//              or types; headless scrapers that load one page and leave at once are not counted
 //   download   a click on a Download button          (data-t="download")
 //   install    a click on the Linux Install button   (data-t="install")
 //   copy       a click on a copy-command button      (data-t="copy")
@@ -12,6 +14,7 @@
 (() => {
   const nav = navigator;
   if (nav.doNotTrack === '1' || window.doNotTrack === '1' || nav.msDoNotTrack === '1' || nav.globalPrivacyControl) return;
+  if (nav.webdriver) return; // Puppeteer, Playwright, Selenium and similar set this
   const ENDPOINT = '/collect.php';
   const loc = location;
   const art = document.querySelector('article[data-slug]');
@@ -33,7 +36,10 @@
     } catch (e) {}
   };
 
+  let viewed = false;
   const pageview = () => {
+    if (viewed) return;
+    viewed = true;
     let ref = '';
     try {
       if (document.referrer) ref = new URL(document.referrer).hostname;
@@ -53,17 +59,29 @@
       ck: CLICK_IDS.find((k) => qs.has(k)),
     });
   };
-  // Not for prerendered or background-opened tabs: count the view when the page is actually shown.
+  // Count the view only once a person is plausibly there: the page has been on screen for 2 seconds, or someone scrolls,
+  // points, touches or types first. Not for prerendered or background-opened tabs, which are counted when shown.
+  const DWELL = 2000;
+  let timer = 0;
+  const ACTS = ['scroll', 'pointerdown', 'pointermove', 'keydown', 'touchstart', 'wheel'];
+  const stop = () => {
+    clearTimeout(timer);
+    ACTS.forEach((t) => removeEventListener(t, act, true));
+    document.removeEventListener('visibilitychange', vis);
+  };
+  const act = () => {
+    if (document.visibilityState !== 'visible') return;
+    stop();
+    pageview();
+  };
+  const vis = () => {
+    clearTimeout(timer);
+    if (document.visibilityState === 'visible') timer = setTimeout(act, DWELL);
+  };
   const start = () => {
-    if (document.visibilityState === 'hidden') {
-      const on = () => {
-        if (document.visibilityState === 'visible') {
-          document.removeEventListener('visibilitychange', on);
-          pageview();
-        }
-      };
-      document.addEventListener('visibilitychange', on);
-    } else pageview();
+    ACTS.forEach((t) => addEventListener(t, act, { capture: true, passive: true }));
+    document.addEventListener('visibilitychange', vis);
+    vis();
   };
   if (document.prerendering) document.addEventListener('prerenderingchange', start, { once: true });
   else start();
@@ -72,6 +90,7 @@
     const el = e.target.closest && e.target.closest('[data-t]');
     if (!el) return;
     if (el.getAttribute('aria-expanded') === 'true') return; // a dropdown button that is already open: this click closes it
+    pageview();
     const d = el.dataset;
     send({
       e: d.t,
