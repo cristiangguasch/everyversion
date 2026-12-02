@@ -9,7 +9,7 @@
 // data/screenshots/<slug>/screenshot-01.webp, -02, … The build copies them to /<slug>/screenshot-01.webp.
 //
 // Made once: data/screenshots.json keeps a hash of the Flathub image URLs per app, and an app is only fetched again when that list
-// changes (or with --force). Flathub's are pictures of the Linux version, and the page credits Flathub.
+// changes (or with --force). Flathub's are pictures of the Linux version, which the page says, without naming Flathub.
 //
 //   node scripts/screenshots.mjs                 every Flathub app that is new or changed
 //   node scripts/screenshots.mjs --only=vlc,gimp only these slugs

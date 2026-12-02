@@ -253,7 +253,7 @@ for (const a of apps) {
 }
 for (const a of apps) for (const ext of ['json', 'md']) if (!exists(`/${a.slug}/${a.slug}.${ext}`)) bad(a.slug, `missing .${ext} twin`);
 
-// screenshots (scripts/screenshots.mjs): every image the page shows is in the app folder, and the credit line is there (Flathub's with a link)
+// screenshots (scripts/screenshots.mjs): every image the page shows is in the app folder, and the line saying which system they show is there
 for (const a of apps) {
   const h = readFileSync(join(DIST, a.slug, 'index.html'), 'utf8');
   const sec = /<section id="screenshots"[\s\S]*?<\/section>/.exec(h)?.[0];
@@ -261,7 +261,7 @@ for (const a of apps) {
   const files = [...sec.matchAll(/<img src="\/[^/]+\/(screenshot-\d\d\.webp)\?v=/g)].map((m) => m[1]);
   if (!files.length) bad(a.slug, 'Screenshots section has no images');
   for (const f of files) if (!existsSync(join(DIST, a.slug, f))) bad(a.slug, `${f} missing from dist`);
-  if (!/Screenshots of the Linux version, from <a [^>]*href="https:\/\/flathub\.org\/apps\/[^"]*"[^>]*>Flathub<\/a>|Screenshots of the Windows version\.<\/p>/.test(sec)) bad(a.slug, 'Screenshots section is missing its credit line');
+  if (!/<p class="shots-credit">Screenshots of the (Linux|Windows) version\.<\/p>/.test(sec)) bad(a.slug, 'Screenshots section is missing its credit line');
   if (!/<script src="\/gallery\.js\?v=/.test(h)) bad(a.slug, 'Screenshots section without gallery.js');
   // the same screenshots, in the same order, in the SoftwareApplication structured data
   const ldShots = [...h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
