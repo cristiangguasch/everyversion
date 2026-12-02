@@ -2,7 +2,7 @@
 //
 // Flathub first. An app with no Flathub screenshots but a Microsoft Store listing matched in config/msstore.json gets the
 // Store's screenshots instead, from https://storeedgefd.dsx.mp.microsoft.com/v9.0/products/<id> (Images of type
-// "screenshot", in the Store's order); those show the Windows version, and the page credits the Microsoft Store.
+// "screenshot", in the Store's order); those show the Windows version, which the page says, without naming the Store.
 //
 // For every app matched to Flathub, reads https://flathub.org/api/v2/appstream/<id>, takes up to MAX screenshots in Flathub's order
 // (its default one first), downloads the largest size up to 1400px wide and saves it as WebP, at most 1200px wide, in
