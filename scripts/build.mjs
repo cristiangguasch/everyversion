@@ -586,15 +586,15 @@ function appPage(rec) {
   const platText = platformList(plats);
   const free = isFree(rec);
   const hasOld = Object.values(rec.versions_total).some((n) => n > 1);
-  const h1 = `Download ${nameWithFormer(rec)}`;
+  const h1 = nameWithFormer(rec); // the H1 is just the app name (and its former name); the <title> keeps "Download"
   const latestOf = Object.fromEntries(plats.map((p) => [p, versionsOf(rec, p)[0]]));
   // The version in the <title>: the first platform's, unless another platform's version is the same number without a build suffix.
   const titleVersion = (() => {
     const first = latestOf[plats[0]].version;
     return plats.map((p) => latestOf[p].version).find((v) => v !== first && first.startsWith(`${v}.`)) || first;
   })();
-  // The <title> tag; the H1 stays "Download X".
-  const title = `${h1} ${titleVersion} for ${plats.map((p) => PLATFORM[p]).join(', ')}`;
+  // The <title> tag: "X <version> for <platforms> - Download".
+  const title = `${h1} ${titleVersion} for ${plats.map((p) => PLATFORM[p]).join(', ')} - Download`;
   const oldPath = oldPathOf(rec); // null unless this app has its own old-versions page
   const oldCount = oldCountOf(rec);
   const customOf = (p) => isCustom(provOf(rec, p)); // this platform's data comes from a custom source
