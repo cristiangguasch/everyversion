@@ -1,0 +1,781 @@
+{
+  "schema_version": 2,
+  "slug": "sparrow-bitcoin-wallet",
+  "name": "Sparrow Bitcoin Wallet",
+  "publisher": "Sparrow Wallet",
+  "ids": {
+    "winget": "sparrowwallet.sparrow",
+    "homebrew_cask": "sparrow"
+  },
+  "platforms": [
+    "windows",
+    "macos"
+  ],
+  "summary": "Desktop Bitcoin Wallet focused on security and privacy. Free and open source.",
+  "description": "Sparrow is a modern desktop Bitcoin wallet application supporting most hardware wallets and built\non common standards such as PSBT, with an emphasis on transparency and usability.",
+  "tags": [
+    "bitcoin",
+    "bitcoin-wallet"
+  ],
+  "locale": "en-US",
+  "urls": {
+    "homepage": "https://github.com/sparrowwallet/sparrow",
+    "publisher": "https://github.com/sparrowwallet",
+    "support": "https://github.com/sparrowwallet/sparrow/issues",
+    "bug_tracker": "https://github.com/sparrowwallet/sparrow/issues",
+    "release_notes": "https://github.com/sparrowwallet/sparrow/releases/tag/2.5.7"
+  },
+  "license": {
+    "name": "Apache-2.0",
+    "url": "https://github.com/sparrowwallet/sparrow/blob/HEAD/LICENSE",
+    "spdx": "Apache-2.0"
+  },
+  "pricing": {
+    "status": "open-source",
+    "source": "derived-from-license"
+  },
+  "latest_versions": {
+    "windows": "2.5.7",
+    "macos": "2.5.7"
+  },
+  "last_updated": "2026-11-25",
+  "versions_total": {
+    "windows": 21,
+    "macos": 1
+  },
+  "versions": [
+    {
+      "platform": "windows",
+      "version": "2.5.7",
+      "release_date": "2026-11-25",
+      "release_notes": "• Upgrade the bundled Tor to v0.4.9.16, reproducibly built for all supported platforms\n• Wait for a slow Electrum server response instead of resending the request, halving batch page sizes only after a request goes unanswered\n• Retry the keepalive ping only once and skip it while another request is awaiting its response\n• Keep the other pages of a batched server request when one page returns an error, and resend requests left out of an oversized batch response, so large wallet histories sync on slow servers\n• Keep the start of a server response that arrives across socket read timeouts instead of dropping it, and ignore server notifications that match no subscription\n• Add testnet5 network support and two libbitcoin testnet5 public Electrum servers (@eynhaender)\n• Refuse descriptors that do not derive on the standard receive and change chains when importing a wallet or keystore, warning of them in the descriptor editor, and apply the child derivations of keys in scanned output descriptors\n• Refuse the BWT fallback for Bitcoin Core over https, ignoring the legacy wallet setting for it (Bitcoin Core before v24 must be upgraded to connect over https)\n• Reduce the minimum window width to 750, fitting the Send tab, transaction diagram and transaction tab to narrow windows\n• Add a `1 234,56` unit format, and use the unit format rather than the system locale for fee rates, sizes, percentages and chart labels\n• Upgrade tern to v1.1.4 and use it for Bitcoin Core RPC and PayNym avatar requests, pointing to `rpcallowip` when Bitcoin Core resets the RPC connection before connecting or as the request is sent\n• Request Bitcoin Core wallet spends in batches from v28 when starting Cormorant, and wait for the initial load before polling\n• Refuse silent payment outputs in a PSBT with an input spending a segwit version 2 or higher output\n• Verify the silent payment outputs of a PSBT that has not been finalized when it is exported or combined, where an open wallet provides all of its inputs\n• Always apply the required `SIGHASH_ALL` to the inputs of a PSBT with silent payment outputs in the transaction tab, and check each input a card will sign before it signs any\n• Save silent payments found by a scan when fetching their history fails, load wallets whose silent payment indexes are not contiguous, and fetch a silent payments transaction the server cannot return again on the next refresh\n• Warn when a BIP353 name resolves to a silent payment address for a different network, or places one under the wrong network parameter, on the Send tab and in Send to Many\n• Check a merkle proof that does not reconstruct against the server chain before reporting it, sync to the announced tip before serving a stored header when a reorg lengthens the chain, and compare a re-announced chain tip by block\n• Show a transaction tab height as unverified when the proof request fails, as well as when the proof is refused, and fetch a status reported by the previous server again after the server changes\n• Restart the stale tip warning clock only when the server announces a block it has not announced before\n• Prevent viewing a wallet transaction in a transaction tab from changing the copy the wallet stores, and lock the locktime of a PSBT with an input requiring one, showing the locktime that will be signed\n• List payments to other addresses in the summary of a transaction paying premix outputs\n• Refuse an extended private key in place of an xpub in imported wallet files, and create a signing wallet rather than a watch only one from an output descriptor with a master xprv followed by an account path\n• Rederive node addresses rather than using stored addresses when importing a Sparrow wallet file\n• Parse multisig setup files line by line with case-insensitive labels and a strict policy value, replace control characters in imported cosigner labels, and refuse EC or duplicate keys in a scanned multisig\n• Import a descriptor wrapped over several lines or followed by other text in a PDF\n• Apply the wallet name character filter to names suggested by imported wallet files, and reject a wallet file with an empty name\n• Build the single share stored for imported SLIP39 shares from their original encrypted master secret, so the wallet decrypts it correctly with any provided passphrase\n• Let a terminal user choose the script type when transactions are found for more than one type\n• Prompt to accept an expired server certificate in Test Connection, and say an expired saved certificate has expired rather than changed\n• Accept a proxy port given with the host, use the default port for a proxy given without one, and keep the saved proxy when the host is invalid in the desktop and terminal settings\n• Reach an onion host written with a trailing dot over Tor, removing the dot from saved server URLs\n• Always hold rates, version and currency requests and refuse auth47 and lnurl-auth logins while internal Tor is starting\n• Treat a proxy's reply that it could not reach the server as a server failure, so it no longer turns off the proxy, and stop the external proxy status check while offline\n• Stop a connection waiting to retry while the server settings are open, reconnecting on closing, and save a Bitcoin Core server chosen or scanned that differs only in protocol\n• Find, rename and delete the backups of a wallet when its password is added or the wallet is renamed or deleted, including backups left in a previous wallets folder or made before migrating from JSON\n• Report a wallet password change that fails while saving, and delete backups only once the file has been written with the new password\n• Widen stored transactions to the consensus maximum size and skip larger ones fetched from the server\n• Omit bound values from wallet database error messages, and the entered text from the terminal descriptor import log\n• Keep the open wallet encrypted in memory while discovering accounts to add\n• Save the freeze status and labels of nested wallet outputs to the wallet that stores them, and keep the label and status of outputs at an address the server briefly reports without history\n• Keep a master wallet entry for a transaction otherwise held only by a PayNym wallet, so history continues to sync\n• Extend the gap limit only for addresses actually paid by a fetched and verified transaction\n• Ask before broadcasting a PayNym link transaction at a very high fee rate, and show the payment code when linking\n• Keep stored and followed PayNym contacts over provided directory entries and their names, search the listed contacts, remove control and format characters from PayNym names, and refuse to sign a PayNym authentication token in another format\n• Keep the entered address for a payment when showing its cached payment instruction name in the Send tab and Send to Many, and clear a selected PayNym before applying a scanned address or URI\n• Read a positive amount below 1 pasted into the amount or fee field as BTC when sats are configured, and switch the field back to sats when the form is cleared\n• Hide amounts in the transaction hex on the input and output views in the light theme, and for unselected outputs when an output is selected\n• Omit the copy value actions from the transaction diagram context menus when amounts are hidden\n• Include the non-witness UTXO in PSBTs for Jade keystores, including in the QR display when the PSBT has more than one input\n• Open the device signing dialog for a card keystore in a multisig wallet that also holds seed and watch only keystores, and report the card status when a Satochip extended key request does not succeed\n• Name the device and its fingerprint when a connected device does not match the wallet keystores\n• Accept 64 byte `SIGHASH_DEFAULT` taproot signatures when verifying BIP322 messages\n• Select the saved camera by its id before falling back to its name, and leave QR codes that ZBar can only return as transcoded text to the other scanners\n• Freeze and unfreeze the row whose menu was opened from the keyboard when it is not in the selection, leaving spent outputs in a selection unchanged\n• Request historical rates from CoinGecko in whole UTC days\n• Show the remote Bitcoin Core node warning from the terminal server settings, and wrap terminal alert lines at the full width\n• Cap `sparrow.log` at 10MB with one rolled backup\n• Remove auth47 Soroban callback support\n• Resolve all dependencies from Maven Central, publishing bwt-jni, fxsvgimage and bokmakierie under `com.sparrowwallet`\n• Add test coverage for single signature output descriptors and multisig UR output descriptor exports (@aaron-leeb)\n• Upgrade Java to v25.0.5.1\n• Upgrade jzbar to v0.5.0\n• Upgrade pgpainless to v1.7.8\n• Upgrade flyway to v13.12.1\n• Bug fix：Fix the main window staying blank with the Metal pipeline on macOS when it is over 4096 pixels wide\n• Bug fix：Fix Shift-F10 and the menu key not opening table row actions on Linux\n• Bug fix：Fix labelling a heavily reused address freezing the UI, and commit Receive tab labels on Enter so the whole label propagates\n• Bug fix：Fix a node entry being created for every UTXO table address cell update (@gorrdy)\n• Bug fix：Fix the monospaced font of UTXO addresses being lost when the table is refreshed\n• Bug fix：Fix the Send tab transaction preview opening a cleared transaction in the expanded popup\n• Bug fix：Fix sweeping by summing the swept key once per input when sweeping to a silent payment address, and refuse silent payment sweeps from uncompressed keys\n• Bug fix：Fix the BIP352 derivation used for silent payment wallets in the import menu, terminal, SeedQR and account addition\n• Bug fix：Fix an error labelling silent payment outputs from an open transaction tab before the wallet has fetched their transaction\n• Bug fix：Fix applying a settings change that refreshes the wallet discarding the local record of silent payment addresses paid since the Settings tab was opened",
+      "release_notes_url": "https://github.com/sparrowwallet/sparrow/releases/tag/2.5.7",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/s/sparrowwallet/sparrow/2.5.7",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/sparrowwallet/sparrow/releases/download/2.5.7/Sparrow-2.5.7.msi",
+          "host": "github.com",
+          "filename": "Sparrow-2.5.7.msi",
+          "sha256": "ef66aeab29036f12c3fe071ea382278765b4a7bf3490d0e59a93f2660626ac09",
+          "product_code": "{24923284-3425-3277-B325-FA059986BDEB}",
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "Sparrow",
+              "publisher": "Unknown",
+              "product_code": "{24923284-3425-3277-B325-FA059986BDEB}",
+              "upgrade_code": "{B63FF068-2808-3D04-B314-A745FF02151C}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2.5.6",
+      "release_date": "2026-10-29",
+      "release_notes": "• Upgrade to Java v25.0.5, removing the eMudhra root certificates from the bundled certificate store\n• Upgrade the bundled Tor to v0.4.9.5 to meet the client protocols now required by the Tor network\n• Improve screen reader access across the application by giving dialogs titles and naming icon-only buttons, split buttons, fields, sliders, QR codes and list rows, reading whole rows in the wallet summary and search results tables, exposing tabs, toggle switches, single choice toggle groups and help icons with their correct roles and state, and hiding decorative images, empty rows and inactive views\n• Summarise chart data and transaction signatures for screen readers, and announce changes to the selected tab, fee rate, cosigner count, transaction status, recent blocks, test connection result and device and card errors as they appear\n• Improve keyboard access by removing unnamed and hidden tab stops, making the transaction status a tab stop, leaving the Send to Many grid with Ctrl-Tab, opening table row actions with Shift-F10 or Ctrl-Return, letting Escape close dialogs from split buttons and tables, browsing the server, sweep and pay to wallet lists before choosing, and moving focus to new wallet tabs, transactions and keystores, the signatures after signing and the transaction status after broadcasting\n• Add a View > Go To menu with Ctrl/Cmd-1 to 6 shortcuts to select the Transactions, Send, Receive, Addresses, UTXOs and Settings wallet functions\n• Replace the QR display density toggle with low, medium and high levels that produce the same QR code version for UR and BBQr\n• Point to `rpcallowip` when Bitcoin Core v32.1 and later closes the RPC connection, and read the mempool vsize from `vsize_adjusted`\n• Give the macOS launcher a Sparrow-specific Mach-O UUID instead of the one shared by every app packaged with the same JDK (the Local Network permission may be requested again)\n• Support inline signed manifests in the download verifier\n• Verify wallet input signatures of unconfirmed transactions before adding them to the wallet history (ported from Electrum, see https://github.com/spesmilo/electrum/security/advisories/GHSA-6jp4-8v48-cc5v)\n• Verify payjoin receiver input signatures against their declared UTXOs before checking the proposal fee\n• Check stored transaction block hashes against the header store when a wallet is first fetched, fetch a script hash again when a reorg replaces the block of a payment found by a history fetch in progress, and show a transaction tab confirmation as unverified when its block has been replaced\n• Add verification on additional Satscard, Tapsigner and Satschip operations\n• Reject output descriptors that provide no extended public keys, including `addr()` descriptors\n• Check the declared cosigner count and reject a malformed wallet type when importing Electrum multisig wallets, and compare cosigner xpubs by public key and chain code when checking for duplicate keystores\n• Apply the wallet lock to label import, sweep, Show PayNym, message signing and password prompts that complete after the wallet was locked\n• Only delete wallet backups after a password change or addition has saved, keep a symlinked wallet file in place, and hide the backup options for wallets outside the wallets folder\n• Name the database file migrated from a JSON wallet after the opened file, and improve handling for existing wallets\n• Declare the regtest coin to Trezor and BitBox02 devices on regtest, and allow BitBox02 message signing off mainnet\n• Check that a PayNym retrieved by payment code matches the requested code, and ignore PayNym search results that arrive after the search has changed\n• Use the application HTTP client for lnurl-auth and auth47 callback requests\n• Revalidate the Send tab amount and clear the max selection when payments are set from a payment URI, and always rebuild the transaction when a human readable name is pasted over the pay to address\n• Keep the saved server or proxy when an invalid port is entered in server settings, and keep an entered https or ssl when the host is also the alias of a saved server at another protocol\n• Turn the server toggle off and retry when a ping finds the server connection closed\n• Discard a wallet discovery result where the words or passphrase were edited while it ran\n• Show an error when a scanned UR of type bytes is not a PSBT, transaction or UTF-8 text\n• Direct the user to the log when a PayNym notification transaction fails to broadcast\n• Show an error in the terminal when saving a new wallet or opening a wallet fails, and leave services stopped when Tor starts after going offline\n• Remove the surplus signature progress bar segments a finalized multisig transaction discards\n• Replace a transaction entry moved within its block in Cormorant, and stop relisting unconfirmed entries as updates\n• Upgrade JavaFX to v27.0.1\n• Upgrade openpnp-capture-java to v0.0.4 to fix MJPG camera decoding on Linux\n• Upgrade jackson to v2.21.8\n• Upgrade hummingbird to v1.7.6\n• Bug fix：Fix encryption when adding accounts to multisig wallets with mixed seed and watch-only keystores\n• Bug fix：Fix incomplete transaction entries being included in the wallet balance and the new transactions notification\n• Bug fix：Fix a silent payments wallet scan completing after its wallet is closed refreshing and subscribing the closed wallet again\n• Bug fix：Fix an unknown message type from a Trezor v1 device failing with a null pointer exception rather than a device error\n• Bug fix：Fix the SecureString subsequence returning misplaced characters for a nonzero start index\n• Bug fix：Fix inefficient matching of amounts in RBF insufficient fee broadcast errors\n• Bug fix：Fix overlapping BWT shutdowns",
+      "release_notes_url": "https://github.com/sparrowwallet/sparrow/releases/tag/2.5.6",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/s/sparrowwallet/sparrow/2.5.6",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/sparrowwallet/sparrow/releases/download/2.5.6/Sparrow-2.5.6.msi",
+          "host": "github.com",
+          "filename": "Sparrow-2.5.6.msi",
+          "sha256": "f166a23461c88b1ada9c21c1af92d8dbfe796cc3347dd28ab2065896ec5cd8d8",
+          "product_code": "{24923284-3425-3277-B325-FA059986BDEB}",
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "Sparrow",
+              "publisher": "Unknown",
+              "product_code": "{24923284-3425-3277-B325-FA059986BDEB}",
+              "upgrade_code": "{B63FF068-2808-3D04-B314-A745FF02151C}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2.5.5",
+      "release_date": "2026-09-17",
+      "release_notes": "• Add a System theme option that follows the OS light or dark setting, and make it the default for new installs (View menu > Theme > System)\r\n• Allow BitBox02 xpub export and multisig signing at the `m/45h` keypath on firmware v9.19.0 and later\r\n• Refuse BitBox02 keystore import and discovery for legacy P2SH and P2PKH wallets it cannot sign for, and hide those script types from the device import menus\r\n• Recover the Trezor Safe 7 session when the device retransmits an unacknowledged message, and skip packets that are not v1 framed when probing for the Trezor protocol version\r\n• Keep the Trezor pairing credential and v1 message payloads out of the debug logs\r\n• Send the remaining Ledger merkle proof hashes when a proof does not fit a single response (@hashbender)\r\n• Include the non-witness UTXO in PSBTs for Krux keystores, including in the QR display when the PSBT has more than one input\r\n• Add file import of the xpub descriptor Jade writes to USB storage\r\n• Require the policy line and check the declared cosigner count when importing Coldcard format multisig wallets\r\n• Name the `sortedmulti` reinterpretation in the message for a BSMS record whose first address does not match\r\n• Reject taproot output descriptors containing a script tree\r\n• Do not offer copy and QR export actions for an extended private key pasted into the keystore xpub field\r\n• Cap BBQr display and PDF encodings at the 1295 parts the header can number, using larger parts for data that needs more\r\n• Verify the signatures of a finalized PSBT before copying its fields into an open transaction\r\n• Determine the signed keystores using the sighash type each signature carries, and show the signatures for a signed transaction opened offline or when the server cannot return every input\r\n• Verify silent payment output scripts before device signing, combining and export, and explicitly reject a PSBT signed over silent payment outputs that have not been computed\r\n• Prefer the silent payment address of a BIP321 URI or DNS payment instruction where the sending wallet can pay to it, treating the address in the body as a fallback\r\n• Take the silent payments tweak of an input from the wallet node when adding key path information, and write the output descriptor of a silent payments address as `rawtr()`\r\n• Do not advance the stored block height of a silent payments wallet until a scan has covered it, and fetch all nodes on a refresh when a reorg has invalidated any of them\r\n• Hold silent payment notifications arriving before the subscribe response is recorded, discarding those of a replaced subscription\r\n• Hide account discovery on silent payments wallets, and hide the gap limit and request a birth date for them in the terminal\r\n• Derive the fee of a wallet transaction from the transactions funding its inputs rather than the value its history entry reports\r\n• Include unconfirmed wallet descendant fees when increasing a transaction fee, advise the replaced fees plus relay cost on rejection, and allow a CPFP child to be replaced\r\n• Clear a replacement transaction when a UTXO it spends is frozen rather than silently removing the input\r\n• Revert the sighash selection when the `SIGHASH_NONE` warning is dismissed rather than answered no\r\n• Map transaction hex witness segments by the segwit flag, treating an input with no witness as empty\r\n• Ignore amount digits typed beyond the selected unit precision in the Send tab amount and fee fields and the Send to Many grid, and cut pasted amounts to it\r\n• Read sats amounts with a fraction or exponent in a Send to Many CSV import, cutting them to whole sats rather than skipping those rows\r\n• Switch wallet tables and charts to BTC when an open wallet on the auto unit receives 1 BTC or more\r\n• Name the bitcoin unit in the value, balance and fee column headings of the transactions, UTXOs and search results CSV exports\r\n• Refuse an announced chain tip below the last pinned header, or one the header sync cannot link in, reverting to the stored tip with a warning\r\n• Verify a transaction tab height taken from the server, warning where the server will not prove it\r\n• Treat a Bitcoin Core chain that falls below the last polled tip as a reorg rather than failing every poll until reconnect\r\n• Refresh a node when its script hash status returns to an earlier value, retiring the mitigation for electrs versions before v0.9.0\r\n• Ensure Cormorant responses and notifications are serialized per client connection, lock the store against client connection reads, and close the client socket however its handler exits\r\n• Purge a Bitcoin Core wallet transaction with only mempool conflicts from Cormorant once it leaves the mempool\r\n• Refresh the cached Bitcoin Core descriptor ranges when a wallet wants a range beyond them, so a range already extended is not imported again or refused\r\n• Cancel a retrying connection attempt when testing a server, and do not import wallet descriptors on a Cormorant started for the test\r\n• Report Bitcoin Core RPC errors that carry no result instead of failing on a null response, and retain an entered https scheme when configuring a Bitcoin Core server\r\n• Floor the Electrum batch page size at one when halving it after a timeout\r\n• Skip the exchange currencies request in offline mode in the desktop and terminal general settings\r\n• Refuse to display a wallet seed in the terminal when the wallet was locked while its key was being derived\r\n• Skip addresses already given out under a label, and widen the gap limit on an explicit advance in the terminal receive dialog\r\n• Reject unknown command line options and values given to flags with an error and exit code instead of starting on the default network, and accept the `--option=value` form\r\n• Bug fix：Fix the transaction tab confirmation indicator when the tab opens at six confirmations or a reorg takes it back below, clamping confirmations at zero for a transaction above the current tip\r\n• Bug fix：Fix the transaction tab confirmation count not following new blocks when its input transactions cannot be fetched\r\n• Bug fix：Fix handling an input transaction the server cannot return in the fee, spend, outpoint and diagram views\r\n• Bug fix：Fix transactions not held in a wallet's transactions model being registered for confirmation updates, and entries not being unregistered on removal, history clear and tab close\r\n• Bug fix：Fix the node refresh subscription not being released when a wallet is closed\r\n• Bug fix：Fix a silent payments history waiter left parked for the session when a failed widening restores a completed scan\r\n• Bug fix：Fix wallet keystore changes affecting addresses not considering silent payment scan addresses\r\n• Bug fix：Fix the stored table layout of a wallet not being copied, and not being cleared along with silent payment addresses on a new account\r\n• Bug fix：Fix a PayNym contact whose payment code does not parse being kept with a null code or failing the whole PayNym response, omitting it instead\r\n• Bug fix：Fix a unit format decimal formatter shared between the export task and table cells\r\n• Bug fix：Fix handling a short `server.version` response when testing a server connection in the desktop and terminal\r\n• Bug fix：Fix showing terminal alert buttons carrying their own text, and disable the terminal add account button when no accounts remain\r\n• Bug fix：Fix an error when importing a Sparrow wallet file by deriving its public keys from the seed\r\n• Bug fix：Fix a previously scanned wallet being kept when a file, text payload or unrecognised QR is then imported in the same pane\r\n• Bug fix：Fix the sizing of an unresolved silent payment output when deriving the fee\r\n• Bug fix：Fix the silent payment input hash being derived only from inputs contributing a public key, and the BIP375 k ordering of silent payment codes sharing a scan key\r\n• Bug fix：Fix recognising a silent payments descriptor when matching BIP329 label origins and reading a descriptor PDF\r\n• Bug fix：Fix a new server toggle pulse animation starting while a previous one is still running",
+      "release_notes_url": "https://github.com/sparrowwallet/sparrow/releases/tag/2.5.5",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/s/sparrowwallet/sparrow/2.5.5",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/sparrowwallet/sparrow/releases/download/2.5.5/Sparrow-2.5.5.msi",
+          "host": "github.com",
+          "filename": "Sparrow-2.5.5.msi",
+          "sha256": "0256eb5c8808157f811d57fbdb9f9153101b02947c2f6788f1e7b9da5ff6111f",
+          "product_code": "{24923284-3425-3277-B325-FA059986BDEB}",
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "Sparrow",
+              "publisher": "Unknown",
+              "product_code": "{24923284-3425-3277-B325-FA059986BDEB}",
+              "upgrade_code": "{B63FF068-2808-3D04-B314-A745FF02151C}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2.5.4",
+      "release_date": "2026-08-27",
+      "release_notes": "• Always require anti-klepto on the BitBox02, raising the minimum firmware version to 9.4.0, and warn on a taproot signing issue with older firmware\r\n• Add a BitBox02 attestation failed dialog, reporting an unattestable version or a short attestation response as a failed check\r\n• Register the wallet policy again and retry when the Ledger rejects a stored registration, and check HID read and write results in the Ledger transport\r\n• Serialise USB device access so the periodic enumeration cannot interrupt an operation in progress, and isolate a misbehaving device from the rest of the enumeration\r\n• Reject truncated and oversized TLV lengths when parsing keycard responses, and fail rather than loop indefinitely on an unsuccessful card wait or repeated secure channel resets\r\n• Gate the display address, sign message and keystore discovery panes on a fingerprint resolved after in-app PIN entry\r\n• Improve validation of BIP129, descriptor and Unchained wallet imports, and detect legacy multisig descriptors case insensitively when warning about key sorting\r\n• Confirm the imported quorum and cosigners before completing an incomplete multisig wallet\r\n• Improve max cosigner handling in the Settings tab, reducing the maximum to 15 for legacy P2SH multisig wallets\r\n• Confirm the passphrase in the wallet-level and terminal seed imports, and clarify that the SLIP39 import passphrase applies to all shares and not individual ones\r\n• Warn before creating a keystore from a scanned seed with an invalid checksum\r\n• Name the conflicting keystore when an entered extended key is not unique, and ensure imported keystore labels are truncated and unique\r\n• Reject extended private keys when creating a terminal watch only wallet, and show import errors\r\n• Check and reprompt for the BIP38 passphrase rather than clearing the encrypted key\r\n• Improve validation of legacy multipart QR part numbers, and catch any parse failure when opening pasted or server-fetched transactions\r\n• Fall back to the next usable camera instead of failing the QR scan on one reporting no resolutions\r\n• Improve randomization for UTXO selection, input and output shuffling, and anti-fee-sniping\r\n• Clear silent payment, DNSSEC proof and taproot keypath fields from public PSBT copies used in payjoins\r\n• Improve validation of payjoin proposals, accepting a substituted payment output where a change output is present\r\n• Scope payjoin endpoints to the payment tab and transaction instead of the destination address, and disable payjoin on transactions with silent payment outputs\r\n• Disable transaction version and locktime editing once signed\r\n• Skip malformed silent payment tweak values rather than aborting the scan batch\r\n• Show the resource an auth47 challenge is signed for\r\n• Always check and restrict existing wallets and backup directories to owner only permissions\r\n• Retain the existing wallet encryption when a password change is cancelled, and release the reference to the derived encryption key when clearing a loaded wallet\r\n• Compare the ECIES MAC in constant time\r\n• Redact the Bitcoin Core credentials from the BWT debug log, and secret-bearing messages and CPace pairing values from Trezor debug logs\r\n• Support additional Electrum server RPC methods with configurable batch paging, and document the server RPC method contracts\r\n• Bound the Electrum read timeout across the wait for a response, not just acquiring the read lock, and bound the Bitcoin Core RPC connect and read timeouts, exempting the methods that rescan synchronously\r\n• Range check the server supplied minimum relay fee\r\n• Verify that fetched transactions match the requested txid\r\n• Maintain a verified block header store anchored at pinned per-network checkpoints, refreshing affected wallets on a reorg\r\n• Verify merkle inclusion proofs for newly confirmed transactions, leaving them unconfirmed where they cannot be proved\r\n• Verify proof of work on chain tips and warn when a tip goes stale\r\n• Warn when a Bitcoin Core node is neither local nor onion, and report failed Bitcoin Core descriptor imports instead of only logging them\r\n• Close remaining local DNS resolution gaps when classifying hostnames and connecting via Tor\r\n• Resolve BIP353 HRNs over TCP via the SOCKS proxy when one is configured, reusing the connection between queries\r\n• Eliminate DNS payment resolution races by matching the currently entered recipient\r\n• Disable the proxy setting when a blank proxy server is configured\r\n• Only save certificates passing hostname verification as CA validated, and retain not yet valid certificates\r\n• Verify the version check signature before assigning the current version used in the download verifier\r\n• Report an oversized download manifest instead of verifying the signature alone, and ignore the results of superseded download verifications\r\n• Pin the Gradle distribution checksum in the wrapper properties\r\n• Fix the skipInstallers property being ignored and document its use\r\n• Upgrade hummingbird to v1.7.5\r\n• Bug fix：Fix wallets sharing a filename prefix having their backups deleted, or being re-encrypted on a password change\r\n• Bug fix：Fix preserving leading zero bytes when decoding SLIP39 share values\r\n• Bug fix：Fix handling an absent final scriptSig or witness when restoring the original payjoin inputs\r\n• Bug fix：Fix storage left open when testing schema validation (@nzb-tuxxx)\r\n• Bug fix：Fix detecting notification transactions where an OP_RETURN output has no push data\r\n• Bug fix：Fix compressed key encoding round trips and verify the BIP38 address hash",
+      "release_notes_url": "https://github.com/sparrowwallet/sparrow/releases/tag/2.5.4",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/s/sparrowwallet/sparrow/2.5.4",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/sparrowwallet/sparrow/releases/download/2.5.4/Sparrow-2.5.4.msi",
+          "host": "github.com",
+          "filename": "Sparrow-2.5.4.msi",
+          "sha256": "251990c40dfef879201a2e4e407c75699b52ce80b1b46bc3fb03cf086a4815b0",
+          "product_code": "{24923284-3425-3277-B325-FA059986BDEB}",
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "Sparrow",
+              "publisher": "Unknown",
+              "product_code": "{24923284-3425-3277-B325-FA059986BDEB}",
+              "upgrade_code": "{B63FF068-2808-3D04-B314-A745FF02151C}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2.5.3",
+      "release_date": "2026-05-31",
+      "release_notes": "• Improve verification of loaded PSBTs to warn on non-default sighash types\n• Warn on loading transactions with non-zero outputs of an unknown script type\n• Improve BIP375 verification of precomputed SP outputs in PSBTs\n• Implement dust detection for SP wallets on received UTXOs at a higher default limit of 5000 sats (configurable with dustAttackThresholdSp)\n• Use the configured unit format in the Send To Many dialog instead of the JVM default\n• Improve URL validation for auth47 and lnurl-auth\n• Add a custom context menu to the signature text area in the Message Sign dialog\n• Show the full year on the balance chart x-axis (@PeterXMR)\n• Update hid4java on Linux x86 to remove the native library rpath\n• Bug fix：Fix a potential off-by-1-sat rounding error on imported amounts in the Send To Many dialog\n• Bug fix：Fix potential NPEs resulting from issues fetching transactions",
+      "release_notes_url": "https://github.com/sparrowwallet/sparrow/releases/tag/2.5.2",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/s/sparrowwallet/sparrow/2.5.3",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/sparrowwallet/sparrow/releases/download/2.5.3/Sparrow-2.5.3.msi",
+          "host": "github.com",
+          "filename": "Sparrow-2.5.3.msi",
+          "sha256": "9cc0c2e2296da65415d9c133c95ce940ec175f62fe0007d1ed6b06753172c1cc",
+          "product_code": "{24923284-3425-3277-B325-FA059986BDEB}",
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "Sparrow",
+              "publisher": "Unknown",
+              "product_code": "{24923284-3425-3277-B325-FA059986BDEB}",
+              "upgrade_code": "{B63FF068-2808-3D04-B314-A745FF02151C}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2.5.2",
+      "release_date": "2026-05-31",
+      "release_notes": "- Improve verification of loaded PSBTs to warn on non-default sighash types\n- Warn on loading transactions with non-zero outputs of an unknown script type\n- Improve BIP375 verification of precomputed SP outputs in PSBTs\n- Implement dust detection for SP wallets on received UTXOs at a higher default limit of 5000 sats (configurable with dustAttackThresholdSp)\n- Use the configured unit format in the Send To Many dialog instead of the JVM default\n- Improve URL validation for auth47 and lnurl-auth\n- Add a custom context menu to the signature text area in the Message Sign dialog\n- Show the full year on the balance chart x-axis (@PeterXMR)\n- Update hid4java on Linux x86 to remove the native library rpath\n- Bug fix: Fix a potential off-by-1-sat rounding error on imported amounts in the Send To Many dialog\n- Bug fix: Fix potential NPEs resulting from issues fetching transactions",
+      "release_notes_url": "https://github.com/sparrowwallet/sparrow/releases/tag/2.5.2",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/s/sparrowwallet/sparrow/2.5.2",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/sparrowwallet/sparrow/releases/download/2.5.2/Sparrow-2.5.2.msi",
+          "host": "github.com",
+          "filename": "Sparrow-2.5.2.msi",
+          "sha256": "dd523e2627368eb8b4c27304d1425e0b5bc81079b645fece40178dc763e58534",
+          "product_code": "{24923284-3425-3277-B325-FA059986BDEB}",
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "Sparrow",
+              "publisher": "Unknown",
+              "product_code": "{24923284-3425-3277-B325-FA059986BDEB}",
+              "upgrade_code": "{B63FF068-2808-3D04-B314-A745FF02151C}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2.5.1",
+      "release_date": "2026-05-22",
+      "release_notes": "- Update the BIP322 implementation to match the Completed specification\n- Bug fix: Fix incorrect script type selected in the Settings tab on loading a wallet with a non-default script type\n- Bug fix: Fix a potential NPE on the transaction entry tooltip",
+      "release_notes_url": "https://github.com/sparrowwallet/sparrow/releases/tag/2.5.1",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/s/sparrowwallet/sparrow/2.5.1",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/sparrowwallet/sparrow/releases/download/2.5.1/Sparrow-2.5.1.msi",
+          "host": "github.com",
+          "filename": "Sparrow-2.5.1.msi",
+          "sha256": "aeb7f4fa08bd6d819f5bbc1a01e8bea97839c691ae9ba3a949332c3a1961223a",
+          "product_code": "{13D07BA1-51B2-384F-8A51-9E246333BEF7}",
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "Sparrow",
+              "publisher": "Unknown",
+              "product_code": "{13D07BA1-51B2-384F-8A51-9E246333BEF7}",
+              "upgrade_code": "{B63FF068-2808-3D04-B314-A745FF02151C}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2.5.0",
+      "release_date": "2026-05-21",
+      "release_notes": "- Add Silent Payments (SP) receiving wallets, including support for airgapped hardware wallet signers\n- Add frigate.2140.dev as an SP-capable public Electrum server and auto-select it as required\n- Add a BIP32 derivation fallback when retrieving signing nodes for high-index inputs\n- Add bitview.space as a fee rates source\n- Extend the post-broadcast mempool poll timeout to support Bitcoin Core privatebroadcast\n- Improve handling of connected non-Jade ESP32 devices\n- Improve the Trezor error message when the non-witness UTXO field is not provided\n- Validate BIP129 headers on import and fix importing unencrypted BSMS files with a wallet already open\n- Switch Electrum server notification detection to a streaming JSON token parse\n- Release the Electrum transport read lock during socket reads to avoid client request starvation\n- Discard stale Electrum responses with mismatched ids\n- Increase read timeouts when Tor is configured\n- Remove the Bisq broadcast source\n- Add the Specter Signer 2026 firmware signing key for download verification\n- Hide the wallet rescan hyperlink when nothing further can be scanned\n- Use PSBTv0 for BIP322 PSBT QR and file exports\n- Refactor the transaction diagram to dispatch on output wrapper types\n- Improve the appearance of app notifications after the ControlsFX upgrade\n- Load native libraries directly from the application image\n- Upgrade JavaFX to v26 (with the headless platform)\n- Upgrade jzbar to v0.4.0\n- Upgrade usb4java to v1.3.6\n- Bug fix: Finalize external inputs in cross-wallet PSBTs to avoid empty witnesses\n- Bug fix: Only allow sending to payment codes where a notification transaction has previously been sent, even when already linked\n- Bug fix: Fix concurrent modification of descriptor maps in cormorant\n- Bug fix: Fix a regression to restore the Save PDF button on the descriptor QR display dialog",
+      "release_notes_url": "https://github.com/sparrowwallet/sparrow/releases/tag/2.5.0",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/s/sparrowwallet/sparrow/2.5.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/sparrowwallet/sparrow/releases/download/2.5.0/Sparrow-2.5.0.msi",
+          "host": "github.com",
+          "filename": "Sparrow-2.5.0.msi",
+          "sha256": "ffab6fd3f09bd9fb381f3d56c778ba50d13f6a92fe6806383aa2514bbfb87f25",
+          "product_code": "{B795B1D1-9401-37B3-A8E0-3A56DCA3986E}",
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "Sparrow",
+              "publisher": "Unknown",
+              "product_code": "{B795B1D1-9401-37B3-A8E0-3A56DCA3986E}",
+              "upgrade_code": "{B63FF068-2808-3D04-B314-A745FF02151C}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2.4.2",
+      "release_date": "2026-03-10",
+      "release_notes": "- Support for loading v3 transactions in the transaction editor\n- Use CA validation or TOFU pinning for public servers depending on the certificate type\n- Implement TOFU certificate pinning for TLS Bitcoin Core connections\n- Bind Cormorant server to localhost only\n- Escape backticks in the schema name for DROP SCHEMA statement\n- Support QR and file methods for signing messages via PSBT when BIP-322 is selected\n- Add tests for descriptor import and export, and handle multiline descriptors\n- Improve reset instructions for Trezor passphrase change\n- Upgrade SLF4J API and jul-to-slf4j to v2.0.17\n- Upgrade JNA to v5.18.1\n- Upgrade OpenPDF to v1.3.43\n- Upgrade HikariCP to v7.0.2\n- Upgrade JDBI to v3.51.0\n- Upgrade Commons Lang3 to v3.20.0\n- Upgrade Commons Compress to v1.28.0\n- Upgrade Commons Codec to v1.21.0\n- Upgrade Argon2 JVM to v2.12\n- Upgrade RxJava 2 to v2.2.21\n- Upgrade dnsjava to v3.6.4\n- Upgrade Caffeine to v3.2.3\n- Upgrade ZXing to v3.5.4\n- Upgrade JCommander to v3.0\n- Upgrade Thumbnailator to v0.4.21\n- Upgrade JetBrains Annotations to v26.0.2\n- Upgrade JUnit to v5.14.1\n- Upgrade Kotlinx Coroutines JavaFX to v1.10.2\n- Upgrade ControlsFX to v11.2.3\n- Upgrade Bouncy Castle to v1.82\n- Upgrade PGPainless to v1.7.7\n- Upgrade Protobuf to v4.34.0\n- Upgrade Gson to v2.13.2\n- Upgrade Jackson Databind to v2.21.1\n- Bug fix: Fix PSBTv2 and DST-related transaction editor issues around tx version and locktime\n- Bug fix: Fix possible DB corruption on password removal by reordering database file and row updates\n- Bug fix: Fix the non-default split menu button text color on the dark theme",
+      "release_notes_url": "https://github.com/sparrowwallet/sparrow/releases/tag/2.4.2",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/s/sparrowwallet/sparrow/2.4.2",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/sparrowwallet/sparrow/releases/download/2.4.2/Sparrow-2.4.2.msi",
+          "host": "github.com",
+          "filename": "Sparrow-2.4.2.msi",
+          "sha256": "089d56b62a15bebd473f122d21d8a605ce533ddd8e739fa4f1e58b6f9a1a8fcb",
+          "product_code": "{B6DA4C9C-41BE-306D-B110-90F6A025245C}",
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "Sparrow",
+              "publisher": "Unknown",
+              "product_code": "{B6DA4C9C-41BE-306D-B110-90F6A025245C}",
+              "upgrade_code": "{B63FF068-2808-3D04-B314-A745FF02151C}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2.4.1",
+      "release_date": "2026-02-17",
+      "release_notes": "- Suggest configuring a custom wallets directory when opening a wallet from a non-default location\n- Handle import of a Samourai wallet backup file with extraneous appended data (@ottosch)\n- Add KeepKey passphrase support (@BitHighlander)\n- Bug fix: Avoid triggering repeated layout passes in address chunking skins\n- Bug fix: Recognise renamed Linux packages for file verify drag and drop",
+      "release_notes_url": "https://github.com/sparrowwallet/sparrow/releases/tag/2.4.1",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/s/sparrowwallet/sparrow/2.4.1",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/sparrowwallet/sparrow/releases/download/2.4.1/Sparrow-2.4.1.msi",
+          "host": "github.com",
+          "filename": "Sparrow-2.4.1.msi",
+          "sha256": "9a0033872778636bf4c9c09f80d8caeafa6e1660741bc1fe0ab87fbaaf9734bf",
+          "product_code": "{64ACB1FA-E0F7-327B-A456-251218616CA7}",
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "Sparrow",
+              "publisher": "Unknown",
+              "product_code": "{64ACB1FA-E0F7-327B-A456-251218616CA7}",
+              "upgrade_code": "{B63FF068-2808-3D04-B314-A745FF02151C}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2.4.0",
+      "release_date": "2026-02-10",
+      "release_notes": "- Add BIP375 PSBT fields and verify DLEQ proofs for hardware wallet support when sending to silent payments addresses\n- Format display of addresses in 4 character chunks (disable via View > Bitcoin Addresses > Chunk Addresses)\n- Add wallet discovery feature for connected devices with a configurable number of accounts to scan\n- Use PSBTv2 as the default internal PSBT representation\n- Add Codex32 (BIP93) importer to the software wallet keystore import options (@ikmckenz)\n- Add Trezor Safe 7 support\n- Add Keycard and Keycard Shell support (@bitgamma)\n- Add Ledger Nano Gen5 support\n- Use precise fee rates estimate from mempool.space\n- Restore Coingecko access by adding a user agent to the exchange source request (@lnliz)\n- Select the preferred QR encoding via a dropdown on the QR display dialog, and save the selection\n- Add Raw to the QR encoding options for displaying transaction hex as raw bytes\n- Add Frigate to the detected electrum server capabilities list\n- Pass the existing keystore derivation if present to the connected device and card import panes\n- Display a warning when entering SLIP132 extended keys into a watch-only wallet of a different script type\n- Add any missing key path information to PSBTs once a signing wallet is chosen\n- Add an additional fee rate limit check for high fee transactions\n- Always show the Display Address button for watch-only wallets\n- Add the block.xyz (Augur) fee estimator (@lnliz)\n- Ensure plugdev is added as a system group on Linux if absent\n- Delete the home folder on exit if empty\n- Update to Java v25.0.2 and JavaFX v25.0.2\n- Upgrade the internal Tor to v0.4.8.21\n- Bug fix: Fix mnemonic words layout issue on 4k screens in Windows\n- Bug fix: Fix handling of non-standard key derivations when writing output descriptors\n- Bug fix: Fix Trezor change detection on signing for multisig wallets\n- Bug fix: Respect the configured Bitcoin Unit on the transaction diagram",
+      "release_notes_url": "https://github.com/sparrowwallet/sparrow/releases/tag/2.4.0",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/s/sparrowwallet/sparrow/2.4.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/sparrowwallet/sparrow/releases/download/2.4.0/Sparrow-2.4.0.msi",
+          "host": "github.com",
+          "filename": "Sparrow-2.4.0.msi",
+          "sha256": "bf33b884d90987d5f42df7183c5e0c96efad560f2a7d197bcb4cdb835da74023",
+          "product_code": "{019168C9-7B5B-323D-B8D3-7FEC86AC0901}",
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "Sparrow",
+              "publisher": "Unknown",
+              "product_code": "{019168C9-7B5B-323D-B8D3-7FEC86AC0901}",
+              "upgrade_code": "{B63FF068-2808-3D04-B314-A745FF02151C}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2.3.1",
+      "release_date": "2025-11-06",
+      "release_notes": "- Support hiding amounts via the View menu (@kwsantiago)\n- Show the signing keystores in the transaction Blockchain form for spends from multisig wallets\n- Update MJPG camera pixel format support on Linux\n- Add YU12 camera pixel format support on Linux\n- Add Ctrl+Shift+Left/Right keyboard shortcuts for moving tabs left and right\n- Avoid using deprecated camera device type constants on recent macOS versions\n- Bug fix: Include BIP32 derivations in PSBTs for consolidation outputs (regression)\n- Bug fix: Update NSMenuFX to avoid occasional NPE on startup\n- Bug fix: Don't show confirmations in a tooltip when showing inputs and outputs on the transactions table\n- Bug fix: Use language-independent SID for Windows users group permission (@doblon8)\n- Bug fix: Support non-standard derivation paths on Ledger devices by requesting display of the path when retrieving xpubs\n- Bug fix: Fix occasional issue with cell reuse when avoiding updating cells during table size estimation",
+      "release_notes_url": "https://github.com/sparrowwallet/sparrow/releases/tag/2.3.1",
+      "manifest_version": "1.10.0",
+      "manifest_dir": "manifests/s/sparrowwallet/sparrow/2.3.1",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/sparrowwallet/sparrow/releases/download/2.3.1/Sparrow-2.3.1.msi",
+          "host": "github.com",
+          "filename": "Sparrow-2.3.1.msi",
+          "sha256": "37094fdd9cfbb08adb091b77e586e2fc9e79be9db53e80eabbbc76ea50bcb4ef",
+          "product_code": "{F06BF5F0-151E-3761-B1C0-CC51C9B09B44}",
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "Sparrow",
+              "publisher": "Unknown",
+              "product_code": "{F06BF5F0-151E-3761-B1C0-CC51C9B09B44}",
+              "upgrade_code": "{B63FF068-2808-3D04-B314-A745FF02151C}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2.3.0",
+      "release_date": "2025-10-03",
+      "release_notes": "- Support sending to silent payment addresses, including those resolved through BIP353 HRNs\n- Support sending to and displaying BIP353 human readable names and include DNSSEC proof in associated PSBTs\n- Support creating transactions with the minimum relay fee rate set by the connected server or configured by the user (with minRelayFeeRate)\n- Restore Coingecko historical rate support by limiting to the last 365 days\n- Allow transaction diagram input and output labels to expand into available width\n- Support zero in PIN keypad for Onekey Classic PIN entry\n- Display a warning if an output descriptor provided in the wallet settings will be modified for use\n- Display zero byte length witness elements as empty instead of as OP_0\n- Compare on device unique id when choosing selected camera, and save this id to the config file\n- Improve the error dialog on a Payjoin receiver error\n- Add padding to JSON-RPC writes when connected over TLS\n- Replace JNI-based ZBar wrapper with FFM-based jzbar (@doblon8)\n- Upgrade to Gradle 9.1.0\n- Bug fix: Handle NPE on connecting to Bitcoin Core with wallet functionality disabled\n- Bug fix: Fix issue of including parent path elements in deterministic key when deriving child xpub from an output descriptor containing more than two child path elements\n- Bug fix: Fix Jade configuration for signet and regtest networks\n- Bug fix: Fix restart menu options on Linux standalone package\n- Bug fix: Select first (instead of last) matching webcam\n- Bug fix: Fix selection of nearest supported camera resolution where chosen resolution is not available\n- Bug fix: Include child derivations in output descriptor for BIP 129 wallet export\n- Bug fix: Do not change coin label unit on right click (@Radiokot)\n- Bug fix: Fix BlueWallet spelling",
+      "release_notes_url": "https://github.com/sparrowwallet/sparrow/releases/tag/2.3.0",
+      "manifest_version": "1.10.0",
+      "manifest_dir": "manifests/s/sparrowwallet/sparrow/2.3.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/sparrowwallet/sparrow/releases/download/2.3.0/Sparrow-2.3.0.msi",
+          "host": "github.com",
+          "filename": "Sparrow-2.3.0.msi",
+          "sha256": "5af72b408dd7e3b1a93cdd7288d6b5dae203c8127dd3f0543a45f13daa10e43a",
+          "product_code": "{B56CA575-90D9-30D9-BDD1-2CB4BE0F5B3B}",
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "Sparrow",
+              "publisher": "Unknown",
+              "product_code": "{B56CA575-90D9-30D9-BDD1-2CB4BE0F5B3B}",
+              "upgrade_code": "{B63FF068-2808-3D04-B314-A745FF02151C}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2.2.3",
+      "release_date": "2025-06-10",
+      "release_notes": "- Support NV12 capture pixel format on Linux\n- Suggest connecting to broadcast a finalized transaction if offline and a server is configured\n- Suggest opening the Send To Many dialog when adding multiple payments on the Send tab\n- Derive to the maximum BIP32 account level where the child path in an output descriptor contains more than two elements\n- Improve Electrum server script hash unsubscribe support\n- Prevent selection of unsupported BIP322 format when signing a message with a connected device\n- Handle importing the BitKey descriptor export format\n- Bug fix: Always use the master wallet payment code when creating the notification transaction payload on the Send tab\n- Bug fix: Ensure last service task has completed before closing the webcam stream\n- Bug fix: Prevent double close of webcam library\n- Bug fix: Iterate and remove faulty capture devices on opening QR scan dialog",
+      "release_notes_url": "https://github.com/sparrowwallet/sparrow/releases/tag/2.2.3",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/s/sparrowwallet/sparrow/2.2.3",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/sparrowwallet/sparrow/releases/download/2.2.3/Sparrow-2.2.3.msi",
+          "host": "github.com",
+          "filename": "Sparrow-2.2.3.msi",
+          "sha256": "e6a05a1662f3efdf3d63f68b38b47e9311388853a1c0e9eb7cc61f9add005f2e",
+          "product_code": "{862C02A2-6C43-3B43-94C8-341856771528}",
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "Sparrow",
+              "publisher": "Unknown",
+              "product_code": "{862C02A2-6C43-3B43-94C8-341856771528}",
+              "upgrade_code": "{B63FF068-2808-3D04-B314-A745FF02151C}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2.2.2",
+      "release_date": "2025-05-22",
+      "release_notes": "- Retrieve and show next block median fee rate in Recent Blocks view where available\n- Bug fix: Fix NPE configuring Recent Blocks view on new installs",
+      "release_notes_url": "https://github.com/sparrowwallet/sparrow/releases/tag/2.2.2",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/s/sparrowwallet/sparrow/2.2.2",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/sparrowwallet/sparrow/releases/download/2.2.2/Sparrow-2.2.2.msi",
+          "host": "github.com",
+          "filename": "Sparrow-2.2.2.msi",
+          "sha256": "a03623fd37996d8d82e1833f96b7515a0c2ce0722648d986dce79ab1c7d00a35",
+          "product_code": "{90B3CA5A-C4C9-30B9-9BB2-60C1410501F8}",
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "Sparrow",
+              "publisher": "Unknown",
+              "product_code": "{90B3CA5A-C4C9-30B9-9BB2-60C1410501F8}",
+              "upgrade_code": "{B63FF068-2808-3D04-B314-A745FF02151C}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2.2.1",
+      "release_date": "2025-05-21",
+      "release_notes": "- Update Tor library to fix missing UUID issue when starting Tor on recent macOS versions\n- Repackage .deb installs to use older gzip instead of zstd compression\n- Remove display of median fee rate where fee rates source is set to Server\n- Add icons for external sources in Settings and Recent Blocks view\n- Bug fix: Fix issue in Recent Blocks view when switching fee rates source\n- Bug fix: Fix NPE on null fee returned from server",
+      "release_notes_url": "https://github.com/sparrowwallet/sparrow/releases/tag/2.2.1",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/s/sparrowwallet/sparrow/2.2.1",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/sparrowwallet/sparrow/releases/download/2.2.1/Sparrow-2.2.1.msi",
+          "host": "github.com",
+          "filename": "Sparrow-2.2.1.msi",
+          "sha256": "80f20c8c359b98658ceb396c89a282b4a07a9c3b2d352af8c5abca3148bf9c68",
+          "product_code": "{4F43942B-5FF6-313C-B3E3-6ADBB63A6F78}",
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "Sparrow",
+              "publisher": "Unknown",
+              "product_code": "{4F43942B-5FF6-313C-B3E3-6ADBB63A6F78}",
+              "upgrade_code": "{B63FF068-2808-3D04-B314-A745FF02151C}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2.2.0",
+      "release_date": "2025-05-20",
+      "release_notes": "- Add Recent Blocks view to Send tab\n- Convert all bitmapped images to theme aware SVG format for all wallet models and dialogs\n- Support send and display of pay to anchor (P2A) outputs\n- Rename sparrow package to sparrowwallet and sparrowserver on Linux\n- Switch camera library to openpnp-capture\n- Support FHD (1920 x 1080) and UHD4k (3840 x 2160) capture resolutions\n- Support camera zoom with mouse scroll where possible\n- In the Download Verifier, prefer verifying the dropped file over the default file where the file is not in the manifest\n- Show a warning (with an option to disable the check) when importing a wallet with a derivation path matching another script type\n- In Cormorant, avoid calling the listwalletdir RPC on initialization due to a potentially slow response on Windows\n- Avoid server address resolution for public servers\n- Assume server address is non local for resolution failures where a proxy is configured\n- Add a tooltip to indicate truncated labels in table cells\n- Dynamically truncate input and output labels in the tree on a transaction tab, and add tooltips if necessary\n- Improve tooltips for wallet tabs and transaction diagrams with long labels\n- Show the address where available on input and output tooltips in transaction tab tree\n- Show the total amount sent in payments in the transaction diagram when constructing multiple payment transactions\n- Reset preferred table column widths on adjustment to improve handling after window resizing\n- Add accessible text to improve screen reader navigation on seed entry\n- Make Wallet Summary table grow horizontally with dialog sizing\n- Reduce tooltip show delay to 200ms\n- Show transaction diagram fee percentage as less than 0.01% rather than 0.00%\n- Optimize and reduce Electrum server RPC calls\n- Upgrade Bouncy Castle, PGPainless and Logback libraries\n- Upgrade internal Tor to v0.4.8.16\n- Bug fix: Fix issue with random ordering of keystore origins on labels import\n- Bug fix: Fix non-zero account script type detection when signing a message on Trezor devices\n- Bug fix: Fix issue parsing remote Coldcard xpub encoded on a different network\n- Bug fix: Fix inclusion of fees on wallet label exports\n- Bug fix: Increase Trezor device libusb timeout\nLinux users: Note that the sparrow package has been renamed to sparrowwallet or sparrowserver, and in some cases you may need to manually uninstall the original sparrow package. Look in the /opt folder to ensure you have the new name, and the original is removed.",
+      "release_notes_url": "https://github.com/sparrowwallet/sparrow/releases/tag/2.2.0",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/s/sparrowwallet/sparrow/2.2.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/sparrowwallet/sparrow/releases/download/2.2.0/Sparrow-2.2.0.msi",
+          "host": "github.com",
+          "filename": "Sparrow-2.2.0.msi",
+          "sha256": "62b6b5939cf1d20979dd2d9b449e35b62f2bc941c2fc198b5ad80e5e17c6fc49",
+          "product_code": "{05D31CAE-A16F-3146-A6C9-A18DA81C8534}",
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "Sparrow",
+              "publisher": "Unknown",
+              "product_code": "{05D31CAE-A16F-3146-A6C9-A18DA81C8534}",
+              "upgrade_code": "{B63FF068-2808-3D04-B314-A745FF02151C}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2.1.3",
+      "release_date": "2025-02-27",
+      "release_notes": "- OneKey Pro and Classic 1S hardware wallet support\n- Update BIP329 wallet labels export to include additional fields\n- Make BIP329 wallet labels import and export scannable\n- Add Copy Payment Code item to the transaction diagram outputs context menu for BIP47 outputs\n- Add Show Transaction as QR button to signed transaction tabs when offline (@ThauanAmorim)\n- Upgrade libusb to v1.0.27 on all platforms\n- Add specific handling for invalid Windows device drivers on Trezor devices\n- Handle scanning and pasting server URLs in the Electrum (x.x.x.x:n:t/s) format\n- Additionally check for Trezor model against internal name and improve exception handling on no match\n- Bug fix: Verify dropped release file instead of first platform specific release file found\n- Bug fix: Use default key origin information when importing a descriptor without key origin info\n- Bug fix: Fix various minor issues around multisig keystore labelling and keystore Export button visibility\n- Bug fix: Fix stripping leading zeros from the master fingerprint on importing some Trezor models\n- Bug fix: Protect against endless loop from negative value returned from writeBytes on Jade\n- Bug fix: Fix handling of high account numbers on Ledger devices\n- Bug fix: Fix account discovery on BitBox02\n- Bug fix: Fix access issue with macOS show/hide windowing commands",
+      "release_notes_url": "https://github.com/sparrowwallet/sparrow/releases/tag/2.1.3",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/s/sparrowwallet/sparrow/2.1.3",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/sparrowwallet/sparrow/releases/download/2.1.3/Sparrow-2.1.3.msi",
+          "host": "github.com",
+          "filename": "Sparrow-2.1.3.msi",
+          "sha256": "fe04d07aa488828a412d7c8cd847bcfaf2110d0fcf6f81ad7e3a16b879f9f2ee",
+          "product_code": "{030D3E1E-AA7C-3607-A7E2-66410A38FB16}",
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "Sparrow",
+              "publisher": "Unknown",
+              "product_code": "{030D3E1E-AA7C-3607-A7E2-66410A38FB16}",
+              "upgrade_code": "{B63FF068-2808-3D04-B314-A745FF02151C}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2.1.2",
+      "release_date": "2025-02-08",
+      "release_notes": "- Indicate historical rates support in Exchange Source drop-down on General Settings\n- Prefill the derivation to the default path for the chosen script type on watch only keystores\n- Add local network usage description in Info.plist for macOS 15\n- Support Coldcard P2TR address display over USB (Edge firmware only)\n- Set the script type selection import button as the default button after BIP39 wallet discovery returns empty\n- Bug fix: Fix invalid claimed length error on transaction file load\n- Bug fix: Show correct address for script type on Coldcard message sign over USB\n- Bug fix: Update flyway to v9.22.3 to fix a bug loading wallets in Turkish locales\n- Bug fix: Fix unsigned byte to int conversion for Ledger GET_MORE_ELEMENTS command (Unknown command code: -96)",
+      "release_notes_url": "https://github.com/sparrowwallet/sparrow/releases/tag/2.1.2",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/s/sparrowwallet/sparrow/2.1.2",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/sparrowwallet/sparrow/releases/download/2.1.2/Sparrow-2.1.2.msi",
+          "host": "github.com",
+          "filename": "Sparrow-2.1.2.msi",
+          "sha256": "1e3715c9142d7059823ba8699814df4a6553dbf77e0db5dacc6e8c3a443c2053",
+          "product_code": "{28C64D7F-F47B-3EFB-8742-C47FD224816A}",
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "Sparrow",
+              "publisher": "Unknown",
+              "product_code": "{28C64D7F-F47B-3EFB-8742-C47FD224816A}",
+              "upgrade_code": "{B63FF068-2808-3D04-B314-A745FF02151C}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2.0.0",
+      "release_date": "2024-09-18",
+      "release_notes": "- Upgrade JavaFX to 22 with a minimum requirement of macOS 11 and GTK 3.8\n- Upgrade Java to 22.0.2\n- Support recovering SLIP39 mnemonic shares (File > New Wallet > Software Wallet)\n- Trezor Safe 5 support\n- Ledger Stax and Flex support\n- Add menu items to the message sign dialog to save a text file for signing, and load a signed message file\n- Add missing previous outputs to a loaded PSBT if available from open wallets\n- Show a warning dialog before refreshing a passphrase wallet where all the history has changed\n- Show a warning dialog when sweeping a private key that contains insufficient funds for the given fee rate\n- Show a warning dialog on broadcast if a transaction has a fee rate beyond the range slider maximum\n- Show a warning dialog when sighash none is selected\n- Show a warning if data is too large for display as static QR\n- Rewrite derivation paths on file and card imports for uniformity\n- Use a monospace font for addresses in UTXO table\n- Add optional BBQr selection for QR display on Krux wallets\n- Truncate the loading log and avoid automatic scrolling to the right\n- Add Passport Multisig to wallet import menu\n- Delay opening new dialogs on startup in Wayland\n- Remove oxt.me as fee rates source\n- Improve performance of updating wallet transactions store\n- Enable close button on the multisig backup dialog\n- Prevent Linux desktop environments from displaying New Window context menu items\n- Change Windows installer from .exe to .msi\n- Upgrade Gradle to v8.9\n- Upgrade ZBar to v0.23.93\n- Bug fix: Handle PSBT keytypes with values greater than single byte compact integers\n- Bug fix: Limit the number of signatures in a multisig scriptsig to the script threshold\n- Bug fix: Rewrite paths when comparing multisig keystore derivations to avoid spurious mismatches\n- Bug fix: Set minimum fee rate to the lower of the estimated and user configured fee rates when contructing a transaction\n- Bug fix: Fix handling of output descriptors without key origin derivation paths, and require master fingerprints as per BIP380",
+      "release_notes_url": "https://github.com/sparrowwallet/sparrow/releases/tag/2.0.0",
+      "manifest_version": "1.6.0",
+      "manifest_dir": "manifests/s/sparrowwallet/sparrow/2.0.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/sparrowwallet/sparrow/releases/download/2.0.0/Sparrow-2.0.0.msi",
+          "host": "github.com",
+          "filename": "Sparrow-2.0.0.msi",
+          "sha256": "e8434a2c12f390f6bb89029a3ab567633f887d0daa0c7cb9c61616314448c4b7",
+          "product_code": "{5B827E6D-8FDD-373A-B136-FA79198BC6BE}",
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "Sparrow",
+              "publisher": "Unknown",
+              "product_code": "{5B827E6D-8FDD-373A-B136-FA79198BC6BE}",
+              "upgrade_code": "{B63FF068-2808-3D04-B314-A745FF02151C}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.9.1",
+      "release_date": "2024-05-14",
+      "release_notes_url": "https://github.com/sparrowwallet/sparrow/releases/tag/1.9.1",
+      "manifest_version": "1.6.0",
+      "manifest_dir": "manifests/s/sparrowwallet/sparrow/1.9.1",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "burn",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/sparrowwallet/sparrow/releases/download/1.9.1/Sparrow-1.9.1.exe",
+          "host": "github.com",
+          "filename": "Sparrow-1.9.1.exe",
+          "sha256": "9a05072e5a5b03ec79b4459f87176859d4286dd5050c34bd16bb9469500a951f",
+          "product_code": "{625492AB-8AAB-375A-8206-4AC9DD62D944}",
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "upgrade_code": "{B63FF068-2808-3D04-B314-A745FF02151C}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "macos",
+      "version": "2.5.7",
+      "installers": [
+        {
+          "platform": "macos",
+          "architecture": "x64",
+          "type": "dmg",
+          "url": "https://github.com/sparrowwallet/sparrow/releases/download/2.5.7/Sparrow-2.5.7-x86_64.dmg",
+          "host": "github.com",
+          "filename": "Sparrow-2.5.7-x86_64.dmg",
+          "sha256": "1834c166c8dbc9bff4c2f38a2ee5e2b2c6271be76564f1394b30a8370434fba0"
+        },
+        {
+          "platform": "macos",
+          "architecture": "arm64",
+          "type": "dmg",
+          "url": "https://github.com/sparrowwallet/sparrow/releases/download/2.5.7/Sparrow-2.5.7-aarch64.dmg",
+          "host": "github.com",
+          "filename": "Sparrow-2.5.7-aarch64.dmg",
+          "sha256": "c4b7d4a2f7030950f79df47b3250d76b0c3519177fdf01c482780e1fc4fa6d7c"
+        }
+      ],
+      "cask": {
+        "apps": [
+          "Sparrow.app"
+        ],
+        "cleanup": {
+          "quit": [
+            "com.sparrowwallet.sparrow"
+          ],
+          "zap_paths": [
+            "~/.sparrow"
+          ]
+        }
+      }
+    }
+  ],
+  "verification": {
+    "level": 0,
+    "label": "Hashes copied from upstream package manifests (winget-pkgs, Homebrew cask). Not independently re-computed; signatures not checked.",
+    "checks": {
+      "hash_in_manifest": true,
+      "hash_recomputed": false,
+      "signature_checked": false
+    }
+  },
+  "provenance": [
+    {
+      "source": "winget-pkgs",
+      "platform": "windows",
+      "repo": "https://github.com/microsoft/winget-pkgs",
+      "commit": "130f4bee53f2fccb3152d3a9fcc2b85837b8b7db",
+      "retrieved_at": "2026-12-02T16:22:59.990Z",
+      "path": "manifests/s/sparrowwallet/sparrow"
+    },
+    {
+      "source": "homebrew-cask",
+      "platform": "macos",
+      "repo": "https://github.com/Homebrew/homebrew-cask",
+      "commit": "3f5be70a4d883f50c2c99a0f7949c6fb84a8a8e1",
+      "retrieved_at": "2026-12-02T16:22:59.990Z",
+      "path": "Casks/s/sparrow.rb",
+      "api_url": "https://formulae.brew.sh/api/cask/sparrow.json"
+    }
+  ]
+}

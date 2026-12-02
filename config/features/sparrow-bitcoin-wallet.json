@@ -1,0 +1,71 @@
+{
+  "slug": "sparrow-bitcoin-wallet",
+  "reviewed": "2026-12-02",
+  "best_for": "Bitcoin holders who want close control over each payment, from picking coins to signing on a hardware wallet, and who may want to connect to their own node.",
+  "description": "Sparrow is a free, open-source desktop Bitcoin wallet published by Sparrow Wallet under the Apache 2 license. It is built to show as much as it can about your transactions and unspent outputs rather than hide them, while staying usable for people who are not experts.\n\nYou can hold single-signature and multisig wallets, import seeds, watch-only xpubs and Electrum wallet files, and label every transaction, input and output. Its transaction editor lets you change any field and inspect the raw bytes before you broadcast, and it doubles as a private block explorer that follows coins back through their history.",
+  "points": [
+    {
+      "title": "It needs a server to see your balance",
+      "text": "Sparrow does not download the blockchain. It talks to a public Electrum server, to your own one such as Fulcrum, ElectrumX or Electrs, or directly to a Bitcoin Core node. The preset public servers are a starting point; the project encourages moving to a private server for privacy."
+    },
+    {
+      "title": "Hardware wallets by cable or air gap",
+      "text": "Common hardware wallets work over USB or air-gapped, through QR codes or SD cards. Transactions are built as PSBTs from the start, so another device or program can sign them."
+    },
+    {
+      "title": "Coin control and fee charts",
+      "text": "You choose which coins a payment spends, see inputs and outputs as an editable diagram, and pick a fee from a chart of current estimates. Automatic selection uses the same Branch and Bound and Knapsack methods as Bitcoin Core."
+    },
+    {
+      "title": "Tor when you want it",
+      "text": "Tor is optional. Sparrow sends all outside traffic through it once you set a Tor proxy or a .onion server, and starts its own built-in Tor for the latter. Addresses on your local network are still reached directly."
+    },
+    {
+      "title": "Slow-to-guess wallet passwords",
+      "text": "Wallet files are unlocked with Argon2, tuned to take at least half a second per try, which slows down password guessing. Private keys are decrypted only for the moment a transaction is signed."
+    },
+    {
+      "title": "Windows and Mac here, Linux on the project site",
+      "text": "This listing has the x64 MSI for Windows, which installs per user, and DMGs for Intel and Apple silicon Macs. The Windows listing keeps 21 versions; the Mac one only the latest. The project site adds .deb, .rpm and tar.gz builds for Linux, a Windows zip that needs no install, and Sparrow Server for headless machines."
+    },
+    {
+      "title": "Minimum systems",
+      "text": "Version 2.x needs Windows 10 or later, and the Intel Mac build needs macOS 11. People on macOS 10.13 to 10.15, or older Linux systems, are pointed to the 1.x series. On macOS 15 and later, Sparrow needs Local Network permission to reach a node on your network."
+    },
+    {
+      "title": "Verify downloads inside the app",
+      "text": "Each release has a GPG-signed manifest of file hashes. From version 1.8.3 on, you can drop the installer, manifest and signature onto Sparrow, and its Verify Download dialog checks them. The same tool can check other downloads, such as Bitcoin Core."
+    }
+  ],
+  "links": ["bitcoin-core"],
+  "sources": [
+    {
+      "label": "Sparrow Wallet home",
+      "url": "https://sparrowwallet.com/"
+    },
+    {
+      "label": "Features",
+      "url": "https://sparrowwallet.com/features/"
+    },
+    {
+      "label": "Download",
+      "url": "https://sparrowwallet.com/download/"
+    },
+    {
+      "label": "FAQ",
+      "url": "https://sparrowwallet.com/docs/faq.html"
+    },
+    {
+      "label": "Connect to Bitcoin Core",
+      "url": "https://sparrowwallet.com/docs/connect-node.html"
+    },
+    {
+      "label": "Source repository",
+      "url": "https://github.com/sparrowwallet/sparrow"
+    },
+    {
+      "label": "Homebrew cask",
+      "url": "https://formulae.brew.sh/cask/sparrow"
+    }
+  ]
+}

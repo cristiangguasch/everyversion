@@ -1,0 +1,1049 @@
+{
+  "schema_version": 2,
+  "slug": "azahar",
+  "name": "Azahar",
+  "publisher": "Azahar",
+  "author": "OpenSauce04 & PabloMK7",
+  "ids": {
+    "winget": "AzaharEmu.Azahar",
+    "moniker": "AzaharEmu.Azahar",
+    "flathub": "org.azahar_emu.Azahar"
+  },
+  "platforms": [
+    "windows",
+    "linux"
+  ],
+  "summary": "Azahar is an open-source 3DS emulator project based on Citra.",
+  "tags": [
+    "3ds",
+    "emu",
+    "emulator",
+    "games"
+  ],
+  "locale": "en-US",
+  "urls": {
+    "homepage": "https://github.com/azahar-emu/azahar",
+    "publisher": "https://github.com/azahar-emu/",
+    "support": "https://github.com/azahar-emu/azahar/issues",
+    "bug_tracker": "https://github.com/azahar-emu/azahar/issues",
+    "release_notes": "https://github.com/azahar-emu/azahar/releases/tag/2127.1"
+  },
+  "license": {
+    "name": "GPL-3.0-or-later",
+    "url": "https://github.com/azahar-emu/azahar/blob/HEAD/LICENSE.txt",
+    "spdx": "GPL-3.0-or-later"
+  },
+  "pricing": {
+    "status": "open-source",
+    "source": "derived-from-license"
+  },
+  "latest_versions": {
+    "windows": "2127.1",
+    "linux": "2127.1"
+  },
+  "last_updated": "2026-11-29",
+  "versions_total": {
+    "windows": 27,
+    "linux": 1
+  },
+  "versions": [
+    {
+      "platform": "windows",
+      "version": "2127.1",
+      "release_date": "2026-11-29",
+      "release_notes": "Azahar 2127.1 is a minor release for the 2127 branch which primarily focuses on addressing performance and stability regressions.\nSee the changelog below for details.\nNote\nAzahar 2127.0 invalidates any existing generated shader cache.\nBecause of this, performance may temporarily be impared after updating from 2126.2 or earlier.\nPerformance will improve again after playing for a while.\nAzahar 2127.1 Changelog\n\nAll\n- Previous issues present when using the Anime4K texture filter with the Vulkan renderer have now been fixed, and because of this, Anime4K is now selectable again when using the Vulkan renderer. | @PabloMK7 #2893\n- Addressed a performance regression caused by broken surface recycling first introduced in 2126.1, which primarily resulted in reduced performance when using the OpenGL renderer. | @PabloMK7 #2889\n- Addressed a performance issue in the Vulkan renderer when Skip Duplicate Frames is enabled. | @PabloMK7 #2850\n- Fixed an issue where a couple of debug settings weren't being properly loaded from the settings file. | @Davey-Hughes #2846\n- Fixed an issue where DLC wouldn't work correctly if used with a ROM bundle which had been \"inserted\" into the emulated 3DS's game cartridge slot. | @PabloMK7 #2882\n\nDesktop\n- Fixed an issue first seen in 2126.0 where several command line options wouldn't work correctly when provided in their long forms. | @Davey-Hughes #2798, @PabloMK7 #2887\n- Fixed an issue which could cause phantom inputs on the emulated touchscreen when certain hotkeys were used. | @DavidRGriswold #2909\n\nAndroid\n- Fixed an issue where the initially generated touch overlay layout after a fresh install could be built with an incorrect screen area measurement, resulting in buttons sometimes being placed partially off-screen. | @OpenSauce04 #2878\n- Fixed an app crash which could sometimes occur after putting Azahar in the background and then re-opening it. | @OpenSauce04 #2880\n- Fixed the intended default value for a setting not being correctly reflected in Azahar's C++ code. | @OpenSauce04 #2895\n  - Because of recent changes to how Azahar's settings are handled on Android, this likely doesn't change anything on the user's end, and is mostly a correctness fix.\n\nlibretro\n- Fixed an issue which could prevent certain libretro frontends from correctly unloading Azahar's core. | @sunlollyking #2805\n- Fixed an issue which could prevent shader cache from working correctly when using the OpenGL renderer. | @PabloMK7 #2914\n- Fixed an issue where the libretro core could use Vulkan features which weren't enabled, triggering undefined behaviour. | @Davey-Hughes #2849",
+      "release_notes_url": "https://github.com/azahar-emu/azahar/releases/tag/2127.1",
+      "manifest_version": "1.28.0",
+      "manifest_dir": "manifests/a/AzaharEmu/Azahar/2127.1",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://github.com/azahar-emu/azahar/releases/download/2127.1/azahar-windows-msvc-2127.1-installer.exe",
+          "host": "github.com",
+          "filename": "azahar-windows-msvc-2127.1-installer.exe",
+          "sha256": "fe710b0378e2ae9e5a752348dd1467838572e09403dc454a45a88a079f32bb90",
+          "product_code": "Azahar",
+          "dependencies": {
+            "packages": [
+              "Microsoft.VCRedist.2015+.x64"
+            ]
+          },
+          "apps_and_features": [
+            {
+              "publisher": "Azahar Emulator Developers",
+              "product_code": "Azahar"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2127.0.1",
+      "release_date": "2026-11-24",
+      "release_notes": "This update is an amendment to Azahar 2127.0 that fixes two prominent issues which were discovered post-release.\n- One is an issue which could prevent certain ROM types from being correctly recognized in Azahar's user interface in certain scenarios.\n- The other is a problem which prevented the universal macOS build of Azahar from loading correctly on ARM64 (aka \"Apple Silicon\") devices.\nUsers on desktop platforms (Windows, macOS, Linux) are encouraged to update to avoid these issues.\nWe encourage more users to try out our future release candidates before the stable release to help us catch problems like these ahead of time.\nAzahar 2127.0 is arguably the single largest update we have ever published, and is a truly monumental release.\nIt includes countless improvements, fixes and new features, including long-awaited additions such as per-game setting support on Android, a fully rewritten interpreter for JIT-less environments which allows full-speed emulation on any modern iOS device, support for a new bundled ROM format which includes game content and updates in a single file, a fix for a long-standing death animation glitch in Shin Megami Tensei IV, and many, many other things.\nIf you haven't already, we encourage you to take a read of the changelog here to see what we've been working on:\nhttps://github.com/azahar-emu/azahar/releases/tag/2127.0\nNote\nAzahar 2127.0 invalidates any existing generated shader cache.\nBecause of this, performance may temporarily be impared after updating from 2126.2 or earlier.\nPerformance will improve again after playing for a while.\nAzahar 2127.0.1 Changelog\nDesktop\n- Fixed an issue where, in certain areas of Azahar's user interface, ROMs with certain file extensions would sometimes not be recognized correctly as valid 3DS ROMs. | @OpenSauce04 #2864\nmacOS\n- Fixed an issue which prevented the universal macOS build from launching on ARM64 devices due to missing libraries. | @OpenSauce04 #2867",
+      "release_notes_url": "https://github.com/azahar-emu/azahar/releases/tag/2127.0.1",
+      "manifest_version": "1.28.0",
+      "manifest_dir": "manifests/a/AzaharEmu/Azahar/2127.0.1",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/azahar-emu/azahar/releases/download/2127.0.1/azahar-windows-msvc-2127.0.1-installer.exe",
+          "host": "github.com",
+          "filename": "azahar-windows-msvc-2127.0.1-installer.exe",
+          "sha256": "eaa508706cc46abad502069231aa9a7d79d5fe6fddd892afc9d5d5b4169ec815",
+          "product_code": "Azahar",
+          "dependencies": {
+            "packages": [
+              "Microsoft.VCRedist.2015+.x64"
+            ]
+          },
+          "apps_and_features": [
+            {
+              "publisher": "Azahar Emulator Developers",
+              "display_version": "2127.0.1",
+              "product_code": "Azahar"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2126.2",
+      "release_date": "2026-10-08",
+      "release_notes": "This a minor release for the 2126 branch which primarily addresses a reported security advisory.\nIt also includes several newly backported improvements and fixes from the master branch.\nUsers are advised to update as soon as is convenient.\nAzahar 2126.2 Changelog\nAll\n- Addressed an oversight which allowed specially-crafted CIA files to execute arbitrary code in the host environment when locally installed by a user. | @PabloMK7 #2648\n  - Addresses the following GHSA report: GHSA-h74v-5mw8-qg8r\n- Fixed an issue where the xBRZ texture filter would be applied incorrectly when using the Vulkan renderer, resulting in an incorrect appearance. | @OpenSauce04 #2647\n- Handling of large HTTP downloads within emulated 3DS applications has been improved, improving memory efficiency and stability. | @PabloMK7 #2515\n  - Fixes downloading large games from the eShop.\n- Added a new 3GX loader flag allow_homebrew_load, which allows loading 3GX plugins for homebrew apps if the plugin supports it. | @PabloMK7 #2649\nDesktop\n- Various improvements to GDB and RPC servers, fixing certain issues and improving functionality. | @PabloMK7 #2631, #2640, #2633\n  - For additional info, see individual PR descriptions.\n  - Script developers will need to update the RPC client as this is a breaking change.\nAndroid\n- Fixed a crash which could occur if the gpu_drivers directory contained a subdirectory. | @ygordreyer #2592\nTechnical\n- Creating a copy of the kernel shared and config pages using svcMapProcessMemoryEx is now possible.\n  - This is a technical accuracy change. Little to no end-user impact.",
+      "release_notes_url": "https://github.com/azahar-emu/azahar/releases/tag/2126.2",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/a/AzaharEmu/Azahar/2126.2",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/azahar-emu/azahar/releases/download/2126.2/azahar-windows-msvc-2126.2-installer.exe",
+          "host": "github.com",
+          "filename": "azahar-windows-msvc-2126.2-installer.exe",
+          "sha256": "54ab4fdd20e859e6cf59f4b6dd47c7ddb0b4913090c463928e32a78eac1d1807",
+          "product_code": "Azahar",
+          "dependencies": {
+            "packages": [
+              "Microsoft.VCRedist.2015+.x64"
+            ]
+          },
+          "apps_and_features": [
+            {
+              "publisher": "Azahar Emulator Developers",
+              "display_version": "2126.2",
+              "product_code": "Azahar"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2126.1.2",
+      "release_date": "2026-09-20",
+      "release_notes": "This an unscheduled fix release which addresses a commonly experienced issue in Azahar's libretro cores.\nFor other versions of Azahar, this update is identical to 2126.1.1.\nAzahar 2126.1.2 Changelog\nlibretro\n- Fixed an issue which could cause RetroArch to entirely freeze or crash when exiting a game. | @Razor221 #2572",
+      "release_notes_url": "https://github.com/azahar-emu/azahar/releases/tag/2126.1.2",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/a/AzaharEmu/Azahar/2126.1.2",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/azahar-emu/azahar/releases/download/2126.1.2/azahar-windows-msvc-2126.1.2-installer.exe",
+          "host": "github.com",
+          "filename": "azahar-windows-msvc-2126.1.2-installer.exe",
+          "sha256": "0a0111e0bcfac0dbfdcee7ea4696b053d1b08b52553d273cd40b6ca6998fc12a",
+          "product_code": "Azahar",
+          "dependencies": {
+            "packages": [
+              "Microsoft.VCRedist.2015+.x64"
+            ]
+          },
+          "apps_and_features": [
+            {
+              "publisher": "Azahar Emulator Developers",
+              "product_code": "Azahar"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2126.1.1",
+      "release_date": "2026-09-11",
+      "release_notes": "This an unscheduled fix release which addresses a few notable issues discovered post-launch in the 2126.1 update.\nAll users are encouraged to update as soon as is convenient.\nAzahar 2126.1.1 Changelog\nAll\n- Fixed an issue where Azahar could instantly crash when opened on certain systems with poor Vulkan support. | @Wunkolo #2528\n- The \"Skip Presenting Duplicate Frames\" setting has now been disabled by default due to minor observed regressions compared to the old behaviour. | @PabloMK7 #2530, @OpenSauce04 #2536\n- Fixed an issue which could cause Azahar's Vulkan renderer to crash when handling certain shadow textures. | @Wunkolo #2533\n  - Fixes a crash in Monster Hunter 4 Ultimate after opening the equipment menu.\nWindows\n- The About menu and Azahar's log file now indicate which build variant is currently being used (MXE, MSVC or MSYS2). | @OpenSauce04 #2538",
+      "release_notes_url": "https://github.com/azahar-emu/azahar/releases/tag/2126.1.1",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/a/AzaharEmu/Azahar/2126.1.1",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/azahar-emu/azahar/releases/download/2126.1.1/azahar-windows-msvc-2126.1.1-installer.exe",
+          "host": "github.com",
+          "filename": "azahar-windows-msvc-2126.1.1-installer.exe",
+          "sha256": "273b80490b13292ece1972b92d04e8f0b762c2154ec3cd9e5e4e8541f44a5f82",
+          "product_code": "Azahar",
+          "dependencies": {
+            "packages": [
+              "Microsoft.VCRedist.2015+.x64"
+            ]
+          },
+          "apps_and_features": [
+            {
+              "publisher": "Azahar Emulator Developers",
+              "product_code": "Azahar"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2126.0",
+      "release_date": "2026-08-10",
+      "release_notes": "Known Issue Notice\nThere is a minor known issue in the new MXE build for Windows where frame pacing may be slightly inconsistent. A potential fix for this issue has already been implemented, but requires additional testing. This fix will be included in the 2126.1 update.\nMost users likely won't notice this issue, so use of the MXE build is still encouraged.\nThe MXE build will replace the MSYS2 build in 2127.0.\nThank you for your understanding.\nAzahar 2126.0 Changelog\nAll\n- Improved GPU interrupt queue & GPU timing emulation. This feature is highly experimental and is disabled by default, the toggle for it can be found in the graphics settings: \"Simulate 3DS GPU timings\". | @PabloMK7 #2095, #2145\n  - This change improves emulation accuracy by more closely mirroring the behaviour of real hardware.\n    - This PR is known to fix GPU timing issues in Luigi's Mansion 2: Dark Moon, which is now made playable without use of the \"delay render thread\" option, but likely impacts many other games as well.\n  - This PR also introduces a fix for an issue in Super Mario 3D Land which would prevent users from loading a save file after completing the game.\n  - This is a big change behind the scenes, and may inadvertently introduce issues due to its large scope. Please report any issues which may have been introduced by the new behaviour.\n  - Games that use dynamic FPS and don't reach 60 FPS on real hardware will also not reach 60 FPS on Azahar with this feature enabled.\n  - The PR description contains an in-depth technical explanation of the changes.\n- Completely revamped the implementation of GDB functionality, with numerous debugging improvements and new debugging features. | @PabloMK7 #2086\n  - The PR description for this change goes into extensive detail about the changes, so read there for more information if curious.\n- Refactored how filesystem access is handled for special files (such as Z3DS files), in preparation for changes coming in Azahar 2127. | @PabloMK7 #2352\n  - Fixes compressed 3DSX files (.z3dsx) with an embedded RomFS failing to load properly.\n  - Users should not expect any visible changes as this is only an internal restructuring of the code. If that is not the case please consider filing a bug report.\n  - NOTE: Due to internal changes on how system files are stored, system files set up on Azahar 2126 or newer will become incompatible with older Azahar versions. On the other hand, system files set up on versions older than Azahar 2126 will remain backwards compatible for the foreseeable future.\n  - More details on why this change is neccessary can be found in the pull request.\n- Fixed an issue where screenshots produced by Azahar could have their colour channels swapped on certain platforms and system configurations. | @mal-cap #2170\n- Added a setting to skip presenting duplicate frames, which is enabled by default. | @KojoZero #1867\n  - This makes frame generation software work properly with Azahar.\n- Added a new option which allows users to toggle whether the emulated 3DS system thinks headphones are plugged in. | @PabloMK7 #2099\n  - A very small number of games have altered behaviour when using wired headphones. For example, when headphones are plugged in while playing Super Mario 3D Land, the audio playback is slightly altered.\n- In multiplayer rooms, users' usernames are now pulled directly from the username set in the System tab in Azahar's settings instead of being a separate option.\n- Fixed a crash which could occur when an application submits a vertex array with an invalid base address. | @PabloMK7 #2299\n  - Known to fix a crash in the credits of Mario & Luigi: Superstar Saga. May fix other problems elsewhere.\n- Adjusted rom loading error messages displayed to users to be more easily understandable and user-friendly. | @PabloMK7 #2097\n- LG2/EX2 subroutine functions are now only emitted for shaders when necessary, instead of for every shader, reducing memory usage. | @Wunkolo #2046\n- Fixed an issue where certain older homebrew software would get stuck on a black screen at boot. | @Masamune3210 #2143\n- Migrated many of our non-English language translations to simplified language codes, allowing correct system languages to be detected more consistently. | @OpenSauce04 #2152\n- Fixed an issue related to disabled cubemap texture units; known fixes in Brain Age: Concentration Training. | @Wunkolo #2159\n- Adjusted the unimplemented gas stub behaviour for the Vulkan renderer, fixing a known graphical issue in the Monster Hunter games. | @RedBlackAka #2165\n- Fixed a typo in a settings log message. | @72374 #2076\n- Fixed a possible integer overflow issue relating to custom Luma3DS mapping + optimized implementation. | @0x48kirenh #2202\n- Implemented APT:MapProgramIdForDebug. | @PabloMK7 #2224\n- Fixed handling of APT communication between applications. | @DaniElectra #2225\n  - This fixes an issue in the Miiverse posting applet.\n- Fixed behaviour of HTTPC:GetRequestState when the request still has pending post data. | @PabloMK7 #2234\n  - This fixes the miiverse applet not being able to upload posts due to incorrect behaviour.\n- Added an API to allow applications to register and unregister URL replacements. Pretendo Network Nimbus now uses this to submit rules for URL replacement. | @PabloMK7 #2234\n- Fixed a crash on color fill when using the Vulkan Renderer. | @capito27 #2241\n- Disabled PICA debug functionality on all platforms, with it now being a configurable option. | @PabloMK7 #2254\n- Fixed an issue related to fill surface downloading, which could cause graphical bugs in some edge cases. | @PabloMK7 #2270\n- Implemented APT::GetAppletProgramInfo. | @PabloMK7 #2272\n  - Known to be used by Miiverse, but is also likely used elsewhere.\n- Improved the accuracy of emulated CPU timings, fixing potential timing-related bugs. | @ApfelTeeSaft #2262\n  - Known to fix a softlock issue in Lego City Undercover: The Chase Begins, possibly fixes other issues elsewhere.\n- Fixed an issue which would corrupt the suspended application framembuffer in some cases.\n  - This prevented users from posting images to Miiverse, which is now fixed. | @PabloMK7 #2272\n- Improvements to the accuracy of the GSP service, fixing issues relating to suspending applications, posting to Miiverse, and Donkey Kong Country Returns. | @PabloMK7 #2273\n  - Likely addresses other unknown issues elsewhere.\n- Replaced various URLs which previously linked to archived Citra website pages to instead point to the Azahar wiki. | @RedBlackAka #1881\n- When using multiplayer rooms, it is now possible to set \"No Preference\" as the preferred game. | @PabloMK7 #2296\n- Fixed an issue where auto-mapping could behave incorrectly with some controllers. | @DavidRGriswold #2317\n- Assorted minor fixes relating to analog input. | @DavidRGriswold #2348\nAndroid\n- Added multiplayer room functionality. | Kleidis, @rtiangha, @Gamer64ytb, @weihuoya, @PabloMK7 #830\n  - This change includes most of the multiplayer functionality found in the desktop version of Azahar.\n    - Public room browsing, private room creation, private room joining and chat are implemented.\n    - Public room creation and some minor UI features, such as room descriptions or currently playing applications, are not yet implemented.\n  - This feature does NOT implement communication with real consoles nor direct connect between Android devices in near proximity.\n    - Android devices need to be connected to the same Wifi network to be able to play together (or use the Android built-in hotspot or wifi sharing functionality).\n  - Public room browsing is possible as long as the user provides an unofficial web API URL in the new network settings. Official public rooms are still not provided by Azahar.\n- On devices where ANGLE is used for OpenGL rendering, the Vulkan renderer is forcefully enabled due to extremely apparent visual defects when using the OpenGL renderer with ANGLE. | @OpenSauce04 #2197\n  - You can tell if your device is affected by checking the renderer selection option in Azahar's settings. It will be greyed out and will display a message related to ANGLE when selected if you are using an ANGLE-enabled device.\n  - Most devices will not yet be affected, however on and after Android 17's release, ANGLE will become enabled by default and mandatory for all newly released devices (not necessarily devices updating to Android 17 from an earlier version).\n- Added a new \"Combo Button\" to the on-screen controller overlay which presses multiple buttons at the same time when pressed. @ADAS2024 #1244 #2266\n  - The buttons activated when the Combo Button is selected can be configured from the settings.\n  - This button is hidden by default, and must be toggled on in the overlay options.\n- Assorted improvements and new options relating to secondary screen functionality. | @DavidRGriswold #1385\n- Fixed several issues related to the \"Adjust Scale\" menu. | @OpenSauce04 #2256\nAndroid (vanilla)\n- Added an in-app toggleable update checker which runs when Azahar starts, functioning the same way as the desktop version. | @OpenSauce04 #2265\nDesktop\n- Implemented a CLI (command line interface) for Azahar's compression functionality via the new -c and -x options. | @OpenSauce04 #2084\n  - See azahar --help for more info.\n- Various improvements to controller integration with Azahar's desktop frontend, including controller hotkeys. | @DavidRGriswold #1717\n- Fixed some hotkeys not working correctly when using the Separate Windows screen layout. | @DavidRGriswold #1967\n- After uninstalling an app, update or DLC, the game list is now refreshed. | @andrey545454 #2237\n- Adjusted \"Open Azahar Folder\" menubar option to now include variants \"NAND Folder\" and \"SDMC Folder\". | @PabloMK7 #2279\n- Fixed the Outer Right Camera setting incorrectly reading its value from the Inner Camera Flip setting. | @PabloMK7 #2303\n- Fixed an issue related to clearing bindings for hotkeys bound to controllers. | @DavidRGriswold #2325",
+      "release_notes_url": "https://github.com/azahar-emu/azahar/releases/tag/2126.0",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/a/AzaharEmu/Azahar/2126.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/azahar-emu/azahar/releases/download/2126.0/azahar-windows-msvc-2126.0-installer.exe",
+          "host": "github.com",
+          "filename": "azahar-windows-msvc-2126.0-installer.exe",
+          "sha256": "6ffded792f1fdf58056bc184a14ea40eadf4fd384ef766417b7f8345bf1f3262",
+          "product_code": "Azahar",
+          "dependencies": {
+            "packages": [
+              "Microsoft.VCRedist.2015+.x64"
+            ]
+          },
+          "apps_and_features": [
+            {
+              "publisher": "Azahar Emulator Developers",
+              "product_code": "Azahar"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2125.1.2",
+      "release_date": "2026-05-14",
+      "release_notes": "This is an unscheduled release to put into action new security policies we have enabled for Azahar after the recent TeamPCP supply chain attacks, which affected big open source projects like CEMU Emulator.\nThis release contains no user-facing changes when compared with 2125.1.1 outside of the security policy changes. We decided to publish this release now so that the new policies are applied as soon as possible. Users may choose to skip this release if they wish.\nPlease keep in mind that Azahar was NOT compromised by the attacks and our users are safe. We are just being proactive and adding security measures to our release distribution process as a preventative measure.\nAzahar 2125.1.2 Changelog\nAll\n- Enabled Attestation and Software Bill Of Materials for release assets to increase release security. | @PabloMK7 #2117\n  - From now on, Azahar releases are immutable. This means that once we publish a release, the assets linked to it cannot be changed in any way. This prevents token stealers from modifying release assets after they are published. You are able to know if a release is immutable if it shows a padlock icon with the word Immutable at the top left of the page.\n  - Starting from this release, Azahar release binaries are attested. This means that all of the official Azahar assets have now signed claims that specify where they were produced (CI jobs), the exact commit and timestamp, and other metadata.\n    - Users should be able to verify the validity of azahar binaries using the GitHub Cli. For example: gh attestation verify --owner azahar-emu --predicate-type \"https://spdx.dev/Document/v2.3\" <file-path>. This command will only succeed if the file was not tampered with, which is useful when downloading assets from secondary sources, such as our Internet Archive page.\n    - While plain sha256 hashes serve to verify integrity, attestations also allow to include the aforementioned metadata.\n    - You can view the attestations for all of our binaries in the Attestations page.\n  - Also starting from this release, Azahar binaries have a Sofware Bill Of Materials, which consists in a JSON that (in theory) contains all dependencies Azahar relies upon, which should help tracking vulnerabilities. In practice, this technology is rather new, so not all dependencies are fully detected. You can read more about this in #2117.\n  - A verify-release bash script is now provided in our source code that helps verifying the validity of Azahar releases. This allows users to better audit our releases as well as easily obtain the software bill of materials. Example usage is as follows: ./tools/verify-release.sh azahar-emu/azahar 2125.1.2. You can learn more about this tool in #2117.\nTechnical\n- Added EXCLUDE_FROM_ALL to CMake targets where applicable, speeding up build times for certain non-standard build configurations. | @OpenSauce04 #2088\n- All libretro core binaries are now stripped, greatly reducing filesize (primarily for the Android core) without affecting functionality in any way. | @OpenSauce04 #2111\n  - This is only relevant for the core binaries distributed by us; The cores used by the RetroArch core downloader were already doing this.",
+      "release_notes_url": "https://github.com/azahar-emu/azahar/releases/tag/2125.1.2",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/a/AzaharEmu/Azahar/2125.1.2",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/azahar-emu/azahar/releases/download/2125.1.2/azahar-windows-msvc-2125.1.2-installer.exe",
+          "host": "github.com",
+          "filename": "azahar-windows-msvc-2125.1.2-installer.exe",
+          "sha256": "860340711ffcc4a7421f473944f2496a132a0d982fb53ada6ebbae7e2c935b5d",
+          "product_code": "Azahar",
+          "dependencies": {
+            "packages": [
+              "Microsoft.VCRedist.2015+.x64"
+            ]
+          },
+          "apps_and_features": [
+            {
+              "publisher": "Azahar Emulator Developers",
+              "product_code": "Azahar"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2125.1.1",
+      "release_date": "2026-04-21",
+      "release_notes": "This is an unscheduled bugfix update which addresses previously undetected regressions in the 2125.0 and 2125.1 releases.\nUsers are advised to update when it is convenient to do so.\nAzahar 2125.1.1 Changelog\nWindows\n- Fixed a regression introduced in 2125.1 where Azahar could appear to have rounded window corners while fullscreened. | @PabloMK7 #2049\nAll\n- Fixed a regression introduced in 2125.0 where a small number of games could crash due to a shadow texture handling oversight. | @PabloMK7 #2047\nTechnical\n- Changed a newly introduced use of the std::powf function in 2125.1 to use std::pow instead, restoring wider build environment compatibility. | @cobalt2727 #2045\n- Miscellaneous OpenBSD build fixes. | @OpenSauce04 #2052",
+      "release_notes_url": "https://github.com/azahar-emu/azahar/releases/tag/2125.1.1",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/a/AzaharEmu/Azahar/2125.1.1",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/azahar-emu/azahar/releases/download/2125.1.1/azahar-windows-msvc-2125.1.1-installer.exe",
+          "host": "github.com",
+          "filename": "azahar-windows-msvc-2125.1.1-installer.exe",
+          "sha256": "eaefbddec01dd2a794f9d24fb1505ca4b045ec7c2127e5a214c54b5307d21bd9",
+          "product_code": "Azahar",
+          "dependencies": {
+            "packages": [
+              "Microsoft.VCRedist.2015+.x64"
+            ]
+          },
+          "apps_and_features": [
+            {
+              "publisher": "Azahar Emulator Developers",
+              "product_code": "Azahar"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2125.1",
+      "release_date": "2026-04-14",
+      "release_notes": "This is a minor release for the 2125 series which introduces bug fixes and some low-risk improvements + new features.\nAzahar 2125.1 Changelog\nAll\n- Added emulation of the 3DS's notification LED. | @PabloMK7 #2019\n  - Only the desktop frontend exposes this functionality as of now (see \"Desktop\" section).\n- Fixed color blend modes behaving incorrectly on the OpenGL graphics backend. | @PabloMK7 #2038\n  - This notably fixes an issue where a black square could appear in the bottom-right corner of the screen in some games (e.g. Shin Megami Tensei IV)\n- Implemented syscore CPU time limiting to match real hardware behaviour. | @PabloMK7 #1934\n  - Makes emulated applications properly use the syscore without starving LLE system applets, which fixes several subtle timing issues.\n  - Most notably, fixes stability issues caused by having the BOSS LLE module enabled.\n- The BOSS LLE module is now enabled by the \"Enable required LLE modules for online features\" setting. | @PabloMK7 #1952\n- Fixed emulated applications receiving incorrect error values from getaddrinfo/getnameinfo functions. | @GasInfinity #1956\n- Optimize GeometryEmitter SETEMIT state, providing a minor performance improvement for games which use geometry shaders. | @Wunkolo #1996\nDesktop\n- Added a new UI element which displays the emulated 3DS's notification LED. | @PabloMK7 #2019\n- Fixed Discord rich presence often not being set correctly due to a race condition. | @PabloMK7 #2035\n- Removed Vulkan warnings which could appear at application launch on setups with missing Vulkan features. | @RedBlackAka #1938\n- Removed Mesa OpenGL version override due to improved upstream support. | @RedBlackAka #1938\nAndroid\n- All builds of Azahar on Android, including the libretro core, now use the Vulkan renderer by default. | @OpenSauce04 #2003\n  - Note: On builds of Azahar other than the libretro core, this change doesn't apply retroactively to existing user configurations.\n- Added a button to the about game dialog which allows deletion of disk shader cache on a per-game basis. | @PabloMK7 #2032\n- Addressed an issue where orientation changes while a 3DS application is booting could cause the emulator to crash. | @PabloMK7 #2030\n- Fixed an issue where hidden 3DS system titles could appear in the application list erroneously. | @PabloMK7 #1935\n- Fixed an issue where, if a game was launched via an intent while another game was already open, the new game would be stuck infinitely loading. | @inssekt #2000\n- Fixed an issue where resetting the values of the background color setting to the default would cause the app to crash. | @ptyfyre #1959\n- Fixed application exits (e.g. with homebrew apps that close themselves) resulting in an \"Invalid ROM Format\" error dialog. | @SiniKraft #1991\nlibretro\n- Fixed an issue where the libretro core could crash under certain circumstances when using the Vulkan renderer. | @warmenhoven #2004\nTechnical\n- Added new ENABLE_BUILTIN_KEYBLOB CMake option, enabled by default. | @PabloMK7 #2024\n  - This is enabled by default for all of our builds, mimicking prior behaviour.\n  - Disabling it omits the built-in keys usually distributed with Azahar, which disables certain functionality.\n- Added new USE_SYSTEM_OAKNUT CMake option. | @marcin-serwin #1947\n- Improved logging for SVC failures. | @PabloMK7 #1948\n- Our x86_64/Intel macOS binaries are now cross-compiled from an ARM64 macOS runner. | @OpenSauce04 #1953\n- Fixed an issue where attempting to build Azahar's test suite alongside our libretro core while using GCC would result in a linker error. | @warmenhoven #2012\n- Fixed several issues related to building and using Azahar on NetBSD. | @OpenSauce04 #1998\n- Unit tests are now able to be discovered by IDEs via catch_discover_tests. | @Wunkolo #1997\n- Correct the response of SendToOther in soc:U. | @GasInfinity #1929\n  - This is a correctness fix, and has no effect on the end-user.",
+      "release_notes_url": "https://github.com/azahar-emu/azahar/releases/tag/2125.1",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/a/AzaharEmu/Azahar/2125.1",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/azahar-emu/azahar/releases/download/2125.1/azahar-windows-msvc-2125.1-installer.exe",
+          "host": "github.com",
+          "filename": "azahar-windows-msvc-2125.1-installer.exe",
+          "sha256": "711352eb8857897c66aaeace1f5fadee4ff720138ec69905cfb1655c35c403a1",
+          "product_code": "Azahar",
+          "dependencies": {
+            "packages": [
+              "Microsoft.VCRedist.2015+.x64"
+            ]
+          },
+          "apps_and_features": [
+            {
+              "publisher": "Azahar Emulator Developers",
+              "product_code": "Azahar"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2125.0.1",
+      "release_date": "2026-03-27",
+      "release_notes": "Note\nPre-existing users of the Android vanilla variant should uninstall their current Azahar app before installing this new version, as the application ID has changed. No user data will be lost, and the same user directory just needs to be selected during setup.\nThe new application ID for vanilla is org.azahar_emu.azahar. Third-party emulator launchers may need to account for this change. The application ID for the Google Play Store variant remains unchanged.\nThis is to differentiate the Vanilla build from the Google Play version, preventing the Google Play Store from attempting to update it.\nAzahar 2125.0 Changelog\nlibretro\n- Azahar is now available as libretro/RetroArch cores for various OS platforms. | @warmenhoven #1215 + other PRs\n  - Below is a list of platforms with available cores in this initial release:\n    - Linux (x86_64)\n    - Windows (x86_64)\n    - macOS (arm64)\n    - macOS (x86_64)\n    - Android (arm64)\n    - iOS\n    - tvOS\n  - Other platforms and architectures may be added in subsequent releases.\n  - It's important to note that, due to restrictions around the use of JIT compilation on the App Store, the iOS and tvOS have JIT forcefully disabled by default* on those platforms. Disabling JIT has a big impact on performance, so emulation speed may be below 100% on devices other than those which have been released relatively recently.\n    - * For more information, read here: https://docs.libretro.com/guides/install-ios/#jit\nAll\n- Implemented a disk shader cache for the Vulkan renderer in the form of .vkch files. | @PabloMK7 #1725 #1748\n  - These files keep track of compiled shaders so that there is no need to recompile them on subsequent application launches, which removes all stutter caused by shader compilation after the first playthrough of the application.\n  - Cache files can also be copied between your own devices to benefit from the reduced stutter.\n- Implemented NWM_SOC::GetMACAddress, allowing applications which utilize it to function properly. | @PabloMK7 #1840\n  - This change allows using the NetPass homebrew application on Azahar.\n- Greatly reduced CPU usage of Azahar while using Artic Base. | @keynote #1789\n- Shader and pipeline compilation tasks are now handled by separate workers, improving parallelism and slightly reducing shader compilation stutter. | @PabloMK7 #1802\n- Re-added texture filtering functionality while using the Vulkan renderer. | @jbm11208 #1675\n  - This feature was previously added in version 2124, but was subsequently removed in 2124.2 due to stability issues.\n  - This iteration should address the issues present in the previous implementation.\n- Fixed an issue where, if a game with no cheats had its cheat list viewed or the game was launched, the cheats list for the previously loaded game would be erroneously used. | @Fs00 #1640\n- Minor fixes to local play for Luigi's Mansion 1 and Download Play applications. | @lannoene #1690\n- Minor optimization applied to the Vulkan renderer which slightly reduces its memory usage. | @PabloMK7 #1710\n- Very minor optimization for log message filtering, effective when a large number of LOG_DEBUG messages are produced in a short time-frame. | @PabloMK7 #1773\n- Implemented new \"Integer Scaling\" option. @DavidRGriswold #1400\n- Added a new \"Layouts to Cycle\" setting, which allows users to select which layouts are cycled by the Cycle Layout/Toggle Layout hotkey. | @DavidRGriswold #1430\n- Apply the selected texture filter to color surfaces, not just texture surfaces. | @PabloMK7 #1784\n- Major refactor of configuration backend for all platforms, improving maintainability | @OpenSauce04 #1762\n  - This change is primarily a developer-facing one, but does somewhat affect end-users on Android by having the default config.ini file be dynamically generated and validated, meaning that keys which were missing in the default config file are now present. | @OpenSauce04 #1762\n- CECD LLE module is now enabled by the \"Enable required LLE modules for online features\" setting. | @PabloMK7 #1842\n- Download Play sessions can now be both connected to hosted without the DLP LLE module, meaning that Download Play is now fully operational with HLE only. | @lannoene #1741 #1828\n- Fix an issue where certain applications, such as Nintendo Video, would incorrectly think they were receiving SpotPass data. | @lannoene #1828\n- Fixed an issue which could prevent .zcci and .zcxi ROMs from being recognized correctly if the 3DS system files hadn't been set up. | @PabloMK7 #1930\n- Added a debug option which allows toggling the console type specified in the console unique data between the Old and New 3DS types. | @PabloMK7 #1826\n- Addressed validation issues Vulkan renderer which could potentially have resulted in undefined behavior. | @PabloMK7 #1818\n- Fixed Nintendo Badge Arcade incorrectly displaying an \"update data has been applied\" message. | @PabloMK7 #1845\n- Version numbers have been moved to the end of the release files' filenames for easier readability. | @OpenSauce04 #1815\n- Implemented NAND RW, NAND RO, and NAND RO W archives, allowing the use of applications which utilize these archives. | @PabloMK7 #1861\nAndroid\n- Fixed a crash when attempting to use still-image camera emulation. | @PabloMK7 #1892\n- Fixed an issue where the emulator could erroneously pause after selecting a file for camera emulation. | @OpenSauce04 #1894\n- Added a new \"Hotkey Enable\" button bind. This button can be used in button combinations to activate hotkeys. | #1464\n  - See the linked PR for a more detailed explanation.\n- Added new \"Auto-Map Controller\" button which functions similarly to its desktop equivalent. | @RJNY #1769\n- Fixed a crash under certain circumstances when a secondary screen is disconnected. | @PabloMK7 #1903\n- Fixed an issue where secondary screens could sometimes use the wrong aspect ratio. | @DavidRGriswold #1907\n- Fixed multiple issues in the setup screen which could cause the setup process to crash or get stuck in a loop on certain Android distributions. | @PabloMK7 @OpenSauce04 #1902\n- If the Applications button is double-clicked while already selected, it will now display the current Azahar version in a toast notification. | @OpenSauce04 #1891\n- The drawer menu now always uses the layout appropriate for the current device orientation. | @DavidRGriswold #1473\n- Fixed an instance of the word \"cartridges\" being misspelled as \"cartidges\". | @sks316 #1879\n- Fixed an issue where applications would not display properly in the application list if its update title failed to load. | @PabloMK7 #1930\nAndroid (Vanilla)\n- Move to a new package ID, org.azahar_emu.azahar. | @OpenSauce04 #1874\n  - The Google Play variant still uses the old package ID, meaning that these two variants now how separate package IDs.\n- Migrated to a more consistently effective method of determining removable storage paths. | @PabloMK7 #1863\n- Transition to using fully native file I/O for the Vanilla (non-GooglePlay) build variant. | @PabloMK7 @OpenSauce04 #1795\n  - This results in extreme reductions of loading time compared to previous builds or the current Google Play build.\n    - As an example, booting the HOME menu has been observed to drop from taking 30-45 seconds to now taking under 5 seconds.\n  - As explained in previous patch notes, these improvements don't apply to the Google Play build due to restrictions put in place by Google via their Play Store app policies.\nDesktop\n- Implemented a setting which allows a controller touchpad to be used to control the emulated 3DS touchscreen. | @DavidRGriswold #777\n- Fixed a rare issue where the emulator could attempt to pre-load custom textures even when they were disabled, resulting in a crash. | @coolguy1842 #1629\n- Fixed an issue where a small subset of setting tooltips wouldn't have any automatic line breaks as intended. | @OpenSauce04 #1718\n- Added new \"Enable display refresh rate detection\" debug setting. | @OpenSauce04 #1726\n  - This setting is enabled by default, and disabling it prevents Azahar from attempting to detect the display's refresh rate when choosing its preferred Vulkan presentation mode. Disabling this setting can result in emulation slowdowns with certain displays, so it's recommended to leave it enabled unless you know what you're doing.\n- Fixed an issue which could cause Azahar to crash when resetting all settings to their default value. | @ChaseParate #1751\n- Removed all code relating to the old SDL2 frontend. | @OpenSauce04 #1756\n  - This is not to be confused with the SDL2 functionality present in the Qt frontend.\n    This exclusively refers to the SDL2 emulation frontend, which has been disabled at build time by default for ages.\n- Improved update checker logic to prevent potential downgrades caused by hypothetical future release patterns. | @RedBlackAka #1749\nWindows\n- Fixed camera emulation with a real camera not working as intended in the MSYS2 build. | @jbm11208 #1812\n- Fixed filesystem issues with some games due to minor file I/O emulation inaccuracies. | @PabloMK7 #1841\n- Fixed an issue where certain characters in an application name could become corrupted when creating a desktop shortcut. | @RedBlackAka\n- Explicitly tell AMD drivers to use the dedicated GPU by default if an integrated GPU is available. | @RedBlackAka #1783\nmacOS\n- Added a warning message when launching Azahar directly rather than from the .app bundle informing users of the proper way of launching the app. | @OpenSauce04 #1873\n- Fixed a possible UI freeze during game list population. | @TeamPuzel #1785\nTechnical\n- If certain features are disabled at compile-time in the desktop build, code related to those features is now more aggressively excluded. | @RedBlackAka #1630\n- Detection of CPUs using the FMA4 extension has been disabled, as this extension is not used by Azahar. | @RedBlackAka #1746\n- Added NATVIS to BitField class, allowing for better debugging in Visual Studio. | @PabloMK7 #1731",
+      "release_notes_url": "https://github.com/azahar-emu/azahar/releases/tag/2125.0.1",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/a/AzaharEmu/Azahar/2125.0.1",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "zip",
+          "nested_type": "portable",
+          "url": "https://github.com/azahar-emu/azahar/releases/download/2125.0.1/azahar-windows-msvc-2125.0.1.zip",
+          "host": "github.com",
+          "filename": "azahar-windows-msvc-2125.0.1.zip",
+          "sha256": "c8c56c58b7e7b7874199027d8fc6d511026e9f8bef32251dbd0776de861b5b72",
+          "dependencies": {
+            "packages": [
+              "Microsoft.VCRedist.2015+.x64"
+            ]
+          }
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/azahar-emu/azahar/releases/download/2125.0.1/azahar-windows-msvc-2125.0.1-installer.exe",
+          "host": "github.com",
+          "filename": "azahar-windows-msvc-2125.0.1-installer.exe",
+          "sha256": "30d38a1acc3bf3002372a3ac310c96355b475689ce1651a38920f02539f76452",
+          "product_code": "Azahar",
+          "dependencies": {
+            "packages": [
+              "Microsoft.VCRedist.2015+.x64"
+            ]
+          },
+          "apps_and_features": [
+            {
+              "publisher": "Azahar Emulator Developers",
+              "product_code": "Azahar"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2125.0",
+      "release_date": "2026-03-26",
+      "release_notes": "Note\nCurrently, the MSYS2 binary for Azahar 2125.0 is not available. This is due to a compiler issue which was discovered last-minute before release, and the issue greatly affects emulator stability.\nFor now, users are advised to use the MSVC build. An MSYS2 build will be retroactively added to this release page when the issue has been resolved.\nNote\nPre-existing users of the Android vanilla variant should uninstall their current Azahar app before installing this new version, as the application ID has changed. No user data will not be lost, and the same user directory just needs to be selected during setup.\nThe new application ID for vanilla is org.azahar_emu.azahar. Third-party emulator launchers may need to account for this change. The application ID for the Google Play Store variant remains unchanged.\nThis is to differentiate the Vanilla build from the Google Play version, preventing the Google Play Store from attempting to update it.\nAzahar 2125.0 Changelog\nlibretro\n- Azahar is now available as libretro/RetroArch cores for various OS platforms. | @warmenhoven #1215 + other PRs\n  - Below is a list of platforms with available cores in this initial release:\n    - Linux (x86_64)\n    - Windows (x86_64)\n    - macOS (arm64)\n    - macOS (x86_64)\n    - Android (arm64)\n    - iOS\n    - tvOS\n  - Other platforms and architectures may be added in subsequent releases.\n  - It's important to note that, due to restrictions around the use of JIT compilation on the App Store, the iOS and tvOS have JIT forcefully disabled by default* on those platforms. Disabling JIT has a big impact on performance, so emulation speed may be below 100% on devices other than those which have been released relatively recently.\n    - * For more information, read here: https://docs.libretro.com/guides/install-ios/#jit\nAll\n- Implemented a disk shader cache for the Vulkan renderer in the form of .vkch files. | @PabloMK7 #1725 #1748\n  - These files keep track of compiled shaders so that there is no need to recompile them on subsequent application launches, which removes all stutter caused by shader compilation after the first playthrough of the application.\n  - Cache files can also be copied between your own devices to benefit from the reduced stutter.\n- Implemented NWM_SOC::GetMACAddress, allowing applications which utilize it to function on Azahar. | @PabloMK7 #1840\n- Greatly reduced CPU usage of Azahar while using Artic Base. | @keynote #1789\n- Shader and pipeline compilation tasks are now handled by separate workers, improving parallelism and slightly reducing shader compilation stutter. | @PabloMK7 #1802\n- Re-added texture filtering functionality while using the Vulkan renderer. | @jbm11208 #1675\n  - This feature was previously added in version 2124, but was subsequently removed in 2124.2 due to stability issues.\n  - This iteration should address the issues present in the previous implementation.\n- Fixed an issue where, if a game with no cheats had its cheat list viewed or the game was launched, the cheats list for the previously loaded game would be erroneously used. | @Fs00 #1640\n- Minor fixes to local play for Luigi's Mansion 1 and Download Play applications. | @lannoene #1690\n- Minor optimization applied to the Vulkan renderer which slightly reduces its memory usage. | @PabloMK7 #1710\n- Very minor optimization for log message filtering, effective when a large number of LOG_DEBUG messages are produced in a short time-frame. | @PabloMK7 #1773\n- Implemented new \"Integer Scaling\" option. @DavidRGriswold #1400\n- Added a new \"Layouts to Cycle\" setting, which allows users to select which layouts are cycled by the Cycle Layout/Toggle Layout hotkey. | @DavidRGriswold #1430\n- Apply the selected texture filter to color surfaces, not just texture surfaces. | @PabloMK7 #1784\n- Major refactor of configuration backend for all platforms, improving maintainability | @OpenSauce04 #1762\n  - This change is primarily a developer-facing one, but does somewhat affect end-users on Android by having the default config.ini file be dynamically generated and validated, meaning that keys which were missing in the default config file are now present. | @OpenSauce04 #1762\n- CECD LLE module is now enabled by the \"Enable required LLE modules for online features\" setting. | @PabloMK7 #1842\n- Download Play sessions can now be both connected to hosted without the DLP LLE module, meaning that Download Play is now fully operational with HLE only. | @lannoene #1741 #1828\n- Fix an issue where certain applications, such as Nintendo Video, would incorrectly think they were receiving SpotPass data. | @lannoene #1828\n- Fixed an issue which could prevent .zcci and .zcxi ROMs from being recognized correctly if the 3DS system files hadn't been set up. | @PabloMK7 #1930\n- Added a debug option which allows toggling the console type specified in the console unique data between the Old and New 3DS types. | @PabloMK7 #1826\n- Addressed validation issues Vulkan renderer which could potentially have resulted in undefined behavior. | @PabloMK7 #1818\n- Fixed Nintendo Badge Arcade incorrectly displaying an \"update data has been applied\" message. | @PabloMK7 #1845\n- Version numbers have been moved to the end of the release files' filenames for easier readability. | @OpenSauce04 #1815\n- Implemented NAND RW, NAND RO, and NAND RO W archives, allowing the use of applications which utilize these archives. | @PabloMK7 #1861\nAndroid\n- Fixed a crash when attempting to use still-image camera emulation. | @PabloMK7 #1892\n- Fixed an issue where the emulator could erroneously pause after selecting a file for camera emulation. | @OpenSauce04 #1894\n- Added a new \"Hotkey Enable\" button bind. This button can be used in button combinations to activate hotkeys. | #1464\n  - See the linked PR for a more detailed explanation.\n- Added new \"Auto-Map Controller\" button which functions similarly to its desktop equivalent. | @RJNY #1769\n- Fixed a crash under certain circumstances when a secondary screen is disconnected. | @PabloMK7 #1903\n- Fixed an issue where secondary screens could sometimes use the wrong aspect ratio. | @DavidRGriswold #1907\n- Fixed multiple issues in the setup screen which could cause the setup process to crash or get stuck in a loop on certain Android distributions. | @PabloMK7 @OpenSauce04 #1902\n- If the Applications button is double-clicked while already selected, it will now display the current Azahar version in a toast notification. | @OpenSauce04 #1891\n- The drawer menu now always uses the layout appropriate for the current device orientation. | @DavidRGriswold #1473\n- Fixed an instance of the word \"cartridges\" being misspelled as \"cartidges\". | @sks316 #1879\n- Fixed an issue where applications would not display properly in the application list if its update title failed to load. | @PabloMK7 #1930\nAndroid (Vanilla)\n- Move to a new package ID, org.azahar_emu.azahar. | @OpenSauce04 #1874\n  - The Google Play variant still uses the old package ID, meaning that these two variants now how separate package IDs.\n- Migrated to a more consistently effective method of determining removable storage paths. | @PabloMK7 #1863\n- Transition to using fully native file I/O for the Vanilla (non-GooglePlay) build variant. | @PabloMK7 @OpenSauce04 #1795\n  - This results in extreme reductions of loading time compared to previous builds or the current Google Play build.\n    - As an example, booting the HOME menu has been observed to drop from taking 30-45 seconds to now taking under 5 seconds.\n  - As explained in previous patch notes, these improvements don't apply to the Google Play build due to restrictions put in place by Google via their Play Store app policies.\nDesktop\n- Implemented a setting which allows a controller touchpad to be used to control the emulated 3DS touchscreen. | @DavidRGriswold #777\n- Fixed a rare issue where the emulator could attempt to pre-load custom textures even when they were disabled, resulting in a crash. | @coolguy1842 #1629\n- Fixed an issue where a small subset of setting tooltips wouldn't have any automatic line breaks as intended. | @OpenSauce04 #1718\n- Added new \"Enable display refresh rate detection\" debug setting. | @OpenSauce04 #1726\n  - This setting is enabled by default, and disabling it prevents Azahar from attempting to detect the display's refresh rate when choosing its preferred Vulkan presentation mode. Disabling this setting can result in emulation slowdowns with certain displays, so it's recommended to leave it enabled unless you know what you're doing.\n- Fixed an issue which could cause Azahar to crash when resetting all settings to their default value. | @ChaseParate #1751\n- Removed all code relating to the old SDL2 frontend. | @OpenSauce04 #1756\n  - This is not to be confused with the SDL2 functionality present in the Qt frontend.\n    This exclusively refers to the SDL2 emulation frontend, which has been disabled at build time by default for ages.\n- Improved update checker logic to prevent potential downgrades caused by hypothetical future release patterns. | @RedBlackAka #1749\nWindows\n- Fixed camera emulation with a real camera not working as intended in the MSYS2 build. | @jbm11208 #1812\n- Fixed filesystem issues with some games due to minor file I/O emulation inaccuracies. | @PabloMK7 #1841\n- Fixed an issue where certain characters in an application name could become corrupted when creating a desktop shortcut. | @RedBlackAka\n- Explicitly tell AMD drivers to use the dedicated GPU by default if an integrated GPU is available. | @RedBlackAka #1783\nmacOS\n- Added a warning message when launching Azahar directly rather than from the .app bundle informing users of the proper way of launching the app. | @OpenSauce04 #1873\n- Fixed a possible UI freeze during game list population. | @TeamPuzel #1785\nTechnical\n- If certain features are disabled at compile-time in the desktop build, code related to those features is now more aggressively excluded. | @RedBlackAka #1630",
+      "release_notes_url": "https://github.com/azahar-emu/azahar/releases/tag/2125.0",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/a/AzaharEmu/Azahar/2125.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/azahar-emu/azahar/releases/download/2125.0/azahar-windows-msvc-2125.0-installer.exe",
+          "host": "github.com",
+          "filename": "azahar-windows-msvc-2125.0-installer.exe",
+          "sha256": "e98e980248cedf21835d5f0e254062a2594913acd87d40e68fe4505a95e04241",
+          "product_code": "Azahar",
+          "dependencies": {
+            "packages": [
+              "Microsoft.VCRedist.2015+.x64"
+            ]
+          },
+          "apps_and_features": [
+            {
+              "publisher": "Azahar Emulator Developers",
+              "product_code": "Azahar"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2124.3",
+      "release_date": "2026-01-29",
+      "release_notes": "This update re-enables support for the .3ds extension, which was previously removed in Azahar's initial release.\nWe previously made this change as a clear motion to distance ourselves from the mass piracy that lead to the closure of Yuzu and Citra, however, we have now determined that this change is causing more harm than good.\nWe've noticed that the removal of the .3ds extension has caused unnecessary fragmentation in the 3DS emulation community. This led to the creation of dubiously safe forks, to which a portion of the Azahar userbase migrated. These forks used unsafe deployment practices, presented licensing concerns, and confused users as to whether the forks were part of the upstream Azahar project. These circumstances created an unhealthy open-source development environment, and we don't believe that this is in the best interest of the 3DS emulation scene.\nGiven that the removal of the .3ds extension was originally an act of project philosophy rather than a technical change, we don't want this decision to overshadow the very real leaps which have been made in Azahar over the last year. Because of this, we have decided that it's for the best of everyone that we revert the change.\nIt is important to note that support for encrypted ROMs is still disabled; This will not change for the foreseeable future. Unlike the .3ds extension, which is a matter of project philosophy, encrypted ROMs still present actual legal challenges that we do not want to take on.\nWe have decided to publish this change in its own Azahar release to avoid the change overshadowing additions made in the future 2125 update.\nWe hope that this change will help to bring the 3DS emulation community closer together.\nAzahar 2124.3 Changelog\nAll\n- Re-added support for the .3ds file extension. | @PabloMK7 #1701",
+      "release_notes_url": "https://github.com/azahar-emu/azahar/releases/tag/2124.3",
+      "manifest_version": "1.10.0",
+      "manifest_dir": "manifests/a/AzaharEmu/Azahar/2124.3",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "locale": "en-US",
+          "url": "https://github.com/azahar-emu/azahar/releases/download/2124.3/azahar-2124.3-windows-msvc-installer.exe",
+          "host": "github.com",
+          "filename": "azahar-2124.3-windows-msvc-installer.exe",
+          "sha256": "a4f94541d1a8de8b6addb604a351c75e7f4d24bcb5dcc88bfdc6320af7f9a2c7",
+          "product_code": "Azahar",
+          "dependencies": {
+            "packages": [
+              "Microsoft.VCRedist.2015+.x64"
+            ]
+          },
+          "apps_and_features": [
+            {
+              "publisher": "Azahar Emulator Developers",
+              "product_code": "Azahar"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2124.2",
+      "release_date": "2026-01-25",
+      "release_notes": "Similarly to 2124.1, this minor release focuses on fixing high-priority bugs and issues.\nAdditionally, it introduces a new \"Update Channel\" feature on desktop builds, allowing you to receive in-app notifications for pre-release builds such as betas and release candidates, even when running a stable release. We are releasing this feature in the hope that it will encourage more users to try the prereleases, experiencing the new features early and helping us to polish the final release by reporting issues we may have missed.\nAzahar 2124.2 Changelog\nDesktop\n- Introduced a new Update Channel feature | @OpenSauce04 #1659\n  - This feature can be accessed from the General section of the settings menu under a new \"Updates\" subsection.\n  - The available channels are \"Stable\" and \"Prerelease\".\n  - When using pre-release builds, update notifications will still be received for newer pre-releases regardless of the setting value to allow important fixes to be distributed. As such, this new feature primarily applies to the stable build.\n- Added a note to the \"Enable async presentation\" setting indicating that it adds 1 frame of input lag. | @Immersion95 #1669\n- The Vulkan texture filtering functionality, which was introduced in 2124, has been temporarily disabled due to unforeseen stability issues. | @PabloMK7 #1678\n  - This feature is planned to be re-enabled in the 2125 update following additional polishing and another round of public testing. Apologies for any inconvenience.\nMacOS\n- Fixed an issue where, when using an Application Directory, Azahar may hang or have a flickering user interface after launching. | @OpenSauce04 #1665\nAll\n- Fixed an issue where plugins that were intended to run for all title IDs instead didn't run at all. | @OpenSauce04 #1679\n  - This notably fixes an issue where the Nimbus plugin required to play Animal Crossing: New Leaf online failed to load properly.\n- Updated SDL to version 2.32.10. | @OpenSauce04 #1680\n  - This notably fixes an issue where connecting/disconnecting a controller during emulation on macOS would cause the emulator to crash.\n- Fixed an issue where, when launching from the HOME menu, applications which required forced accurate multiplication wouldn't have it activated. | @PabloMK7 #1671\n- Fixed an issue where, when loading a save state, accurate multiplication would be automatically and erroneously disabled until emulation was restarted. | @PabloMK7 #1671\n- Fixed an issue where game graphics could momentarily appear broken after loading a save state. | @PabloMK7 #1672\n- Fixed an issue where custom textures would be disabled after loading a save state until emulation was restarted. | @PabloMK7 #1672\n- Mario & Luigi: Paper Jam now has forced accurate multiplication, improving compatibility. | @PabloMK7 #1671\nAndroid\n- Fixed an issue where, on many setups, the VSync setting could appear to be disabled, but was actually enabled. | @OpenSauce04 #1658\n  - This was addressed by properly disabling the VSync setting in these configurations, matching the setting's prior appearance.\n- Fixed an issue where the Retroid Pocket screen attachment could function incorrectly on the Odin 2. | @DavidRGriswold #1667\n- The circle pad/c-stick binding UI has been updated to be more clearly understandable. | @DavidRGriswold #1676\nTechnical\n- CMake now explicitly searches for Qt6::GuiPrivate before linking with it, improving build compatibility in certain environments. | @marcin-serwin #1657",
+      "release_notes_url": "https://github.com/azahar-emu/azahar/releases/tag/2124.2",
+      "manifest_version": "1.10.0",
+      "manifest_dir": "manifests/a/AzaharEmu/Azahar/2124.2",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "locale": "en-US",
+          "url": "https://github.com/azahar-emu/azahar/releases/download/2124.2/azahar-2124.2-windows-msvc-installer.exe",
+          "host": "github.com",
+          "filename": "azahar-2124.2-windows-msvc-installer.exe",
+          "sha256": "11d3933725fc5956c05f97069749ac699171392117dac30a80cb77390421147d",
+          "product_code": "Azahar",
+          "dependencies": {
+            "packages": [
+              "Microsoft.VCRedist.2015+.x64"
+            ]
+          },
+          "apps_and_features": [
+            {
+              "publisher": "Azahar Emulator Developers",
+              "product_code": "Azahar"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2124.1",
+      "release_date": "2026-01-20",
+      "release_notes": "This minor release addresses high-priority issues which were discovered since the previous update.\nUsers, especially those using version 2124, are advised to update whenever it is convenient to do so.\nAzahar 2124.1 Changelog\nAll\n- Fixed a regression introduced in 2124 where, while using the Vulkan renderer, certain textures or graphical effects would have an incorrect appearance. | @jbm11208 #1634\nAndroid\n- Fixed a long-standing issue where, on certain Android flavours or devices, the Azahar app could instantly crash when opened. | @OpenSauce04 #1646\nMacOS\n- Fixed a regression introduced in 2124 where the Azahar application could immediately hang after launching on macOS 26 Tahoe. | @PabloMK7 #1649\nTechnical\n- Fixed an issue where, when building locally, build information may sometimes not be generated correctly. | @OpenSauce04 #1652\n- Upgraded bundled Qt to 6.9.3. | @OpenSauce04 #1650\n- Removed a leftover file from the long-decommissioned Citra installer. | @OpenSauce04 #1651",
+      "release_notes_url": "https://github.com/azahar-emu/azahar/releases/tag/2124.1",
+      "manifest_version": "1.10.0",
+      "manifest_dir": "manifests/a/AzaharEmu/Azahar/2124.1",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "locale": "en-US",
+          "url": "https://github.com/azahar-emu/azahar/releases/download/2124.1/azahar-2124.1-windows-msvc-installer.exe",
+          "host": "github.com",
+          "filename": "azahar-2124.1-windows-msvc-installer.exe",
+          "sha256": "f16ce97bc698d1042c10f95f20e044a17eb9860acd3a11d15bc218ae5f1d7f8b",
+          "product_code": "Azahar",
+          "dependencies": {
+            "packages": [
+              "Microsoft.VCRedist.2015+.x64"
+            ]
+          },
+          "apps_and_features": [
+            {
+              "publisher": "Azahar Emulator Developers",
+              "product_code": "Azahar"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2124",
+      "release_date": "2026-01-15",
+      "release_notes": "It's been a while since the last major update, and we've been working hard during that time to bring many improvements to the emulator.\nIn fact, by a decent margin, this is Azahar's largest update ever!\nPlease take a look at the changelog below to see what we've been working on and learn about the new features which are available.\nAs previously announced and explained in an announcement on our Discord server, this release increases the minimum Android version from Android 9 to Android 10.\nDevices running Android 9 will no longer be able to update beyond Azahar 2123.4.1.\nSee the announcement post for additional information.\nAzahar 2124 Changelog\nAll\n- Implemented emulated cartridge insertion functionality. | @PabloMK7 #1304\n  - This causes the cartridge to appear inserted on the emulated HOME menu, and otherwise act as an inserted cartridge would on real hardware.\n- Implemented texture filtering while using the Vulkan renderer. | @jbm11208 #1116, @jbm11208 #1513, @PabloMK7 #1561\n- Added support for secondary screen opacity while using the Vulkan renderer. | Briar @OpenSauce04 #1255\n- Improved HLE NWM support. | @lannoene #1375\n  - This enables multiplayer functionality with use of the LLE DLP module in several new games, including Luigi's Mansion, Luigi's Mansion: Dark Moon, and Mario Kart 7.\n- Implemented HLE DSP sleep and wakeup functionality. | @PabloMK7 #1529\n  - This fixes an issue where games could have bugged sound when opened from the HOME menu.\n- Added new SMDH region free patch setting which is enabled by default. | @PabloMK7 #1541\n  - This functions similarly to the region free patch from Luma3DS.\n- Improved memory mode handling, allowing extended memory games to be launched from the HOME menu. | @PabloMK7 #1534, @PabloMK7 #1560\n- Improved plugin memory management, allowing launching applications with plugins from the HOME menu. | @PabloMK7 #1554\n- Changed unimplemented GAS mode behaviour, fixing visual issues in the Monster Hunter games when a blur effect is used.\n- Fixed garbled HOME menu graphics when suspending an application. | @PabloMK7 #1518\n- Fixed a long-standing issue where microphone input could sound slowed-down or stuttery. | @PabloMK7 #1610\n- Various improvements to stereoscopic 3D settings and functionality. | @DavidRGriswold #1212\n- Implemented AM:CancelImportProgram, allowing emulated CIA installations to be cancelled mid-way. | @PabloMK7 #1535\n- Improved implementation of MemorySystem::GetPhysicalPointer, resulting in a very minor performance improvement. | @PabloMK7 #1587\n- Moved the plugin framebuffer address ownership from the plg:ldr service to the memory system, resulting in a very minor performance improvement. | @PabloMK7 #1572\n- Fixed a possible crash in the Vulkan renderer caused by malformed geometry shaders. | @PabloMK7 #1585\n- Switch to using xxHash instead of CityHash64 and improve ShaderSetup hashing behaviour, resulting in a minor performance improvement. | @PabloMK7 #1592\n- Implemented game-specific fixes for broken geometry shaders in the following SEGA 3D Classics titles: Thunder Blade, After Burner, Power Drift.\n- The play_time.bin file has now been moved from the log directory to the sysdata directory. | @OpenSauce04 #1310\nAndroid\n- Increased minimum Android version to Android 10. | @OpenSauce04 #1368\n- Added support for compressing and decompression ROM files. | @ne-kle @PabloMK7 #1458\n- Implemented background color, second screen opacity, and audio emulation settings from the desktop build. | marsia @rtiangha @OpenSauce04 #1254\n- Fixed an issue where Discord could break secondary screen detection on dual-screen devices. | @DavidRGriswold #1455\n- Added \"Hide 3DS Images from Android\" setting. | marsia @OpenSauce04 #1254\n  - This prevents images related to Azahar from showing up in the Android gallery.\n- VSync is now disabled by default on Android due to reasons explained here. | @DavidRGriswold #1456\n  - This results in a noticeable reduction in input latency with little to no effect on the visual appearance of games.\n  - This change applies retroactively to existing configurations; VSync will be automatically disabled after updating if it was previously enabled.\n- Fixed an issue where resetting input bindings to their default value wouldn't actually clear the binding. | @DavidRGriswold #1463\n- Fixed a bug where the secondary screen opacity setting was being applied in layouts other than the custom layout. | @DavidRGriswold #1496\n- Fixed an issue where certain external gamepads would have inverted axis controls. | @DavidRGriswold #1483\n  - Affected gamepads will have to be re-bound after updating the emulator.\n- The emulator UI's refresh rate is no longer limited 60hz on phones with a higher set refresh rate. | @ne-kle\n  - During emulation, the display refresh rate is still limited to 60hz to preserve battery life.\n- Fixed the Toggle Controls menu having flickering on the bottom edge and having misaligned list clickboxes on certain Android devices. | @OpenSauce04 #1598\n- Fixed a bug where the screen size could be detected incorrectly. | @DavidRGriswold #1495\nDesktop\n- Implemented batch compression and decompression functionality. | @PabloMK7 #1503\n- Improved consistency of capitalization and colon usage in the UI. | @RedBlackAka @OpenSauce04 #1306\n- Prevented refreshing game directory while emulation is powered on, avoiding a race condition. | @PabloMK7 #1553\n- Skip Vulkan in API quick selection if unavailable. | @RedBlackAka #1618\nDocker\n- Added new Docker image download option to release files. | @OpenSauce04 #1493\n  - This docker image contains the azahar-room executable, allowing local multiplayer rooms to be hosted.\nTechnical\n- ARM macOS binaries are now built using macOS 26 runners. | @OpenSauce04 #1412\n- Added new game launch stress testing functionality to the desktop build behind the new ENABLE_DEVELOPER_OPTIONS CMake option. | @OpenSauce04 #1442\n- Various minor internal improvements to the Android performance overlay. | @OpenSauce04 #1367\n- Fixed build failure on unix-like operating systems introduced by Qt 6.10.0. | @OpenSauce04 #1441\n- Moved DSP memory ownership to the memory subsystem. | @PabloMK7 #1520\n- Updated dynarmic to the latest version. | @PabloMK7 #1569",
+      "release_notes_url": "https://github.com/azahar-emu/azahar/releases/tag/2124",
+      "manifest_version": "1.10.0",
+      "manifest_dir": "manifests/a/AzaharEmu/Azahar/2124",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "locale": "en-US",
+          "url": "https://github.com/azahar-emu/azahar/releases/download/2124/azahar-2124-windows-msvc-installer.exe",
+          "host": "github.com",
+          "filename": "azahar-2124-windows-msvc-installer.exe",
+          "sha256": "58c9d511f3e53a0df919f772fe27a6afa4f87423eedea41991d834749a5d0ceb",
+          "product_code": "Azahar",
+          "dependencies": {
+            "packages": [
+              "Microsoft.VCRedist.2015+.x64"
+            ]
+          },
+          "apps_and_features": [
+            {
+              "publisher": "Azahar Emulator Developers",
+              "product_code": "Azahar"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2123.4",
+      "release_date": "2026-01-08",
+      "release_notes": "Azahar 2123.4 is an unscheduled minor release which primarily targets several critical issues which were discovered since the last release, some of which were caused by upstream changes.\nAll users are advised to update to this release at their earliest convenience.\nPlease read the change log for further details.\nWork continues on the 2124 major release, and you can track its progress here.\nNew download options:\nAndroid\n- The Android build has been split into two new download options, those being the vanilla and googleplay builds.\n  - The vanilla version uses a new method of filesystem access which is significantly faster and more simple, but isn't permitted by the Google Play store due to its use of the MANAGE_EXTERNAL_STORAGE permission.\n    - This new system is in its infancy, and is mostly the same as the googleplay variant, so the performance improvements won't yet be apparent. Filesystem performance should noticeably improve in the next few major releases as more functionality is migrated to the new system.\n  - The googleplay version is compliant with Google Play Store regulations, and uses the old SAF-based method. This build will not see the performance improvements present in the vanilla build.\n  - Unless you have a particular reason to use the googleplay build or you are downloading the app from the Google Play Store, the vanilla version is recommended.\nLinux\n- The AppImage build has been split into two new download options, those being azahar.AppImage and azahar-wayland.AppImage\n  - The default azahar.AppImage now has native Wayland support disabled, instead opting to use XWayland when run in a Wayland session. This is due to some severe upstream issues that have been discovered when using native Wayland with Azahar (e.g. #1191)\n  - Users are advised to use the default AppImage unless they have a specific reason to have native Wayland support enabled, for example if they are running a system with no xwayland support.\nAzahar 2123.4 Changelog\nDesktop\n- Fixed an issue where the emulator could instantly crash when starting an application due to a race condition. | @OpenSauce04 #1448\nAndroid\n- Fixed an issue where, if an application attempted to rename a file to a different location, the file wouldn't be moved, and the file would just be renamed in the same directory it was previously in. | @OpenSauce04 #1545\n  - This notably fixes an issue where Nimbus 2.x wouldn't install its files correctly.\n- Implement new build variant which uses raw filesystem access for file I/O. | @OpenSauce04 #1511 #1542\nLinux\n- Fixed an issue where attempting to use the Vulkan renderer on a system with an AMD graphics card and Mesa 25.3.2 or later would result in an instant crash. | Anonymous contributor #1563\n- Disabled native Wayland support in default AppImage, Create new AppImage download option with native Wayland support enabled. | @OpenSauce04 #1499\nMacOS\n- Fixed an issue where attempting to use a real camera for camera emulation would result in solid green video output from the camera. | @OpenSauce04 #1515\nTechnical\n- Fixed a build failure in the AppImage build caused by an upstream change to linuxdeploy. | @OpenSauce04 #1486\n- Added relWithDebInfoLite build profile. | @OpenSauce04 #1498\n- Upgraded AGP to 8.13.1. | @OpenSauce04 #1500\n- Updated Boost to v1.89.0 | @PabloMK7 #1502",
+      "release_notes_url": "https://github.com/azahar-emu/azahar/releases/tag/2123.4",
+      "manifest_version": "1.10.0",
+      "manifest_dir": "manifests/a/AzaharEmu/Azahar/2123.4",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "locale": "en-US",
+          "url": "https://github.com/azahar-emu/azahar/releases/download/2123.4/azahar-2123.4-windows-msvc-installer.exe",
+          "host": "github.com",
+          "filename": "azahar-2123.4-windows-msvc-installer.exe",
+          "sha256": "7bab24cbdfead5fab54d1d1f4518be3938c24052db6678303b086eb0e2ae3e0b",
+          "product_code": "Azahar",
+          "dependencies": {
+            "packages": [
+              "Microsoft.VCRedist.2015+.x64"
+            ]
+          },
+          "apps_and_features": [
+            {
+              "publisher": "Azahar Emulator Developers",
+              "product_code": "Azahar"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2123.3",
+      "release_date": "2025-10-07",
+      "release_notes": "Azahar 2123.3 primarily addresses issues experienced by users while using dual-screen Android devices. Additionally, minor changes were made to improve platform support.\nAzahar 2123.3 Changelog\nAndroid\n- Various improvements to secondary display handling on Android. | @SapphireRhodonite @DavidRGriswold #1341\n- Fixed an issue where, if a secondary screen was disconnected during emulation while using the Vulkan renderer, the emulator would still attempt to use the disconnected screen, causing various issues. | @DavidRGriswold #1371\nTechnical\n- Our pre-built macOS binaries are now built using macOS 15 Sequoia + Xcode 16 for both x86_64 and ARM64. | @OpenSauce04 #1410\n- Updated bundled fmt version to 12.0.0. | @OpenSauce04 #1411\n  - This fixes a compilation failure when attempting to build Azahar with Clang 21.",
+      "release_notes_url": "https://github.com/azahar-emu/azahar/releases/tag/2123.3",
+      "manifest_version": "1.10.0",
+      "manifest_dir": "manifests/a/AzaharEmu/Azahar/2123.3",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "locale": "en-US",
+          "url": "https://github.com/azahar-emu/azahar/releases/download/2123.3/azahar-2123.3-windows-msvc-installer.exe",
+          "host": "github.com",
+          "filename": "azahar-2123.3-windows-msvc-installer.exe",
+          "sha256": "a90c0514175f6e2e49f1321fe3cf2f44d2a4877f78df9a54acc784ee784714c5",
+          "product_code": "Azahar",
+          "dependencies": {
+            "packages": [
+              "Microsoft.VCRedist.2015+.x64"
+            ]
+          },
+          "apps_and_features": [
+            {
+              "publisher": "Azahar Emulator Developers",
+              "product_code": "Azahar"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2123.2",
+      "release_date": "2025-09-16",
+      "release_notes": "Azahar 2123.2 is a minor release for the 2123.x branch which primarily introduces changes to our build process to improve modern platform support.\nIt also addresses some minor issues which could be experienced while using the emulator.\nAzahar 2123.2 Changelog\nAndroid\n- Fixed an issue where games may not close properly, and upon attempting to open a different game, the emulator would become stuck. | @DavidRGriswold #1357\n- Fixed an issue where, upon attempting to edit a slider option with an out-of-bounds value, the emulator would crash. | @DavidRGriswold #1340\n- Added native support for Android devices with 16kb memory pages. | @OpenSauce04 #1351\n- Fixed an issue where the Logcat output would be spammed by log messages related to an abandoned BufferQueue. | @OpenSauce04 #1355\nMacOS\n- Fixed an issue where compilation would fail when using Xcode 26. | @OpenSauce04 #1338\n- Fixed an issue where Qt widgets could appear corrupted when building using Xcode 26. | @OpenSauce04 #1352\n- Updated to Qt 6.9.2. | @OpenSauce04 #1338\nAll\n- Fixed an issue where, if the shaders/vulkan/ directory was manually deleted, the emulator would fail to recreate it properly, resulting in the emulator crashing due to failure to write cache data. | @OpenSauce04 #1373\n  - Users who encountered this issue will stop experiencing crashes after updating.\nWindows\n- Updated to Qt 6.9.2. | @OpenSauce04 #1338\nTechnical\n- Fixed an issue where CMake configuration could fail if a bundled dependency was attempted to be used while the system also had a version of that dependency installed. | @OpenSauce04 #1342 #1377\n  - This was only ever observed on MacOS, but if it did exist on other platforms, this change will also fix those.\n- Added a check for the required minimum Xcode version when building on MacOS. | @OpenSauce04 #1346\n  - Notably, this minimum doesn't align with our minimum MacOS version for running Azahar: When running Azahar, MacOS 13 Ventura is required, but when building Azahar, MacOS 14 Sonoma's Xcode 15 is required.",
+      "release_notes_url": "https://github.com/azahar-emu/azahar/releases/tag/2123.2",
+      "manifest_version": "1.10.0",
+      "manifest_dir": "manifests/a/AzaharEmu/Azahar/2123.2",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "locale": "en-US",
+          "url": "https://github.com/azahar-emu/azahar/releases/download/2123.2/azahar-2123.2-windows-msvc-installer.exe",
+          "host": "github.com",
+          "filename": "azahar-2123.2-windows-msvc-installer.exe",
+          "sha256": "ec135a8e6987b483853b0d5b077325b543c8847984731aa37ace4bdaa511b926",
+          "product_code": "Azahar",
+          "dependencies": {
+            "packages": [
+              "Microsoft.VCRedist.2015+.x64"
+            ]
+          },
+          "apps_and_features": [
+            {
+              "publisher": "Azahar Emulator Developers",
+              "product_code": "Azahar"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2123.1",
+      "release_date": "2025-08-20",
+      "release_notes": "This release fixes a critical bug which affects all releases of Azahar from its initial 2120 release up to 2123.\nUsers of any version of Azahar prior to 2123.1 are advised to update as soon as possible.\nAzahar 2123.1 Changelog\nAll\n- Fixed a bug introduced in Azahar 2120 where, if an attempted installation of a .cia file failed, the save data of the associated game would be deleted. | @PabloMK7 #1319\n  - The logic flaw which allowed this to happen had been present in Citra for many years, but it was only able start to causing damage due to a seemingly innocuous adjustment which was made in Azahar's initial release.",
+      "release_notes_url": "https://github.com/azahar-emu/azahar/releases/tag/2123.1",
+      "manifest_version": "1.10.0",
+      "manifest_dir": "manifests/a/AzaharEmu/Azahar/2123.1",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "locale": "en-US",
+          "url": "https://github.com/azahar-emu/azahar/releases/download/2123.1/azahar-2123.1-windows-msvc-installer.exe",
+          "host": "github.com",
+          "filename": "azahar-2123.1-windows-msvc-installer.exe",
+          "sha256": "3a37c6245f4f2f3e2544608351dbae4e9e227a332602265c94d99c77616462bb",
+          "product_code": "Azahar",
+          "dependencies": {
+            "packages": [
+              "Microsoft.VCRedist.2015+.x64"
+            ]
+          },
+          "apps_and_features": [
+            {
+              "publisher": "Azahar Emulator Developers",
+              "product_code": "Azahar"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2123",
+      "release_date": "2025-08-15",
+      "release_notes": "Azahar 2123 Changelog\nAll\n- Added ROM compression functionality. | @PabloMK7 #1208 #1249\n  - Support for the following new formats have been added: .zcia, .zcci, .z3dsx, .zcxi.\n  - ROMs can be compressed in Azahar using Tools --> Compress ROM File… on desktop.\n- Fixed a memory leak in the AAC decoder. | @QidiWang #1167\n- Fixed an issue where display refresh rates below ~60hz would cause emulation speed to be slower than intended when vsync was enabled. | @OpenSauce04 #1193, @kylon #1248\n- Different 3DS applications now have separate Vulkan pipeline caches. | @PabloMK7 #1118\n  - Previously, all Vulkan pipeline caches were stored in a single large file which was shared between all 3DS applications.\n- Fixed LCD colour fill functionality. | @PabloMK7 #1198\n  - Before being fixed, this could cause applications which fill the screen with a certain colour to be black or display garbage.\n- When using the OpenGL renderer, if a shader fails to link, the emulator will now experience graphical anomalies and produce logs rather than crashing. | @PabloMK7 #1200\n- Fixed some dead links left over from Citra. | @RedBlackAka #1250\nAndroid\n- Implemented secondary screen support for wired and wireless displays (Chromecast, Miracast). | @DavidRGriswold #617\n  - By default, this functionality is disabled, and must be enabled by setting Settings --> Layout --> Secondary Display Screen Layout to an option other that System Default (mirror).\n- Added button sliding behaviour configuration to the Overlay Options menu. | @toksn #884\n- Implemented play time tracking. | Kleidis, @rtiangha #813\n- Restructured touch input code to correctly handle multitouch inputs, resulting in improved multitouch support for the on-screen controller overlay. | @OpenSauce04 #1296\nMacOS\n- Fixed an issue where the Artic Controller feature wouldn't work correctly on MacOS. | @AlexMolina08 #1263\n- Fixed an issue where, on recent MacOS versions, enabling the OS’s low power mode would result in many games being limited to 50% emulation speed when vsync was enabled. | @OpenSauce04 #1193 #1262\n- Added individual x86_64 and ARM64 binaries to releases alongside the existing universal download | @RedBlackAka #1138\nDesktop\n- Fixed horizontal centering being incorrect when using the single window or separate window layouts while fullscreened. | @DavidRGriswold #1211\n- When using a prerelease build, users are now directed to download the update from the Azahar GitHub releases page rather than the Azahar website. | @OpenSauce04 #1295\n  - The Azahar website doesn't list prereleases, so this may have caused some confusion with users. This could have resulted in users unintentionally downgrading to the latest stable release.\n  - This doesn't affect stable releases such as this one, but it will affect all future prereleases.\nWindows\n- Minor adjustments to the Windows installer. | @RedBlackAka #1234\nTechnical\n- Set correct stop flag in GSP. | @kynex7510 #1199\n- Fix irq request register behaviour. | @PabloMK7 #1216\n  - This change and the previous one were noted to not affect 3DS applications at all in theory, instead being more of a correctness thing.\n- Fixed compilation failing when building using GCC 13 or earlier. | @OpenSauce04 #1221\n- Fixed a build error when using the USE_SYSTEM_GLSLANG CMake option. | @OpenSauce04 #1281, #1284\n- Added a new CMake option USE_SYSTEM_SPIRV_HEADERS. | @OpenSauce04 #1281, #1284\n- Removed use of deprecated boost class and moved to a functionally identical alternative. | @qr243vbi #1126\n- Upgraded Vulkan-related dependencies to match Vulkan SDK 14.313.0. | @OpenSauce04 #1225\n- Fixed the SDL frontend failing to compile due to the use of a removed function. | @OpenSauce04 #1190\n  - The SDL frontend still doesn’t work properly, and remains disabled by default at compile time.\n- Various minor changes to the Azahar installer on Windows.\n- Amended CMakeLists to help certain environments to find required Qt dependencies. | @qr243vbi #1165\n- Upgraded Android Gradle Plugin to 8.11.1 | @OpenSauce04 #1256",
+      "release_notes_url": "https://github.com/azahar-emu/azahar/releases/tag/2123",
+      "manifest_version": "1.10.0",
+      "manifest_dir": "manifests/a/AzaharEmu/Azahar/2123",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "locale": "en-US",
+          "url": "https://github.com/azahar-emu/azahar/releases/download/2123/azahar-2123-windows-msvc-installer.exe",
+          "host": "github.com",
+          "filename": "azahar-2123-windows-msvc-installer.exe",
+          "sha256": "e1b44325e03299e6c6f43b72f6b082e10a54498bd35fadff40413b72a7edd3bb",
+          "product_code": "Azahar",
+          "dependencies": {
+            "packages": [
+              "Microsoft.VCRedist.2015+.x64"
+            ]
+          },
+          "apps_and_features": [
+            {
+              "publisher": "Azahar Emulator Developers",
+              "product_code": "Azahar"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2122.1",
+      "release_date": "2025-06-20",
+      "release_notes": "This is a minor release for the 2122.x branch which implements several fixes and improvements.\nAzahar 2122.1 Changelog\nAndroid\n- Fixed a long-standing issue where LTO would fail to enable during compilation | @PabloMK7 #1151\n  - Having LTO enabled allows the compiler to perform additional optimizations during compilation, resulting in a minor improvement to performance.\n  - This change increases the minimum CMake version for the Android build to 3.25.\n- Fixed hotkeys bound to a button which causes the drawer to be opened triggering both the hotkey action and the opening of the drawer. | @kleidiss #1122\n  - An example of a button which would have previously caused this issue would be the Circle button on a Playstation controller, or the B button on an Xbox controller.\n- Improved the layout of the initial setup process when in landscape orientation | @kleidiss #1123\nAll\n- Fixed an issue where installation of a decrypted CIA could fail if encrypted content from an older Citra version | @PabloMK7 #1152\n- Increased the size of the uniform buffer where it was previously too small | @PabloMK7 #1174\n  - This change improves performance for all applications, most prominently on Android devices when using the Vulkan renderer.\n- Added a new \"SWP\" value to the advanced frametime information display which indicates the time spent in Renderer::SwapBuffers. | @PabloMK7 #1173\nTechnical\n- Fixed an issue where building for Android would fail when using CMake 4.0 or later | @OpenSauce04 #1169",
+      "release_notes_url": "https://github.com/azahar-emu/azahar/releases/tag/2122.1",
+      "manifest_version": "1.10.0",
+      "manifest_dir": "manifests/a/AzaharEmu/Azahar/2122.1",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "locale": "en-US",
+          "url": "https://github.com/azahar-emu/azahar/releases/download/2122.1/azahar-2122.1-windows-msvc-installer.exe",
+          "host": "github.com",
+          "filename": "azahar-2122.1-windows-msvc-installer.exe",
+          "sha256": "e7b8f3e38775ab4604ae74335deb434d32502e514fb12775fd3a63c3bcf17a17",
+          "product_code": "Azahar",
+          "dependencies": {
+            "packages": [
+              "Microsoft.VCRedist.2015+.x64"
+            ]
+          },
+          "apps_and_features": [
+            {
+              "publisher": "Azahar Emulator Developers",
+              "product_code": "Azahar"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2122",
+      "release_date": "2025-06-16",
+      "release_notes": "This update is notable for having a high number of improvements to game performance and compatibility. Please read the change notes.\nAdditionally, for x86_64 devices (most desktop computers), this update requires a CPU which has SSE4.2 instructions, and it is likely that all future releases will also have this requirement.\nThis feature is available in all modern CPUs released in 2011 or later.\nThe few users who have hardware which doesn't support this instruction set can compile the emulator from source with the ENABLE_SSE42 CMake option disabled.\nAzahar 2122 Changelog\nAll\n- SIMD operations have been used to optimize a commonly used function, reducing GPU processing time for all applications. | @PabloMK7 #1086\n  - This change breaks compatibility with x86_64 CPUs which don't have SSE4.2 instructions (primarily CPUs released before 2011).\n  - The few users who have hardware which doesn't support this instruction set can compile the emulator from source with the ENABLE_SSE42 CMake option disabled.\n    - Disabling this CMake option also disables the optimization to the commonly used function.\n- Improved SVC handling timings by simulating the passage of time more accurately. | @PabloMK7 #1093\n  - This results in significant performance improvements for several games, including but not limited to Luigi's Mansion 2, Star Fox 64 3D, and The Binding of Isaac: Rebirth.\n- Refactored state tracking in the video core, reducing the amount of needed syncs and uploads to the GPU. | @PabloMK7, anonymous contributor #1059\n  - This improves performance in all applications.\n- Allow SPIR-V when using Shadow2D texture mapping. | @PabloMK7, anonymous contributor #1057\n  - This greatly reduces stuttering in some games. Games known to be affected by this include Luigi's Mansion 2 and Resident Evil: Revelations, but other games may also see improvements.\n- GLSL -> SPIRV optimizations have been disabled by default, with a new setting added to re-enable them. | @PabloMK7 #1080, #1084\n  - Disabling these optimizations has minimal impact on performance while greatly improving stuttering in all applications.\n- Fixed the start index parameter for the geometry shader config being set incorrectly. | @PabloMK7, anonymous contributor #1056\n  - This fixes an issue in Kid Icarus: Uprising where grind rails would appear to be invisible.\n- Replaced a problematic assert in AccelerateTextureCopy with a logged error. | @PabloMK7 #1092\n  - This fixes an issue which caused The Binding of Isaac: Rebirth to immediately crash when starting a run.\nMacOS\n- Fixed an issue where certain entries would disappear from the native menubar while using certain non-English languages. | @RedBlackAka #1111\n  - Due to this change, the native menubar, which was disabled in 2121, has been re-enabled.\nAndroid\n- Additional options have been added during shortcut creation, allowing the icon and name of the shortcut to be customized. | Kleidis #824\n- The performance overlay has been enhanced with new settings and statistics available to be toggled from the Layout settings. | Kleidis #808\n  - By default, only the current FPS is shown. Other statistics can be toggled on in the aforementioned settings menu.\n- Added an aspect ratio setting which affects the single-screen layout. | @icy-briar #913\n- Fixed a regression introduced in the 2122 prereleases where the Accurate Multiplication setting was tied to the value of the Asynchronous Shader Compilation setting. | @OpenSauce04 #1142\n- Added an option which allows disabling JIT shader compilation. | @PabloMK7 #1085\n- Reorganized the setup process to reduce the unnecessarily high number of pages. | Kleidis, @OpenSauce04 #820\n- Added rotate screen upright toggle. | Kleidis #819\n- Fixed an issue where Azahar would consistently crash on opening if it lost permission to access to the user data directory. | @PabloMK7 #1110\nDesktop\n- Added an option which allows advanced frame time information to be displayed at the bottom of the window. | @PabloMK7 #1083\n- Fixed an issue where a custom-set background colour wouldn't be used while using the Vulkan renderer when an application was initially booted. | @icy-briar #896\n- Fixed an issue where the RPC server setting wouldn't save and would consequently always be disabled when restarting Azahar. | @PabloMK7 #1129\n- Adjusted the name of the Show Log Console setting to no longer incorrectly state that it is \"Windows Only\" | @OpenSauce04 #1133\nRoom\n- Private room hosts are now automatically given moderator privileges. | Kleidis #822\n- The --enable_citra_mods option has been removed. | Kleidis #822\nTechnical\n- Refactored Android switch setting code to only store values as booleans. | Kleidis #821\n- Updated some outdated Vulkan dependencies on Windows (MSVC) and Android to match the Vulkan SDK 1.4.304.1 used elsewhere. | @OpenSauce04 #1094\n- Vulkan::CreateSurface now reports an error code if an error occurs. | @PabloMK7 #1130\n- Addressed several deprecation warnings flagged by Android Studio. | @OpenSauce04\n- Suppressed redundant GCC ABI warnings produced by -Wpsabi. | @OpenSauce04 #1089",
+      "release_notes_url": "https://github.com/azahar-emu/azahar/releases/tag/2122",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/a/AzaharEmu/Azahar/2122",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "locale": "en-US",
+          "url": "https://github.com/azahar-emu/azahar/releases/download/2122/azahar-2122-windows-msvc-installer.exe",
+          "host": "github.com",
+          "filename": "azahar-2122-windows-msvc-installer.exe",
+          "sha256": "a7cef1c50c280d559343ca217e79efc256df0a4718399c2b3dbceddfbdaaee49",
+          "product_code": "Azahar",
+          "dependencies": {
+            "packages": [
+              "Microsoft.VCRedist.2015+.x64"
+            ]
+          },
+          "apps_and_features": [
+            {
+              "publisher": "Azahar Emulator Developers",
+              "product_code": "Azahar"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2121.2",
+      "release_date": "2025-05-27",
+      "release_notes": "This is a minor update for the 2121.x branch which implements some minor improvements and fixes.\nAzahar 2121.2 Changelog\nAll\n- Added a setting which allows the RPC server to be toggled on and off. | @PabloMK7 #1047\n  - It was previously always on and is now disabled by default.\n- Fixed an issue where the emulation framerate could become locked to the refresh rate of the monitor when emulation speed was set to unthrottled while using the Vulkan renderer. | @OpenSauce04 #1035\nAndroid\n- Fixed an issue introduced in Android 15 where emulation content would appear under the camera notch. | @OpenSauce04 #1069\n  - This fix will stop working in an unspecified future Android version. The property which fixes this issue was added in Android 15, but was then immediately deprecated in Android 16. A follow-up fix will be added down the line which addresses the issue in future Android versions.\n- Fixed messages relating to the Turbo feature sometimes appearing in situations when the setting hadn't been modified (e.g. closing the settings menu). | @OpenSauce04 #1026\nRoom\n- --username option now requires an argument where it was erroneously optional before. | @Kexanone #971\n  - This would result in a null pointer exception if an argument was not provided.\nMacOS\n- MoltenVK has been updated from v1.2.7-rc2 to v1.2.9. | @RedBlackAka #998\nTechnical\n- Fixed a compilation error introduced in a recent MSYS2 update related to stat being used instead of _stat64. | @OpenSauce04 #1041\n- Updated the prerelease update check code to use GitHub's tags API to get the latest tag instead of the releases API. | @OpenSauce04 #1076\n  - This avoids an issue where if several releases are uploaded in quick succession, the releases API may return the releases in the incorrect order, which would result in update checks either not prompting users to update or prompting users to downgrade depending on what version they were using.\n- Added alpha and beta substrings to prerelease detection logic. | @OpenSauce04 #1074",
+      "release_notes_url": "https://github.com/azahar-emu/azahar/releases/tag/2121.2",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/a/AzaharEmu/Azahar/2121.2",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "locale": "en-US",
+          "url": "https://github.com/azahar-emu/azahar/releases/download/2121.2/azahar-2121.2-windows-msvc-installer.exe",
+          "host": "github.com",
+          "filename": "azahar-2121.2-windows-msvc-installer.exe",
+          "sha256": "0636d5ac7da6fce7a00815d39d6118e8783563c91ed1f4c3ad32fa8529170ff5",
+          "product_code": "Azahar",
+          "dependencies": {
+            "packages": [
+              "Microsoft.VCRedist.2015+.x64"
+            ]
+          },
+          "apps_and_features": [
+            {
+              "publisher": "Azahar Emulator Developers",
+              "product_code": "Azahar"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2121.1",
+      "release_date": "2025-05-07",
+      "release_notes": "This is a hotfix for the 2121 update which primarily addresses an issue relating to save states which wasn't caught during the release candidate period. Apologies if you were affected by the issue.\n⚠️ Save states made on versions before this update are no longer compatible. Please read below for further information.\nAzahar 2121.1 Changelog\nAll\n- Fixed an issue where the emulator would crash when loading a save state while using the OpenGL renderer | @PabloMK7 #1016\n  - This change breaks backwards compatibility with save states made in Azahar version 2121 or earlier.\n  - Before updating to this version, please ensure that you have saved using the in-game save dialog.\n    - To avoid the above issue, this should be done while using the Vulkan renderer.\n  - For more information on how to appropriately use save states and avoid unexpected loss of progress, please read our blog post on the topic: https://azahar-emu.org/blog/understanding-save-states\nDesktop\n- Added a scroll bar to the Layout tab in the settings menu. | @SeppNel #1004\n  - This fixes an issue where, at certain screen resolutions, the height of the settings menu would be so tall that the Ok and Cancel buttons would be off of the bottom edge of the screen, and couldn't be clicked.",
+      "release_notes_url": "https://github.com/azahar-emu/azahar/releases/tag/2121.1",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/a/AzaharEmu/Azahar/2121.1",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "locale": "en-US",
+          "url": "https://github.com/azahar-emu/azahar/releases/download/2121.1/azahar-2121.1-windows-msvc-installer.exe",
+          "host": "github.com",
+          "filename": "azahar-2121.1-windows-msvc-installer.exe",
+          "sha256": "a882384b8fc9577ed00e8c39a7779a9d452adc2c157b3a3010f3f1c0e784d17f",
+          "product_code": "Azahar",
+          "dependencies": {
+            "packages": [
+              "Microsoft.VCRedist.2015+.x64"
+            ]
+          },
+          "apps_and_features": [
+            {
+              "publisher": "Azahar Emulator Developers",
+              "product_code": "Azahar"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2120.3",
+      "release_date": "2025-04-14",
+      "release_notes": "This is a minor update which irons out some final issues from our initial release.\nIf all goes to plan, this should be the last 2120.x release.\nThank you for your patience during our initial launch period.\nWe hope you look forward to the next major release, 2121.\nYou can see some of the improvements we've got in the pipeline for that release here.\nAzahar 2120.3 Changelog\nAndroid\n- Added a new prompt for users who may have inadvertently selected a different user directory after upgrading from Lime3DS, making it seem that data such as saves may have been lost. | @DavidRGriswold #917\n  - This new prompt allows users to choose between continuing to use their new user directory or restoring their old one.\n  - Needing to reselect the user directory after the upgrade was not intentional and was the result of a bug.\n    - We apologize if you were affected by this issue and thought you had lost data.\nAll\n- Fixed an issue where Korean, Chinese and Taiwanese 3DS systems would be unable to start any application that used the system font due to the missing open source font replacement (this included the system setup tool). | @PabloMK7 #920\n  - For now, the EUR/USA/JPN font will be used, but most glyphs will be replaced with question marks.\n  - This allows the setup process to be completed, albeit without being able to read the text.\n  - A font with the missing glyphs may be added at a later date.\n- Fixed an issue where consoles which have had their regions modified via custom firmware would be unable to start the system setup process via the Azahar Artic Setup Tool. | @PabloMK7 @luigoalma #921\nDesktop\n- Updated bundled SDL2 version to fix an issue where Xbox controllers would need to be re-paired every time they were turned off. | @OpenSauce04 9500859\n- The Azahar application now explicitly sets its own window icon. | @OpenSauce04 #892\n  - For most platforms this shouldn't change anything, but on Linux it is known to fix some app icon issues.\nTechnical\n- Fixed compilation failing when attempting to build using Qt 6.9.0 or later. | @OpenSauce04 #898\n- Fixed compilation failing when attempting to build for desktop with Discord support enabled while using CMake 4.0 or later. | @OpenSauce04 4b5b4a2\n- Disabled MSVC warnings C4711 and C5045 to make compilation logs less obnoxious to look at. | @OpenSauce04 #893\n  - Neither of these warnings are important.\n- The version of NSIS we use to build our Windows installers has been bumped from 3.10 to 3.11.",
+      "release_notes_url": "https://github.com/azahar-emu/azahar/releases/tag/2120.3",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/a/AzaharEmu/Azahar/2120.3",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "locale": "en-US",
+          "url": "https://github.com/azahar-emu/azahar/releases/download/2120.3/azahar-2120.3-windows-msvc-installer.exe",
+          "host": "github.com",
+          "filename": "azahar-2120.3-windows-msvc-installer.exe",
+          "sha256": "8240730002c74d7e34d8b48102afaca8a1a09731f23f7a9db6ff441e538290eb",
+          "product_code": "Azahar",
+          "dependencies": {
+            "packages": [
+              "Microsoft.VCRedist.2015+.x64"
+            ]
+          },
+          "apps_and_features": [
+            {
+              "publisher": "Azahar Emulator Developers",
+              "product_code": "Azahar"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2120.2",
+      "release_date": "2025-03-29",
+      "release_notes": "This another minor update similar to 2120.1 which aims to address some additional issues from the 2120 release.\nIt also implements a couple of minor improvements which were appropriate to include in this release.\nAzahar 2120.2 Changelog\nAll\n- After performing system file setup with the Azahar Artic Setup Tool, the virtual 3DS is now linked to the real 3DS which was used, and must be unlinked via the settings before setup is performed with a different console | @PabloMK7 #833\n- Added several checks which verify that the country selected in the emulator settings matches up with the emulated region and the region of the console used to set up system files | @PabloMK7 #847\n- Fixed a fatal error which could occur when playing games which do not have the same region as the emulated region while having LLE modules enabled | @PabloMK7 #806\n- Fixed a memory leak which would be triggered when the virtual 3DS reads files | @SeppNel #750\nAndroid\n- Fixed an issue where audio output was unintentionally linked to the Audio Input setting, and the Audio Input setting did not work | @toksn #844\n- Added Texture Sampling configuration option from the Qt frontend | @rtiangha #603\nTechnical\n- Updated installed Linux filenames to use reverse TLD format | @OpenSauce04 #840\n  - To 99.9% of users this change will mean absolutely nothing, and is primarily a change in preparation for the Flatpak release",
+      "release_notes_url": "https://github.com/azahar-emu/azahar/releases/tag/2120.2",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/a/AzaharEmu/Azahar/2120.2",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "locale": "en-US",
+          "url": "https://github.com/azahar-emu/azahar/releases/download/2120.2/azahar-2120.2-windows-msvc-installer.exe",
+          "host": "github.com",
+          "filename": "azahar-2120.2-windows-msvc-installer.exe",
+          "sha256": "ed521a5799d06b608147209527c649ce7f1674ba21bcdc3d1146168f5767b834",
+          "product_code": "Azahar",
+          "dependencies": {
+            "packages": [
+              "Microsoft.VCRedist.2015+.x64"
+            ]
+          },
+          "apps_and_features": [
+            {
+              "publisher": "Azahar Emulator Developers",
+              "product_code": "Azahar"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2120.1",
+      "release_date": "2025-03-22",
+      "release_notes": "This update aims to address some issues which were discovered in the prior 2120 release.\nIf you were affected by these issues, thank you for your patience.",
+      "release_notes_url": "https://github.com/azahar-emu/azahar/releases/tag/2120.1",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/a/AzaharEmu/Azahar/2120.1",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "locale": "en-US",
+          "url": "https://github.com/azahar-emu/azahar/releases/download/2120.1/azahar-2120.1-windows-msvc-installer.exe",
+          "host": "github.com",
+          "filename": "azahar-2120.1-windows-msvc-installer.exe",
+          "sha256": "70cdc7585f613c711c8f053b45e243339798b33ab270fb3a4efde9be809a70f5",
+          "product_code": "Azahar",
+          "dependencies": {
+            "packages": [
+              "Microsoft.VCRedist.2015+.x64"
+            ]
+          },
+          "apps_and_features": [
+            {
+              "publisher": "Azahar Emulator Developers",
+              "product_code": "Azahar"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "version": "2127.1",
+      "release_date": "2026-11-29",
+      "release_notes_url": "https://github.com/azahar-emu/azahar/releases/tag/2127.1",
+      "installers": [
+        {
+          "platform": "linux",
+          "architecture": "arm64",
+          "type": "flatpak",
+          "url": "https://dl.flathub.org/repo/appstream/org.azahar_emu.Azahar.flatpakref",
+          "host": "dl.flathub.org",
+          "filename": "org.azahar_emu.Azahar.flatpakref",
+          "no_checksum": true
+        },
+        {
+          "platform": "linux",
+          "architecture": "x64",
+          "type": "flatpak",
+          "url": "https://dl.flathub.org/repo/appstream/org.azahar_emu.Azahar.flatpakref",
+          "host": "dl.flathub.org",
+          "filename": "org.azahar_emu.Azahar.flatpakref",
+          "no_checksum": true
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "level": 0,
+    "label": "Hashes copied from upstream package manifests (winget-pkgs, Homebrew cask). Not independently re-computed; signatures not checked. Linux (Flatpak) installs come from Flathub, whose repository is signed; Flathub publishes no file checksum.",
+    "checks": {
+      "hash_in_manifest": true,
+      "hash_recomputed": false,
+      "signature_checked": false
+    }
+  },
+  "provenance": [
+    {
+      "source": "winget-pkgs",
+      "platform": "windows",
+      "repo": "https://github.com/microsoft/winget-pkgs",
+      "commit": "f223a2760281bc109cb6ae440bab0f497b3f0c16",
+      "retrieved_at": "2026-12-02T17:00:48.708Z",
+      "path": "manifests/a/AzaharEmu/Azahar"
+    },
+    {
+      "source": "flathub",
+      "platform": "linux",
+      "repo": "https://github.com/flathub/org.azahar_emu.Azahar",
+      "retrieved_at": "2026-12-02T16:23:10.656Z",
+      "path": "api/v2/appstream/org.azahar_emu.Azahar",
+      "api_url": "https://flathub.org/api/v2/appstream/org.azahar_emu.Azahar",
+      "content_sha256": "fb8ae8b9680e58e8d3e7eb5e83f24231b5710f092a0aa4f124c34b5db3f30b6b"
+    }
+  ],
+  "flathub": {
+    "app_id": "org.azahar_emu.Azahar",
+    "page_url": "https://flathub.org/apps/org.azahar_emu.Azahar",
+    "repo_url": "https://github.com/flathub/org.azahar_emu.Azahar",
+    "install_command": "flatpak install flathub org.azahar_emu.Azahar",
+    "run_command": "flatpak run org.azahar_emu.Azahar",
+    "verified": true,
+    "verification": {
+      "method": "website",
+      "website": "azahar-emu.org",
+      "verified_on": "2025-05-07"
+    },
+    "license": "GPL-3.0-or-later",
+    "free_license": true,
+    "developer_name": "Azahar Emulator Developers",
+    "categories": [
+      "Game",
+      "Emulator"
+    ],
+    "download_size": 34378872,
+    "installed_size": 61586432,
+    "arches": [
+      "arm64",
+      "x64"
+    ]
+  }
+}

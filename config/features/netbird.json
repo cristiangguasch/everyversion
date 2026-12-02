@@ -1,0 +1,66 @@
+{
+  "slug": "netbird",
+  "reviewed": "2026-12-02",
+  "best_for": "Admins and home-lab users who want to join Windows PCs, servers and phones into one private WireGuard network with sign-in and access rules, without opening firewall ports.",
+  "description": "NetBird is an open-source private networking platform from NetBird GmbH. Each device runs the NetBird client and connects directly to the others over encrypted WireGuard tunnels, while a management service keeps track of devices, hands out their keys and private addresses, and pushes changes to every peer.\n\nFrom the web dashboard you put machines into groups and write access policies that decide which devices may reach which. You can also set up private DNS and network routes, and open SSH sessions to your machines through NetBird SSH. A device joins by signing in through a browser with your identity provider, or with a setup key when no one is at the keyboard.",
+  "points": [
+    {
+      "title": "Free cloud plan for up to 5 users",
+      "text": "NetBird Cloud's Free plan covers 5 users and 100 machines. At the time of reading, Team cost EUR 6 and Business EUR 12 per user per month, each with 100 machines plus 10 per user and EUR 0.50 a month for each extra machine. Only users and machines active in the billing period are charged."
+    },
+    {
+      "title": "What the paid plans add",
+      "text": "Team adds sign-in through an enterprise identity provider, SCIM provisioning and audit logs. Business adds device approvals, posture checks, MDM and EDR device controls and traffic event logs. Enterprise, priced on request, adds custom invoicing and contracts."
+    },
+    {
+      "title": "You need an account or your own server",
+      "text": "The client on its own does nothing: on first launch you pick NetBird Cloud or enter the address of a self-hosted deployment, then sign in through your browser."
+    },
+    {
+      "title": "Self-hosting takes a public server",
+      "text": "Running your own deployment calls for a Linux VM with at least 1 CPU and 2 GB of memory, TCP port 443 and UDP port 3478 reachable from the internet, a domain name and Docker. The server parts are under the AGPLv3; the client is BSD-licensed."
+    },
+    {
+      "title": "When a direct link is not possible",
+      "text": "If two peers cannot reach each other directly, a relay service passes their traffic along. The WireGuard encryption runs end to end, so the relay cannot read it."
+    },
+    {
+      "title": "Silent installs need admin rights",
+      "text": "Both the .exe (`/S`) and the MSI (`/quiet`) install to Program Files for the whole machine and add a Windows service, so they must run as administrator or SYSTEM. Follow with `netbird up --setup-key` to register without user input. Upgrade with the same installer type, or you get a second copy."
+    },
+    {
+      "title": "Windows only in this listing",
+      "text": "NetBird also has clients for macOS, Linux, iOS, Android and Android TV, but this listing covers Windows, with x64 and Arm64 .exe and MSI installers. It keeps 201 versions. The MSI will not install over a newer version, while the .exe downgrades without checking."
+    }
+  ],
+  "sources": [
+    {
+      "label": "NetBird home",
+      "url": "https://netbird.io/"
+    },
+    {
+      "label": "Pricing",
+      "url": "https://netbird.io/pricing"
+    },
+    {
+      "label": "Windows installation",
+      "url": "https://docs.netbird.io/get-started/install/windows"
+    },
+    {
+      "label": "Install NetBird",
+      "url": "https://docs.netbird.io/get-started/install"
+    },
+    {
+      "label": "How NetBird works",
+      "url": "https://docs.netbird.io/about-netbird/how-netbird-works"
+    },
+    {
+      "label": "Self-hosting quickstart",
+      "url": "https://docs.netbird.io/selfhosted/selfhosted-quickstart"
+    },
+    {
+      "label": "License",
+      "url": "https://github.com/netbirdio/netbird/blob/main/LICENSE"
+    }
+  ]
+}

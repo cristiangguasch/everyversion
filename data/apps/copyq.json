@@ -1,0 +1,1021 @@
+{
+  "schema_version": 2,
+  "slug": "copyq",
+  "name": "CopyQ",
+  "publisher": "Lukas Holecek",
+  "author": "hluk",
+  "ids": {
+    "winget": "hluk.CopyQ",
+    "homebrew_cask": "copyq",
+    "flathub": "com.github.hluk.copyq"
+  },
+  "platforms": [
+    "windows",
+    "macos",
+    "linux"
+  ],
+  "summary": "Clipboard manager with advanced features",
+  "tags": [
+    "clipboard",
+    "tray"
+  ],
+  "locale": "en-US",
+  "urls": {
+    "homepage": "https://github.com/hluk/CopyQ",
+    "publisher": "https://github.com/hluk",
+    "support": "https://github.com/hluk/CopyQ/issues",
+    "bug_tracker": "https://github.com/hluk/CopyQ/issues",
+    "release_notes": "https://github.com/hluk/CopyQ/releases/tag/v17.0.0"
+  },
+  "license": {
+    "name": "GPL-3.0-or-later",
+    "url": "https://github.com/hluk/CopyQ/blob/HEAD/LICENSE",
+    "spdx": "GPL-3.0-or-later"
+  },
+  "pricing": {
+    "status": "open-source",
+    "source": "derived-from-license"
+  },
+  "latest_versions": {
+    "windows": "17.0.0",
+    "macos": "16.0.0",
+    "linux": "17.0.0"
+  },
+  "last_updated": "2026-10-06",
+  "versions_total": {
+    "windows": 23,
+    "macos": 1,
+    "linux": 1
+  },
+  "versions": [
+    {
+      "platform": "windows",
+      "version": "17.0.0",
+      "release_date": "2026-10-06",
+      "release_notes": "## Added\n\n• Adds support for GNOME 50 (#3677).\n\n## Changed\n\n• Tab data and state files are moved to XDG-compliant directories,\n  `%LOCALAPPDATA%` on Windows and `~/Library/Application Support` on macOS\n  (#3692, #3693). State path can be changed using `COPYQ_STATE_PATH`\n  environment variable.\n\n  **Important**：This is backwards incompatible. The data and state files are\n  moved when the new app version starts. Older versions of the app will not see\n  these files and basically lose all items.\n\n• FakeVim is updated from upstream repository.\n\n## Fixed\n\n• Fixes audio engine always using a small amount of CPU and indicating (on KDE)\n  that it plays audio (#3684). The engine is initialized only when needed and\n  released after it stops playing all audio.\n\n• Fixes initial script dialog size (#3700). Thanks to @wyf-777.\n\n• Fixes slow tab icon lookups when the app contains many item tabs (#3721).\n  Thanks to @jkindrix (Justin Kindrix).\n\n• Fixes keeping old tabs in configuration (#3722). Thanks to @sakashimaa.\n\n• Windows：Prevents app from attempting (unsuccessfully) to paste to windows\n  the user cannot switch back to (#2556). Thanks to @ntzb.\n\n• Wayland：Fixes global shortcuts failing when portal service starts later or\n  restarts (#3616, #3680).\n\n• Wayland：Fixes global shortcuts in non-default sessions (#3713).\n\n• Wayland：Fixes rebinding global shortcuts on start (#3678).\n  Thanks to @Memoraike (Meow).\n\n• Synchronize plugin：Fixes GUI freeze when removing items and on startup and\n  retrying to remove absent files (#3629, #3697).",
+      "release_notes_url": "https://github.com/hluk/CopyQ/releases/tag/v17.0.0",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/h/hluk/CopyQ/17.0.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "inno",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/hluk/CopyQ/releases/download/v17.0.0/copyq-17.0.0-setup.exe",
+          "host": "github.com",
+          "filename": "copyq-17.0.0-setup.exe",
+          "sha256": "33585174067273b391df13c0332adb60a3797ec47bfff9c26ff7c26e7dcd85d8",
+          "product_code": "{9DF1F443-EA0B-4C75-A4D3-767A7783228E}_is1",
+          "elevation_requirement": "elevatesSelf",
+          "switches": {
+            "custom": "/CURRENTUSER"
+          },
+          "dependencies": {
+            "packages": [
+              "Microsoft.VCRedist.2015+.x64"
+            ]
+          },
+          "apps_and_features": [
+            {
+              "display_name": "CopyQ 17.0.0",
+              "product_code": "{9DF1F443-EA0B-4C75-A4D3-767A7783228E}_is1"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "inno",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/hluk/CopyQ/releases/download/v17.0.0/copyq-17.0.0-setup.exe",
+          "host": "github.com",
+          "filename": "copyq-17.0.0-setup.exe",
+          "sha256": "33585174067273b391df13c0332adb60a3797ec47bfff9c26ff7c26e7dcd85d8",
+          "product_code": "{9DF1F443-EA0B-4C75-A4D3-767A7783228E}_is1",
+          "elevation_requirement": "elevatesSelf",
+          "switches": {
+            "custom": "/ALLUSERS"
+          },
+          "dependencies": {
+            "packages": [
+              "Microsoft.VCRedist.2015+.x64"
+            ]
+          },
+          "apps_and_features": [
+            {
+              "display_name": "CopyQ 17.0.0",
+              "product_code": "{9DF1F443-EA0B-4C75-A4D3-767A7783228E}_is1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "16.0.0",
+      "release_date": "2026-05-30",
+      "release_notes": "Added\n- Per-MIME clipboard size limits and OOM protection via clipboard_mime_size_limit\n  config option and COPYQ_CLIPBOARD_MIME_SIZE_LIMIT environment variable. For\n  example text/html.*:0;.*:100M disables storing HTML and sets 100MiB max\n  size for all other formats (this size limit is the default: .*:100M).\n- AppImage support (WITH_APPIMAGE CMake build option).\nFixed\n- Fixed thumbnails hidden for tagged image items if \"Show simple items\" option\n  is enabled (#3602).\n- Fixed window invisible in remote desktop sessions (#3593, #3582, #3400).\n- Fixed null characters in concatenated selected items breaking paste in\n  other applications.\n- Handle possible file operation errors and locks when synchronizing items to\n  files on disk and shared storage (#3368, #3579).\n- Avoids potential crash on fetching very large data in clipboard.\n- Wayland: Fixed portal shortcuts handling in non-default app sessions.\n- Wayland: Fixed main window shown on startup with tray disabled on wlroots\n  compositors (#3567).",
+      "release_notes_url": "https://github.com/hluk/CopyQ/releases/tag/v16.0.0",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/h/hluk/CopyQ/16.0.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "inno",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/hluk/CopyQ/releases/download/v16.0.0/copyq-16.0.0-setup.exe",
+          "host": "github.com",
+          "filename": "copyq-16.0.0-setup.exe",
+          "sha256": "f271a1467589ca55cd56d1faf727a4bc34e686b4965ac742854a93be4b186f82",
+          "product_code": "{9DF1F443-EA0B-4C75-A4D3-767A7783228E}_is1",
+          "elevation_requirement": "elevatesSelf",
+          "switches": {
+            "custom": "/CURRENTUSER"
+          },
+          "apps_and_features": [
+            {
+              "display_name": "CopyQ 16.0.0",
+              "product_code": "{9DF1F443-EA0B-4C75-A4D3-767A7783228E}_is1"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "inno",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/hluk/CopyQ/releases/download/v16.0.0/copyq-16.0.0-setup.exe",
+          "host": "github.com",
+          "filename": "copyq-16.0.0-setup.exe",
+          "sha256": "f271a1467589ca55cd56d1faf727a4bc34e686b4965ac742854a93be4b186f82",
+          "product_code": "{9DF1F443-EA0B-4C75-A4D3-767A7783228E}_is1",
+          "elevation_requirement": "elevatesSelf",
+          "switches": {
+            "custom": "/ALLUSERS"
+          },
+          "apps_and_features": [
+            {
+              "display_name": "CopyQ 16.0.0",
+              "product_code": "{9DF1F443-EA0B-4C75-A4D3-767A7783228E}_is1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "15.0.0",
+      "release_date": "2026-04-12",
+      "release_notes": "Added\n- CSS properties for pinned/notes indicator color and width. See\n  Plugin Indicators.\n  ItemPinned { qproperty-pinnedIndicatorColor: rgba(0, 0, 255, 128); }\n  ItemPinned[CopyQ_selected=\"true\"] {\n    qproperty-pinnedIndicatorColor: rgba(255, 204, 0, 255);\n  }\n  ItemNotes { qproperty-notesIndicatorColor: rgba(100, 200, 100, 180); }\n  ItemNotes { qproperty-notesIndicatorWidth: 24; }\n- One Dark theme. Thanks to @jetm (Javier Tia).\n- Diagnostic information in About dialog and version output for easier\n  troubleshooting.\n- Script function stats() now includes per-process memory information.\nChanged\n- \"Show under mouse cursor\" shortcut now hides the window if it is already\n  visible (#2272).\n- Updated icon font to Font Awesome 7.2.0.\n- Dropped private Qt header usage (replaced with public QNativeInterface API).\n  Note for packagers: The application no longer links against private Qt\n  headers, so it does not need to be rebuilt on Qt minor version updates.\n- Dropped support for unmaintained Qt 5 version of the app.\n- Improved performance of scripts.\nFixed\n- Fixed blank items appearing in search results.\n- Fixed rounded item corners showing wrong background color.\n- Fixed item background rendering on some systems and themes (#3495).\n- Fixed item vertical misalignment (missing top margin).\n- Fixed tray icon not showing before encryption password prompt (#3502).\n- Fixed tray menu not showing on Wayland when triggered via shortcut (#3325).\n- Fixed version string (#3516).\n- Fixed crash when accessing invalid ItemSelection.\n- Fixed item scrollbar colors.\n- Fixed a memory leak in clipboard monitor process and other long running\n  client processes.\n- Windows: Excludes unnecessary test executable and some libraries from\n  installer and portable zip.",
+      "release_notes_url": "https://github.com/hluk/CopyQ/releases/tag/v15.0.0",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/h/hluk/CopyQ/15.0.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "inno",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/hluk/CopyQ/releases/download/v15.0.0/copyq-15.0.0-setup.exe",
+          "host": "github.com",
+          "filename": "copyq-15.0.0-setup.exe",
+          "sha256": "71792c0e231f6f0cc987b9b8ab65afa839dc3df2e491455544c82abbedfcf640",
+          "product_code": "{9DF1F443-EA0B-4C75-A4D3-767A7783228E}_is1",
+          "elevation_requirement": "elevatesSelf",
+          "switches": {
+            "custom": "/CURRENTUSER"
+          },
+          "apps_and_features": [
+            {
+              "display_name": "CopyQ 15.0.0",
+              "product_code": "{9DF1F443-EA0B-4C75-A4D3-767A7783228E}_is1"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "inno",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/hluk/CopyQ/releases/download/v15.0.0/copyq-15.0.0-setup.exe",
+          "host": "github.com",
+          "filename": "copyq-15.0.0-setup.exe",
+          "sha256": "71792c0e231f6f0cc987b9b8ab65afa839dc3df2e491455544c82abbedfcf640",
+          "product_code": "{9DF1F443-EA0B-4C75-A4D3-767A7783228E}_is1",
+          "elevation_requirement": "elevatesSelf",
+          "switches": {
+            "custom": "/ALLUSERS"
+          },
+          "apps_and_features": [
+            {
+              "display_name": "CopyQ 15.0.0",
+              "product_code": "{9DF1F443-EA0B-4C75-A4D3-767A7783228E}_is1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "14.0.0",
+      "release_date": "2026-03-24",
+      "release_notes": "Added\n- Tab encryption support. Allows encrypting all tab data on disk using a single\n  custom password. Common keychain software to store the password can be also\n  enabled with password expiration (locking tabs).\n  Note for packagers: This requires QCA and QtKeychain libraries, but it can be\n  disabled at build time with CMake options WITH_QCA_ENCRYPTION and\n  WITH_KEYCHAIN (#2617).\n- Audio playback via playSound() script function for playing WAV, MP3 and\n  FLAC files.\n  Note for packagers: This requires miniaudio library, but it can be disabled\n  at build time with CMake option WITH_AUDIO.\n- New script function stats() for gathering runtime statistics (memory usage,\n  UI elements, tab state, loaded plugins, running actions).\n- Nord themes. Thanks to @ArtyomBabiy.\n- Theme is applied to the About dialog (#3296).\n- Log directory can be changed using COPYQ_LOG_DIR environment variable\n  (if COPYQ_LOG_FILE is not used).\n- GNOME: Clipboard monitoring support using a custom GNOME extension\n  (#2342, #1243).\n- X11: Portal for global shortcuts can be enabled with COPYQ_USE_PORTAL\n  environment variable.\nChanged\n- Long texts in the editor are no longer syntax-highlighted to avoid\n  slowdowns (#3340).\n- ItemSelection() and selectItems() preserve the original selection\n  order (#3271).\n- \"Show the tray menu\" command is excluded from the tray menu (#3353).\n- Content dialog now shows data for the first format when opened (#3404).\n- Option close_on_unfocus_extra_delay_ms can now be changed via config() (#3286).\n- Use COPYQ_LOG_FILE for logging into single file without adding extra suffix\n  for process PID.\n- Tests are no longer part of the application (#3274).\n- X11: Reduced blocking calls when showing the main window, improving\n  responsiveness after idle (#2877).\nFixed\n- Fixes pinned item duplication on clipboard re-read (#3131, #3042).\n- Fixes potential data loss on partial tab rename failure during drag-and-drop.\n- Fixes drag-and-drop expanding collapsed tab groups.\n- Fixes window becoming invisible when started minimized (#3440).\n- Fixes showAt() when the main window is maximized; restores original\n  geometry afterward (#3412, #3384).\n- Fixes hiding the main window from the tray menu (#3352).\n- Fixes overriding selection data in automatic commands (#3324).\n- Fixes \"Hide from screenshots\" option state in Preferences.\n- Fixes reading environment variables in correct encoding.\n- Fixes copy/paste error handling (#3428).\n- Synchronize plugin: Fixes updating items after they are moved (#3424).\n- macOS: Fixes tray menu not appearing and crash on paste.\n- Windows: Fixes copy/paste with the Win modifier held (#3398).\n- Windows: Fixes default installation folder for single-user mode (#3358).\n- Windows: Fixes overriding custom COPYQ_LOG_FILE.",
+      "release_notes_url": "https://github.com/hluk/CopyQ/releases/tag/v14.0.0",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/h/hluk/CopyQ/14.0.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "inno",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/hluk/CopyQ/releases/download/v14.0.0/copyq-14.0.0-setup.exe",
+          "host": "github.com",
+          "filename": "copyq-14.0.0-setup.exe",
+          "sha256": "ffa4d402f0e634039adeed26a042ba619eef80d96b81d5d547634650c6f3ee39",
+          "product_code": "{9DF1F443-EA0B-4C75-A4D3-767A7783228E}_is1",
+          "elevation_requirement": "elevatesSelf",
+          "switches": {
+            "custom": "/CURRENTUSER"
+          },
+          "apps_and_features": [
+            {
+              "display_name": "CopyQ 14.0.0",
+              "product_code": "{9DF1F443-EA0B-4C75-A4D3-767A7783228E}_is1"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "inno",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/hluk/CopyQ/releases/download/v14.0.0/copyq-14.0.0-setup.exe",
+          "host": "github.com",
+          "filename": "copyq-14.0.0-setup.exe",
+          "sha256": "ffa4d402f0e634039adeed26a042ba619eef80d96b81d5d547634650c6f3ee39",
+          "product_code": "{9DF1F443-EA0B-4C75-A4D3-767A7783228E}_is1",
+          "elevation_requirement": "elevatesSelf",
+          "switches": {
+            "custom": "/ALLUSERS"
+          },
+          "apps_and_features": [
+            {
+              "display_name": "CopyQ 14.0.0",
+              "product_code": "{9DF1F443-EA0B-4C75-A4D3-767A7783228E}_is1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "13.0.0",
+      "release_date": "2025-10-22",
+      "release_notes": "Added\n- Windows: Preferences now include auto-start option, previously available only\n  in the installer.\nChanged\n- Tabs synchronized with a directory on the disk will now include files from\n  sub-directories (#2638).\n- Filtering/searching items in large tabs no longer blocks UI (#3111, #3261).\nFixed\n- Fixes saving edited HTML and setting style in internal editor (#3227).\n- Fixes updating selected item colors (#3219).\n- Wayland: Fixes clipboard access in KDE Plasma 6.5 (#3228). This requires\n  KGuiAddons library installed on the system.",
+      "release_notes_url": "https://github.com/hluk/CopyQ/releases/tag/v13.0.0",
+      "manifest_version": "1.10.0",
+      "manifest_dir": "manifests/h/hluk/CopyQ/13.0.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "inno",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/hluk/CopyQ/releases/download/v13.0.0/copyq-13.0.0-setup.exe",
+          "host": "github.com",
+          "filename": "copyq-13.0.0-setup.exe",
+          "sha256": "2564b81819d054e87ca578e1ef1c3377af1863d28f0019bdb0fe6984cb06ce03",
+          "product_code": "{9DF1F443-EA0B-4C75-A4D3-767A7783228E}_is1",
+          "elevation_requirement": "elevatesSelf",
+          "switches": {
+            "custom": "/CURRENTUSER"
+          },
+          "apps_and_features": [
+            {
+              "display_name": "CopyQ 13.0.0",
+              "product_code": "{9DF1F443-EA0B-4C75-A4D3-767A7783228E}_is1"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "inno",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/hluk/CopyQ/releases/download/v13.0.0/copyq-13.0.0-setup.exe",
+          "host": "github.com",
+          "filename": "copyq-13.0.0-setup.exe",
+          "sha256": "2564b81819d054e87ca578e1ef1c3377af1863d28f0019bdb0fe6984cb06ce03",
+          "product_code": "{9DF1F443-EA0B-4C75-A4D3-767A7783228E}_is1",
+          "elevation_requirement": "elevatesSelf",
+          "switches": {
+            "custom": "/ALLUSERS"
+          },
+          "apps_and_features": [
+            {
+              "display_name": "CopyQ 13.0.0",
+              "product_code": "{9DF1F443-EA0B-4C75-A4D3-767A7783228E}_is1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "12.0.1",
+      "release_date": "2025-09-30",
+      "release_notes": "Fixed\n- X11: Fixes registering global shortcuts with modifiers (#3212).\n- macOS: Fixes providing builds for Intel architecture.\n- Fixes maximum length for session name (it is 16 characters as the error\n  message says, not 15).",
+      "release_notes_url": "https://github.com/hluk/CopyQ/releases/tag/v12.0.1",
+      "manifest_version": "1.10.0",
+      "manifest_dir": "manifests/h/hluk/CopyQ/12.0.1",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "inno",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/hluk/CopyQ/releases/download/v12.0.1/copyq-12.0.1-setup.exe",
+          "host": "github.com",
+          "filename": "copyq-12.0.1-setup.exe",
+          "sha256": "db864157b861874cda1cceb4be523e97c035530f34cf29f108d2d3ab4190ac78",
+          "product_code": "{9DF1F443-EA0B-4C75-A4D3-767A7783228E}_is1",
+          "elevation_requirement": "elevatesSelf",
+          "switches": {
+            "custom": "/CURRENTUSER"
+          },
+          "apps_and_features": [
+            {
+              "display_name": "CopyQ 12.0.1",
+              "product_code": "{9DF1F443-EA0B-4C75-A4D3-767A7783228E}_is1"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "inno",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/hluk/CopyQ/releases/download/v12.0.1/copyq-12.0.1-setup.exe",
+          "host": "github.com",
+          "filename": "copyq-12.0.1-setup.exe",
+          "sha256": "db864157b861874cda1cceb4be523e97c035530f34cf29f108d2d3ab4190ac78",
+          "product_code": "{9DF1F443-EA0B-4C75-A4D3-767A7783228E}_is1",
+          "elevation_requirement": "elevatesSelf",
+          "switches": {
+            "custom": "/ALLUSERS"
+          },
+          "apps_and_features": [
+            {
+              "display_name": "CopyQ 12.0.1",
+              "product_code": "{9DF1F443-EA0B-4C75-A4D3-767A7783228E}_is1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "12.0.0",
+      "release_date": "2025-09-29",
+      "release_notes": "Added\n- Wayland: Global shortcuts are now registered using Portal if available.\n- Black theme (#3142). Thanks to @FadeMind.\n- Adds attributes for controlling the dialog window created via dialog()\n  (#2947): .onTop makes the dialog stay on top of other windows, .modal\n  makes the dialog modal (blocks interaction with other windows in the\n  application until closed).\n- Adds support showing icon font symbol in notes using\n  application/x-copyq-item-icon format.\n- Adds support for setting colors in theme files by name. For example:\n  edit_bg=white.\nChanged\n- Temporary tabs that are not stored on disk will now not expire if\n  configuration changes (#3172).\n- Pinned and locked items will not be dropped if tab size (maximum item count)\n  changes (#3008).\n- The app now propagates exit code properly if it is aborted or receives a\n  Unix signal (SIGINT, SIGTERM).\n- Support for Qt older than 5.15 has been dropped.\n- The build now uses Qt 6 by default. Use cmake -DWITH_QT6=OFF ... to build\n  the app for Qt 5.\n- Windows: The application will be now hidden from screenshots and screen\n  recordings by default (#3165). This can be disabled using option \"Hide from\n  screenshots and recordings\".\n- Logs are now stored in multiple files based on the process and the log\n  records have a slightly different format (start with timestamp).\nFixes\n- Drops unsafe sanitizing QTextDocument fonts (#3156). Qt 6 should handle any\n  rich texts safely now.\n- Logging now does not use lock files and avoids crashes if the application\n  loop was not yet started.\n- Avoids resetting properties of a tab if it is renamed.\n- Fixes setting color for item counter (#2717).\n- Fixes editing and providing UTF-8 text by default (#3093).\n- Fixes updating item preview if when window is shown.\n- Fixes changing synchronization directory for a tab.\n- Fixes possible crash if calling a function with unexpected function argument.\n- Fixes background of the command line in some themes in FakeVim plugin.\n- Fixes renaming tabs with item storing disabled.\n- Avoids collapsing tab in the tab tree after it is moved.\n- Fixes item counter value after moving the tab in the tab tree.\n- Fixes moving tab group with items in the tab tree.\n- Linux: Fixes storing the first clipboard change after starting the app and\n  modifying configuration.\n- Linux: Avoids exiting on commit data request from the session manager (#3145).",
+      "release_notes_url": "https://github.com/hluk/CopyQ/releases/tag/v12.0.0",
+      "manifest_version": "1.10.0",
+      "manifest_dir": "manifests/h/hluk/CopyQ/12.0.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "inno",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/hluk/CopyQ/releases/download/v12.0.0/copyq-12.0.0-setup.exe",
+          "host": "github.com",
+          "filename": "copyq-12.0.0-setup.exe",
+          "sha256": "8b6ff5bb90da0ca281d59c2ca38d069ae15e3f36958f662708595a0bcdeb61fa",
+          "product_code": "{9DF1F443-EA0B-4C75-A4D3-767A7783228E}_is1",
+          "elevation_requirement": "elevatesSelf",
+          "switches": {
+            "custom": "/CURRENTUSER"
+          },
+          "apps_and_features": [
+            {
+              "display_name": "CopyQ 12.0.0",
+              "product_code": "{9DF1F443-EA0B-4C75-A4D3-767A7783228E}_is1"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "inno",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/hluk/CopyQ/releases/download/v12.0.0/copyq-12.0.0-setup.exe",
+          "host": "github.com",
+          "filename": "copyq-12.0.0-setup.exe",
+          "sha256": "8b6ff5bb90da0ca281d59c2ca38d069ae15e3f36958f662708595a0bcdeb61fa",
+          "product_code": "{9DF1F443-EA0B-4C75-A4D3-767A7783228E}_is1",
+          "elevation_requirement": "elevatesSelf",
+          "switches": {
+            "custom": "/ALLUSERS"
+          },
+          "apps_and_features": [
+            {
+              "display_name": "CopyQ 12.0.0",
+              "product_code": "{9DF1F443-EA0B-4C75-A4D3-767A7783228E}_is1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "11.0.0",
+      "release_date": "2025-08-22",
+      "release_notes": "Added\n- Adds support for dark/light window title scheme.\n- New frameless_window option (#2570) toggles the main window frame and title\n  bar (if supported by the window manager):\n  copyq toggleConfig frameless_window\n- Adds support for localizing command names in the command INI files (#3032):\n  [Command]\n  Name = ...\n  Name_cs = ...\n  Name_fr = ...\n  Name_pt_BR = ...\n  Name_pt = ...\n- Adds support for showing preview for more image formats\n  (namely ico and webp).\n- Adds support for more complex network requests in scripts. New\n  NetworkRequest class can be used to set custom headers, HTTP method, number\n  of allowed redirects and timeout.\nChanged\n- Avoids hiding the main window on backspace (#3107).\n- Enables Vi/Emacs navigation (#3012) in menus, and Ctrl+[ in Vi and Ctrl+G\n  in Emacs to work in many other places as Esc key (for example, to hide menus,\n  dialogs). Users can override shortcuts, but not some reserved ones in\n  specific cases (mainly, if the item list or a menu has focus).\n- Selections and current items/rows/data in scripts now only relate to the\n  tab selected with tab(...) in scripts (this is still by default the\n  selected tab when the command started). Affected script functions:\n  - move()\n  - setData()\n  - removeData()\n  - selectedItems()\n  - selectedItemData()\n  - setSelectedItemData()\n  - setSelectedItemsData()\n  - currentItem()\n  - ItemSelection().current()\n- Drops unnecessary timeouts when executing commands and actions from scripts.\n- Avoids fetching and passing clipboard to action()/execute() if the\n  commands do not contains %1 placeholder. This can improve performance.",
+      "release_notes_url": "https://github.com/hluk/CopyQ/releases/tag/v11.0.0",
+      "manifest_version": "1.10.0",
+      "manifest_dir": "manifests/h/hluk/CopyQ/11.0.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "inno",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/hluk/CopyQ/releases/download/v11.0.0/copyq-11.0.0-setup.exe",
+          "host": "github.com",
+          "filename": "copyq-11.0.0-setup.exe",
+          "sha256": "690d7f3dae7d71fbc383d31c37a7a406eaecf3bae57ea04221d395239873aadd",
+          "product_code": "{9DF1F443-EA0B-4C75-A4D3-767A7783228E}_is1",
+          "elevation_requirement": "elevatesSelf",
+          "switches": {
+            "custom": "/CURRENTUSER"
+          },
+          "apps_and_features": [
+            {
+              "display_name": "CopyQ 11.0.0",
+              "product_code": "{9DF1F443-EA0B-4C75-A4D3-767A7783228E}_is1"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "inno",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/hluk/CopyQ/releases/download/v11.0.0/copyq-11.0.0-setup.exe",
+          "host": "github.com",
+          "filename": "copyq-11.0.0-setup.exe",
+          "sha256": "690d7f3dae7d71fbc383d31c37a7a406eaecf3bae57ea04221d395239873aadd",
+          "product_code": "{9DF1F443-EA0B-4C75-A4D3-767A7783228E}_is1",
+          "elevation_requirement": "elevatesSelf",
+          "switches": {
+            "custom": "/ALLUSERS"
+          },
+          "apps_and_features": [
+            {
+              "display_name": "CopyQ 11.0.0",
+              "product_code": "{9DF1F443-EA0B-4C75-A4D3-767A7783228E}_is1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "10.0.0",
+      "release_date": "2025-04-04",
+      "release_notes": "Added\n- Emacs navigation key-bindings support.\n- Adds support for setting urgency and persistency to notifications. Script\n  function notification() takes new arguments: '.urgency' (low, normal, high,\n  critical), '.persistent' (toggle persistent notification)\nChanged\n- Updates icon font from Font-Awesome 6.7.2.\n- On Windows, the main window is shown when starting the application using\n  the program icon (#2965).\n- Calling exit() script function prints \"Terminating server\" on stderr\n  instead of stdout.\nFixed\n- Fixes item selection with Ctrl+Space (#2850).\n- Fixes confirming exit if any commands are running.\n- Fixes selecting specific row on search (#2770).\n- Clipboard data cloning will be now aborted if the data changes during the\n  process. This avoids using incomplete data in rare cases.\n- Fixes contrast of the selected row number color (#2887). The row number text\n  color of selected item is set to the same color as item text by default. This\n  can be overridden via \"Edit Theme\" button using option num_sel_fg.\n- Fixes internal editor syntax highlighting for numbers containing separators\n  (for example 100_000, 0x1234_abcd) and avoids incorrectly highlighting\n  multiple lines as regular expression in some cases.\n- On GNOME (Wayland session), the clipboard monitor and provider processes run\n  in XWayland mode because GNOME does not support Wayland data control\n  protocol. This behavior can be skipped by settings QT_QPA_PLATFORM\n  environment variable to \"wayland\" (or other value).\n- On Wayland compositors, fixes unnecessary application start delay if\n  clipboard access (the data control protocol) is not supported.\n- On Linux, the \"Ignore items with no or single character\" predefined command\n  properly avoids synchronizing empty text or single character.\n- On Linux, fixes waiting on keyboard modifiers release when synchronizing\n  selection.\n- Avoids recursive item preview updates when using display commands.\n- Avoids removing items if drag'n'drop action fails.\n- Wayland: Fixes crash if getting owned clipboard data.\n- Wayland: Fixes setting UTF-8 text on broken GNOME's XWayland.",
+      "release_notes_url": "https://github.com/hluk/CopyQ/releases/tag/v10.0.0",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/h/hluk/CopyQ/10.0.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "inno",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/hluk/CopyQ/releases/download/v10.0.0/copyq-10.0.0-setup.exe",
+          "host": "github.com",
+          "filename": "copyq-10.0.0-setup.exe",
+          "sha256": "6d7f2bcf892ccf130684596b5330d5a2b9db570679946dd1feb0ea7c12050b3d",
+          "product_code": "{9DF1F443-EA0B-4C75-A4D3-767A7783228E}_is1",
+          "elevation_requirement": "elevationRequired",
+          "switches": {
+            "custom": "/CurrentUser"
+          },
+          "apps_and_features": [
+            {
+              "display_name": "CopyQ 10.0.0",
+              "product_code": "{9DF1F443-EA0B-4C75-A4D3-767A7783228E}_is1"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "inno",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/hluk/CopyQ/releases/download/v10.0.0/copyq-10.0.0-setup.exe",
+          "host": "github.com",
+          "filename": "copyq-10.0.0-setup.exe",
+          "sha256": "6d7f2bcf892ccf130684596b5330d5a2b9db570679946dd1feb0ea7c12050b3d",
+          "product_code": "{9DF1F443-EA0B-4C75-A4D3-767A7783228E}_is1",
+          "elevation_requirement": "elevationRequired",
+          "switches": {
+            "custom": "/AllUsers"
+          },
+          "apps_and_features": [
+            {
+              "display_name": "CopyQ 10.0.0",
+              "product_code": "{9DF1F443-EA0B-4C75-A4D3-767A7783228E}_is1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "9.1.0",
+      "release_date": "2024-10-20",
+      "release_notes": "Added\n- Allows processing all clipboard changes (#2787, #2746).\nIf clipboard contains secret (for example, copied from a password manager),\nonSecretClipboardChanged() script function is called with data containing\nmimeSecret format set to 1. Also ensures that callbacks are called\nconsistently for all clipboard changes with properly set formats\nmimeClipboardMode, mimeOutputTab and mimeCurrentTab.\nFixed\n- Fixes editing multiple items (#2810).\n- Fixes synchronization plugin causing redundant UI updates and menu\nmisbehavior (#2649).\n- Fixes showing sub-menus for custom commands in tray menu (#2730).\n- Fixes switching tab if onItemsLoaded() is overridden (#2788).\n- Fixes theme option hover_item_css (#2687).\n- Avoids modifying data from display commands and causing redundant UI updates\n(#2837).\n- Avoids sharing execute() state in case it is launched recursively.",
+      "release_notes_url": "https://github.com/hluk/CopyQ/releases/tag/v9.1.0",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/h/hluk/CopyQ/9.1.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "inno",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/hluk/CopyQ/releases/download/v9.1.0/copyq-9.1.0-setup.exe",
+          "host": "github.com",
+          "filename": "copyq-9.1.0-setup.exe",
+          "sha256": "475ba944f28b4e71b91fd222841be7677249cec14a27655fa9e096cda1b9cd1d",
+          "product_code": "{9DF1F443-EA0B-4C75-A4D3-767A7783228E}_is1",
+          "elevation_requirement": "elevationRequired",
+          "switches": {
+            "custom": "/CurrentUser"
+          },
+          "apps_and_features": [
+            {
+              "display_name": "CopyQ 9.1.0",
+              "publisher": "Lukas Holecek",
+              "product_code": "{9DF1F443-EA0B-4C75-A4D3-767A7783228E}_is1"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "inno",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/hluk/CopyQ/releases/download/v9.1.0/copyq-9.1.0-setup.exe",
+          "host": "github.com",
+          "filename": "copyq-9.1.0-setup.exe",
+          "sha256": "475ba944f28b4e71b91fd222841be7677249cec14a27655fa9e096cda1b9cd1d",
+          "product_code": "{9DF1F443-EA0B-4C75-A4D3-767A7783228E}_is1",
+          "elevation_requirement": "elevationRequired",
+          "switches": {
+            "custom": "/AllUsers"
+          },
+          "apps_and_features": [
+            {
+              "display_name": "CopyQ 9.1.0",
+              "publisher": "Lukas Holecek",
+              "product_code": "{9DF1F443-EA0B-4C75-A4D3-767A7783228E}_is1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "8.0.0",
+      "release_date": "2024-03-14",
+      "release_notes": "Added\n- Tab item limit has been increased to 100,000 (#1144).\n- New macOS builds for M1/arm64 architectures are available (#1884).\n- New Debian/Raspbian builds for arm/arm64 architectures are available.\n- Allows overriding item activation using paste().\n- Allows overriding script functions to handle some events: items\nadded/removed/changed (onItemsAdded(), onItemsRemoved(),\nonItemsChanged()), tab items loaded (onItemsLoaded()), tab selected\n(onTabSelected()) (#59).\n- Allows to cancel removing items by overriding onItemsRemoved() script\nfunction. If the exit code is non-zero (for example fail() is called),\nitems will not be removed. But this can also cause a new items not to be\nadded if the tab is full.\n- Allows overriding current clipboard owner (currentClipboardOwner()) used by\nthe clipboard monitor process. By default it uses currentWindowTitle().\n- Allows using Ctrl+C to copy items even if search entry box is focused unless\nit has a selection (#2440).\n- Linux: Adds build option to disable X11 support (cmake -DWITH_X11=OFF ...)\n(#2532).\n- Linux: Adds build option to disable autostart which is useful mainly for\nFlatpak builds (#2517, #2518).\nChanged\n- Windows binaries (which are 64 bit) are now by default installed to \"Program\nFiles\" instead of incorrect \"Program Files (X86)\". After installing the new\nversion, the old path must be manually removed.\n- Windows and macOS builds are now based on newer Qt 6.\n- Avoids accessing clipboard from password managers (#2282, #2495, #2500). This\ndisallows storing and processing such data. Specifically, the clipboard is\nignored if it contains following data: Clipboard Viewer Ignore on Windows,\napplication/x-nspasteboard-concealed-type on macOS,\nx-kde-passwordManagerHint with secret value on Linux.\n- Large data items in tabs are now stored in separate location unless\nSynchronize or Encryption plugins are active for the tab. This allows storing\nmore items in tabs while using less memory. The data path can be printed via\ncopyq info data command and overridden using COPYQ_ITEM_DATA_PATH\nenvironment variable. To disable this functionality use copyq config  item_data_threshold -1 - the default value is 1024 and items larger than\nthis amount of bytes are stored in the separate location.\n- Command dialog now shows advanced properties for built-in commands allowing\nto copy the command line to set global shortcut in system.\n- Global shortcuts are now also visible in menus (#2382).\n- Avoids pasting all image formats as new item.\n- Display commands are now applied to tray menu items too.\n- Linux: Last stored text item is updated from any new mouse selection only if\nthe item content matches the start or the end of the selection (but not the\nmiddle like previously). This may avoid some unexpected item updates.\n- Updates icon font from Font-Awesome 6.5.1.\nFixed\n- Fixes drag'n'drop ordering for plugins and commands. This could have caused a\nmissing icon, app crash or various inconsistencies.\n- Fixes managing keys with gpg 2.1 and above (#2463, #1208).\n- Fixes creating duplicate item with Synchronize plugin when adding a tag for\nexample (#2355).\n- Fixes conflicting notes and text with Synchronize plugin (#2355)\n- Fixes deleted global object after running scripts (#2542).\n- Wayland: Fixes copying images to another app instance.",
+      "release_notes_url": "https://github.com/hluk/CopyQ/releases/tag/v8.0.0",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/h/hluk/CopyQ/8.0.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "inno",
+          "scope": "machine",
+          "url": "https://github.com/hluk/CopyQ/releases/download/v8.0.0/copyq-8.0.0-setup.exe",
+          "host": "github.com",
+          "filename": "copyq-8.0.0-setup.exe",
+          "sha256": "f7c1e3a0b3b2afa2a1d3d87699f00ef3fb9fe7f04d35daf6208db4e5b96a454d",
+          "elevation_requirement": "elevationRequired",
+          "switches": {
+            "custom": "/AllUsers"
+          }
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "inno",
+          "scope": "user",
+          "url": "https://github.com/hluk/CopyQ/releases/download/v8.0.0/copyq-8.0.0-setup.exe",
+          "host": "github.com",
+          "filename": "copyq-8.0.0-setup.exe",
+          "sha256": "f7c1e3a0b3b2afa2a1d3d87699f00ef3fb9fe7f04d35daf6208db4e5b96a454d",
+          "elevation_requirement": "elevationRequired",
+          "switches": {
+            "custom": "/CurrentUser"
+          }
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "7.1.0",
+      "release_date": "2023-09-03",
+      "release_notes": "Changed\n- Image editor (if set) will now open instead of built-in text editor when\n- Encryption now uses larger/safer keys (#2385).\nFixed\n- Fixes saving and opening empty encrypted tabs.\n- Fixes minimal size of dialogs (#2299).\n- Fixes importing commands with regular expressions containing slash characters\n- Fixes font weight with Qt 6.\n- Fixes closing the app with Qt 6.\n- Fixes the build and calling some script functions with Qt 6.5.\n- X11: Fixes crash when entering search with some keyboard layouts (#2171).",
+      "release_notes_url": "https://github.com/hluk/CopyQ/releases/tag/v7.1.0",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/h/hluk/CopyQ/7.1.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "inno",
+          "url": "https://github.com/hluk/CopyQ/releases/download/v7.1.0/copyq-7.1.0-setup.exe",
+          "host": "github.com",
+          "filename": "copyq-7.1.0-setup.exe",
+          "sha256": "4c22cf1fdd35900acd2778826cb16e4f9fe92269e3a500a9142b262083bbe8ac",
+          "switches": {
+            "custom": "/AllUsers"
+          }
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "7.0.0",
+      "release_date": "2023-04-02",
+      "release_notes": "Added\n- Windows installer has an option to install for current user or all users\nChanged\n- The preferred format to edit is now \"text/plain;charset=utf-8\" with\n- Toggle Clipboard Storing menu item uses static text and icon instead of\n- Settings integrity is now handled solely by Qt.\n  Previously, additional\n- Commands are no longer migrated to the new format on start.\n  The old command\n- Native notification text length is limited now to avoid slow downs when\nFixed\n- Fixes Sort/Reverse Selected Items menu actions (#2267).\n- Fixes moving items to a tab in tab bar using drag'n'drop (#1246).\n- Fixes possibly buggy window manager frame geometry (#2247).",
+      "release_notes_url": "https://github.com/hluk/CopyQ/releases/tag/v7.0.0",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/h/hluk/CopyQ/7.0.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "inno",
+          "url": "https://github.com/hluk/CopyQ/releases/download/v7.0.0/copyq-7.0.0-setup.exe",
+          "host": "github.com",
+          "filename": "copyq-7.0.0-setup.exe",
+          "sha256": "a635ec8f16d644ca5cba3e49984b80f07e3bba08bb1d23643aa941d9b72966fa",
+          "switches": {
+            "custom": "/AllUsers"
+          }
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "6.4.0",
+      "release_date": "2023-01-19",
+      "release_notes_url": "https://github.com/hluk/CopyQ/releases/tag/v6.4.0",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/h/hluk/CopyQ/6.4.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "inno",
+          "url": "https://github.com/hluk/CopyQ/releases/download/v6.4.0/copyq-6.4.0-setup.exe",
+          "host": "github.com",
+          "filename": "copyq-6.4.0-setup.exe",
+          "sha256": "c88acea4aabf7622d1e00a2ff582c7b7d299d6fa8d2c654dd743e8a52834f5a3",
+          "min_os_version": "10.0.0.0"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "6.3.2",
+      "release_date": "2022-09-26",
+      "release_notes_url": "https://github.com/hluk/CopyQ/releases/tag/v6.3.2",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/h/hluk/CopyQ/6.3.2",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "inno",
+          "url": "https://github.com/hluk/CopyQ/releases/download/v6.3.2/copyq-6.3.2-setup.exe",
+          "host": "github.com",
+          "filename": "copyq-6.3.2-setup.exe",
+          "sha256": "e7380781aade515a0078d4d9273274f2fd5b8bc41100b5b94339eaebb30ee4c1",
+          "min_os_version": "10.0.0.0"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "6.3.1",
+      "release_date": "2022-09-25",
+      "release_notes_url": "https://github.com/hluk/CopyQ/releases/tag/v6.3.1",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/h/hluk/CopyQ/6.3.1",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "inno",
+          "url": "https://github.com/hluk/CopyQ/releases/download/v6.3.1/copyq-6.3.1-setup.exe",
+          "host": "github.com",
+          "filename": "copyq-6.3.1-setup.exe",
+          "sha256": "212f0560c6fe471a1642e8b6aada81abcad3b42a2cfa905650da8518d47220e2",
+          "min_os_version": "10.0.0.0"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "6.3.0",
+      "release_date": "2022-09-18",
+      "release_notes_url": "https://github.com/hluk/CopyQ/releases/tag/v6.3.0",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/h/hluk/CopyQ/6.3.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "inno",
+          "url": "https://github.com/hluk/CopyQ/releases/download/v6.3.0/copyq-6.3.0-setup.exe",
+          "host": "github.com",
+          "filename": "copyq-6.3.0-setup.exe",
+          "sha256": "367eea4a33cc2a80a761e11a9d79dd56136360062b26da55d6aee10d99e8664c",
+          "min_os_version": "10.0.0.0"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "6.2.0",
+      "release_date": "2022-07-06",
+      "release_notes_url": "https://github.com/hluk/CopyQ/releases/tag/v6.2.0",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/h/hluk/CopyQ/6.2.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "inno",
+          "url": "https://github.com/hluk/CopyQ/releases/download/v6.2.0/copyq-6.2.0-setup.exe",
+          "host": "github.com",
+          "filename": "copyq-6.2.0-setup.exe",
+          "sha256": "b6b281d66e791ac16ce1d2613977f7766ceaa42bf9497b6049ae6ab1820377ad",
+          "min_os_version": "10.0.0.0"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "6.1.0",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/h/hluk/CopyQ/6.1.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "inno",
+          "url": "https://github.com/hluk/CopyQ/releases/download/v6.1.0/copyq-6.1.0-setup.exe",
+          "host": "github.com",
+          "filename": "copyq-6.1.0-setup.exe",
+          "sha256": "363b5396d0a0f0a810c2ff0e50a05513a03a86a04a261318f079a869260676a2",
+          "min_os_version": "10.0.0.0"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "6.0.1",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/h/hluk/CopyQ/6.0.1",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "inno",
+          "url": "https://github.com/hluk/CopyQ/releases/download/v6.0.1/copyq-6.0.1-setup.exe",
+          "host": "github.com",
+          "filename": "copyq-6.0.1-setup.exe",
+          "sha256": "2ab265030bb858e76ca5f078c0560aa2f564ac8d43fba9639bf8860e84a36083",
+          "min_os_version": "10.0.0.0"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "6.0.0",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/h/hluk/CopyQ/6.0.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "inno",
+          "url": "https://github.com/hluk/CopyQ/releases/download/v6.0.0/copyq-6.0.0-setup.exe",
+          "host": "github.com",
+          "filename": "copyq-6.0.0-setup.exe",
+          "sha256": "ba7a2545861a9e0f2fb3ac7819d489111a06220d9cb2915e148fb6b7519a2179",
+          "min_os_version": "10.0.0.0"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "5.0.0",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/h/hluk/CopyQ/5.0.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "inno",
+          "url": "https://github.com/hluk/CopyQ/releases/download/v5.0.0/copyq-v5.0.0-setup.exe",
+          "host": "github.com",
+          "filename": "copyq-v5.0.0-setup.exe",
+          "sha256": "9c3ecb49c9d8df15de7e8ab7b7d9e9b053627a4efb1c9745b23f3c3bc23e0538",
+          "min_os_version": "10.0.0.0"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "4.1.0",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/h/hluk/CopyQ/4.1.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "inno",
+          "url": "https://github.com/hluk/CopyQ/releases/download/v4.1.0/copyq-v4.1.0-setup.exe",
+          "host": "github.com",
+          "filename": "copyq-v4.1.0-setup.exe",
+          "sha256": "61ab6665871de9fcc5b859c4ab399bae9fe3e3d17f8f733f9a123797341bbf46"
+        }
+      ]
+    },
+    {
+      "platform": "macos",
+      "version": "16.0.0",
+      "installers": [
+        {
+          "platform": "macos",
+          "architecture": "x64",
+          "type": "dmg",
+          "url": "https://github.com/hluk/CopyQ/releases/download/v16.0.0/CopyQ-16.0.0-macos-13.dmg",
+          "host": "github.com",
+          "filename": "CopyQ-16.0.0-macos-13.dmg",
+          "sha256": "817a35cc5e143207496d78ccc0d8dd62a9858fece8099d1f4591d00b24dbca27",
+          "min_os_version": "12"
+        },
+        {
+          "platform": "macos",
+          "architecture": "arm64",
+          "type": "dmg",
+          "url": "https://github.com/hluk/CopyQ/releases/download/v16.0.0/CopyQ-16.0.0-macos-12-m1.dmg",
+          "host": "github.com",
+          "filename": "CopyQ-16.0.0-macos-12-m1.dmg",
+          "sha256": "57563fb2ca24751974c35b744ca7ea2c5c171bc5c00f59b3c8379912876ae4b1",
+          "min_os_version": "12"
+        }
+      ],
+      "cask": {
+        "apps": [
+          "CopyQ.app"
+        ],
+        "caveats": "copyq is not signed and requires Accessibility access,\nso you will need to re-grant Accessibility access every time the app is updated.\n\nEnable or re-enable it in:\n  System Settings → Privacy & Security → Accessibility\nTo re-enable, untick and retick copyq.app.",
+        "cleanup": {
+          "zap_paths": [
+            "~/.config/copyq",
+            "~/Library/Application Support/copyq",
+            "~/Library/Application Support/copyq.log",
+            "~/Library/Preferences/com.copyq.copyq.plist"
+          ]
+        }
+      }
+    },
+    {
+      "platform": "linux",
+      "version": "17.0.0",
+      "release_date": "2026-10-03",
+      "installers": [
+        {
+          "platform": "linux",
+          "architecture": "arm64",
+          "type": "flatpak",
+          "url": "https://dl.flathub.org/repo/appstream/com.github.hluk.copyq.flatpakref",
+          "host": "dl.flathub.org",
+          "filename": "com.github.hluk.copyq.flatpakref",
+          "no_checksum": true
+        },
+        {
+          "platform": "linux",
+          "architecture": "x64",
+          "type": "flatpak",
+          "url": "https://dl.flathub.org/repo/appstream/com.github.hluk.copyq.flatpakref",
+          "host": "dl.flathub.org",
+          "filename": "com.github.hluk.copyq.flatpakref",
+          "no_checksum": true
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "level": 0,
+    "label": "Hashes copied from upstream package manifests (winget-pkgs, Homebrew cask). Not independently re-computed; signatures not checked. Linux (Flatpak) installs come from Flathub, whose repository is signed; Flathub publishes no file checksum.",
+    "checks": {
+      "hash_in_manifest": true,
+      "hash_recomputed": false,
+      "signature_checked": false
+    }
+  },
+  "homebrew_cask_disabled": {
+    "reason": "fails_gatekeeper_check",
+    "date": "2026-09-01"
+  },
+  "provenance": [
+    {
+      "source": "winget-pkgs",
+      "platform": "windows",
+      "repo": "https://github.com/microsoft/winget-pkgs",
+      "commit": "f223a2760281bc109cb6ae440bab0f497b3f0c16",
+      "retrieved_at": "2026-12-02T17:00:48.708Z",
+      "path": "manifests/h/hluk/CopyQ"
+    },
+    {
+      "source": "homebrew-cask",
+      "platform": "macos",
+      "repo": "https://github.com/Homebrew/homebrew-cask",
+      "commit": "3f5be70a4d883f50c2c99a0f7949c6fb84a8a8e1",
+      "retrieved_at": "2026-12-02T16:22:59.990Z",
+      "path": "Casks/c/copyq.rb",
+      "api_url": "https://formulae.brew.sh/api/cask/copyq.json"
+    },
+    {
+      "source": "flathub",
+      "platform": "linux",
+      "repo": "https://github.com/flathub/com.github.hluk.copyq",
+      "retrieved_at": "2026-12-02T16:23:10.656Z",
+      "path": "api/v2/appstream/com.github.hluk.copyq",
+      "api_url": "https://flathub.org/api/v2/appstream/com.github.hluk.copyq",
+      "content_sha256": "00818ff893938fe0125a69736325e47fd4f3496558d3cc4e8b23fd9a8aceccb7"
+    }
+  ],
+  "flathub": {
+    "app_id": "com.github.hluk.copyq",
+    "page_url": "https://flathub.org/apps/com.github.hluk.copyq",
+    "repo_url": "https://github.com/flathub/com.github.hluk.copyq",
+    "install_command": "flatpak install flathub com.github.hluk.copyq",
+    "run_command": "flatpak run com.github.hluk.copyq",
+    "verified": true,
+    "verification": {
+      "method": "login_provider",
+      "login_provider": "github",
+      "login_name": "hluk",
+      "login_is_organization": true,
+      "verified_on": "2024-10-09"
+    },
+    "license": "GPL-3.0+",
+    "free_license": true,
+    "developer_name": "Lukas Holecek",
+    "categories": [
+      "Utility"
+    ],
+    "download_size": 5269760,
+    "installed_size": 13681152,
+    "arches": [
+      "arm64",
+      "x64"
+    ]
+  }
+}
