@@ -746,6 +746,8 @@ function appPage(rec) {
   const glance = [
     whatItIs && ['What it is', esc(whatItIs)],
     ['Latest version', versionCell],
+    // Filled in by the page script from /stats-data.php?counts=1, and shown only for apps with 10 or more.
+    ['Downloads', '', ' id="dl-row" hidden'],
     // Price and open-source rows only when the source says something; an unknown price is left out, not printed as "Not stated".
     rec.pricing.status !== 'unknown' && ['Price', esc(PRICE_LABEL[rec.pricing.status]) + (rec.pricing.source === 'curated' ? ' <span class="host">curated by hand</span>' : '')],
     rec.pricing.status !== 'unknown' && ['Open source', rec.pricing.status === 'open-source' ? 'Yes' : 'No'],
@@ -1049,8 +1051,7 @@ ${versionsOf(rec, p).slice(1, 1 + OLD_LISTED).map((v) => `<li>${esc(rec.name)} $
   const checked = provOf(rec, plats[0]).retrieved_at.slice(0, 10);
   // One date: when we last checked this app (our verification date, else when we last read its listing).
   const updatedOn = verified ? rec.verification.checked_at : checked;
-  // The download count is filled in by the page script from /stats-data.php?counts=1, only for apps with 10 or more.
-  const updatedLine = `<p class="updated">Last updated: <time datetime="${esc(updatedOn)}">${esc(updatedOn)}</time>${verified ? ` · Verified by ${byAuthor}` : ''}<span id="dl-count" hidden></span></p>`;
+  const updatedLine = `<p class="updated">Last updated: <time datetime="${esc(updatedOn)}">${esc(updatedOn)}</time>${verified ? ` · Verified by ${byAuthor}` : ''}</p>`;
 
   // ---- security section: VirusTotal score + our own file checks
   const secFiles = [];
@@ -1435,7 +1436,7 @@ ${overviewHtml(rec)}
     `<section id="details" aria-labelledby="h-details">
 <h2 id="h-details">${esc(rec.name)} at a glance</h2>
 <div class="scroll"><table class="glance"><tbody>
-${glance.map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td>${v}</td></tr>`).join('\n')}
+${glance.map(([k, v, attrs = '']) => `<tr${attrs}><th scope="row">${esc(k)}</th><td>${v}</td></tr>`).join('\n')}
 </tbody></table></div>
 </section>`,
     securityHtml,
@@ -1477,7 +1478,7 @@ const o=e.target.closest('.dl-opt');if(o){const t=o.dataset.copy,l=o.querySelect
 if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(done,fb);else fb();return}
 const b=e.target.closest('.dl-install');document.querySelectorAll('.dl-menu').forEach((m)=>{if(!b||m!==b.closest('.dl-menu'))shut(m)});
 if(b){const p=b.closest('.dl-menu').querySelector('.dl-pop'),show=p.hidden;p.hidden=!show;b.setAttribute('aria-expanded',String(show))}});
-(()=>{const c=document.getElementById('dl-count'),a=document.querySelector('article[data-slug]');if(!c||!a)return;fetch('/stats-data.php?counts=1').then((r)=>r.ok?r.json():null).then((d)=>{const n=d&&d.apps&&d.apps[a.dataset.slug];if(!n)return;c.textContent=' · Downloaded '+new Intl.NumberFormat('en').format(n)+' times via Everyversion';c.title='Clicks on this app’s Download and Install buttons on Everyversion since '+new Date(d.since+'T00:00:00Z').toLocaleDateString('en',{month:'long',day:'numeric',year:'numeric',timeZone:'UTC'})+'. The files come from the publisher.';c.hidden=false}).catch(()=>{})})();
+(()=>{const row=document.getElementById('dl-row'),a=document.querySelector('article[data-slug]');if(!row||!a)return;fetch('/stats-data.php?counts=1').then((r)=>r.ok?r.json():null).then((d)=>{const n=d&&d.apps&&d.apps[a.dataset.slug];if(!n)return;row.querySelector('td').textContent=new Intl.NumberFormat('en').format(n);row.hidden=false}).catch(()=>{})})();
 document.addEventListener('keydown',(e)=>{if(e.key==='Escape')document.querySelectorAll('.dl-menu').forEach((m)=>{m.querySelector('.dl-pop').hidden=true;m.querySelector('.dl-install').setAttribute('aria-expanded','false')})});
 ${AI_MENU_JS}
 </script>`;
