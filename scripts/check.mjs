@@ -261,7 +261,7 @@ for (const a of apps) {
   const files = [...sec.matchAll(/<img src="\/[^/]+\/(screenshot-\d\d\.webp)\?v=/g)].map((m) => m[1]);
   if (!files.length) bad(a.slug, 'Screenshots section has no images');
   for (const f of files) if (!existsSync(join(DIST, a.slug, f))) bad(a.slug, `${f} missing from dist`);
-  if (!/<p class="shots-credit">Screenshots of the (Linux|Windows) version\.<\/p>/.test(sec)) bad(a.slug, 'Screenshots section is missing its credit line');
+  if (!/<p class="shots-credit">Screenshots of [^<]+\.<\/p>/.test(sec)) bad(a.slug, 'Screenshots section is missing its credit line');
   if (!/<script src="\/gallery\.js\?v=/.test(h)) bad(a.slug, 'Screenshots section without gallery.js');
   // the same screenshots, in the same order, in the SoftwareApplication structured data
   const ldShots = [...h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]

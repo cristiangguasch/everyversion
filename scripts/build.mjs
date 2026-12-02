@@ -363,8 +363,13 @@ try {
 } catch {}
 const shotsOf = (rec) => (SHOTS[rec.slug]?.items || []).filter((it) => existsSync(join(ROOT, 'data', 'screenshots', rec.slug, it.file)));
 // Which build the screenshots show, and who to credit.
-// The page only says which system the screenshots show; the source (Flathub or the Microsoft Store) is not named on the site.
-const shotFrom = (rec) => (SHOTS[rec.slug]?.source === 'microsoft-store' ? { os: 'Windows', platform: 'windows' } : { os: 'Linux', platform: 'linux' });
+// The page only says which system the screenshots show; the source (Flathub, the Microsoft Store or a README) is never named on
+// the site. README screenshots can show any system, so their line names none.
+const shotFrom = (rec) => {
+  const src = SHOTS[rec.slug]?.source;
+  const f = src === 'github-readme' ? {} : src === 'microsoft-store' ? { os: 'Windows', platform: 'windows' } : { os: 'Linux', platform: 'linux' };
+  return { ...f, line: f.os ? `Screenshots of the ${f.os} version.` : `Screenshots of ${rec.name}.` };
+};
 const shotUrl = (rec, it) => `/${rec.slug}/${it.file}?v=${SHOTS[rec.slug].hash.slice(0, 8)}`;
 const CHEVRON = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
 function shotsHtml(rec) {
@@ -379,7 +384,7 @@ ${items.map((it, i) => `<li><a class="shot" href="${shotUrl(rec, it)}"${it.capti
 </ul>
 <button type="button" class="shots-btn shots-next" aria-label="Next screenshots"${n > 3 ? '' : ' hidden'}>${CHEVRON('M9 6l6 6-6 6')}</button>
 </div>
-<p class="shots-credit">Screenshots of the ${shotFrom(rec).os} version.</p>
+<p class="shots-credit">${esc(shotFrom(rec).line)}</p>
 </section>`;
 }
 const ogImage = (rec) => OG[rec.slug] && existsSync(join(ROOT, 'data', 'og', `${rec.slug}.png`))
@@ -655,7 +660,7 @@ function appPage(rec) {
       encodingFormat: 'image/webp',
       width: it.width,
       height: it.height,
-      caption: it.caption || `${rec.name} on ${shotFrom(rec).os}, screenshot ${i + 1}`,
+      caption: it.caption || (shotFrom(rec).os ? `${rec.name} on ${shotFrom(rec).os}, screenshot ${i + 1}` : `${rec.name} screenshot ${i + 1}`),
     })) } : {}),
     description: trunc(descOf(rec) || rec.summary || rec.name, 500),
     operatingSystem: plats.map((p) => OS_NAME[p]).join(', '),
@@ -1552,7 +1557,7 @@ ${body.slice(body.indexOf('<script>\ndocument.addEventListener'))}`;
   })() : null;
 
   const unavailable = rec.versions.flatMap((v) => v.installers.filter((i) => deadOf(i)).map((i) => ({ platform: v.platform, version: v.version, filename: i.filename, url: i.url, http_status: deadOf(i).status, checked: deadOf(i).checked })));
-  const shots = shotsOf(rec).map((it) => ({ url: `${SITE.url}/${rec.slug}/${it.file}`, width: it.width, height: it.height, ...(it.caption ? { caption: it.caption } : {}), platform: shotFrom(rec).platform }));
+  const shots = shotsOf(rec).map((it) => ({ url: `${SITE.url}/${rec.slug}/${it.file}`, width: it.width, height: it.height, ...(it.caption ? { caption: it.caption } : {}), ...(shotFrom(rec).platform ? { platform: shotFrom(rec).platform } : {}) }));
   const twin = { ...rec, derived: { canonical_url: canonical, title, h1, installer_summary: Object.fromEntries(plats.map((p) => [p, Object.fromEntries(summaries[p])])), ...(shots.length ? { screenshots: shots } : {}), ...(unavailable.length ? { unavailable_downloads: unavailable } : {}) } };
 
   const md = [
@@ -1582,7 +1587,7 @@ ${body.slice(body.indexOf('<script>\ndocument.addEventListener'))}`;
     descOf(rec) ? `## Overview\n\n${descOf(rec)}\n` : '',
     FEATURES.get(rec.slug) ? featuresMd(FEATURES.get(rec.slug)) : '',
     (() => { const w = currentWhatsNew(WHATSNEW.get(rec.slug), rec); return w ? `## What’s new in ${w.version}\n\n${w.summary}\n` : ''; })(),
-    shots.length ? [`## Screenshots`, '', `Screenshots of the ${shotFrom(rec).os} version.`, '', ...shots.map((s, i) => `- [Screenshot ${i + 1}${s.caption ? `: ${s.caption}` : ''}](${s.url})`), ''].join('\n') : '',
+    shots.length ? [`## Screenshots`, '', shotFrom(rec).line, '', ...shots.map((s, i) => `- [Screenshot ${i + 1}${s.caption ? `: ${s.caption}` : ''}](${s.url})`), ''].join('\n') : '',
     allCustom ? '## What the download is' : '## What the installer does',
     '',
     `| |${plats.map((p) => ` ${OS_NAME[p]} |`).join('')}`,

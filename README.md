@@ -309,7 +309,7 @@ node scripts/og.mjs --only=vlc --out=/tmp/og # preview without touching data/og
 
 ### Screenshots (Flathub and Microsoft Store)
 
-Flathub and the Microsoft Store are the sources we use that publish screenshots. Flathub comes first, so most app pages show the Linux version's screenshots and say so. An app with none on Flathub but a Store listing in `config/msstore.json` shows the Windows version's screenshots from the Store's product feed; the page says they show the Windows version. Pages never name or link the source of screenshots. `"screenshots": false` on an app in that file keeps its Store icon but skips Store images that are adverts rather than the app.
+Flathub and the Microsoft Store are the sources we use that publish screenshots. Flathub comes first, so most app pages show the Linux version's screenshots and say so. An app with none on Flathub but a Store listing in `config/msstore.json` shows the Windows version's screenshots from the Store's product feed; the page says they show the Windows version. Windows apps with neither can get screenshots picked by hand from their GitHub README (`config/readme-screenshots.json`: only pictures of the app, no logos, banners, video thumbnails or phone screenshots); those may show any system, so their line reads "Screenshots of <app>." Pages never name or link the source of screenshots. `"screenshots": false` on an app in that file keeps its Store icon but skips Store images that are adverts rather than the app.
 
 - **Fetching:** `scripts/screenshots.mjs` takes up to 8 screenshots per app, in the source's own order.
 - **Storage:** each is saved as WebP (at most 1200px wide) in `data/screenshots/<slug>/`.

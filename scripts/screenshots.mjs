@@ -1,6 +1,7 @@
 // App screenshots from Flathub and the Microsoft Store (winget and Homebrew casks have no screenshot field).
 //
-// Flathub first. An app with no Flathub screenshots but a Microsoft Store listing matched in config/msstore.json gets the
+// Flathub first. Then, for an app with none there: the Microsoft Store, then screenshots picked by hand from the app's GitHub
+// README (config/readme-screenshots.json, any system, so the page names none). An app with no Flathub screenshots but a Microsoft Store listing matched in config/msstore.json gets the
 // Store's screenshots instead, from https://storeedgefd.dsx.mp.microsoft.com/v9.0/products/<id> (Images of type
 // "screenshot", in the Store's order); those show the Windows version, which the page says, without naming the Store.
 //
@@ -61,9 +62,10 @@ async function get(url, as = 'json') {
 // Apps matched to a Store listing, minus those marked "screenshots": false (Store images that are adverts, not the app).
 const STORE = Object.fromEntries(Object.entries(JSON.parse(readFileSync(join(ROOT, 'config', 'msstore.json'), 'utf8')).apps)
   .filter(([, e]) => typeof e === 'string' || e.screenshots !== false).map(([slug, e]) => [slug, typeof e === 'string' ? e : e.id]));
+const README_SHOTS = JSON.parse(readFileSync(join(ROOT, 'config', 'readme-screenshots.json'), 'utf8')).apps;
 const apps = readdirSync(join(ROOT, 'data', 'apps')).filter((f) => f.endsWith('.json')).sort()
   .map((f) => JSON.parse(readFileSync(join(ROOT, 'data', 'apps', f), 'utf8')))
-  .filter((r) => (r.ids?.flathub || STORE[r.slug]) && (!only || only.has(r.slug)));
+  .filter((r) => (r.ids?.flathub || STORE[r.slug] || README_SHOTS[r.slug]) && (!only || only.has(r.slug)));
 
 /** The Store's screenshots for one product, in its order: the widest size it lists, with the caption when there is one. */
 async function storeShots(id) {
@@ -86,6 +88,10 @@ try {
     if (!picks.length && STORE[rec.slug]) {
       try { picks = (await storeShots(STORE[rec.slug])).slice(0, MAX); } catch (e) { console.warn(`  ${rec.slug}: Microsoft Store data failed (${e.message})`); failed++; continue; }
       if (picks.length) from = { source: 'microsoft-store', store_id: STORE[rec.slug], page: `https://apps.microsoft.com/detail/${STORE[rec.slug].toLowerCase()}` };
+    }
+    if (!picks.length && README_SHOTS[rec.slug]) {
+      picks = README_SHOTS[rec.slug].images.slice(0, MAX).map((src) => ({ size: { src }, caption: '' }));
+      from = { source: 'github-readme', repo: README_SHOTS[rec.slug].repo, page: `https://github.com/${README_SHOTS[rec.slug].repo}` };
     }
     if (!picks.length) { if (index[rec.slug]) delete index[rec.slug]; none++; continue; }
     const hash = createHash('sha256').update(picks.map((p) => p.size.src).join('\n')).digest('hex').slice(0, 16);
@@ -118,5 +124,5 @@ try {
   rmSync(work, { recursive: true, force: true });
   saveIndex();
 }
-console.log(`screenshots: ${fetched} app(s) fetched, ${kept} unchanged, ${none} with none on Flathub or the Store, ${failed} failed`);
+console.log(`screenshots: ${fetched} app(s) fetched, ${kept} unchanged, ${none} with none on Flathub, the Store or a README, ${failed} failed`);
 if (failed) process.exitCode = 1;
