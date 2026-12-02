@@ -3,6 +3,8 @@
 // Nothing in the output can identify a visitor: only counts per day, app, button, country, browser, OS and so on.
 //
 //   /stats-data.php?days=30     the last N days ending today (UTC); N is 1 to 730
+//   /stats-data.php?counts=1    every app's download and install clicks since counting began, for the count on app
+//                               pages; only apps with at least EV_COUNT_MIN are listed. Worked out at most once an hour.
 //
 // Cache-Control is "private, max-age=60": the visitor's browser may reuse it for a minute, shared caches (Cloudflare) must not store it.
 
@@ -11,8 +13,47 @@ define('EV_ENTRY', true);
 require __DIR__ . '/analytics-lib.php';
 
 header('Content-Type: application/json; charset=utf-8');
-header('Cache-Control: private, max-age=60');
 header('X-Content-Type-Options: nosniff');
+
+const EV_COUNT_MIN = 10; // below this an app page shows no count: "Downloaded 3 times" reads as unused
+
+if (isset($_GET['counts'])) {
+    // Browsers keep it for an hour; the server keeps the result in a file for an hour too, so the daily rollups are
+    // read once an hour, not on every app page view.
+    header('Cache-Control: public, max-age=3600');
+    try {
+        $cache = ev_data_dir() . '/app-counts.json';
+        if (is_file($cache) && time() - filemtime($cache) < 3600) {
+            readfile($cache);
+            exit;
+        }
+        // Every day with a rollup or raw events, plus today.
+        $days = [ev_today() => true];
+        foreach (glob(ev_data_dir() . '/{rollup,events}-*.{json,ndjson}', GLOB_BRACE) ?: [] as $f) {
+            if (preg_match('/-(\d{4}-\d{2}-\d{2})\.n?d?json$/', $f, $m)) {
+                $days[$m[1]] = true;
+            }
+        }
+        ksort($days);
+        $apps = [];
+        foreach (array_keys($days) as $day) {
+            foreach (ev_rollup($day)['apps'] ?? [] as $slug => $v) {
+                $apps[$slug] = ($apps[$slug] ?? 0) + $v[1];
+            }
+        }
+        $apps = array_filter($apps, static fn ($n) => $n >= EV_COUNT_MIN);
+        arsort($apps);
+        $out = json_encode(['updated' => gmdate('c'), 'since' => array_key_first($days), 'min' => EV_COUNT_MIN, 'apps' => (object) $apps], JSON_UNESCAPED_SLASHES);
+        @file_put_contents($cache, $out, LOCK_EX);
+        echo $out;
+    } catch (Throwable $e) {
+        http_response_code(503);
+        echo json_encode(['error' => 'counts are not available yet']);
+    }
+    exit;
+}
+
+header('Cache-Control: private, max-age=60');
 
 $days = max(1, min(730, (int) ($_GET['days'] ?? 30))); // 1 to 730 days
 
