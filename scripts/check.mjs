@@ -78,9 +78,21 @@ if (!/<sitemapindex /.test(sitemap)) bad('sitemap.xml', 'is not a sitemap index'
 const children = (locsOf('sitemap.xml') || []).map((l) => l.replace(/^\//, ''));
 for (const c of children) if (!existsSync(join(DIST, c))) bad('sitemap.xml', `names a missing sitemap ${c}`);
 for (const c of ['sitemap-pages.xml', 'sitemap-software.xml']) if (!children.includes(c)) bad('sitemap.xml', `does not name ${c}`);
-const softwareLocs = locsOf('sitemap-software.xml') || [];
+// each group holds at most 1000 URLs per file: sitemap-software.xml, then sitemap-software-2.xml, -3, … with no gaps
+const partsOf = (file) => children.filter((c) => c === file || new RegExp(`^${file.replace('.xml', '')}-\\d+\\.xml$`).test(c)).sort((a, b) => (+(/-(\d+)\.xml$/.exec(a)?.[1]) || 1) - (+(/-(\d+)\.xml$/.exec(b)?.[1]) || 1));
+const groupLocs = (file) => {
+  const parts = partsOf(file);
+  parts.forEach((c, i) => {
+    if (c !== (i ? file.replace('.xml', `-${i + 1}.xml`) : file)) bad('sitemap.xml', `${file} parts are not numbered in order: ${parts.join(', ')}`);
+    const n = (locsOf(c) || []).length;
+    if (n > 1000) bad(c, `has ${n} urls, the limit is 1000`);
+    if (i < parts.length - 1 && n !== 1000) bad(c, `has ${n} urls but is followed by another part, so it should hold 1000`);
+  });
+  return parts.flatMap((c) => locsOf(c) || []);
+};
+const softwareLocs = groupLocs('sitemap-software.xml');
 if (softwareLocs.length !== apps.length || softwareLocs.some((l) => !/^\/[^/]+\/$/.test(l))) bad('sitemap-software.xml', `expected the ${apps.length} app pages only, found ${softwareLocs.length} urls`);
-const locs = [...(locsOf('sitemap-pages.xml') || []), ...softwareLocs];
+const locs = [...groupLocs('sitemap-pages.xml'), ...softwareLocs];
 const STATIC = 6 + (exists('/linux/') ? 1 : 0); // about, contact, security, API, Windows and Mac listings, and the Linux listing when an app has a Linux build (the legal pages and Stats are noindex and not in the sitemap)
 let catPages = [];
 try {
@@ -111,8 +123,7 @@ for (const l of locs) if (!exists(l)) bad('sitemap-pages.xml + sitemap-software.
 
 // old-versions pages: one per app with more than 25 old versions, in their own sitemap, linked both ways
 const oldFiles = htmlFiles.filter((f) => /-old-versions\.html$/.test(f)).map((f) => f.replace(DIST, ''));
-const oldSitemapPath = join(DIST, 'sitemap-old-versions.xml');
-const oldLocs = existsSync(oldSitemapPath) ? [...readFileSync(oldSitemapPath, 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].replace('https://everyversion.net', '')) : [];
+const oldLocs = groupLocs('sitemap-old-versions.xml');
 if (oldFiles.length && !children.includes('sitemap-old-versions.xml')) bad('sitemap.xml', 'does not name sitemap-old-versions.xml');
 if (oldLocs.length !== oldFiles.length) bad('sitemap-old-versions.xml', `lists ${oldLocs.length} pages, dist has ${oldFiles.length}`);
 for (const l of oldLocs) if (!exists(l)) bad('sitemap-old-versions.xml', `missing page ${l}`);

@@ -175,6 +175,8 @@ An app with more than 25 old versions (`OLD_SPLIT` in `scripts/build.mjs`, count
   - `sitemap-pages.xml`: the home page, static pages and category pages (noindex pages such as the legal pages are left out)
   - `sitemap-software.xml`: one URL per app page
   - `sitemap-old-versions.xml`: the old versions pages
+
+  Each sitemap holds at most 1000 URLs. When a group grows past that, the first 1000 stay in the first file and the rest go to numbered files (`sitemap-software-2.xml`, `sitemap-software-3.xml` and so on), all listed in the index.
 - The per-app `.json` and `.md` files, `/api/v1/*.json` and `llms.txt` are made for AI agents and tools. Nothing blocks them, so search engines may index them too.
 
 `npm run check` fails if `robots.txt` blocks the `.json` and `.md` files or lists any sitemap other than the index.

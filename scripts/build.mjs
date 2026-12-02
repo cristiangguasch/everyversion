@@ -2161,6 +2161,7 @@ Disallow: /stats-data.php
 Sitemap: ${SITE.url}/sitemap.xml
 `);
 
+  const SITEMAP_MAX = 1000;
   // sitemap.xml is an index of three sitemaps: the site's own pages, the software pages and the old-versions pages,
   // so each group can be watched on its own in Search Console.
   const day = meta.run_at.slice(0, 10);
@@ -2169,7 +2170,10 @@ Sitemap: ${SITE.url}/sitemap.xml
     ['sitemap-pages.xml', [{ path: '/', lastmod: day }, ...staticPages.filter((pg) => !pg.noindex).map((pg) => ({ path: pg.path, lastmod: day }))]],
     ['sitemap-software.xml', recs.map((r) => ({ path: `/${r.slug}/`, lastmod: r.last_updated || r.provenance[0].retrieved_at.slice(0, 10) }))],
     ['sitemap-old-versions.xml', oldPages],
-  ].filter(([, urls]) => urls.length);
+  ]
+    .filter(([, urls]) => urls.length)
+    // at most 1000 URLs per file: sitemap-software.xml holds the first 1000, then sitemap-software-2.xml, -3, …
+    .flatMap(([file, urls]) => Array.from({ length: Math.ceil(urls.length / SITEMAP_MAX) }, (_, i) => [i ? file.replace(/\.xml$/, `-${i + 1}.xml`) : file, urls.slice(i * SITEMAP_MAX, (i + 1) * SITEMAP_MAX)]));
   for (const [file, urls] of sitemaps) write(file, urlset(urls));
   write(
     'sitemap.xml',
