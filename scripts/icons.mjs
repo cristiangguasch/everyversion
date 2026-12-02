@@ -11,7 +11,11 @@
 //   4. for projects hosted on GitHub: ONE generic GitHub mark (data/icons/github-mark.svg). Never the project's or a
 //      person's profile picture.
 // After this, macicons.mjs takes the icon out of the Mac app (Homebrew download) and logodevicons.mjs asks Logo.dev,
-// both only for apps left with no icon or the GitHub mark. An existing Logo.dev icon is kept over the GitHub mark.
+// both only for apps left with no icon or the GitHub mark. An existing Logo.dev icon is kept over the GitHub mark, and so
+// is an icon added to data/icons.json by hand, never fetched by a script: "producthunt" (only after the Product Hunt
+// product's website was checked against the app's own domain) or "publisher-site" (a logo taken from the publisher's own
+// page; an SVG logo is rasterized to PNG first, since SVG files are never stored). A publisher-site icon is kept even over
+// a winget, Flathub or Mac app icon.
 // Apps with neither get no icon (nothing is invented or generated). Results and provenance go to data/icons.json.
 
 import { createHash } from 'node:crypto';
@@ -138,9 +142,16 @@ for (const rec of recs) {
       if (g.skip) why = g.skip;
       else hit = g;
     }
-    // A Logo.dev icon (scripts/logodevicons.mjs) is kept when this script would only find the GitHub mark or nothing.
-    if ((!hit || hit.source === 'github-project') && index[rec.slug]?.source === 'logo-dev') {
-      console.log('kept Logo.dev icon');
+    // A Logo.dev icon (scripts/logodevicons.mjs), or an icon added by hand from Product Hunt or the publisher's own site,
+    // is kept when this script would only find the GitHub mark or nothing.
+    // A publisher-site icon was picked by hand as the publisher's current logo, so it is kept over every other source.
+    if (index[rec.slug]?.source === 'publisher-site') {
+      console.log('kept publisher site icon');
+      continue;
+    }
+    const KEEP = { 'logo-dev': 'Logo.dev', producthunt: 'Product Hunt' };
+    if ((!hit || hit.source === 'github-project') && KEEP[index[rec.slug]?.source]) {
+      console.log(`kept ${KEEP[index[rec.slug].source]} icon`);
       continue;
     }
     if (!hit) {

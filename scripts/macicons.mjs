@@ -50,7 +50,8 @@ const needsIcon = (slug) => !current[slug] || current[slug].source === 'github-p
 const recs = readdirSync(join(ROOT, 'data', 'apps'))
   .filter((f) => f.endsWith('.json'))
   .map((f) => JSON.parse(readFileSync(join(ROOT, 'data', 'apps', f), 'utf8')))
-  .filter((r) => ('all' in opt || ('missing' in opt && !only.length) || only.includes(r.slug)) && (!('missing' in opt) || needsIcon(r.slug)) && r.platforms.includes('macos'));
+  .filter((r) => ('all' in opt || ('missing' in opt && !only.length) || only.includes(r.slug)) && (!('missing' in opt) || needsIcon(r.slug)) && r.platforms.includes('macos'))
+  .filter((r) => current[r.slug]?.source !== 'publisher-site'); // a logo picked by hand from the publisher's site always stays
 
 mkdirSync(ICONS, { recursive: true });
 mkdirSync(WORK, { recursive: true });
