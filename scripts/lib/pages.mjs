@@ -36,8 +36,10 @@ const crumbs = (...parts) =>
   `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › ${parts.map(([href, label]) => (href ? `<a href="${href}">${label}</a>` : label)).join(' › ')}</nav>`;
 
 // ------------------------------------------------------------------ about
+// The README badge snippet shown before the badge tool's script runs (the script rebuilds it for the chosen style and app).
+const BADGE_HTML = '<a href="https://everyversion.net/"><img src="https://everyversion.net/verified-light.svg" alt="Verified on everyversion.net" width="236" height="56"></a>';
 
-export function aboutPage({ apps, versions, checked }) {
+export function aboutPage({ apps, versions, checked, badgeJs = '/badge.js' }) {
   const body = `
 ${crumbs([null, 'About'])}
 <article class="prose">
@@ -111,6 +113,35 @@ ${crumbs([null, 'About'])}
 <li><strong>The history.</strong> Every update is a commit, so you can see when a version was added or a link was marked dead, and what changed.</li>
 </ul>
 <p>Found a wrong version, a broken link or a mistake in a summary? <a href="https://github.com/cristiangguasch/everyversion/issues">Open an issue</a> on GitHub, or use the <a href="/contact/">contact form</a> if you’d rather not have an account.</p>
+
+<h2 id="badge">A badge for your project</h2>
+<p>If your app is listed here, you can show it on your website or in your README. The badge says “Verified on everyversion.net” and links to your app’s page, where people can see what we checked: the official download links, the SHA-256 of each installer, the code signatures and the VirusTotal results. Use it while your app’s page shows its installers as verified.</p>
+<div class="badge-tool" id="badge-tool">
+<div class="bt-row">
+<span class="bt-label" id="bt-style-l">Style</span>
+<div class="bt-seg" role="group" aria-labelledby="bt-style-l"><button type="button" data-style="light" aria-pressed="true">Light</button><button type="button" data-style="dark" aria-pressed="false">Dark</button><button type="button" data-style="small" aria-pressed="false">Small</button></div>
+</div>
+<div class="bt-row">
+<label class="bt-label" for="bt-slug">Your app’s page</label>
+<span class="bt-url"><span>everyversion.net/</span><input id="bt-slug" type="text" value="" placeholder="app name, like flow-launcher" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="bt-found"><span>/</span></span>
+<span class="bt-found" id="bt-found" aria-live="polite"></span>
+</div>
+<p class="bt-eyebrow">Preview</p>
+<div class="bt-stage" id="bt-stage"><a id="bt-link" href="/"><img id="bt-img" src="/verified-light.svg" width="236" height="56" alt="Verified on everyversion.net"></a></div>
+<div class="bt-tabs" role="tablist" aria-label="Code format"><button type="button" role="tab" id="bt-tab-html" aria-selected="true" aria-controls="bt-code-box" data-fmt="html">HTML (website or README)</button><button type="button" role="tab" id="bt-tab-md" aria-selected="false" aria-controls="bt-code-box" data-fmt="md">Markdown (GitHub)</button></div>
+<div class="code bt-code" id="bt-code-box" role="tabpanel" aria-labelledby="bt-tab-html"><button type="button" class="copy" id="bt-copy">Copy code</button><pre><code id="bt-code">${escHtml(BADGE_HTML)}</code></pre></div>
+<p class="bt-note" id="bt-note"></p>
+</div>
+<div class="card bt-where">
+<p><strong>Where it fits best</strong></p>
+<ul class="clean">
+<li><strong>Your website’s footer</strong>, next to your GitHub or social links.</li>
+<li><strong>A “Featured in” or “Press” section</strong>, in your README or on your site. The large badge is made for this.</li>
+<li><strong>The top of your README</strong>, in the row of build and license badges. Use the small badge there.</li>
+</ul>
+<p>The badge files: <a href="/verified-light.svg">light SVG</a>, <a href="/verified-dark.svg">dark SVG</a>, <a href="/verified-small.svg">small SVG</a>. Please don’t change the wording or the colors.</p>
+</div>
+<script src="${badgeJs}" defer></script>
 
 <h2 id="brand">Brand guidelines</h2>
 <p>If you’re writing about Everyversion or linking to it, here’s how it looks and sounds.</p>

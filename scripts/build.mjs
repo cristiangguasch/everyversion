@@ -2084,7 +2084,7 @@ function main() {
   const apiBytes = JSON.stringify({ site: SITE.url, source: meta, count: index.length, apps: index }, null, 1).length;
   const staticPages = [
     apiPage({ apps: recs.length, versions: totalVersions, categories: pageCategories().length, indexKB: Math.round(apiBytes / 1024) }),
-    aboutPage({ apps: recs.length, versions: totalVersions, checked: recs.filter((r) => r.verification.level >= 1).length }),
+    aboutPage({ apps: recs.length, versions: totalVersions, checked: recs.filter((r) => r.verification.level >= 1).length, badgeJs: `/badge.js?v=${assetHash('badge.js')}` }),
     contactPage(),
     securityPage({ apps: recs.length, checked: recs.filter((r) => r.verification.level >= 1).length, files: [...VERIF_FILES.values()].reduce((n, m) => n + m.size, 0) }),
     legalHub(),
@@ -2111,6 +2111,7 @@ function main() {
   // First-party analytics: the browser script, the stats page script, and the PHP that collects and aggregates (see server/).
   cpSync(join(ROOT, 'assets', 't.js'), join(DIST, 't.js'));
   cpSync(join(ROOT, 'assets', 'gallery.js'), join(DIST, 'gallery.js'));
+  cpSync(join(ROOT, 'assets', 'badge.js'), join(DIST, 'badge.js'));
   cpSync(join(ROOT, 'assets', 'stats.js'), join(DIST, 'stats.js'));
   cpSync(join(ROOT, 'assets', 'cristian.jpg'), join(DIST, 'cristian.jpg')); // byline photo, 48 px for sharp 16 px display
   for (const f of ['collect.php', 'stats-data.php', 'analytics-lib.php']) cpSync(join(ROOT, 'server', f), join(DIST, f));
@@ -2118,6 +2119,8 @@ function main() {
   cpSync(join(ROOT, 'assets', 'fonts', 'geist.woff2'), join(DIST, 'fonts', 'geist.woff2'));
   mkdirSync(join(DIST, 'brand'), { recursive: true });
   for (const f of ['logo.svg', 'logo-dark.svg', 'logo.png', 'mark.svg', 'mark-512.png']) cpSync(join(ROOT, 'brand', f), join(DIST, 'brand', f));
+  // README badges for projects listed here, at the site root (scripts/badges.mjs draws them; the About page explains how to use them)
+  for (const f of ['verified-light.svg', 'verified-dark.svg', 'verified-small.svg']) cpSync(join(ROOT, 'brand', 'badges', f), join(DIST, f));
   for (const f of ['favicon.ico', 'favicon-48x48.png', 'apple-touch-icon.png']) cpSync(join(ROOT, 'assets', f), join(DIST, f));
   cpSync(join(ROOT, 'schema', 'app.schema.json'), join(DIST, 'schema', 'app.schema.json'));
 
@@ -2205,6 +2208,14 @@ Sitemap: ${SITE.url}/sitemap.xml
       `- Full index: ${SITE.url}/api/v1/apps.json. JSON Schema: ${SITE.url}/schema/app.schema.json.`,
       '- Verification: level 0 means SHA-256 values are copied from winget-pkgs manifests, Homebrew cask definitions (some casks declare no checksum), Flathub (Linux Flatpaks: no file checksum is published; the repository is signed) or, for apps read from a publisher’s own feed, the SHA-256 files the publisher posts next to each download and were not re-computed; cite them as "per winget-pkgs". Level 1 means the installers were downloaded from the publisher and the SHA-256 re-computed by the site owner, with code signatures checked where tools allowed. Each page states its level and the date.',
       '- Pricing "unknown" means winget-pkgs does not say; "free-to-download" is a hand-curated label.',
+      '',
+      '## Badge for listed projects',
+      '',
+      `- Developers of an app listed here can show a "Verified on everyversion.net" badge on their website or README, linked to the app's page. Instructions and a code generator: ${SITE.url}/about/#badge.`,
+      `- Badge images: ${SITE.url}/verified-light.svg (236x56, light backgrounds), ${SITE.url}/verified-dark.svg (236x56, dark backgrounds), ${SITE.url}/verified-small.svg (152x20, for the row of build and license badges in a README).`,
+      `- HTML: <a href="${SITE.url}/{slug}/"><img src="${SITE.url}/verified-light.svg" alt="Verified on everyversion.net" width="236" height="56"></a>`,
+      `- Markdown: [![Verified on everyversion.net](${SITE.url}/verified-light.svg)](${SITE.url}/{slug}/)`,
+      '- Replace {slug} with the app\'s slug, and swap in verified-dark.svg or verified-small.svg for the other styles. Use the badge only for an app whose page shows verification level 1 (installers verified). Do not change the wording or colors.',
       '',
       '## About',
       '',
