@@ -96,6 +96,8 @@ Header always unset Expires
 </FilesMatch>
 <FilesMatch "^stats-data\.php$">
 Header always set Cache-Control "private, max-age=60"
+# ?counts=1 (the download count on app pages) changes at most once an hour and is the same for everyone: browsers may keep it an hour.
+Header always set Cache-Control "public, max-age=3600" "expr=%{QUERY_STRING} =~ /(^|&)counts=/"
 Header always unset Expires
 </FilesMatch>
 </IfModule>
