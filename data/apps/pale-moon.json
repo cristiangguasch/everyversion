@@ -1,0 +1,806 @@
+{
+  "schema_version": 2,
+  "slug": "pale-moon",
+  "name": "Pale Moon",
+  "publisher": "Moonchild Productions",
+  "author": "Moonchild Productions",
+  "ids": {
+    "winget": "MoonchildProductions.PaleMoon",
+    "moniker": "palemoon",
+    "homebrew_cask": "pale-moon"
+  },
+  "platforms": [
+    "windows",
+    "macos"
+  ],
+  "summary": "The best browser with fast site rendering, advanced privacy, a sleek design and innovative features.",
+  "description": "Pale Moon is an Open Source, Goanna-based web browser available for Microsoft Windows and Linux (with other operating systems in development), focusing on efficiency and ease of use.\nPale Moon offers you a browsing experience in a browser completely built from its own, independently developed source that has been forked off from Firefox/Mozilla code a number of years ago, with carefully selected features and optimizations to improve the browser's stability and user experience, while offering full customization and a growing collection of extensions and themes to make the browser truly your own.",
+  "tags": [
+    "browser",
+    "gecko",
+    "internet",
+    "web",
+    "web-browser",
+    "webpage"
+  ],
+  "locale": "en-US",
+  "urls": {
+    "homepage": "https://www.palemoon.org/download.shtml",
+    "publisher": "https://www.palemoon.org/",
+    "support": "https://www.palemoon.org/contact/",
+    "privacy": "https://www.palemoon.org/policies/privacy.shtml",
+    "release_notes": "https://www.palemoon.org/releasenotes.shtml"
+  },
+  "license": {
+    "name": "MPL-2.0",
+    "url": "https://www.mozilla.org/MPL/2.0",
+    "spdx": "MPL-2.0",
+    "copyright": "Copyright © 2009-2026 Moonchild Productions - All rights reserved",
+    "copyright_url": "https://www.palemoon.org/policies/usercontent.shtml"
+  },
+  "pricing": {
+    "status": "open-source",
+    "source": "derived-from-license"
+  },
+  "latest_versions": {
+    "windows": "35.0.3",
+    "macos": "35.0.3"
+  },
+  "last_updated": "2026-10-27",
+  "versions_total": {
+    "windows": 10,
+    "macos": 1
+  },
+  "versions": [
+    {
+      "platform": "windows",
+      "version": "35.0.3",
+      "release_date": "2026-10-27",
+      "release_notes": "This is a security release. Happy Halloween, everyone! 🎃\n\nChanges/fixes:\n- Removed compromised eMudhra certificates from the cert store.\n- Updated SQLite to 3.54.1.\n- Updated executable extensions list to warn about some additional types of files.\n- Fixed several potential crashes.\n- Resticted JAR loading to align better with in-browser usage.\n- Fixed an issue with potential out-of-bounds access in JavaScript.",
+      "release_notes_url": "https://www.palemoon.org/releasenotes.shtml",
+      "manifest_version": "1.28.0",
+      "manifest_dir": "manifests/m/MoonchildProductions/PaleMoon/35.0.3",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://rm-eu.palemoon.org/release/palemoon-35.0.3.win32.installer.exe",
+          "host": "rm-eu.palemoon.org",
+          "filename": "palemoon-35.0.3.win32.installer.exe",
+          "sha256": "72d4ac8a46f54716efb40b7da364404f20676fc5d2a21a8785c682bcb65dcbe6",
+          "product_code": "Pale Moon 33.8.0 (x86 en-US)",
+          "switches": {
+            "silent": "/S /PreventRebootRequired=true",
+            "silent_with_progress": "/S /PreventRebootRequired=true",
+            "install_location": "/InstallDirectoryPath=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "ftp",
+            "http",
+            "https"
+          ],
+          "file_extensions": [
+            "htm",
+            "html",
+            "shtml",
+            "xht",
+            "xhtml"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://rm-eu.palemoon.org/release/palemoon-35.0.3.win64.installer.exe",
+          "host": "rm-eu.palemoon.org",
+          "filename": "palemoon-35.0.3.win64.installer.exe",
+          "sha256": "585c2fa5cda8f717f942ca66c13144f17feeabcc788f3b5eaa5c432d849131a9",
+          "product_code": "Pale Moon 33.8.0 (x64 en-US)",
+          "switches": {
+            "silent": "/S /PreventRebootRequired=true",
+            "silent_with_progress": "/S /PreventRebootRequired=true",
+            "install_location": "/InstallDirectoryPath=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "ftp",
+            "http",
+            "https"
+          ],
+          "file_extensions": [
+            "htm",
+            "html",
+            "shtml",
+            "xht",
+            "xhtml"
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "35.0.2",
+      "release_date": "2026-10-06",
+      "release_notes": "This is a performance, bugfix and security release.\n\nChanges/fixes:\n- Disabled the new :has() CSS implementation by default for performance reasons. See implementation notes.\n- Added a preference for handling of improper form element placement in HTML. See implementation notes.\n- Fixed several application crashes.\n- Backported an upstream libvpx VP8 decoder fix.\n- Fixed an issue in the BigInt implementation for specific JavaScript calls failing.\n- Fixed a potentially exploitable memory leak.\n- Security issues addressed: CVE-2026-100822, CVE-2026-100783, CVE-2026-100773 (DiD), CVE-2026-96869 (DiD) and CVE-2026-100791.\nImplementation notes:\n- The implementation for the CSS :has() pseudo element selector was disabled by default for causing additional severe performance issues on websites. This reduces web compatibility for some sites, but the feature turned out to have too much of a performance-impacting issue to leave it enabled by default. This should improve performance of the browser across the board while we investigate the root cause of this performance impact in our development going forward. Expect this feature to be enabled again later on after we have addressed the performance issues.\n  If you don't mind the performance impact or have fast hardware, you can enable the feature with the preference layout.css.has-pseudo.enabled (set it to true) for broader website compatibility at the cost of processing.\n- In v35, we tightened our handling of form elements in HTML documents for security reasons, to adhere more strictly to the HTML standard regarding forms in tables. A detailed explanation can be found in this forum topic, including how to fix it in the documents or potential workarounds. You can control this with the preference html5.forms.standards_compliant. By default this is set to true to adhere to the spec, but you can (temporarily) disable this with false (with a page reload) to allow more lax parsing of forms similar to pre-v35 versions of Pale Moon.",
+      "release_notes_url": "https://www.palemoon.org/releasenotes.shtml",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/m/MoonchildProductions/PaleMoon/35.0.2",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://rm-eu.palemoon.org/release/palemoon-35.0.2.win32.installer.exe",
+          "host": "rm-eu.palemoon.org",
+          "filename": "palemoon-35.0.2.win32.installer.exe",
+          "sha256": "5d0f30cc665e4db101637a16368b35d7a0ad4193848cf66fbac7b05c33389c20",
+          "product_code": "Pale Moon 33.8.0 (x86 en-US)",
+          "switches": {
+            "silent": "/S /PreventRebootRequired=true",
+            "silent_with_progress": "/S /PreventRebootRequired=true",
+            "install_location": "/InstallDirectoryPath=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "ftp",
+            "http",
+            "https"
+          ],
+          "file_extensions": [
+            "htm",
+            "html",
+            "shtml",
+            "xht",
+            "xhtml"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://rm-eu.palemoon.org/release/palemoon-35.0.2.win64.installer.exe",
+          "host": "rm-eu.palemoon.org",
+          "filename": "palemoon-35.0.2.win64.installer.exe",
+          "sha256": "c15e0458e2e65d4cbc91b24452a9a9d745c9a1f0264c570ef4e1b75eee190529",
+          "product_code": "Pale Moon 33.8.0 (x64 en-US)",
+          "switches": {
+            "silent": "/S /PreventRebootRequired=true",
+            "silent_with_progress": "/S /PreventRebootRequired=true",
+            "install_location": "/InstallDirectoryPath=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "ftp",
+            "http",
+            "https"
+          ],
+          "file_extensions": [
+            "htm",
+            "html",
+            "shtml",
+            "xht",
+            "xhtml"
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "35.0.1",
+      "release_date": "2026-09-22",
+      "release_notes": "This is a bugfix and security release.\n\nChanges/fixes:\n- Fixed a major performance bug with the new :has() implementation.\n- Fixed potential undefined behavior in float to int32 conversions.\n- Made checking for structural errors in XML-based files more strict.\n- Fixed a crash in the WeakRef implementation.\n- Fixed a potential issue in UI tooltips (DiD).\n- Fixed a regression in XSLT transformations that would result in incorrect output.\n- Security issues addressed: CVE-2026-92016 (DiD), CVE-2026-92044, CVE-2026-92049, CVE-2026-92030 and CVE-2026-92012.",
+      "release_notes_url": "https://www.palemoon.org/releasenotes.shtml",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/m/MoonchildProductions/PaleMoon/35.0.1",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://rm-eu.palemoon.org/release/palemoon-35.0.1.win32.installer.exe",
+          "host": "rm-eu.palemoon.org",
+          "filename": "palemoon-35.0.1.win32.installer.exe",
+          "sha256": "26184ece2136cd06f72f70a0c2a62a861e764e0cf2bfd0d2663624861f89b90a",
+          "product_code": "Pale Moon 33.8.0 (x86 en-US)",
+          "switches": {
+            "silent": "/S /PreventRebootRequired=true",
+            "silent_with_progress": "/S /PreventRebootRequired=true",
+            "install_location": "/InstallDirectoryPath=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "ftp",
+            "http",
+            "https"
+          ],
+          "file_extensions": [
+            "htm",
+            "html",
+            "shtml",
+            "xht",
+            "xhtml"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://rm-eu.palemoon.org/release/palemoon-35.0.1.win64.installer.exe",
+          "host": "rm-eu.palemoon.org",
+          "filename": "palemoon-35.0.1.win64.installer.exe",
+          "sha256": "ea349ec3cce206ed036c4efad1f362a1ab23b6b431103616256c5b8006fb9152",
+          "product_code": "Pale Moon 33.8.0 (x64 en-US)",
+          "switches": {
+            "silent": "/S /PreventRebootRequired=true",
+            "silent_with_progress": "/S /PreventRebootRequired=true",
+            "install_location": "/InstallDirectoryPath=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "ftp",
+            "http",
+            "https"
+          ],
+          "file_extensions": [
+            "htm",
+            "html",
+            "shtml",
+            "xht",
+            "xhtml"
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "35.0.0",
+      "release_date": "2026-09-17",
+      "release_notes": "This is a milestone release with many changes, primarily focused on web compatibility.\n\nNew features:\n- Pale Moon now uses a number of compatibility shims/polyfills by default. This will provide compatibility bridging with the following: Document.elementFromPoint(s) with non-finite args, the GetAnimations API, image.decode(), Intl.DisplayNames API, Intl.ListFormat API, Intl.RelativeTimeFormat API, Intl.Segmenter API, in addition to pipethrough(), pipeto(), TextDecoderStream, TextEncoderStream and TransformStream methods of the Streams API. See implementation notes.\n- Implemented the CSS revert-layer keyword.\n- Implemented CSSStyleSheet replaceSync.\n- Implemented the CSS :has() pseudo class.\n- Implemented support for adoptedStyleSheets.\nChanges/fixes:\n- Firefox compatibility mode had its version updated to 140 by default. Of course this can still easily be overridden (globally or per-site) where necessary.\n- JavaScript garbage collection and DOM cycle collection have been given a number of important fixes to better deal with heavy modern websites that would not properly release their resources. The \"ghostbuster\" workaround for lingering window objects has been removed in tandem as it is no longer necessary.\n- Removed old and obsolete code from the platform related to ancient or completely unsupported compile targets.\n- The uppercase version of ß (eszett/scharfes S) will now always mirror the lowercase writing method. See implementation notes.\n- Added more updates for LoongArch64 (including full JIT) and Mac/PPC support.\n- Linux/FreeBSD: Added a GTK2 dependency toggle to build NPAPI support without GTK2. This allows Pale Moon to build plugin support on systems with no GTK2 packages.\n- Removed the unused \"network tickler\" module, an inherited component that could ping wireless networks on a regular interval.\n- Modernized std::*<T>::value/::type to their _v and _t suffix forms, respectively, aligning with more modern C++ language standards and compiler behavior.\n- Updated CSS aspect-ratio to be more spec-compliant.\n- Updated flex container buttons to report a definite size (avoiding 0-sized elements on some websites).\n- Restored the ability to compile Pale Moon on MIPS targets.\n- Fixed an issue with possible hangs in recursive restyling calls (causing a recursive reflow storm), avoiding potentially long browser hangs/lockups.\n- Updated several parts of the ICU code for better internationalization support.\n- Linux: Improved typing performance on some complex pages.\n\nSecurity fixes:\n- Updated the internal json viewer for better handling of resources.\n- Updated NSS to 3.90.14.0 (UXP) to pick up several security fixes.\n- As usual, many potential security reports/issues were examined and ported where applicable to our code.\n- Security issues addressed: CVE-2026-74982, CVE-2026-74969 (DiD), CVE-2026-74977 (DiD), CVE-2026-74945, CVE-2026-74964, CVE-2026-74971, CVE-2026-74943, and several others that did not have a CVE designation at the time of evaluation.\n\nImplementation notes:\n- Pale Moon now includes and preloads a number of compatibility shims/polyfills on web pages, to respond to the constant rapid adoption of draft specs and syntactic sugar in websites, primarily driven by top-heavy JavaScript frameworks that target primarily Chrome-based layout engines. While this isn't ideal, it's a pragmatic solution that solves major web compatibility issues with frameworks that are extremely intolerant to not having an exact expected feature set or collection of web APIs. There are a few caveats with this approach which we've adopted from a sibling project (Basilisk), primarily that it may not universally work on all sites, in particular very strict content security policies might interfere, and it's not the most performant solution imaginable (although given the heft of JS framework sites, this is likely barely noticeable).\n- Primarily in German, the ß character (known as \"eszett\" or \"scharfes S\") can be written with its proper character or with the alternative latinized \"ss\". Because the uppercase version of ß was not commonly included in system fonts for a while, with historical typewriter conventions in mind, converting text to uppercase would convert ß to \"SS\". However, this can cause ambiguity in some wordswhere both a spelling with ß and with \"ss\" exist which have different meaning. Since the uppercase unicode character has been included in system fonts for a long time now and is more commonly also included in custom fonts, this conversion is an old notion. The linguistic bodies in Germany also prefer using the uppercase ẞ now when capitalizing, so Pale Moon will use the unicode character by default going forward when converting case (e.g. with CSS or JavaScript), abandoning the on-the-fly conversion to \"SS\".\n- Our FreeBSD GTK3 builds are making use of the new option to build NPAPI support without GTK2 dependencies. If you need this functionality on FreeBSD, either use the GTK2 binaries or build from source yourself with the appropriate configuration for your system.",
+      "release_notes_url": "https://www.palemoon.org/releasenotes.shtml",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/m/MoonchildProductions/PaleMoon/35.0.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://rm-eu.palemoon.org/release/palemoon-35.0.0.win32.installer.exe",
+          "host": "rm-eu.palemoon.org",
+          "filename": "palemoon-35.0.0.win32.installer.exe",
+          "sha256": "84d285bff7733643f40fd686042a4c2d0f5aa88a90f8745a2346bbad02e06ffc",
+          "product_code": "Pale Moon 33.8.0 (x86 en-US)",
+          "switches": {
+            "silent": "/S /PreventRebootRequired=true",
+            "silent_with_progress": "/S /PreventRebootRequired=true",
+            "install_location": "/InstallDirectoryPath=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "ftp",
+            "http",
+            "https"
+          ],
+          "file_extensions": [
+            "htm",
+            "html",
+            "shtml",
+            "xht",
+            "xhtml"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://rm-eu.palemoon.org/release/palemoon-35.0.0.win64.installer.exe",
+          "host": "rm-eu.palemoon.org",
+          "filename": "palemoon-35.0.0.win64.installer.exe",
+          "sha256": "c2b6b2d013d28ef05d4a4fe6aeed9940a0ea52444e040c30a06ca526bbc04f0a",
+          "product_code": "Pale Moon 33.8.0 (x64 en-US)",
+          "switches": {
+            "silent": "/S /PreventRebootRequired=true",
+            "silent_with_progress": "/S /PreventRebootRequired=true",
+            "install_location": "/InstallDirectoryPath=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "ftp",
+            "http",
+            "https"
+          ],
+          "file_extensions": [
+            "htm",
+            "html",
+            "shtml",
+            "xht",
+            "xhtml"
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "34.3.2",
+      "release_date": "2026-08-04",
+      "release_notes": "This is a security and minor web compat release.\n\nChanges/fixes:\n- Implemented the URL.Parse() convenience function.\n- Added multiple bounds checks on internal browser functions to avoid potential out-of-bounds accesses, underflows and overflows. (DiD)\n- Fixed several issues with loading and parsing content-supplied fonts.\n- Set a bottom limit on the frequency for audio samples to avoid a whole class of potential bugs surrounding audio loading, processing and playback.\n  Audio formats with a sample rate below 8kHz (the commonly accepted lowest sample rate of \"telephone\"/\"walkie-talkie\" quality) are now rejected.\n- Fixed a potential issue in CSS rounded corners with dotted styling.\n- Image elements in forms are no longer associated if they are not in the same subtree.\n- Made image animation checks more strict to avoid potential issues if decoding would be slow.\n- Video region checks are now more strict to avoid issues with malformed video files.\n- Updated NSS to 3.90.13.0 (UXP) addressing all applicable security issues from NSS upstream.\n- Another large security audit of over 200 sec bugs in Mozilla land has been performed, with the vast majority not being applicable to our code base (primarily e10s/IPC bugs).\n- Security issues addressed: CVE-2026-16353, CVE-2026-16408, CVE-2026-16389 and many others that do not have a CVE designation.",
+      "release_notes_url": "https://www.palemoon.org/releasenotes.shtml",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/m/MoonchildProductions/PaleMoon/34.3.2",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://rm-eu.palemoon.org/release/palemoon-34.3.2.win32.installer.exe",
+          "host": "rm-eu.palemoon.org",
+          "filename": "palemoon-34.3.2.win32.installer.exe",
+          "sha256": "bb6265a257796459a704679042fb508fd3a222eb6225d6dbdb6169d45de74a64",
+          "product_code": "Pale Moon 33.8.0 (x86 en-US)",
+          "switches": {
+            "silent": "/S /PreventRebootRequired=true",
+            "silent_with_progress": "/S /PreventRebootRequired=true",
+            "install_location": "/InstallDirectoryPath=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "ftp",
+            "http",
+            "https"
+          ],
+          "file_extensions": [
+            "htm",
+            "html",
+            "shtml",
+            "xht",
+            "xhtml"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://rm-eu.palemoon.org/release/palemoon-34.3.2.win64.installer.exe",
+          "host": "rm-eu.palemoon.org",
+          "filename": "palemoon-34.3.2.win64.installer.exe",
+          "sha256": "5141b4716abcab4789c4f425395b1f2b5a3d99c094ea75e4382daed6ec67ab25",
+          "product_code": "Pale Moon 33.8.0 (x64 en-US)",
+          "switches": {
+            "silent": "/S /PreventRebootRequired=true",
+            "silent_with_progress": "/S /PreventRebootRequired=true",
+            "install_location": "/InstallDirectoryPath=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "ftp",
+            "http",
+            "https"
+          ],
+          "file_extensions": [
+            "htm",
+            "html",
+            "shtml",
+            "xht",
+            "xhtml"
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "34.3.1",
+      "release_date": "2026-06-24",
+      "release_notes": "This a security and bugfix release.\n\nChanges/fixes:\n- Pale Moon will now exclude local resources from <base> CSP checks, aligning it with the rest of CSP handling.\n- Fixed an issue where the devtools JSON viewer would, in some cases, make erroneous requests to remote servers.\n- Updated libpng to 1.6.58+apng.\n- Updated NSS to 3.90.12 (UXP), addressing multiple security issues.\n- Fixed several intermittent and rare crashes.\n- Security issues addressed: CVE-2026-12318 (CWE-125), CVE-2026-12322, CVE-2026-12292 (DiD), and multiple other issues that did not have a CVE designation at the time of patching.",
+      "release_notes_url": "https://www.palemoon.org/releasenotes.shtml",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/m/MoonchildProductions/PaleMoon/34.3.1",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://rm-eu.palemoon.org/release/palemoon-34.3.1.win32.installer.exe",
+          "host": "rm-eu.palemoon.org",
+          "filename": "palemoon-34.3.1.win32.installer.exe",
+          "sha256": "8186c3d653790a4408f470cd2bd234eda0cc0399ddffeec4006420785dc0a3f2",
+          "product_code": "Pale Moon 33.8.0 (x86 en-US)",
+          "switches": {
+            "silent": "/S /PreventRebootRequired=true",
+            "silent_with_progress": "/S /PreventRebootRequired=true",
+            "install_location": "/InstallDirectoryPath=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "ftp",
+            "http",
+            "https"
+          ],
+          "file_extensions": [
+            "htm",
+            "html",
+            "shtml",
+            "xht",
+            "xhtml"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://rm-eu.palemoon.org/release/palemoon-34.3.1.win64.installer.exe",
+          "host": "rm-eu.palemoon.org",
+          "filename": "palemoon-34.3.1.win64.installer.exe",
+          "sha256": "2040d0b1a454e57b38ed9b9020f85bc057469ef34629538bf0e02b1f17887478",
+          "product_code": "Pale Moon 33.8.0 (x64 en-US)",
+          "switches": {
+            "silent": "/S /PreventRebootRequired=true",
+            "silent_with_progress": "/S /PreventRebootRequired=true",
+            "install_location": "/InstallDirectoryPath=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "ftp",
+            "http",
+            "https"
+          ],
+          "file_extensions": [
+            "htm",
+            "html",
+            "shtml",
+            "xht",
+            "xhtml"
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "34.3.0.1",
+      "release_date": "2026-06-10",
+      "release_notes": "This is a small update to address 2 important usability/stability issues.\n\nChanges/fixes:\n- Fixed intermittent JavaScript engine crashes due to the newly-implemented FinalizationRegistry code.\n- Fixed a webaudio channel mixing regression resulting in broken audio.",
+      "release_notes_url": "https://www.palemoon.org/releasenotes.shtml",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/m/MoonchildProductions/PaleMoon/34.3.0.1",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://rm-eu.palemoon.org/release/palemoon-34.3.0.1.win32.installer.exe",
+          "host": "rm-eu.palemoon.org",
+          "filename": "palemoon-34.3.0.1.win32.installer.exe",
+          "sha256": "9b46845b455378f889aa59912c601beacc3004003199a2a2c051f5b69003db86",
+          "product_code": "Pale Moon 33.8.0 (x86 en-US)",
+          "switches": {
+            "silent": "/S /PreventRebootRequired=true",
+            "silent_with_progress": "/S /PreventRebootRequired=true",
+            "install_location": "/InstallDirectoryPath=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "ftp",
+            "http",
+            "https"
+          ],
+          "file_extensions": [
+            "htm",
+            "html",
+            "shtml",
+            "xht",
+            "xhtml"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://rm-eu.palemoon.org/release/palemoon-34.3.0.1.win64.installer.exe",
+          "host": "rm-eu.palemoon.org",
+          "filename": "palemoon-34.3.0.1.win64.installer.exe",
+          "sha256": "22c39b90bb71121f19ad6df54f84f66ff847b1a936db2379e9b24c6c8ff3ba71",
+          "product_code": "Pale Moon 33.8.0 (x64 en-US)",
+          "switches": {
+            "silent": "/S /PreventRebootRequired=true",
+            "silent_with_progress": "/S /PreventRebootRequired=true",
+            "install_location": "/InstallDirectoryPath=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "ftp",
+            "http",
+            "https"
+          ],
+          "file_extensions": [
+            "htm",
+            "html",
+            "shtml",
+            "xht",
+            "xhtml"
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "34.3.0",
+      "release_date": "2026-06-02",
+      "release_notes": "This is a major development, bugfix and security release.\nSpecial thanks to all the contributors (you know who you are!) for major work done on the platform internals this cycle, making Pale Moon better than ever :)\n\nNew features:\n- Added powerPreference to canvas WebGL context for web compatibility.\n- Implemented support for the lch color space in CSS.\n- Added a base implementation for CSS stylesheet constructors.\n- Added a base implementation for CSS aspect-ratio sizing.\n- Added support for CSS min(), max() and clamp() functions.\n- Added support for CSS logical border radius properties.\n- Added support for ranges in CSS media queries.\n- Added support for CSS shadow parts.\n- Added support for degenerate CSS values infinity, -infinity and NaN.\n- Implemented full LoongArch64 Baseline/Ion/WASM JIT compiler support.\n- Added AV1 decoding with Dav1d for more performant AV1 video playback on 64-bit builds. See implementation notes.\n  Note: AV1 is now enabled by default on Dav1d-supported configurations.\n- Added ES2024 Arraybuffer transfer APIs (resize, transfer, transferToFixedLength, detached, maxByteLength and resizable).\n- Added support for growable/resizable SharedArrayBuffers and DataViews.\n- Added ES2024 grouping builtins (map .groupBy).\n- Added ES2024 resolver builtins (.withResolvers()).\n- Added ES2024 String well-formed functions (.isWellFormed() and .toWellFormed()).\n- Added support for symbols as weak collection keys.\n- Added support for Atomics.waitAsync.\n- Added support for FinalizationRegistry (part of the WeakRef spec).\nChanges/fixes:\n- Switched our build system to Python 3. See implementation notes.\n- Linux: removed dbus-glib dependency.\n- Linux: Added EGL as a preferred OpenGL provider with GLX fallback; GLX remains the configured default as there are still some unresolved issues with EGL.\n- Improved JS performance by porting across various enhancements from Mozilla.\n- Fixed various application crashes.\n- Further improved compatibility with building for Loongson architectures.\n- Further improved hardware accelerated decoding of WMF videos.\n- Fixed ARM assembler issues in the Goanna back-end.\n- Improved parallel JS parsing tasks.\n- Improved CSS handling of calc() for web compatibility, allowing it in many more places (e.g. color() and z-index).\n  For compatibility and performance reasons, we still strongly recommend that you use CSS variables to make calculations where possible.\n- Ported several smaller performance improvements from the Dactyloidae project.\n- Aligned CSS border width calculations with mainstream, for web compatibility. Please note that this may impact some themes that might rely on fractional border rounding (instead of truncation).\n- Removed the CloudFlare workaround introduced in 34.2.0 as it should no longer be necessary with general image size handling improvements. The preference will no longer do anything.\n- White-listed driver vendors for VMWare, VirtualBox, VirtIO and Parallels to allow hardware accelleration as much as possible in VM environments.\n- Changed the implementation of WeakRef support to be always enabled in its full implementation.\n- Fixed some build issues on NetBSD.\n- Mac: Fixed a pertinent crash due to font handling on OS X 10.7 through 10.11.\n- Mac: Fixed build compatibility with 32-bit MacOS and Mac on PowerPC hardware.\n- Fixed a devtools crash on Big Endian machines.\n- Fixed an issue causing rendering artifacts on excessively large border-radius values (e.g. Tailwind CSS).\nSecurity fixes:\n- Fixed a stack corruption issue in nsLocaleService that could lead to crashes.\n- Implemented some ANGLE upstream fixes.\n- Updated NSS to 3.90.11 (UXP), picking up a number of upstream security fixes.\n- Another large security audit was performed of 190 security-sensitive reported bugs. Many security issues were addressed, including potential crash scenarios and code correctness issues.\n  As a summary: 18 potential vulnerabilities were found applicable and fixed, another 18 issues had DiD code changes applied, and 4 were already mitigated by us before being reported. Of the reported security bugs, 150 were not applicable to our code (with a good portion once again pertaining to e10s/multi-process browser architectures).\n\nImplementation notes:\n- The Dav1d AV1 video library was added to Pale Moon, which allows for greatly better performance in AV1 video playback, especially at higher resolutions. The codec is still very computationally intensive, so this does rely pretty heavily on having modern, capable hardware.\n  As an additional note, this library requires AVX hardware to properly decode at speed, and is only fully compatible with 64-bit targets. 32-bit builds will continue to use the reference AOM library for AV1 playback. If you build from source, there is a new configure option --enable-libaom to build with the reference library instead of Dav1d.\n- If you build from source yourself, you will no longer have to rely on a distribution that offers Python 2.7. Please note there is some variance in Python 3 versions and not every version will work due to feature changes within the Python 3 range. Versions 3.4 through 3.14 should work; YMMV on other versions. Please ask for help on the forum if you can't figure it out.",
+      "release_notes_url": "https://www.palemoon.org/releasenotes.shtml",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/m/MoonchildProductions/PaleMoon/34.3.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://rm-eu.palemoon.org/release/palemoon-34.3.0.win32.installer.exe",
+          "host": "rm-eu.palemoon.org",
+          "filename": "palemoon-34.3.0.win32.installer.exe",
+          "sha256": "c3682c67d75d74c0f5af9b6cdc1e2b4788d489c95c6c6ddbe18164f8447cab36",
+          "product_code": "Pale Moon 33.8.0 (x86 en-US)",
+          "switches": {
+            "silent": "/S /PreventRebootRequired=true",
+            "silent_with_progress": "/S /PreventRebootRequired=true",
+            "install_location": "/InstallDirectoryPath=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "ftp",
+            "http",
+            "https"
+          ],
+          "file_extensions": [
+            "htm",
+            "html",
+            "shtml",
+            "xht",
+            "xhtml"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://rm-eu.palemoon.org/release/palemoon-34.3.0.win64.installer.exe",
+          "host": "rm-eu.palemoon.org",
+          "filename": "palemoon-34.3.0.win64.installer.exe",
+          "sha256": "21c9985d157d4c8c56a9b9d14f3522ae27f0ceb5b28da9e930cdcb1188713f25",
+          "product_code": "Pale Moon 33.8.0 (x64 en-US)",
+          "switches": {
+            "silent": "/S /PreventRebootRequired=true",
+            "silent_with_progress": "/S /PreventRebootRequired=true",
+            "install_location": "/InstallDirectoryPath=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "ftp",
+            "http",
+            "https"
+          ],
+          "file_extensions": [
+            "htm",
+            "html",
+            "shtml",
+            "xht",
+            "xhtml"
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "34.2.2",
+      "release_date": "2026-05-01",
+      "release_notes": "This is a stability and security release.\n\nChanges/fixes:\n- Fixed a regression in 34.2.1 that would cause crashes to desktop when using certain extensions or visiting certain websites.\n- Fixed potential security issues with audio channel mixing, MP3 decoding (DiD), international text display, DOM workers (DiD), reading of files (DiD), and the ANGLE graphics library.",
+      "release_notes_url": "https://www.palemoon.org/releasenotes.shtml",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/m/MoonchildProductions/PaleMoon/34.2.2",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://rm-eu.palemoon.org/release/palemoon-34.2.2.win32.installer.exe",
+          "host": "rm-eu.palemoon.org",
+          "filename": "palemoon-34.2.2.win32.installer.exe",
+          "sha256": "6d74120c64e0da85be587275ca1638e2fecf88a843dc81cda112bcf6058cee49",
+          "product_code": "Pale Moon 33.8.0 (x86 en-US)",
+          "switches": {
+            "silent": "/S /PreventRebootRequired=true",
+            "silent_with_progress": "/S /PreventRebootRequired=true",
+            "install_location": "/InstallDirectoryPath=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "ftp",
+            "http",
+            "https"
+          ],
+          "file_extensions": [
+            "htm",
+            "html",
+            "shtml",
+            "xht",
+            "xhtml"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://rm-eu.palemoon.org/release/palemoon-34.2.2.win64.installer.exe",
+          "host": "rm-eu.palemoon.org",
+          "filename": "palemoon-34.2.2.win64.installer.exe",
+          "sha256": "209505787b339026d1ccac3f3bccfff22a3cbaf855cc895d854437d8ffc8c81c",
+          "product_code": "Pale Moon 33.8.0 (x64 en-US)",
+          "switches": {
+            "silent": "/S /PreventRebootRequired=true",
+            "silent_with_progress": "/S /PreventRebootRequired=true",
+            "install_location": "/InstallDirectoryPath=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "ftp",
+            "http",
+            "https"
+          ],
+          "file_extensions": [
+            "htm",
+            "html",
+            "shtml",
+            "xht",
+            "xhtml"
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "34.2.1",
+      "release_date": "2026-04-28",
+      "release_notes": "This is a bugfix and security release.\nNote for FreeBSD users: our binaries from this version forward require FreeBSD v14 or later.\n\nChanges/fixes:\n- Fixed a regression leading to cursive languages (where multiple characters combine) not being rendered correctly (e.g. Arabic).\n- Updated our cookie magic prefix handling, adding __Http- and __Host-Http- magic prefixes and aligning our implementation with RFC 6265bis.\n- Updated our Brotli library to 1.2.0+ (1.2.0 with additional fixes).\n- Updated NSS to 3.90.10.0 (UXP). For clarity, the version now carries the (UXP) label to distinguish this fork (which has additional mitigations) from the 3.90 branch of NSS maintained by Mozilla.\n- A large audit of security issues was performed. Many security issues were addressed, including potential crash scenarios and code correctness issues.\n  As a summary: 50 potential vulnerabilities were found applicable and fixed, 20 issues had DiD code changes applied, and 4 were already mitigated by us before being reported.\n  Of the reported vulnerabilities, 270 were not applicable to our code (with the vast majority pertaining to e10s/multi-process browser architecture) and 6 low-impact ones were marked for further investigation at a later time.",
+      "release_notes_url": "https://www.palemoon.org/releasenotes.shtml",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/m/MoonchildProductions/PaleMoon/34.2.1",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://rm-eu.palemoon.org/release/palemoon-34.2.1.win32.installer.exe",
+          "host": "rm-eu.palemoon.org",
+          "filename": "palemoon-34.2.1.win32.installer.exe",
+          "sha256": "62cc3d24856c3d25f3ec320e27b4a5503c653369028ed9b22f34c093af76288a",
+          "product_code": "Pale Moon 33.8.0 (x86 en-US)",
+          "switches": {
+            "silent": "/S /PreventRebootRequired=true",
+            "silent_with_progress": "/S /PreventRebootRequired=true",
+            "install_location": "/InstallDirectoryPath=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "ftp",
+            "http",
+            "https"
+          ],
+          "file_extensions": [
+            "htm",
+            "html",
+            "shtml",
+            "xht",
+            "xhtml"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://rm-eu.palemoon.org/release/palemoon-34.2.1.win64.installer.exe",
+          "host": "rm-eu.palemoon.org",
+          "filename": "palemoon-34.2.1.win64.installer.exe",
+          "sha256": "6b314b2bda88fe1a1111d2c810e3c1ce4e82fc6b9acbaf7bd6c9069188199d95",
+          "product_code": "Pale Moon 33.8.0 (x64 en-US)",
+          "switches": {
+            "silent": "/S /PreventRebootRequired=true",
+            "silent_with_progress": "/S /PreventRebootRequired=true",
+            "install_location": "/InstallDirectoryPath=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "ftp",
+            "http",
+            "https"
+          ],
+          "file_extensions": [
+            "htm",
+            "html",
+            "shtml",
+            "xht",
+            "xhtml"
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "macos",
+      "version": "35.0.3",
+      "installers": [
+        {
+          "platform": "macos",
+          "architecture": "arm64",
+          "type": "dmg",
+          "url": "https://rm-us.palemoon.org/release/palemoon-35.0.3.arm64.dmg",
+          "host": "rm-us.palemoon.org",
+          "filename": "palemoon-35.0.3.arm64.dmg",
+          "sha256": "b4de335b8e5325037a5fd1beb46824b736722335c75616d65f04fdf74d6b13db"
+        }
+      ],
+      "cask": {
+        "apps": [
+          "Pale Moon.app"
+        ],
+        "cleanup": {
+          "quit": [
+            "org.mozilla.pale moon"
+          ],
+          "zap_paths": [
+            "~/Library/Application Support/Pale Moon",
+            "~/Library/Caches/Pale Moon",
+            "~/Library/Preferences/org.mozilla.pale moon.plist",
+            "~/Library/Saved Application State/org.mozilla.pale moon.savedState",
+            "~/Library/Saved Application State/org.mozilla.white star.savedState"
+          ]
+        }
+      }
+    }
+  ],
+  "verification": {
+    "level": 0,
+    "label": "Hashes copied from upstream package manifests (winget-pkgs, Homebrew cask). Not independently re-computed; signatures not checked.",
+    "checks": {
+      "hash_in_manifest": true,
+      "hash_recomputed": false,
+      "signature_checked": false
+    }
+  },
+  "provenance": [
+    {
+      "source": "winget-pkgs",
+      "platform": "windows",
+      "repo": "https://github.com/microsoft/winget-pkgs",
+      "commit": "c8243709110429d9c50be9d01deea3091eecfebf",
+      "retrieved_at": "2026-12-02T02:11:48.956Z",
+      "path": "manifests/m/MoonchildProductions/PaleMoon"
+    },
+    {
+      "source": "homebrew-cask",
+      "platform": "macos",
+      "repo": "https://github.com/Homebrew/homebrew-cask",
+      "commit": "8a4ed4657a5c4d798ffb47f4f32a786978e6d5f4",
+      "retrieved_at": "2026-12-02T02:11:48.956Z",
+      "path": "Casks/p/pale-moon.rb",
+      "api_url": "https://formulae.brew.sh/api/cask/pale-moon.json"
+    }
+  ]
+}
