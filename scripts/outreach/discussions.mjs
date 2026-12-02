@@ -6,7 +6,8 @@
 //   node scripts/outreach/discussions.mjs check <tracked.json>
 //
 // plan.json:    [{ "row": 39, "repo": "owner/name", "category": "show-and-tell", "title": "...", "body": "..." }]
-// tracked.json: [{ "row": 39, "url": "https://github.com/owner/name/discussions/123" }]
+// tracked.json: [{ "row": 39, "url": "https://github.com/owner/name/discussions/123", "repo": "owner/name" }]
+//               ("repo" is required for organization discussions: github.com/orgs/<org>/discussions/N)
 // Both commands print JSON to stdout. Nothing here reads or writes the outreach sheet:
 // the /post-discussions command does that through the Sheets connector.
 
@@ -99,15 +100,22 @@ async function check(trackedFile) {
   const who = login();
   const results = [];
   for (const t of tracked) {
+    // Repo discussions: github.com/owner/repo/discussions/N.
+    // Organization discussions: github.com/orgs/owner/discussions/N. They live in the repo the post was
+    // made in, so the tracked item must carry "repo": "owner/name" (column N of the sheet).
     const m = t.url.match(/github\.com\/([^/]+)\/([^/]+)\/discussions\/(\d+)/);
-    if (!m) { results.push({ row: t.row, url: t.url, status: 'bad-url' }); continue; }
+    const org = t.url.match(/github\.com\/orgs\/[^/]+\/discussions\/(\d+)/);
+    let owner, name, n;
+    if (org && t.repo) { [owner, name] = t.repo.replace(/^https:\/\/github\.com\//, '').split('/'); n = Number(org[1]); }
+    else if (m && m[1] !== 'orgs') { [owner, name, n] = [m[1], m[2], Number(m[3])]; }
+    else { results.push({ row: t.row, url: t.url, status: 'bad-url', note: org ? 'organization discussion: add "repo" to the tracked item' : 'not a discussion URL' }); continue; }
     const q = gql(
       `query($owner:String!,$name:String!,$n:Int!){ repository(owner:$owner,name:$name){ discussion(number:$n){
         closed locked isAnswered upvoteCount
         reactions{ totalCount }
         comments(last:20){ totalCount nodes{ author{ login } authorAssociation createdAt body replies(last:10){ nodes{ author{ login } authorAssociation createdAt body } } } }
       } } }`,
-      { owner: m[1], name: m[2], n: Number(m[3]) },
+      { owner, name, n },
     );
     const d = q.data?.repository?.discussion;
     if (!d) { results.push({ row: t.row, url: t.url, status: 'gone', note: 'Discussion deleted, moved or hidden' }); continue; }

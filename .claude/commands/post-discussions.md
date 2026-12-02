@@ -34,7 +34,8 @@ Run `node scripts/outreach/discussions.mjs whoami`. It must print `cristiangguas
 
 ## 2. Check replies to earlier posts (every run, before posting)
 
-- Collect the rows with a URL in V and Status Sent or Replied. Write `[{ "row": <n>, "url": "<V>" }]` to a file in the scratchpad and run `node scripts/outreach/discussions.mjs check <file>`.
+- Collect the rows with a URL in V and Status Sent or Replied. Write `[{ "row": <n>, "url": "<V>", "repo": "<owner/name from N>" }]` to a file in the scratchpad and run `node scripts/outreach/discussions.mjs check <file>`. The `repo` is needed for organization discussions (`github.com/orgs/<org>/discussions/<n>`), which live in the repo the post was made in.
+  - `answered` with `closed: true`: add "Discussion closed." at the end of I.
 - For each result:
   - `answered`: set G to **Replied** and I to `<last_reply_at> · <last_reply_by>: <last_reply_excerpt>`, adding "(maintainer)" when `maintainer_replied` is true.
   - `no-reply`: leave the row as it is.
