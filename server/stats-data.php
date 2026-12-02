@@ -77,6 +77,34 @@ foreach ($series as $d) {
     }
 }
 
+// Sources within each channel: channel => [source => [visitors, pageviews, downloads]], the top 15 by visitors and
+// the rest added up under "(other sources)". Days rolled up before sources were counted have none, so a channel's
+// sources can add up to less than the channel.
+$chSrc = [];
+foreach ($series as $d) {
+    foreach ($d['ch_src'] ?? [] as $ch => $list) {
+        foreach ($list as $src => $v) {
+            $chSrc[$ch][$src] ??= [0, 0, 0];
+            for ($i = 0; $i < 3; $i++) {
+                $chSrc[$ch][$src][$i] += $v[$i];
+            }
+        }
+    }
+}
+foreach ($chSrc as $ch => $list) {
+    uasort($list, static fn ($x, $y) => ($y[0] <=> $x[0]) ?: ($y[1] <=> $x[1]));
+    if (count($list) > 15) {
+        $rest = [0, 0, 0];
+        foreach (array_slice($list, 15, null, true) as $v) {
+            for ($i = 0; $i < 3; $i++) {
+                $rest[$i] += $v[$i];
+            }
+        }
+        $list = array_slice($list, 0, 15, true) + ['(other sources)' => $rest];
+    }
+    $chSrc[$ch] = $list;
+}
+
 $apps = $sortPairs($sumPairs('apps'), 1);
 $countries = $sortPairs($sumPairs('countries'), 0);
 
@@ -95,6 +123,7 @@ echo json_encode([
     'devices' => $sumOne('devices'),
     'channels' => $channels,             // channel => [visitors, pageviews, downloads & installs]
     'direct_deep' => $directDeep,        // part of Direct that landed straight on an app page
+    'channel_sources' => (object) $chSrc, // channel => [source => [visitors, pageviews, downloads & installs]]
     'ai' => $sumOne('ai'),               // Copy for AI menu clicks, by item
     'referrers' => $top($sumOne('referrers'), 10),
     'pages' => $sumOne('pages'),

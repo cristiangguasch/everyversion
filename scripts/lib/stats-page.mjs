@@ -28,6 +28,15 @@ export function statsPage({ statsV }) {
 <div class="scroll"><table><thead id="t-head"><tr><th scope="col">Day (UTC)</th><th scope="col">Pageviews</th><th scope="col">Visitors</th><th scope="col">Downloads and installs</th></tr></thead><tbody id="t-body"></tbody></table></div>
 </details>
 
+<section class="st-card st-channels"><h2 id="h-l-channels">Channels</h2>
+<p class="muted">Visitors by how they arrived. Each visitor counts once a day, under the first outside source they came from. Select a channel to see its sources.</p>
+<div id="l-channels"></div>
+<details class="st-note"><summary>How channels are counted</summary>
+<p class="muted">The channels are Direct, Organic Search, AI Organic Search (ChatGPT, Perplexity, Claude, Gemini and others), Social, Referral, Email, Paid Search, Paid Social and Other campaigns. A source is the site that linked to us, or the utm_source tag when the link has one. Paid and email visits are recognized from ad click markers and utm tags. Answers from search engines’ own AI features (Google’s AI Overviews, Bing Copilot) arrive as normal search and count as Organic Search.</p>
+<p class="muted">Direct visits have no source, so they are split by their first page: an app page, the homepage, or any other page. Few people type or bookmark the address of an app page, so Direct visitors who landed on one most likely followed a link shared in a chat, email app or document that passes no referrer: they are listed as “Dark social”. Direct visitors who landed on any other page except the homepage are listed as “No referrer”. That split is an estimate. Days counted before sources were recorded show in a channel’s total but not under its sources.</p>
+</details>
+</section>
+
 <div class="st-grid">
 ${section('l-apps', 'Most downloaded and installed', 'Clicks on Download and Install, by app.')}
 ${section('l-views', 'Most viewed', 'Pageviews, by app.')}
@@ -39,7 +48,6 @@ ${section('l-countries', 'Countries', 'Pageviews, with downloads and installs be
 ${section('l-browsers', 'Browsers')}
 ${section('l-os', 'Operating systems')}
 ${section('l-devices', 'Devices')}
-${section('l-channels', 'Channels', 'Visitors by how they arrived: Direct, Organic Search, AI Organic Search (ChatGPT, Perplexity, Claude, Gemini and others), Social, Referral, Email, Paid Search and Paid Social. Each visitor counts once a day, under the first outside source they came from, with their pageviews and downloads beneath. Paid and email visits are recognized from ad click markers and utm tags. Under Direct, “likely shared links” counts the Direct visitors whose first page was an app page: few people type or bookmark those addresses, so most are links shared in chats, email apps or documents that pass no referrer. It is an estimate. Answers from search engines’ own AI features (Google’s AI Overviews, Bing Copilot) arrive as normal search and count as Organic Search.')}
 ${section('l-referrers', 'Where visitors come from', 'Websites that link to us. Visits with no referrer are not listed.')}
 ${section('l-pages', 'Page types')}
 ${section('l-langs', 'Browser languages')}

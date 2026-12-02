@@ -211,6 +211,52 @@
   }
   const rowsOf = (obj, label = (k) => k, extra = {}) => Object.entries(obj).map(([k, v]) => ({ label: label(k), v, ...extra }));
 
+  /**
+   * Channels as a table: one row per channel with its visitors (and a bar), share, pageviews, downloads and download
+   * rate. Each channel opens to show its sources in the same columns. Open channels stay open when the range changes.
+   */
+  const SRC = {
+    '(app page)': 'Dark social',
+    '(home page)': 'Landed on the homepage: typed or bookmarked',
+    '(other page)': 'No referrer',
+    '(not set)': 'Not set',
+    '(other sources)': 'Other sources',
+  };
+  const open = new Set();
+  function channelTable(host, channels, sources) {
+    const list = Object.entries(channels).sort((a, b) => b[1][0] - a[1][0]);
+    if (!list.length) {
+      host.innerHTML = '<p class="muted">No visits yet.</p>';
+      return;
+    }
+    const total = list.reduce((n, [, v]) => n + v[0], 0) || 1;
+    const max = Math.max(...list.map(([, v]) => v[0]), 1);
+    const rate = (v) => (v[1] ? (v[2] / v[1] * 100).toFixed(1) + '%' : '–');
+    const cells = (v, sub) => `<td class="ch-v"><span class="ch-vi"><span class="ch-bar"><span class="bf${sub ? ' sub' : ''}" style="width:${Math.max((v[0] / max) * 100, v[0] ? 1.5 : 0).toFixed(1)}%"></span></span><span>${nf.format(v[0])}</span></span></td><td class="ch-share">${(v[0] / total * 100).toFixed(1)}%</td><td>${nf.format(v[1])}</td><td>${nf.format(v[2])}</td><td>${rate(v)}</td>`;
+    const bodies = list.map(([ch, v], i) => {
+      const id = `ch-src-${i}`;
+      const src = Object.entries(sources[ch] || {});
+      const known = src.reduce((n, [, x]) => n + x[0], 0);
+      // Days rolled up before sources were recorded count in the channel but have no source.
+      if (v[0] > known) src.push(['(earlier)', [v[0] - known, v[1] - src.reduce((n, [, x]) => n + x[1], 0), v[2] - src.reduce((n, [, x]) => n + x[2], 0)]]);
+      const isOpen = open.has(ch);
+      const label = (k) => (k === '(earlier)' ? 'Source not recorded (earlier days)' : SRC[k] || k);
+      return `<tbody class="ch-group${isOpen ? ' open' : ''}"><tr class="ch-row"><th scope="row"><button type="button" class="ch-toggle" aria-expanded="${isOpen}" aria-controls="${id}" data-ch="${esc(ch)}"><span class="ch-caret" aria-hidden="true"></span>${esc(ch)}<span class="ch-n">${src.length} source${src.length === 1 ? '' : 's'}</span></button></th>${cells(v)}</tr></tbody>`
+        + `<tbody id="${id}" class="ch-src"${isOpen ? '' : ' hidden'}>${src.map(([k, x]) => `<tr><th scope="row" class="${k.startsWith('(') ? 'muted' : ''}">${esc(label(k))}</th>${cells(x, true)}</tr>`).join('')}</tbody>`;
+    }).join('');
+    host.innerHTML = `<div class="scroll"><table class="ch-table"><thead><tr><th scope="col">Channel</th><th scope="col">Visitors</th><th scope="col" class="ch-share">Share</th><th scope="col">Pageviews</th><th scope="col">Downloads</th><th scope="col"><abbr title="Downloads and installs per 100 pageviews">Rate</abbr></th></tr></thead>${bodies}</table></div>`
+      + `<p class="ch-all"><button type="button" class="chip" data-all="open">Expand all</button> <button type="button" class="chip" data-all="close">Collapse all</button></p>`;
+    const set = (btn, on) => {
+      btn.setAttribute('aria-expanded', String(on));
+      $(btn.getAttribute('aria-controls')).hidden = !on;
+      btn.closest('tbody').classList.toggle('open', on);
+      if (on) open.add(btn.dataset.ch);
+      else open.delete(btn.dataset.ch);
+    };
+    host.querySelectorAll('.ch-toggle').forEach((b) => b.addEventListener('click', () => set(b, b.getAttribute('aria-expanded') !== 'true')));
+    host.querySelectorAll('[data-all]').forEach((b) => b.addEventListener('click', () => host.querySelectorAll('.ch-toggle').forEach((t) => set(t, b.dataset.all === 'open'))));
+  }
+
   // ---------------------------------------------------------------- page
   const sum = (a, k) => a.reduce((n, d) => n + d[k], 0);
   const delta = (cur, prev, label) => {
@@ -238,7 +284,7 @@
         return { d: d.d, ...Object.fromEntries(CHANNELS.map((c) => [c, ch[c] || 0])), _other: rest.reduce((n, c) => n + (ch[c] || 0), 0) };
       });
       $('h-daily').textContent = 'Visitors per day by channel';
-      $('n-daily').textContent = 'Each visitor counts once a day, under the first outside source they came from (see Channels below).';
+      $('n-daily').textContent = 'Each visitor counts once a day, under the first outside source they came from (see Channels below the table).';
     } else {
       defs = TOTALS;
       cols = TOTALS;
@@ -284,13 +330,7 @@
     bars($('l-browsers'), rowsOf(cur.browsers).sort((a, b) => b.v - a.v));
     bars($('l-os'), rowsOf(cur.os).sort((a, b) => b.v - a.v));
     bars($('l-devices'), rowsOf(cur.devices, (k) => DEVICE[k] || k).sort((a, b) => b.v - a.v));
-    const chRow = (label, v, cls) => ({ label, v: v[0], cls, sub: `${nf.format(v[1])} pageview${v[1] === 1 ? '' : 's'} · ${nf.format(v[2])} download${v[2] === 1 ? '' : 's'}`, title: `${label}: ${nf.format(v[0])} visitors, ${nf.format(v[1])} pageviews, ${nf.format(v[2])} downloads and installs${v[1] ? ` (${(v[2] / v[1] * 100).toFixed(1)} per 100 pageviews)` : ''}` });
-    const chRows = Object.entries(cur.channels || {}).map(([ch, v]) => chRow(ch, v)).sort((a, b) => b.v - a.v);
-    // Under Direct: the part that landed straight on an app page, most likely a link shared where no referrer is passed.
-    const deep = cur.direct_deep || [0, 0, 0];
-    const at = chRows.findIndex((r) => r.label === 'Direct');
-    if (at > -1 && deep[0]) chRows.splice(at + 1, 0, chRow('of which likely shared links', deep, 'sub-row'));
-    bars($('l-channels'), chRows, 'No visits yet.');
+    channelTable($('l-channels'), cur.channels || {}, cur.channel_sources || {});
     bars($('l-ai'), rowsOf(cur.ai || {}, (k) => AI_ITEM[k] || k).sort((a, b) => b.v - a.v), 'No clicks yet.');
     bars($('l-referrers'), rowsOf(cur.referrers).sort((a, b) => b.v - a.v), 'No outside referrers yet.');
     bars($('l-pages'), rowsOf(cur.pages, (k) => PAGE[k] || k).sort((a, b) => b.v - a.v));
