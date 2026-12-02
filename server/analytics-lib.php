@@ -242,6 +242,22 @@ function ev_channel(array $e): string
     return 'Direct';
 }
 
+/** Bare utm_source names, as some sites tag their links, and the domain they are listed under on the stats page. */
+const EV_SOURCE_DOMAINS = [
+    'chatgpt' => 'chatgpt.com', 'openai' => 'openai.com', 'perplexity' => 'perplexity.ai', 'claude' => 'claude.ai',
+    'gemini' => 'gemini.google.com', 'copilot' => 'copilot.microsoft.com', 'deepseek' => 'deepseek.com', 'grok' => 'grok.com',
+    'mistral' => 'chat.mistral.ai', 'phind' => 'phind.com', 'poe' => 'poe.com', 'metaai' => 'meta.ai', 'meta.ai' => 'meta.ai',
+    'google' => 'google.com', 'bing' => 'bing.com', 'duckduckgo' => 'duckduckgo.com', 'ddg' => 'duckduckgo.com',
+    'yahoo' => 'yahoo.com', 'yandex' => 'yandex.ru', 'baidu' => 'baidu.com', 'ecosia' => 'ecosia.org', 'brave' => 'search.brave.com',
+    'startpage' => 'startpage.com', 'qwant' => 'qwant.com', 'naver' => 'naver.com', 'kagi' => 'kagi.com',
+    'facebook' => 'facebook.com', 'fb' => 'facebook.com', 'instagram' => 'instagram.com', 'ig' => 'instagram.com',
+    'twitter' => 'x.com', 'x' => 'x.com', 'linkedin' => 'linkedin.com', 'reddit' => 'reddit.com', 'youtube' => 'youtube.com',
+    'tiktok' => 'tiktok.com', 'threads' => 'threads.net', 'bluesky' => 'bsky.app', 'bsky' => 'bsky.app',
+    'hackernews' => 'news.ycombinator.com', 'hn' => 'news.ycombinator.com', 'discord' => 'discord.com', 'telegram' => 't.me',
+    'whatsapp' => 'whatsapp.com', 'pinterest' => 'pinterest.com', 'quora' => 'quora.com', 'gmail' => 'mail.google.com',
+    'github' => 'github.com',
+];
+
 /**
  * The source shown under a channel on the stats page: the utm_source, else the referrer host, else the ad click marker.
  * Direct visits have none; they are split by their first page instead (see ev_rollup_day).
@@ -250,7 +266,7 @@ function ev_source(array $e): string
 {
     $us = strtolower(preg_replace('/^www\./i', '', trim((string) ($e['us'] ?? ''))));
     if ($us !== '') {
-        return $us;
+        return EV_SOURCE_DOMAINS[$us] ?? $us;
     }
     $r = strtolower(preg_replace('/^www\./i', '', (string) ($e['r'] ?? '')));
     if ($r !== '') {
@@ -262,7 +278,7 @@ function ev_source(array $e): string
 /** Add one day of raw events into a rollup array. */
 function ev_rollup_day(string $day): array
 {
-    $r = ['d' => $day, 'pv' => 0, 'uv' => 0, 'dl' => 0, 'direct_deep' => [0, 0, 0], 'apps' => [], 'slots' => [], 'platforms' => [], 'hosts' => [], 'countries' => [], 'browsers' => [], 'os' => [], 'devices' => [], 'referrers' => [], 'pages' => [], 'langs' => [], 'channels' => [], 'ch_src' => [], 'ai' => []];
+    $r = ['d' => $day, 'pv' => 0, 'uv' => 0, 'dl' => 0, 'direct_deep' => [0, 0, 0], 'apps' => [], 'slots' => [], 'platforms' => [], 'hosts' => [], 'countries' => [], 'browsers' => [], 'os' => [], 'devices' => [], 'referrers' => [], 'pages' => [], 'langs' => [], 'channels' => [], 'ch_src' => [], 'src_v' => 2, 'ai' => []];
     $file = ev_events_file($day);
     $fh = is_file($file) ? @fopen($file, 'r') : false;
     if (!$fh) {
@@ -381,7 +397,8 @@ function ev_rollup(string $day): array
             $c = json_decode((string) @file_get_contents($cache), true);
             // A rollup cached before channels and their sources were counted is made again while the raw events are
             // still kept.
-            if (is_array($c) && (isset($c['ch_src']) || !is_file(ev_events_file($day)))) {
+            // src_v 2: bare utm_source names (perplexity, openai) are listed under their domains.
+            if (is_array($c) && (($c['src_v'] ?? 0) >= 2 || !is_file(ev_events_file($day)))) {
                 return $c;
             }
         }
