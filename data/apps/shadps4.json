@@ -1,0 +1,395 @@
+{
+  "schema_version": 2,
+  "slug": "shadps4",
+  "name": "shadPS4",
+  "publisher": "shadps4-emu",
+  "ids": {
+    "winget": "shadps4-emu.shadPS4",
+    "flathub": "net.shadps4.shadPS4"
+  },
+  "platforms": [
+    "windows",
+    "linux"
+  ],
+  "summary": "PlayStation 4 emulator for Windows, Linux and macOS written in C++",
+  "tags": [
+    "emulate",
+    "emulation",
+    "emulator",
+    "ps4"
+  ],
+  "locale": "en-US",
+  "urls": {
+    "homepage": "https://shadps4.net/downloads/",
+    "publisher": "https://shadps4.net/",
+    "support": "https://github.com/shadps4-emu/shadPS4/issues",
+    "bug_tracker": "https://github.com/shadps4-emu/shadPS4/issues",
+    "privacy": "https://shadps4.net/about/privacy-policy/",
+    "release_notes": "https://github.com/shadps4-emu/shadPS4/releases/tag/v.0.21.0",
+    "documentation": [
+      {
+        "label": "Quickstart Guide",
+        "url": "https://shadps4.net/quickstart/"
+      },
+      {
+        "label": "Wiki",
+        "url": "https://github.com/shadps4-emu/shadPS4/wiki"
+      },
+      {
+        "label": "FAQ",
+        "url": "https://shadps4.net/about/faq"
+      }
+    ]
+  },
+  "license": {
+    "name": "GPL-2.0-or-later",
+    "url": "https://github.com/shadps4-emu/shadPS4/blob/HEAD/LICENSE",
+    "spdx": "GPL-2.0-or-later",
+    "copyright": "© 2026 shadPS4™. All Rights Reserved."
+  },
+  "pricing": {
+    "status": "open-source",
+    "source": "derived-from-license"
+  },
+  "latest_versions": {
+    "windows": "0.21.0",
+    "linux": "0.20.0"
+  },
+  "last_updated": "2026-10-30",
+  "versions_total": {
+    "windows": 9,
+    "linux": 1
+  },
+  "versions": [
+    {
+      "platform": "windows",
+      "version": "0.21.0",
+      "release_date": "2026-10-30",
+      "release_notes": "Another week another release . There are ton of changes , so why not ?\nCore\n- Properly check where an input came from for digital->analog input smoothing\n- cpu_patches: Work around Rosetta 2 mistranslating negated scalar compares\n- file_sys: Report stable file identities in stat and fstat\n- Allow file type identification for '/addcont' path\n- emulator: stop clearing temporary data on boot\n- Add PT_SCE_MODULE_PARAM case\n- cpu_patches: Fix JIT patching at addresses outside any module\n- core: Fix MemoryManager::Free unmapping past the released rang\n- file_sys: don't abort when a guest path goes through a regular file\n- use VMA pointers instead of copies in TryWriteBacking\n- cpu_patches: Workaround Rosetta 2 crash on VMASKMOVPS/PD\n- Handle ELF metadata and toolchain comments program headers\n- common: reuse one high-resolution waitable timer per thread in AccurateSleep\n- Don't abort when optional ELF metadata segments can't be read\n- cpu_patches: Fix register clobbering in Rosetta 2 VMASKMOV workaround\n- renderdoc: Add library name for macOS\n- renderdoc: Add alternate path for macOS\n- lru_cache: Fix early stop in ForEachItemBelow\n- Avoid deadlock when Shutdown is re-entered on the same thread\n- Check if elf info is initialized when shutting down\nLibraries\n- kernel: Implement I/O event queue APIs with Core::Net integration\n- kernel: fail rmdir on non-empty directories with ENOTEMPTY\n- app_content: Implement sceAppContentTemporaryDataMount\n- kernel: Try lock without wait in timed mutex if deadline has passed\n- usbd: Implement libSceUsbStorage HLE for virtual USB media access\n- http: allowing headers with surrounding whitespace\n- kernel, rtc: Fix timezone and DST calculation\n- music: Implement libSceMusicPlayerService HLE\n- videodec2: Drain pending frames and wrap in RAII\n- usbstorage: Correct OrbisUsbStorageDeviceInfo layout and population\n- app_content: Implement sceAppContentAddcontUnmount\n- app_content: Implement TemporaryData mount and unmount\n- np_auth rewrite\n- Ajm: Auto-detect and safely parse RIFF headers for ATRAC9\n- libSceVoice: stub a disconnected microphone to fix BO2 and BO3 hangs\n- net: report recv_queue_length in sceNetGetSockInfo\n- kernel: Register missing filesystem symbols and fix /dev/null device\n- kernel: return ENOENT from mkdir when the parent does not exist\n- kernel: return EBADF when writing to a file opened read-only\n- kernel: return EINVAL from ftruncate for bad lengths and read-only fds\n- kernel: return ENOENT from unlink when the file does not exist\n- pad: Implement scePadReadExt and scePadReadStateExt\n- gnmdriver: Fix remapped compute queues starting at a stale ring offset\n- app_content: Load additional content from linked services (SERVICE_ID_ADDCONT_ADD_n)\n- app_content: Populate add-on entitlement keys\n- app_content: Fix entitlement keys and service labels\n- playgo: Fix language mask UB and default install speed\n- kernel: Fix self-rename deletion and host path tracking in posix_rename\n- music: Implement sceMusicPlayerServiceSetUsbStorageDeviceInfo\n- kernel: Implement posix_flock and sceKernelFlock\n- audio3d: Fix swapped attribute ids\n- audio3d: Fix swapped attribute ids (OpenAL)\n- kernel: Improve Neo mode handling and implement missing APIs\n- kernel: return ENOENT from open(O_CREAT) when the parent does not exist\n- videodec: libSceVdecCore HLE and VideoCore server interface callbacks\n- np_trophy: Fix platinum trophy never unlocking\n- threads: fix stack base value in windows\n- share_play: Implement sceSharePlayGetCurrentConnectionInfoA\n- net: answer PS4 device discovery on UDP 987\n- np_score : fixed a few inaccurancy returns and data transfers\n- kernel: Fix filesystem validation and posix_select\n- pad: report the DualShock 4 touchpad height (942) instead of 950\n- kernel: return ENOTDIR from mkdir when the parent is a file\n- save_data: deliver backup completion callbacks\n- fiber: Relocate fiber stacks away from GPU tracked heap on Windows\n- np_score : improved score data transfer, comparable dates and improved friends ranking\nVideo Core\n- Garbage Collector part 2\n- vk_runtime: Copy every mip level in CopyImageWithBuffer\n- Support stencil-only depth targets and decouple stencil sizing\n- Fix CE/DE counter synchronization in PM4 packets\n- texture_cache: keep subresource data when its parent image is first created\n- texture_cache: don't copy stale CPU-dirty image contents in ExpandImage\n- Fix global CE task scheduling\n- texture_cache: Drop GPU-modified images whose untracked edges the guest overwrote\n- video_core: Handle PM4 IT_GET_LOD_STATS packet\n- video_core: reset hash on image refresh\n- video_core: Fix Ubscaled number format name\n- vk_instance: Support RenderDoc on drivers without capture replay\n- liverpool: Follow chained indirect buffers without returning\n- liverpool: Advance past a packet by the size read before running it\n- video_core: Compare subresource extents per dimension\n- vk_rasterizer: Bound the render area of passes without attachments by the scissors\n- video_core: Handle PM4 Type 2 and Rewind packets in Constant Engine\n- video_core: Implement PM4 streamout buffer updates\nShader Recompiler\n- Emit undefined 64-bit integers\n- Preserve CFG fallthrough edges\n- Stabilize phi deduplication order\n- Account for singleton dimensions in LDS barrier analysis\n- Exclude GetUserData from Phi folding\n- Accept S_SLEEP as a scheduling hint\n- Handle buffer cache invalidation instructions\n- Add fast_shader_math setting to relax float rules\n- info.has_derivatives.Assign now also checks for MimgModifier::CoarseDerivative\n- Handle HW_ID.SE_ID reads\n- Support GsOp::EmitCut in S_SENDMSG",
+      "release_notes_url": "https://github.com/shadps4-emu/shadPS4/releases/tag/v.0.21.0",
+      "manifest_version": "1.28.0",
+      "manifest_dir": "manifests/s/shadps4-emu/shadPS4/0.21.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "zip",
+          "nested_type": "portable",
+          "url": "https://github.com/shadps4-emu/shadPS4/releases/download/v.0.21.0/shadps4-win64-sdl-0.21.0.zip",
+          "host": "github.com",
+          "filename": "shadps4-win64-sdl-0.21.0.zip",
+          "sha256": "95295b8f109663f70c2dac685e6232aa97be1353f6ed0a5d5e0c5dd24a797d88",
+          "commands": [
+            "shadPS4"
+          ],
+          "dependencies": {
+            "packages": [
+              "Microsoft.VCRedist.2015+.x64"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "0.20.0",
+      "release_date": "2026-10-14",
+      "release_notes": "That was close wasn't it? I know you are not used to so close releases but we have a lot of new things to demonstrate so why not? This release is following the first official stable release of shadNet 0.1.0, so we have some online playability available (yes Bloodborne fans, online Bloodborne is now officially available). There are also a tons of fixes to different areas of emu , you can check the list below. The release is dedicated to our friend Stephen, who is taking a break from shadPS4 due of his studies. Stephen if you are reading this we already miss you ;/\nCore\n- cpu_patches: Apply comprehensive SSE4a CPU patches on macOS\n- Shutdown NpHandler before restarting\n- cpu_patches: Enable static patching on Linux\n- cpu_patches: Patch (V)RCPPS and (V)RSQRTPS on Intel\n- Speed up game ID resolution\n- Anchor the FPS counter at startup and refactor counter movement check\n- address_space: Restore protections after splitting a mapped region on Windows\n- kernel: Implement POSIX file attribute and sync APIs\n- file_sys: Normalize guest paths and fix mount matching\n- Do not expand host mmap range during POSIX AddressSpace::Unmap\n- Advance the source pointer for each backing run in TryWriteBacking\n- Removed the signaling_info setting as it is no longer in use.\n- log SIGABRT signals on POSIX\nLibraries\n- kernel/time: Implement monotonic real-time network clock\n- Camera code cleanup and fixes\n- ajm: Fix MP3 parser OOB and support Xing/VBRI headers\n- sysmodule : Fixed incorrect validateModuleId return.\n- Major Net rework. sceNet library has been rewritten with P2P support\n- gnmdriver: Implement sceGnmSetGsRingSizes and sceGnmSetupMipStatsReport\n- http: Redact credential headers in logs\n- http: Honor disable_https in HTTPS transport and private options\n- Implement private pthread barriers\n- Implement POSIX thread context, naming, file and process APIs\n- Fixes 33ms analog smoothing being accidentally applied to controller analog stick and triggers input\n- signaling-fix: always answer the offer\n- Implement sceGnmRequestFlipAndSubmitDone and sceGnmDrawIndirectCountMulti\n- Implement sceGnmComputeWaitSemaphore\n- signindialog: basic error returns\n- Added matching delay\nVideo Core\n- Renderer optimizations pt2 (texture cache edition)\n- Cover presentation waits and fragment texture reads\n- texture_cache: scan only the first page in FindImageFromRange\n- buffer_cache: allocate sparse backing with device address support\n- buffer_cache: Remove duplicate SynchronizeMemoryFromImage\n- vk_runtime: Use buffer copies to copy between D32 and D32S\n- vk_rasterizer: Track vertex, index and indirect buffers properly\n- vk_rasterizer: Restore image copy fast path\n- region_manager: Add lock free bypass check when no state update is required\n- liverpool: free the frames of nested indirect buffer tasks\n- texture_cache: initialize added depth-overlap subresources\n- video_core: Emulate zero/one MIN/MAX blend factors\n- vk_rasterizer: Apply pending fast clears on FMASK decompress\n- Link the stencil plane of DepthStencilCopy destinations\n- allow buffer copies between different layer counts\n- tile: Expand table to 2048x2048 images\n- renderer_vulkan: Bind a null index buffer instead of requiring maintenance6\n- Read CMask metadata\n- Handle null index base address in BindIndexBuffer\nShader Recompiler\n- shader_recompiler: Improve NaN handling\n- translate: Apply unbiasing to all instance id uses\n- Enable early fragment testing when configured\n- Allow step rates with base instance\n- Preserve EXEC scope after empty branch\n- Add subgroup barriers for shared memory dependencies\n- Implement proper clamping and handling for V_RCP_CLAMP_F32, V_RSQ_CLAMP_F32, V_RSQ_LEGACY_F32, V_LOG_CLAMP_F32\n- Detect fp64 usage from instruction types\n- Implement IMAGE_GATHER4_C_L\n- Unbias vertex and instance ids in every indirect draw\n- Handle another sharp patching pattern\nUI\n- Big picture: recursive folder scanning\n- don't depend on console language always load cjk font\n- Added new shadnet notifications",
+      "release_notes_url": "https://github.com/shadps4-emu/shadPS4/releases/tag/v.0.20.0",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/s/shadps4-emu/shadPS4/0.20.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "zip",
+          "nested_type": "portable",
+          "url": "https://github.com/shadps4-emu/shadPS4/releases/download/v.0.20.0/shadps4-win64-sdl-2026-0.20.0.zip",
+          "host": "github.com",
+          "filename": "shadps4-win64-sdl-2026-0.20.0.zip",
+          "sha256": "d5cdc55c57e85e5fe44ff867b420246dc832077356d943ccc43c5d950c878b37",
+          "commands": [
+            "shadPS4"
+          ],
+          "dependencies": {
+            "packages": [
+              "Microsoft.VCRedist.2015+.x64"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "0.19.0",
+      "release_date": "2026-10-02",
+      "release_notes": "Welcome back to another shadPS4 release . It is over one month since our previous release and guess what we are back again with a lot more fixes and a lot more playable games . Rapid work has been done in different areas of the emu, but i guess the glory goes to the huge amount of GPU fixes that improved so many games, some of them are really playable now . I won't steal the fun of discovering these, so here is a brief list of changes.\nCore\n- Rewrote signal emulation again\n- Fixed incorrect error return on attempting to create a file in a nonexistent folder in a writable mount\n- Fix reserved region coalescing in POSIX address space code\n- Support loading entitlements from RIF licenses\n- Optimized logger by replacing hash map with table lookup and hide implementation details\n- Support loading DLC as ZAR\n- Reworked slot vector\n- Fixed sceKernelReserveVirtualRange alignment and add ClearName\nLibraries\n- Use present scheduler for blank frame prepare\n- np_auth : Change default GetAuthorizationCode returns to be valid\n- np_trophy: Fixed displaying of trophy name\n- http2 : Fixes and cleanups\n- np_tss : Added TSS support\n- camera : Use a system mapping for camera frame data\n- np_utility: Initial impelmentation\n- vdec2: support for h265/hevc\n- ajm mp3: rely on ffmpeg parser for packet boundaries\n- Kernel.Pthread: Remove RunThread stack logging\n- np_web_api : Added pTo and pFrom to OrbisNpPeerAddressA support\n- Very basic HLE Keyboard library\n- scePthreadRwlockTimedrdlock / scePthreadRwlockTimedwrlock take a relative timeout in microseconds\n- Implemented sceKernelGetProcessType\n- Implemented sceKernelReleaseFlexibleMemory and POSIX mlock/munlock aliases\nVideo Core\n- Improve tsharp robustness\n- Use stb_image_write for screenshots\n- Emulate scaled min/max blending\n- Do not auto-select a software rendering device\n- Decode sRGB for A2R10G10B10Srgb display buffers\n- Handle QuadStrip as a triangle strip\n- Add R8G8Srgb fallback to R8G8Unorm\n- buffer_cache: Refactor buffer manager with sparse arenas\n- Commit the emulated-LDS allocation taken from the stream buffer\n- Only enable sampler comparison for comparison fetches\n- Respect SPI_BARYC_CNTL front-face encoding\n- Invalidate cached images after raw buffer writes\n- Fixed locking behaviour for signals delivered to GPUComm thread\n- buffer_cache: Rework memory tracker and implement batched uploads\n- Moved on_submit callback before EndSession\n- Fixed compute shader floating-point mode\n- page_manager: Keep the fault probe within the faulting page\n- Bind a default sampler for S# with undefined fields\n- Fix sparse backing offsets, barriers, and memory budgeting\n- texture_cache: Avoid associating color images with stencil\n- Fixed mip layout and detiling of tiled textures\nShader recompiler\n- Properly handle BaryCoord attributes on non-AMD GPUs\n- Compute GDS offset dynamically instead of as compile-time constant\n- Storage buffer related clean-up\n- Neo: MIMG instructions\n- Improve ssa rewrite pass correctness and readability\n- Add support for virtual registers\n- Add ssa destruction pass\n- Decorate written storage buffers as Coherent\n- Structurize later in the pipeline and cleanup\n- Enhance shared memory barrier handling and add divergent loop detection\n- Split resource tracking and flatten load from buffer for sharp source\n- Reimplemented B64 SALU opcodes with U64 masks\n- Implemented S_MEMTIME\n- Implement S_BITSET0_B64 and S_BITSET1_B64\n- Skip lowering for null buffer sharps\n- Implemented some V_CMPX_U64 ops\n- Lower wave64 constructs for wave32\n- Refactor runtime info as two tagged unions\n- resource_patching_pass: Accept ds_append/consume without users\n- Implement support for base vertex/instance in indirect draws\n- Recognize sharp sources broadcast via V_READFIRSTLANE_B32\n- Properly check for immediate args in GetRealValue\n- Refactored parser to enable vertex count calculation for position only copy shaders\n- Implemented fragment sample coverage input\n- Added pull-model barycentric support\n- Test S_BITCMP_B64 against the full 64-bit src\n- Fixed geometry invocation count comparison\n- Lower ballot and MBCNT as a pair\n- Define SampleId for BaryCoordSmoothSample on the KHR path\n- Eliminate readlanes before the tessellation and ring passes\n- Read user data from the flat buffer\n- Fix gradient and offset for 1D images\n- Lower PackedAncillary from attribute loads\n- resource_patching: Patch thread id add instead of id itself\n- Allow InverseBallot folding to fail on unhandled immediate arguments\n- Fix OpImageTexelPointer coords for 1D\n- V_CVT_PK_U8_F32 fixup\n- V_ALIGNBIT_B32 / V_ALIGNBYTE_B32 fixup\nShadNet\n- Online trophy support",
+      "release_notes_url": "https://github.com/shadps4-emu/shadPS4/releases/tag/v.0.19.0",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/s/shadps4-emu/shadPS4/0.19.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "zip",
+          "nested_type": "portable",
+          "url": "https://github.com/shadps4-emu/shadPS4/releases/download/v.0.19.0/shadps4-win64-sdl-0.19.0.zip",
+          "host": "github.com",
+          "filename": "shadps4-win64-sdl-0.19.0.zip",
+          "sha256": "b9600602a809b7cb4aaf29cbeb0917d32caecf27bc5a9232df76200fbf80c017",
+          "commands": [
+            "shadPS4"
+          ],
+          "dependencies": {
+            "packages": [
+              "Microsoft.VCRedist.2015+.x64"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "0.18.0",
+      "release_date": "2026-08-18",
+      "release_notes": "shadPS4 v0.18.0 \"UltraPersona\"\nHello there, it hasn't been a while, has it? While not much time has passed since our last stable release, we are here again with a brand new one. The main reason for this release is broken shadNet authorization in certain cases on the 0.17.0 release, but we have some more interesting new features as well.\nFirstly, after some fixes, AvPlayer can now be loaded as LLE, meaning that you need the libSceAvPlayer.sprx (and libSceAvPlayerStreaming.sprx) module(s), which makes broken videos in a few games now work properly.\nThe above change was enabled by calling sceLibcInternalMemoryMutexEnable in LLE LibcInternal at boot, found by [@liuk7071](https://github.com/liuk7071), the developer of ChonkyStation4, another PS4 emulator.\nA kernel event flag rewrite has also fixed Shadow of the Colossus often hanging on boot, and the game now consistently gets to menus.\nAnother big feature is the experimental [red zone](https://en.wikipedia.org/wiki/Red_zone_%28computing%29) protection, which fixes an issue specific to 12th generation and onwards Intel CPUs exclusively on Windows, that was causing crashes and other undefined behaviour in lots of games that were not expecting to have their stacks' red zone clobbered by Windows exception handling.\nNpTus is also included in this new release, bringing more functionality to shadNet.\nA few more fixes on GPU are included, such as fixing shadows in Persona games, or some effects in inFAMOUS and Gravity Rush 2. There's probably fixes in some other games too — that's your job to figure out.\nBelow you can find a full list of changes for 0.18.0. Happy testing 😃\nCore\n- Rewrote kernel event flags\n- Added experimental workaround for Windows red-zone protection\n- Fixed ordering of loading libs (libScePad before sceNpManager), fixed issues in shadNet authorization\n- Added /dev/zero device\n- Added some exports needed for VSH\n- Call sceLibcInternalMemoryMutexEnable LLE on startup\n- Added --mount flag, updated the no-flags popup text with Big Picture Mode info, and fixed a few edge cases with command line parsing\n- Load guest modules below 4 GiB\nLibraries\n- Videodec: Flush codec buffers on packet EOF\n- NpWebApi2: Fixed sceNpWebApi2GetHttpResponseHeader functions\n- Libc_Internal: Added back HLE sceLibcHeapGetTraceInfo for when LLE libSceLibcInternal is not present\n- Kernel: Implemented sceKernelIsDevkit and sceKernelIsCex\n- Kernel: Do not double destroy threads when free threads exceeds MaxCachedThreads\n- AvPlayer: You can now use LLE\n- Sysmodule: Enabled some more safe library LLEs\n- Kernel: Only clear oact if oact is provided\n- NpTus: Added NpTus support\n- AudioOut: Fixed deadlocks on stop\n- NpTrophy: Fixed issues related to platinum trophies\nVideo Core\n- Added more FMask formats\n- Honor STENCILOPVAL for GCN ReplaceOp stencil writes\nShader Recompiler\n- Fixed cubed array layer in FixCubeCoords\n- Lower user clip planes to clip distances\n- Use a*b+c instead of fma for v_mad* ops\nBig Picture Mode\n- Launch game in clean process\n- Added zar support\n- Fixed update checker crash with certain zar/folder combinations\nMisc\n- Fixed external FPS counters\n- Added draw call and dispatch counts to frame info overlay\n- Append last time played for each game in play_time.txt",
+      "release_notes_url": "https://github.com/shadps4-emu/shadPS4/releases/tag/v.0.18.0",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/s/shadps4-emu/shadPS4/0.18.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "zip",
+          "nested_type": "portable",
+          "url": "https://github.com/shadps4-emu/shadPS4/releases/download/v.0.18.0/shadps4-win64-sdl-0.18.0.zip",
+          "host": "github.com",
+          "filename": "shadps4-win64-sdl-0.18.0.zip",
+          "sha256": "ea273c6a2b296d4cee2e3dc45414fa9077f5fb43679784d1c43eee97a484fcc8",
+          "commands": [
+            "shadPS4"
+          ],
+          "dependencies": {
+            "packages": [
+              "Microsoft.VCRedist.2015+.x64"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "0.17.0",
+      "release_date": "2026-07-30",
+      "release_notes": "shadPS4 v0.17.0\nWelcome to another big release of shadPS4. This release is the first to introduce shadnet support, which although still doesn't offer much it allows to post your online scores and share them with other players. Still you can't play multiplayer games but we are working towards to make it possible one day. Another big update is ZArchive support. Forget the 20.000 files per game you can now use ZArchive files for compressing games and having them in 1 file instead of hundreds. KosmicKrisp has also landed in the world of macOS giving much better compatibility and speed to macOS users. There are several other fixes let's cover the most important below\nHighlights\nOnline stuff\n- ShadNet, our own networking backend, is now integrated for the first time\n- Most of the matchmaking library is implemented — lobbies, rooms, joining, signaling\n- Friends support. Make your online friends in shadnet\n- Invitation dialog\n- Your name now switches to your Online ID once you're connected\n- NP Manager got new settings and general cleanup\n- Web API layer grew a lot: new library implemented, multipart uploads, push events\n- NP Commerce\n- Trophy handling tidied up\nMouse support\n- sceMouse is emulated now, so the handful of games that supported a USB mouse are playable with one\n- Plus a bunch of follow-up fixes for opening, closing, and games that check whether a mouse is even plugged in\nAvPlayer, video & audio\n- AvPlayer got a serious cleanup: audio/video sync, startup races, stack usage, frame sizes, buffer handling\n- Video decoder flush behaviour fixed\n- Audio3D mix queue reworked\n- AT9 no longer crashes from reading past the end of its data\n- AT9 encoder now runs natively\n- OpenAL fixes and NGS2 fixes\n\nGraphics\n- NVIDIA clip distance emulation\n- T# min_lod implemented through VK_EXT_image_view_min_lod\n- Depth write state is now respected for register clears\n- Robustness2 is now required, allowing the null buffer/image workarounds to be removed\n- Sampler garbage collection added to the texture cache\n- Texture cache: image download handling refactored\n- sRGB handling for BC formats refactored\n- Buffer barriers for compute-written vertex/index buffers and indirect dispatch/draw buffers\n- Assorted validation errors fixed and miscellaneous renderer fixes\n- Shader cache invalidation caused by struct padding in memcmp fixed\nShader recompiler\n- GCN thread mask accuracy fix\n- Vertex attributes are always specialised on number class\n- Geometry shader vertex offsets initialised from the input primitive type\n- V_ADD_I32 carry-out propagation, V_LOG_CLAMP_F32, V_PK_MUL_LO_U16 fix\n- IREmitter atomic operation corrected from And to Or\n\nKernel, memory & core\n- Filesystem abstraction layer\n- File reads now go through an intermediate buffer before being copied to guest memory\n- PthreadOnce uses pthread primitives instead of std::mutex\n- TLS leak on non-primary threads fixed\n- Code patches for cmp and xor instructions involving the TCB\n- sceKernelAllocateDirectMemory now honours search_end\n- Fixed mappings with a zero address on older games is now handled properly\n- HLE libraries are no longer loaded when force-LLE is set\n- Unresolved objects are no longer auto-stubbed\n- Null dereference fixes in save data mount checks\n- Memory patch fixes, with hex exception handling\n- LLE malloc init, fixing issues with LLE fonts and allowing more LLE libs to run\n\nInput & peripherals\n- Pad state latency reduced for single-sample reads\n- Users are no longer logged out when a pad disconnects\n- Controller colours reset on shutdown\n- Fixes to Camera support\n\nInterface & quality of life\n- Fullscreen startup behaviour polished\n- The window icon is now set to the game's icon\n- Big Picture UI settings improved\n- Shader list, memory map and module list widget states are saved, duplicate shader dump windows prevented\n- New shadPS4 log with a logging refactor, an option to flush the log\n- MS_VC_EXCEPTION is now passed through to the handler on Windows\n- Trophy fixes and an auto-generated PathType::TrophyDir\n- NP checks moved into sceNpTrophyRegisterContext\n- Improvements to the in-app bug report flow",
+      "release_notes_url": "https://github.com/shadps4-emu/shadPS4/releases/tag/v.0.17.0",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/s/shadps4-emu/shadPS4/0.17.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "zip",
+          "nested_type": "portable",
+          "url": "https://github.com/shadps4-emu/shadPS4/releases/download/v.0.17.0/shadps4-win64-sdl-0.17.0.zip",
+          "host": "github.com",
+          "filename": "shadps4-win64-sdl-0.17.0.zip",
+          "sha256": "0bee9143103e12de2ab8dc41d907372df36c7a606dd6bc6f70776c3ac79f7ba0",
+          "commands": [
+            "shadPS4"
+          ],
+          "dependencies": {
+            "packages": [
+              "Microsoft.VCRedist.2015+.x64"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "0.16.0",
+      "release_date": "2026-06-01",
+      "release_notes": "shadPS4 v0.16.0 Released\nThe shadPS4 team is excited to announce the release of shadPS4 v0.16.0, our largest update to date. This release delivers major improvements across emulation accuracy, graphics, audio, input handling, user experience, platform support, and developer infrastructure.\nWith hundreds of changes from dozens of contributors, v0.16.0 represents another significant step toward broader game compatibility and a more complete PlayStation 4 emulation experience.\nHighlights\nNew Configuration System\nv0.16.0 introduces the foundation of a new configuration architecture. This modernized system simplifies settings management, improves game-specific configuration handling, and lays the groundwork for future features.\nThe migration also includes save and trophy migration support to help users transition smoothly from previous versions.\nInitial OpenAL Audio Backend\nA major milestone for the project is the introduction of an OpenAL-based audio backend. This work establishes a more flexible and portable audio foundation for future improvements while continuing to expand compatibility with PS4 audio functionality.\nCamera Support Begins\nInitial camera emulation support has landed, bringing us closer to supporting titles and applications that rely on PlayStation Camera functionality.\nLocal Multiplayer Support\nOne of the most requested features is finally here. Multiple users can now enjoy supported games together through the new local multiplayer infrastructure, further expanding gameplay possibilities within the emulator.\nBig Picture Mode\nA brand-new Big Picture Mode provides a console-like experience designed for controllers and living-room setups. The interface includes dedicated settings integration, game folder management, and several quality-of-life improvements.\nScreenshot Functionality\nUsers can now capture screenshots directly from the emulator, including support for overlays or game-only captures.\nHTTP Library Progress\nA substantial amount of work has been completed on the PS4 networking stack, with the first large implementation stages of the HTTP subsystem landing in this release. These additions improve compatibility with games and applications that depend on online communication APIs.\n\nGraphics and Rendering\nGraphics emulation received extensive work throughout the release cycle.\nImproved Vulkan Stability\nNumerous Vulkan fixes address validation errors, synchronization issues, resource destruction order problems, swapchain handling, and presentation stability. These changes significantly reduce crashes and improve reliability across a wide range of hardware.\nMemory and Synchronization Improvements\nSeveral fixes target GPU synchronization hazards, stale GPU memory handling, write-after-write scenarios, image layout transitions, and memory protection updates. Together these changes improve rendering correctness and reduce graphical corruption.\nMipmapping and Texture Improvements\nA large collection of mipmapping fixes resolves texture quality issues and rendering artifacts in various titles.\nExpanded Neo GPU Instruction Coverage\nThe shader recompiler and GCN decoder received major upgrades including support for:\n- New VOP3P instruction definitions\n- SDWA instructions\n- Additional Neo-specific ALU instructions\n- Float16 packed arithmetic\n- Integer packed arithmetic\n- Bit manipulation instructions\n- New min/max/median operations\n- Expanded test coverage for GCN instruction decoding\nThese additions improve compatibility with titles that heavily utilize PlayStation 4 Pro (\"Neo\") GPU features.\nSupport for combined geometry and tesselation pipelines\nSupport has been expanded for more advanced pipeline configurations, including additional tessellation and geometry shader combinations required by modern PS4 titles.\n\nAudio Improvements\nIn addition to the new OpenAL backend:\n- Audio3D functionality has been expanded\n- Trophy sound playback no longer depends on SDL_mixer\n- Several AVPlayer and video decoding fixes improve multimedia playback\n- Improved stream duration calculations and error handling\n\nInput and Controller Enhancements\nController support continues to mature with:\n- Local multiplayer support\n- Multiple DualShock compatibility fixes\n- Improved deadzone defaults\n- Touch input edge-case fixes\n- TV remote support corrections\n- New option to swap the Enter button between Cross and Circle\n- Improved pad information reporting\nSeveral Unity-engine titles and games such as Driveclub also benefit from input regression fixes included in this release.\n\nUser Experience\nTrophy System Improvements\nThe trophy system received substantial attention:\n- New trophy directory structure\n- Trophy migration support\n- Improved extraction reliability\n- Better handling of separated game updates\n- Missing trophy key workarounds\n- Trophy sound playback improvements\nNotifications\nThe emulator now includes a notification system with support for positioning and icons, providing a more polished user experience.\nTranslation Updates\nLocalization support continues to expand through updated translations and improved UTF-8 path handling.\nEasy Mods Folder\nA new mods directory structure makes it easier to organize and deploy game modifications.\n\nPlatform Support\nThis release improves portability across multiple operating systems:\n- Initial x64 FreeBSD support\n- Additional POSIX compatibility functions\n- Improved GNU/Linux and macOS file handling\n- MinGW-w64 compilation fixes\n- Fedora 44 and Clang 22 build fixes\n- Expanded Nix development environment support\n- Updated MoltenVK integration\n\nCore Emulator Improvements\nA significant amount of engineering effort focused on stability and correctness:\n- Thread-safety improvements\n- Race condition fixes\n- Memory overlap fixes\n- Memory mapping corrections\n- Address-space management improvements\n- Pthread implementation fixes\n- Kernel signal handling improvements\n- Better logging infrastructure through spdlog migration\n- Enhanced error reporting and diagnostics\n- Expanded automated testing infrastructure using Google Test\nThese changes improve overall emulator reliability and make future development easier.\n\nCompatibility Improvements\nHundreds of library updates, stubs, kernel fixes, and subsystem enhancements contribute to improved game compatibility.\nNotable areas include:\n- NpTrophy\n- NpAuth\n- NpPartner\n- AppContent\n- VideoOut\n- Audio3D\n- SystemService\n- Posix\n- Kernel\n- Pad\n- Camera\n- HTTP\n- Network-related functionality\nMany games that previously crashed, hung, or exhibited incorrect behavior now progress further or operate correctly.\n\nLooking Ahead\nv0.16.0 is another major milestone in shadPS4's development. With foundational work completed for configuration management, audio, networking, multiplayer, camera support, testing infrastructure, and graphics emulation, the project is now positioned for even faster progress in future releases.\nThank you to everyone who contributes code, testing, bug reports, translations, documentation, and community support.\nEnjoy shadPS4 v0.16.0!\nFull Changelog: https://github.com/shadps4-emu/shadPS4/compare/v.0.15.0...v.0.16.0",
+      "release_notes_url": "https://github.com/shadps4-emu/shadPS4/releases/tag/v.0.16.0",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/s/shadps4-emu/shadPS4/0.16.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "zip",
+          "nested_type": "portable",
+          "url": "https://github.com/shadps4-emu/shadPS4/releases/download/v.0.16.0/shadps4-win64-sdl-0.16.0.zip",
+          "host": "github.com",
+          "filename": "shadps4-win64-sdl-0.16.0.zip",
+          "sha256": "f6cdcca82f239fb69b2f820ad9dec07f2f00b423273851b67a0e24bc783acf46",
+          "commands": [
+            "shadPS4"
+          ],
+          "dependencies": {
+            "packages": [
+              "Microsoft.VCRedist.2015+.x64"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "0.15.0",
+      "release_date": "2026-03-17",
+      "release_notes": "Greetings, fellow users, testers, devs.\nMissed us already? Here is a brand new shadPS4 release for you out there. A lot of new features is here to improve compatibility and general user experience as well. It is recommended to use 0.15.0 for some time since there are a lot of breaking changes coming to 0.15.1 WIP (that will correct and improve a lot of things), but we hope it will be production ready quite soon.\nEnough talking, here is the latest shadPS4 version and it’s changes:\nCore\n- Automatically add missing hotkeys to the global input config\n- Fixed in Settings:InternalScreenWidth would get internalScreenHeight instead of InternalScreenWidth\n- Kernel.Pthreads: Remove unreachable in posix_pthread_mutex_timedlock\n- Volume hotkey: show volume value, set game_specific arg correctly, clamp value\n- Kernel.Process: Implement sceKernelGetModuleInfo2, sceKernelGetModuleList2\n- Log: Group same lines with counter\n- Prevent protects during unmaps\n- Mount system fonts\n- Kernel.Equeue: Only reset trigger state on events that clear.\n- Filesystem: fix crashes caused by returning a pointer from an std::vector\n- Threads: initialize TLS on thread creation\n- Implement guest signal handlers\n- Mount /data to /data instead of /data/gameid\n- Kernel.Event: Implement kqueue and kevent\n- IPC: Tweak LoadFigure and RemoveFigure\n- Improved signal emulutation\n- Fixed game arguments with CLI11\n- PSF: close file after encode\nShader recompiler\n- Handle operand fields execlo and exechi for S_MOV\n- Fixed r128\n- Support 32 thread sharing mode\n- Implemented IMAGE_ATOMIC_CMPSWAP\nLibraries\n- Improved sceAudioOut and SDL3 backend\n- Implemented npWebApi library\n- Added sceAudioOutGetSystemState\n- Added some NPTus Functions\n- Implemented some HLE libcInternal calls\n- Fixed some issues in scePad and refactoring\n- Improved motion controls emulation\n- Lib.GnmDriver: Fix flip arg for sceGnmSubmitAndFlipCommandBuffers\n- Lib.VideoOut: Fix pending flips limit\n- Fix some logic bugs in sceHttpUriParse\n- Audio3d SDL improvements\n- Lib.Net: Proper resolver errors when isConnectedToNetwork is disabled\n- Lib.GnmDriver: Implement sceGnmDrawIndirectMulti\n- Lib.Net: Fix Windows-specific incorrect error in PosixSocket::Connect\n- SSL module returned an empty certificate data instead of no certs\n- SysModule HLE implementation\n- Stub data for sceSslGetCaCerts\nGPU\n- Copy image handle 2d->3d copies and opossite now\n- Skipped guest/host marker parsing/calls when disabled\n- Added Relaxed,precise modes in readbacks\n- Force subgroup size to 64 when possible",
+      "release_notes_url": "https://github.com/shadps4-emu/shadPS4/releases/tag/v.0.15.0",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/s/shadps4-emu/shadPS4/0.15.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "zip",
+          "nested_type": "portable",
+          "url": "https://github.com/shadps4-emu/shadPS4/releases/download/v.0.15.0/shadps4-win64-sdl-0.15.0.zip",
+          "host": "github.com",
+          "filename": "shadps4-win64-sdl-0.15.0.zip",
+          "sha256": "46b53eb102107b349552854a70a8671c18fe986270cd52fcec44bf41e65c2835",
+          "commands": [
+            "shadPS4"
+          ],
+          "dependencies": {
+            "packages": [
+              "Microsoft.VCRedist.2015+.x64"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "0.14.0",
+      "release_date": "2026-02-07",
+      "release_notes": "Greeting fellow users , testers , devs.\nHere is a brand new release from shadPS4 , It took as some time but some nice features are here so we wanted to share them with all of you out there . This new release brings some more compatiblity with games and several bug fixes. You can check the list below\nCore\nAdded thread name to log lines\nFixed float parsing in memory patcher\nRead compiled sdk version from eboot\nAdded global emulator state class\nCorrected physical based handling for memory pools\nAdd libSceRtc, libSceJpegDec, libSceJpegEnc, and libScePngEnc LLEs\nChanging the mouse speed does not affect the mouse speed offset\nAdded libSceAudiodec to lle modules list\nIntroducing key_manager for storing encryption keys\nMiscellaneous memory fixes and slight optimizations\nAdded new cli parser using CLI11\nfilesystem: fill in timespec values for fstat\nKernel.Vmm: Fix bug with VMA physical area tracking\nLibraries\nM4AAC support in ajm\nFixed dialog text input in IME dialog\nFixed issues with winsock in sockets (sceNet)\nStubbed libSceRudp\nReimplemented dirents\nStubbed libsceNpWebApi2\nLib.Videodec2: Stub sceVideodec2AllocateComputeQueue to return a valid computeQueue pointer\nLib.Audio3d: sceAudio3dGetDefaultOpenParameters fix\nAjm: fix init params initialization\nImproved path detection in Avplayer\nNetFixes : workaround for Epolls on P2P sockets\nimplemented sceImeDialogGetPanelSizeExtended in Ime Dialog\nNp: libSceNpPartner001 stubs\nAdded NpTus stub\nDelete unused fds in sceNetEpollDestroy and sys_socketclose\nAdded pngenc HLE\nFake Matching2\nSkip stdin fd for want_read in select\nFix default pthread attributes\nPrevent posix_pthread_mutexattr_settype from setting invalid mutex types\najm mp3: check frame size on every frame\nshader_recompiler\nSome fixes for tess shaders\nVS clip distance emulation for NVIDIA GPUs\nImplemented V_LSHR_B64\nImplemented V_CMP_OP_F64\nImplemented V_FFBH_I32\nfix for incorrectly outputted attribute if cdist emulation is not needed\nVideo Core\nSmall readback optimization\nSmall fixes regarding GDS\nPrevent Rasterizer::IsMapped from returning true for memory ranges that wrap the address space",
+      "release_notes_url": "https://github.com/shadps4-emu/shadPS4/releases/tag/v.0.14.0",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/s/shadps4-emu/shadPS4/0.14.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "zip",
+          "nested_type": "portable",
+          "url": "https://github.com/shadps4-emu/shadPS4/releases/download/v.0.14.0/shadps4-win64-sdl-0.14.0.zip",
+          "host": "github.com",
+          "filename": "shadps4-win64-sdl-0.14.0.zip",
+          "sha256": "d4a1ada35f2908e5376174a0df73580f9ec2d4e5a2eb88ea493d2d923338636f",
+          "commands": [
+            "shadPS4"
+          ],
+          "dependencies": {
+            "packages": [
+              "Microsoft.VCRedist.2015+.x64"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "0.13.0",
+      "release_date": "2025-12-24",
+      "release_notes": "Here we are again with an early Christmas present. Santa might not have reached your home yet, but shadPS4 will.\nThis release brings the long-awaited Bloodborne speedup fix, along with a lot of AJM fixes from our great Roamic dev, who was kind enough to resolve some weird sound issues (God of War 3 and other games now almost have perfect sound).\nThere are also many additional fixes; I’ll try to summarize as much as I can below.\nThis release is dedicated to Matthew, who did a lot of work setting up our new shadps4.net site, so greetings to him as well.\nSo, Merry Christmas to all of you out there. Let’s hope the new year comes with world peace and a bit more logic out there.\nThank you all for your support!\nCore\n-Windows: Limit address space maximum when higher addresses are not needed\n-FS: Prevent writing to directories\n-Kernel.Vmm: Protect Fixes\n-cpu_patches: Patch stack canary accesses\n-libkernel: Implement sceKernelEnableDmemAliasing, proper mapping type checks in posix_mmap\n-ENAMETOOLONG, posix_rename fix\nLibraries\n-Stubbed libSceNpCommerce\n-Add basic mouse-to-touchpad emulation\n-np: Add dialog state tracking for NpCommerce\n-Implement http uri escape unescape,sceHttpUriSweepPath\n-Network: Fixed null string crash on sceNetResolverCreate\n-A lot of AJM fixes\nGPU\n-Avoid initializing Shader::PsColorBuffer in RefreshGraphicsKey\n-vk_rasterizer: Attempt to optimize compute clears\n-buffer_cache: Split DMA fault handling code from buffer cache\n-video_core: Reimplement inline data as buffer fill\n-renderer_vulkan: Remove primitive restart disable support check.\n-video_core: Initial implementation of pipeline cache\n-video_core: Scheduler priority pending operation queue\nShader recompiler\n-Fix V_CMP_U64\n-Implement V_FLOOR_F64\n-Handle -1 as src1 in v_cmp_u64\nMisc\n-Re-implement custom trophy sounds using sdl3 mixer\n-Make FSR off by default",
+      "release_notes_url": "https://github.com/shadps4-emu/shadPS4/releases/tag/v.0.13.0",
+      "manifest_version": "1.10.0",
+      "manifest_dir": "manifests/s/shadps4-emu/shadPS4/0.13.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "zip",
+          "nested_type": "portable",
+          "url": "https://github.com/shadps4-emu/shadPS4/releases/download/v.0.13.0/shadps4-win64-sdl-0.13.0.zip",
+          "host": "github.com",
+          "filename": "shadps4-win64-sdl-0.13.0.zip",
+          "sha256": "04112f1aa4f2c4e34b67d06ed3beab57b2f40a52e237e99d569d197b93006694",
+          "commands": [
+            "shadPS4"
+          ],
+          "dependencies": {
+            "packages": [
+              "Microsoft.VCRedist.2015+.x64"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "version": "0.20.0",
+      "release_date": "2026-10-14",
+      "release_notes_url": "https://github.com/shadps4-emu/shadPS4/releases/tag/v.0.20.0",
+      "installers": [
+        {
+          "platform": "linux",
+          "architecture": "x64",
+          "type": "flatpak",
+          "url": "https://dl.flathub.org/repo/appstream/net.shadps4.shadPS4.flatpakref",
+          "host": "dl.flathub.org",
+          "filename": "net.shadps4.shadPS4.flatpakref",
+          "no_checksum": true
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "level": 0,
+    "label": "Hashes copied from upstream package manifests (winget-pkgs, Homebrew cask). Not independently re-computed; signatures not checked. Linux (Flatpak) installs come from Flathub, whose repository is signed; Flathub publishes no file checksum.",
+    "checks": {
+      "hash_in_manifest": true,
+      "hash_recomputed": false,
+      "signature_checked": false
+    }
+  },
+  "provenance": [
+    {
+      "source": "winget-pkgs",
+      "platform": "windows",
+      "repo": "https://github.com/microsoft/winget-pkgs",
+      "commit": "93f313febcb1b8579e8806615da7488e25023a2d",
+      "retrieved_at": "2026-12-04T01:17:42.643Z",
+      "path": "manifests/s/shadps4-emu/shadPS4"
+    },
+    {
+      "source": "flathub",
+      "platform": "linux",
+      "repo": "https://github.com/flathub/net.shadps4.shadPS4",
+      "retrieved_at": "2026-12-04T01:17:48.595Z",
+      "path": "api/v2/appstream/net.shadps4.shadPS4",
+      "api_url": "https://flathub.org/api/v2/appstream/net.shadps4.shadPS4",
+      "content_sha256": "4b9b4d813d869ad63aa9d5dd112890dc66b96a93830d9c0662733b76156c351a"
+    }
+  ],
+  "flathub": {
+    "app_id": "net.shadps4.shadPS4",
+    "page_url": "https://flathub.org/apps/net.shadps4.shadPS4",
+    "repo_url": "https://github.com/flathub/net.shadps4.shadPS4",
+    "install_command": "flatpak install flathub net.shadps4.shadPS4",
+    "run_command": "flatpak run net.shadps4.shadPS4",
+    "verified": true,
+    "verification": {
+      "method": "website",
+      "website": "shadps4.net",
+      "verified_on": "2025-01-13"
+    },
+    "license": "GPL-2.0",
+    "free_license": true,
+    "developer_name": "shadPS4 Contributors",
+    "categories": [
+      "Game"
+    ],
+    "download_size": 44223764,
+    "installed_size": 70948864,
+    "arches": [
+      "x64"
+    ]
+  }
+}
