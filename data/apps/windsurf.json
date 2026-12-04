@@ -1,14 +1,17 @@
 {
   "schema_version": 2,
   "slug": "windsurf",
-  "name": "Windsurf",
+  "name": "Devin Desktop",
+  "formerly": "Windsurf",
   "publisher": "Codeium",
   "author": "Exafunction, Inc.",
   "ids": {
-    "winget": "Codeium.Windsurf"
+    "winget": "Codeium.Windsurf",
+    "homebrew_cask": "devin-desktop"
   },
   "platforms": [
-    "windows"
+    "windows",
+    "macos"
   ],
   "summary": "The most powerful AI IDE",
   "description": "The first agentic IDE, and then some. The Windsurf Editor is where the work of developers and AI truly flow together, allowing for a coding experience that feels like literal magic.",
@@ -51,11 +54,13 @@
     "source": "curated"
   },
   "latest_versions": {
-    "windows": "3.16.16"
+    "windows": "3.16.16",
+    "macos": "3.14.30833"
   },
   "last_updated": "2026-12-03",
   "versions_total": {
-    "windows": 81
+    "windows": 81,
+    "macos": 1
   },
   "versions": [
     {
@@ -35288,6 +35293,60 @@
           ]
         }
       ]
+    },
+    {
+      "platform": "macos",
+      "version": "3.14.30833",
+      "source_version": "3.14.30833,a165b2eb0a68542b92a3c89cc68b4700e819a409",
+      "installers": [
+        {
+          "platform": "macos",
+          "architecture": "x64",
+          "type": "dmg",
+          "url": "https://windsurf-stable.codeiumdata.com/darwin-x64-dmg/stable/a165b2eb0a68542b92a3c89cc68b4700e819a409/Devin-darwin-x64-3.14.30833.dmg",
+          "host": "windsurf-stable.codeiumdata.com",
+          "filename": "Devin-darwin-x64-3.14.30833.dmg",
+          "sha256": "249d366b060a72329972bf41730e9c8efde24c9414eb8e846e62b48ed622a6a1",
+          "min_os_version": "12"
+        },
+        {
+          "platform": "macos",
+          "architecture": "arm64",
+          "type": "dmg",
+          "url": "https://windsurf-stable.codeiumdata.com/darwin-arm64-dmg/stable/a165b2eb0a68542b92a3c89cc68b4700e819a409/Devin-darwin-arm64-3.14.30833.dmg",
+          "host": "windsurf-stable.codeiumdata.com",
+          "filename": "Devin-darwin-arm64-3.14.30833.dmg",
+          "sha256": "153c1be68404ae2c53164018733824643b797737b4a75b9943bd9ee10ae968e4",
+          "min_os_version": "12"
+        }
+      ],
+      "cask": {
+        "apps": [
+          "Devin.app"
+        ],
+        "binaries": [
+          "devin-desktop"
+        ],
+        "auto_updates": true,
+        "cleanup": {
+          "quit": [
+            "com.exafunction.windsurf"
+          ],
+          "launchctl": [
+            "com.exafunction.windsurf.ShipIt"
+          ],
+          "zap_paths": [
+            "~/.devin",
+            "~/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.exafunction.windsurf.sfl*",
+            "~/Library/Application Support/Devin",
+            "~/Library/Caches/com.exafunction.windsurf",
+            "~/Library/Caches/com.exafunction.windsurf.ShipIt",
+            "~/Library/HTTPStorages/com.exafunction.windsurf",
+            "~/Library/Preferences/com.exafunction.windsurf.plist",
+            "~/.codeium/windsurf"
+          ]
+        }
+      }
     }
   ],
   "verification": {
@@ -35304,9 +35363,18 @@
       "source": "winget-pkgs",
       "platform": "windows",
       "repo": "https://github.com/microsoft/winget-pkgs",
-      "commit": "e669a52312cee9d08f4bd5ae4f18fef3e3121daa",
-      "retrieved_at": "2026-12-04T00:02:39.860Z",
+      "commit": "aafb8c8a46f50c2416e7a85ea27ac9a8f9edc509",
+      "retrieved_at": "2026-12-04T01:07:37.989Z",
       "path": "manifests/c/Codeium/Windsurf"
+    },
+    {
+      "source": "homebrew-cask",
+      "platform": "macos",
+      "repo": "https://github.com/Homebrew/homebrew-cask",
+      "commit": "c63a14bbdd03612590b8f3765681d6d002c05d02",
+      "retrieved_at": "2026-12-04T01:07:37.989Z",
+      "path": "Casks/d/devin-desktop.rb",
+      "api_url": "https://formulae.brew.sh/api/cask/devin-desktop.json"
     }
   ]
 }
