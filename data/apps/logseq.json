@@ -42,7 +42,7 @@
     "bug_tracker": "https://github.com/logseq/logseq/issues",
     "privacy": "https://blog.logseq.com/privacy-policy/",
     "purchase": "https://opencollective.com/logseq",
-    "release_notes": "https://github.com/logseq/logseq/releases/tag/2.0.3",
+    "release_notes": "https://github.com/logseq/logseq/releases/tag/2.0.4",
     "documentation": [
       {
         "label": "Documentation",
@@ -61,17 +61,100 @@
     "source": "derived-from-license"
   },
   "latest_versions": {
-    "windows": "2.0.3",
-    "macos": "2.0.3",
+    "windows": "2.0.4",
+    "macos": "2.0.4",
     "linux": "0.10.15"
   },
-  "last_updated": "2026-12-03",
+  "last_updated": "2026-12-04",
   "versions_total": {
-    "windows": 95,
+    "windows": 96,
     "macos": 1,
     "linux": 1
   },
   "versions": [
+    {
+      "platform": "windows",
+      "version": "2.0.4",
+      "release_date": "2026-12-04",
+      "release_notes": "Logseq 2.0.4 Beta speeds up large DB graph downloads and lets self-hosted graph owners create access tokens for the Logseq REST API.\nFeatures\n- Create access tokens for self-hosted graphs. Graph owners can create, list, and revoke graph-scoped personal access tokens in Settings.\nEnhancements\n- Open downloaded graphs sooner. Logseq opens the graph while up to four attachments download at a time in the background. It rebuilds the search index after switching. Temporary download graphs stay out of the graph switcher. If you switch away, Logseq fetches any remaining attachments when you reopen the graph.\n- Reuse the password for encrypted graphs. Electron saves the password in its Keychain entry and reuses it for other downloads on the same account. Press Enter or click Submit to unlock a graph.\n- Fill gaps in Japanese translations. More editor, graph, and publishing controls are now available in Japanese.\nFixes\n- Preserve block structure during sync. Keep child blocks moved by a merge and retain the graph snapshots needed for incremental checksum validation.\n- Apply the preferred date format to all journal headings. Changing the date format updates existing journal headings and preserves journal links.\n- Open pages that contain Markdown links to #. Bare-anchor links now keep their labels and no longer crash the page.\n- Fix responsive images on published pages. Pages use successfully uploaded image variants and report their actual widths so browsers can choose an appropriate size.\n- Improve password-protected publishing. Keep the unlock dialog open when a password submission is rejected.\n- Sync upgraded journals. Recover missing creation timestamps from existing modification timestamps and keep journal migrations in sync across devices.\n- Stop repeating rejected block-order repairs. Logseq rolls back the rejected repair and keeps later edits.\n- Preserve references in encrypted graphs. Deleting content through the API checks what will actually be removed, including comment replies.\n- Fix CLI output and shell completion. Block and property creation return the correct IDs, and zsh completion escapes text correctly. Inserting a sibling after an untitled block preserves the original block.\nThanks\nThanks to @prithvihv, @VictorVow, and @yuk1-kondo for their fixes and translations. Thanks to everyone who reported issues and tested this beta.\nFull changelog",
+      "release_notes_url": "https://github.com/logseq/logseq/releases/tag/2.0.4",
+      "manifest_version": "1.28.0",
+      "manifest_dir": "manifests/l/Logseq/Logseq/2.0.4",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "url": "https://github.com/logseq/logseq/releases/download/2.0.4/Logseq-win-x64-2.0.4-nsis.exe",
+          "host": "github.com",
+          "filename": "Logseq-win-x64-2.0.4-nsis.exe",
+          "sha256": "06e958c0f3b493dfdbcb58307bc80151bee0f63ddb05415c1968ec7ad69021be",
+          "product_code": "8b963d14-71b6-5579-927a-616b0650a9c8",
+          "switches": {
+            "custom": "/currentuser"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "logseq"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://github.com/logseq/logseq/releases/download/2.0.4/Logseq-win-x64-2.0.4-nsis.exe",
+          "host": "github.com",
+          "filename": "Logseq-win-x64-2.0.4-nsis.exe",
+          "sha256": "06e958c0f3b493dfdbcb58307bc80151bee0f63ddb05415c1968ec7ad69021be",
+          "product_code": "8b963d14-71b6-5579-927a-616b0650a9c8",
+          "switches": {
+            "custom": "/allusers"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "logseq"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "nullsoft",
+          "scope": "user",
+          "url": "https://github.com/logseq/logseq/releases/download/2.0.4/Logseq-win-arm64-2.0.4-nsis.exe",
+          "host": "github.com",
+          "filename": "Logseq-win-arm64-2.0.4-nsis.exe",
+          "sha256": "c01b47a0f9583495e989b6c477b84d52388bb079f98248fdd645da213dd08cf3",
+          "product_code": "8b963d14-71b6-5579-927a-616b0650a9c8",
+          "switches": {
+            "custom": "/currentuser"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "logseq"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://github.com/logseq/logseq/releases/download/2.0.4/Logseq-win-arm64-2.0.4-nsis.exe",
+          "host": "github.com",
+          "filename": "Logseq-win-arm64-2.0.4-nsis.exe",
+          "sha256": "c01b47a0f9583495e989b6c477b84d52388bb079f98248fdd645da213dd08cf3",
+          "product_code": "8b963d14-71b6-5579-927a-616b0650a9c8",
+          "switches": {
+            "custom": "/allusers"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "logseq"
+          ]
+        }
+      ]
+    },
     {
       "platform": "windows",
       "version": "2.0.3",
@@ -3560,26 +3643,26 @@
     },
     {
       "platform": "macos",
-      "version": "2.0.3",
+      "version": "2.0.4",
       "installers": [
         {
           "platform": "macos",
           "architecture": "x64",
           "type": "dmg",
-          "url": "https://github.com/logseq/logseq/releases/download/2.0.3/Logseq-darwin-x64-2.0.3.dmg",
+          "url": "https://github.com/logseq/logseq/releases/download/2.0.4/Logseq-darwin-x64-2.0.4.dmg",
           "host": "github.com",
-          "filename": "Logseq-darwin-x64-2.0.3.dmg",
-          "sha256": "54c8ebe48967b56fa9fe4faef258c089a3952e1aec87f23b55458b6d72f179bf",
+          "filename": "Logseq-darwin-x64-2.0.4.dmg",
+          "sha256": "14b31edcf0bb2fdc098c0f7f9a6941a2fc7f4ec99fae9300ba835ecc3f232aec",
           "min_os_version": "12"
         },
         {
           "platform": "macos",
           "architecture": "arm64",
           "type": "dmg",
-          "url": "https://github.com/logseq/logseq/releases/download/2.0.3/Logseq-darwin-arm64-2.0.3.dmg",
+          "url": "https://github.com/logseq/logseq/releases/download/2.0.4/Logseq-darwin-arm64-2.0.4.dmg",
           "host": "github.com",
-          "filename": "Logseq-darwin-arm64-2.0.3.dmg",
-          "sha256": "8c60691da32234584d503d99aebcbc1bd2e606244f2cefc1bcf43c1c4e26dc79",
+          "filename": "Logseq-darwin-arm64-2.0.4.dmg",
+          "sha256": "6e91d3d1d6a4700319453cf9e91c641fbda841ed556e111a1d8c7f6a37540693",
           "min_os_version": "12"
         }
       ],
@@ -3591,9 +3674,10 @@
         "cleanup": {
           "zap_paths": [
             "~/.logseq",
+            "~/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.logseq.logseq.sfl*",
             "~/Library/Application Support/Logseq",
             "~/Library/Logs/Logseq",
-            "~/Library/Preferences/com.electron.logseq.plist",
+            "~/Library/Preferences/com.*.logseq.plist",
             "~/Library/Saved Application State/com.electron.logseq.savedState",
             "~/logseq"
           ]
@@ -3640,16 +3724,16 @@
       "source": "winget-pkgs",
       "platform": "windows",
       "repo": "https://github.com/microsoft/winget-pkgs",
-      "commit": "e669a52312cee9d08f4bd5ae4f18fef3e3121daa",
-      "retrieved_at": "2026-12-04T00:02:39.860Z",
+      "commit": "02fb6a73cce437c8c5a035d6bd28b2615dae72d3",
+      "retrieved_at": "2026-12-04T20:38:22.976Z",
       "path": "manifests/l/Logseq/Logseq"
     },
     {
       "source": "homebrew-cask",
       "platform": "macos",
       "repo": "https://github.com/Homebrew/homebrew-cask",
-      "commit": "f0d6f353de69c9e6781f17ea535c2e1ec3723b4a",
-      "retrieved_at": "2026-12-04T00:02:39.860Z",
+      "commit": "13448844af19a5c016313fad34d3546f31df3531",
+      "retrieved_at": "2026-12-04T20:38:22.976Z",
       "path": "Casks/l/logseq.rb",
       "api_url": "https://formulae.brew.sh/api/cask/logseq.json"
     },

@@ -49,17 +49,90 @@
     "source": "derived-from-license"
   },
   "latest_versions": {
-    "windows": "9.19.0",
-    "macos": "9.19.0",
+    "windows": "9.20.0",
+    "macos": "9.20.0",
     "linux": "9.18.0"
   },
-  "last_updated": "2026-11-21",
+  "last_updated": "2026-12-04",
   "versions_total": {
-    "windows": 112,
+    "windows": 113,
     "macos": 1,
     "linux": 1
   },
   "versions": [
+    {
+      "platform": "windows",
+      "version": "9.20.0",
+      "release_date": "2026-12-04",
+      "release_notes": "New features\n- E-book viewer: Add optional page turn animations in paged mode\n  Slide, cover and fade animations are available in both the E-book viewer and the Content server. The E-book viewer additionally has a page curl animation, that curls the page over like the page of a paper book.\n- PDF Input: Support searchable PDFs created by OCR programs such as ABBYY FineReader and OCRmyPDF\n  The invisible text over the scanned pages is now used, instead of producing an empty book. Conversion of such PDFs is much faster, as their images are no longer extracted, and pages shifted by the OCR program are aligned so that paragraphs are joined correctly.\n- PDF Input: Add an \"images\" engine that turns every page into an image, useful for scanned PDFs without text or PDFs whose text extraction gives poor results\n- DOCX Output: Convert footnotes and endnotes into native Word footnotes/endnotes\n- The version of Qt shipped with calibre is now 6.12.1\n- calibre now uses a new CSS library that is upto one hundred times faster and has support for modern CSS features like nested rules, level 4 selectors, etc.\n- Add books: Allow updating existing books with the files from the incoming book in the Duplicate found dialog\n  Closes tickets: 2180182\n- E-book viewer: Add a sleep timer to Read aloud\n- E-book viewer: Allow viewing tables in a popup by right clicking on them, useful for large tables that are cut off in paged mode\n  Closes tickets: 2079034\n- E-book viewer: Allow going to a percentage of the book\n- E-book viewer: Remember the last used profile and allow saving the current settings back to it\n  Closes tickets: 2084004\n- E-book viewer: Show the accessibility information declared in EPUB books\n- E-book viewer and Content server: Allow sorting bookmarks by position or date\n- Polish books: Add an action to clean up book internals, that fixes HTML, removes unused images, fixes errors and beautifies all files\n- Allow re-enabling individual disabled confirmation prompts, instead of only all of them at once\n  Closes tickets: 2025517\n- Allow setting a default sort for the device views, by right clicking a column header\n  Closes tickets: 2095545\n- Metadata download, Get books and Fetch news: Ask before downloading the Camoufox browser when it is needed\n- MTP driver: More robust uploads of large files on Windows and show progress while individual books are being uploaded\n- Conversion: Improve joining of words split over two lines, using the spelling dictionary and handling languages that repeat the hyphen on the next line\n- Spell check: Allow dictionaries for languages without a country, such as Esperanto\n- MOBI Input: Speed up conversion of dictionaries\n  Closes tickets: 2180200\n- Speed up generating covers for EPUB files without a cover image\n- Allow the Mark books action to be added to the menubar when a device is connected\n  Closes tickets: 1239163\n- Quickview: Find item in library now clears the Virtual library when it would hide some of the matching books\n  Closes tickets: 2141262\n- Linux: calibre now requires glibc >= 2.38 and libstdc++ >= GLIBCXX_3.4.32\nBug fixes\n- E-book viewer: Fix page turns drifting progressively in paged mode for vertical writing mode books\n  Closes tickets: 2178502\n- E-book viewer: Fix blank pages at the end of chapters or misaligned last screens after the number of pages per screen changes\n- Content server: Fix users with the correct password sometimes being banned for too many failed logins\n- Content server: Fix expired rendered books never being removed from the cache\n- macOS: Fix calibre failing to start when installed in a folder whose path contains non-ASCII characters\n  Closes tickets: 2175718\n- DOCX Output: Fix vertical-align on table cells and block elements causing their text to become superscript\n  Closes tickets: 2109434\n- Conversion: Fix HTML 5 elements such as section, aside and article being treated as inline\n- E-book viewer: Fix some MathML formulas failing to render\n  Closes tickets: 2176164\n- Content server: Fix bookmarks received via Sync not showing until the book is reloaded\n  Closes tickets: 2175762\n- Edit book: Fix saving over a read-only file failing on Windows\n  Closes tickets: 2176145\n- Fix generating covers for EPUB files without a cover image failing when the first HTML file is ten or more pages long\n- Fix sorting the device view by author not working for books without an author sort\n- Edit book: Check book: Fix crashes when fixing all errors\n- Remove unused images: Keep images referenced from inside SVG images\n- DOCX metadata: Do not split keywords containing spaces into separate tags and fix writing metadata to files without core properties\n- ODT metadata: Fix reading and writing metadata of files without meta.xml\n- HTML Input: Fix links from a file to itself breaking when the input path is not canonical\n- DOCX Input: Fix overlapping lines when atLeast line spacing is used\n- PDF Output: Account for the default font size when flattening CSS\n- Conversion: Fix minimum line height not applied when font sizes are rescaled\n- Fix the Template functions preferences failing to open when books on the device are selected\n- Fix the unwrap factor field in the heuristics conversion options never being enabled\n- Polish books: Fix job numbering when polishing more than five books\nImproved news sources\n- American Spectator\n- Clarín\n- La Nacion\n- The Hindu\n- The Monthly",
+      "manifest_version": "1.28.0",
+      "manifest_dir": "manifests/c/calibre/calibre/9.20.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://download.calibre-ebook.com/9.20.0/calibre-64bit-9.20.0.msi",
+          "host": "download.calibre-ebook.com",
+          "filename": "calibre-64bit-9.20.0.msi",
+          "sha256": "bfc1e32611813f39241e297ad90c174cf80b27cda0003cbde904dbd19e20ca3b",
+          "product_code": "{1EC3393D-7E68-40ED-A26C-148F299154E5}",
+          "switches": {
+            "install_location": "APPLICATIONFOLDER=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "calibre"
+          ],
+          "file_extensions": [
+            "azw",
+            "azw1",
+            "azw3",
+            "book",
+            "cb7",
+            "cbc",
+            "cbr",
+            "cbz",
+            "chm",
+            "djv",
+            "djvu",
+            "doc",
+            "docm",
+            "docx",
+            "epub",
+            "fb2",
+            "ibook",
+            "ibooks",
+            "imp",
+            "lrf",
+            "lrx",
+            "markdown",
+            "md",
+            "mobi",
+            "odt",
+            "opf",
+            "pdb",
+            "pml",
+            "pobi",
+            "prc",
+            "ps",
+            "rtf",
+            "shtml",
+            "text",
+            "tpz",
+            "txt",
+            "xhtml",
+            "xps"
+          ],
+          "apps_and_features": [
+            {
+              "upgrade_code": "{5DD881FF-756B-4097-9D82-8C0F11D521EA}"
+            }
+          ]
+        }
+      ]
+    },
     {
       "platform": "windows",
       "version": "9.19.0",
@@ -6661,62 +6734,17 @@
       ]
     },
     {
-      "platform": "windows",
-      "version": "6.8.0",
-      "release_date": "2022-11-04",
-      "release_notes_url": "https://calibre-ebook.com/whats-new",
-      "manifest_version": "1.2.0",
-      "manifest_dir": "manifests/c/calibre/calibre/6.8.0",
-      "installers": [
-        {
-          "platform": "windows",
-          "architecture": "x64",
-          "type": "wix",
-          "scope": "machine",
-          "url": "https://download.calibre-ebook.com/6.8.0/calibre-64bit-6.8.0.msi",
-          "host": "download.calibre-ebook.com",
-          "filename": "calibre-64bit-6.8.0.msi",
-          "sha256": "644aa27a9055cac764c71a38e98af3456c8af95b2fa74c514c1b2de630eb1b8b",
-          "product_code": "{A51C2A72-1A27-40EA-8718-D6F1AD6D9B79}",
-          "min_os_version": "10.0.0.0",
-          "install_modes": [
-            "interactive",
-            "silent",
-            "silentWithProgress"
-          ],
-          "upgrade_behavior": "install",
-          "file_extensions": [
-            "azw",
-            "azw3",
-            "docx",
-            "epub",
-            "fb2",
-            "fbz",
-            "html",
-            "lit",
-            "mobi",
-            "odt",
-            "pdb",
-            "pdf",
-            "prc",
-            "rtf",
-            "txt"
-          ]
-        }
-      ]
-    },
-    {
       "platform": "macos",
-      "version": "9.19.0",
+      "version": "9.20.0",
       "installers": [
         {
           "platform": "macos",
           "architecture": "universal",
           "type": "dmg",
-          "url": "https://download.calibre-ebook.com/9.19.0/calibre-9.19.0.dmg",
+          "url": "https://download.calibre-ebook.com/9.20.0/calibre-9.20.0.dmg",
           "host": "download.calibre-ebook.com",
-          "filename": "calibre-9.19.0.dmg",
-          "sha256": "207c80d80ace59cb21a4c52fa1c40843a8e860de100304e590da664db3abfb3f"
+          "filename": "calibre-9.20.0.dmg",
+          "sha256": "f8537b8c34f9694eecead09343683ba6f0cebee029926d376ea18c510f998faf"
         }
       ],
       "cask": {
@@ -6798,16 +6826,16 @@
       "source": "winget-pkgs",
       "platform": "windows",
       "repo": "https://github.com/microsoft/winget-pkgs",
-      "commit": "6581c2e6d1232e02fedb528e2ac8161089c09d39",
-      "retrieved_at": "2026-11-25T02:29:14.550Z",
+      "commit": "02fb6a73cce437c8c5a035d6bd28b2615dae72d3",
+      "retrieved_at": "2026-12-04T20:38:22.976Z",
       "path": "manifests/c/calibre/calibre"
     },
     {
       "source": "homebrew-cask",
       "platform": "macos",
       "repo": "https://github.com/Homebrew/homebrew-cask",
-      "commit": "46014d94e70608af17c2942a3a1737ae2633dd38",
-      "retrieved_at": "2026-11-21T13:24:55.658Z",
+      "commit": "13448844af19a5c016313fad34d3546f31df3531",
+      "retrieved_at": "2026-12-04T20:38:22.976Z",
       "path": "Casks/c/calibre.rb",
       "api_url": "https://formulae.brew.sh/api/cask/calibre.json"
     },
