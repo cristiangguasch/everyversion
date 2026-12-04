@@ -1,0 +1,872 @@
+{
+  "schema_version": 2,
+  "slug": "altsnap",
+  "name": "AltSnap",
+  "publisher": "Raymond Gillibert",
+  "author": "Raymond Gillibert",
+  "ids": {
+    "winget": "AltSnap.AltSnap",
+    "moniker": "altsnap"
+  },
+  "platforms": [
+    "windows"
+  ],
+  "summary": "Easily drag windows when pressing the alt key. Unofficial fork of AltDrag from Stefan Sundin.",
+  "description": "Maintained fork of AltDrag for Windows which allows you to move and resize windows by using the Alt key and clicking wherever on the window instead of relying on very precise clicking.\nThis behavior is very common on Linux distributions and is not actually hard to implement on Windows.\nIt is oriented towards all Windows users from Windows NT 4 to Windows 11, even though it is mostly tested on Windows XP and Windows 10.\nMain differences: To simplify the code greatly the Hooks windows feature was removed; it allowed you have windows snapping while dragging them normally. It required however to inject a dll in every application and induced thus an obvious security risk. The amount of mess added to the code just for this feature was substantial and in addition forced to have both a 32bits and a 64bits version of the program running at the same time.\nThis version injects nothing into other applications. This means you do not have to worry whether you have a 32 or a 64bit operating system.\nAnother feature that was disabled is focus on typing, that was too much unusable for me to even start testing, so I removed it.\nOtherwise this has a much simpler source code, added a few extra options, such as transparent windows dragging, Maximize action, pause process options, more blacklists for finer control of AltSnap etc.",
+  "tags": [
+    "altdrag",
+    "altsnap"
+  ],
+  "locale": "en-US",
+  "urls": {
+    "homepage": "https://github.com/RamonUnch/AltSnap",
+    "publisher": "https://github.com/RamonUnch/AltSnap",
+    "support": "https://github.com/RamonUnch/AltSnap/issues",
+    "bug_tracker": "https://github.com/RamonUnch/AltSnap/issues",
+    "release_notes": "https://github.com/RamonUnch/AltSnap/releases/tag/1.68",
+    "documentation": [
+      {
+        "label": "Wiki",
+        "url": "https://github.com/RamonUnch/AltSnap/wiki"
+      }
+    ]
+  },
+  "license": {
+    "name": "GPL-3.0-or-later",
+    "url": "https://github.com/RamonUnch/AltSnap/blob/HEAD/License.txt",
+    "spdx": "GPL-3.0-or-later",
+    "copyright_url": "https://github.com/RamonUnch/AltSnap/blob/HEAD/License.txt"
+  },
+  "pricing": {
+    "status": "open-source",
+    "source": "derived-from-license"
+  },
+  "latest_versions": {
+    "windows": "1.68"
+  },
+  "last_updated": "2026-07-10",
+  "versions_total": {
+    "windows": 19
+  },
+  "versions": [
+    {
+      "platform": "windows",
+      "version": "1.68",
+      "release_date": "2026-07-10",
+      "release_notes": "What's Changed\nAllow to have parameters for an action #718, #749, For the mouse buttons it usually will not affect anyone. However for Keyboard shortcuts it changes completely the way they are configured. Fixes #711\nYou will have to click on the [+] button next to the keyboard shortcut drop list and configure the advanced action.\nThis generalise the Step Window Action to ie: Step_U_32, to Step Up of 32 pixels.\nAction parameters are separated by underscore. It also applies to the command line options:\nie: AltSnap.exe -afTransparency_S_128 will set the Transparency of the currently focused window to 128.\nTo see the list of possible parameters, look at the advanced configuration box for the keyboard shortcuts.\nThose advanced actions can also be used as Mouse actions but you have to write them manually in the proper format.\n- Unify Movement logic, #732, to prepare for #723.\n- Send WM_SIZING during resize for grid-snapping apps (like putty) by @andrewachen in #723, #739\n- Add DragOutThresholdPx in the [Advanced] section of the ini file. #737. Default is 20 pixels. The reason the option was added is because Windows 11 returns random erroneous values when querying the SPI_GETMOUSEDRAGOUTTHRESHOLD value.\n- Proper per-monitor WindowListMenu dpi awareness. #748. Fixes #747\n- Updated German translation by @Ichisich\n- Updated Ukrainian translation by @acid-jack\n- Updated French and Italian Translations.\n- Updated Polish translation by @xeophyte\n- Updated Japanese translation by @coolvitto\nAs usual, ARM64 builds are provides but untested.",
+      "release_notes_url": "https://github.com/RamonUnch/AltSnap/releases/tag/1.68",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/a/AltSnap/AltSnap/1.68",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "user",
+          "url": "https://github.com/RamonUnch/AltSnap/releases/download/1.68/AltSnap1.68-inst.exe",
+          "host": "github.com",
+          "filename": "AltSnap1.68-inst.exe",
+          "sha256": "2e7c787bba66c6d428e09ba618e04fb0baa294b62418229cd7027f99cfb20087",
+          "product_code": "AltSnap",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "product_code": "AltSnap"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "url": "https://github.com/RamonUnch/AltSnap/releases/download/1.68/AltSnap1.68-x64-inst.exe",
+          "host": "github.com",
+          "filename": "AltSnap1.68-x64-inst.exe",
+          "sha256": "daa8642e36097d6e05e27fe32dfdc6b8cca0ccdadb6d2499d81d6368d58ecd50",
+          "product_code": "AltSnap",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "product_code": "AltSnap"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.67",
+      "release_date": "2025-11-17",
+      "release_notes": "Mostly a bug fix release, Update is recommended.\nNew\n- Add Center on physical monitor Action (Center2), #684, #685\n- Allow arbitrary accelerators for Windows list menu. #688\n  You can now use the MenuAccelMap option to specify a list of virtual key codes in the [Input] section of the ini file. This list is limited to 36 entries. see #687 for more details.\n- Add a simple MSVC build batch file. #674\nFixes\n- Do not snap windows to borders that are completely hidden. #681, #682\n- Double check the Control key is down when needed. Fixes random \"stuck key\" problem #689\n- Cursor would not be clamped properly to the monitor when moving fast. #690\n- Fix 1 pixel keyboard move bug. #691, #692\n- Fixes Ctrl repeat locking window to monitor. #694, #695\n- Fix Horizontal Wheel handling. #697 (Fixes #696 bug introduced in #658)\nTranslations\n- Updated zh-CN by @Mj65536\n- Updated Korean translation by @VenusGirl in #675\n- Updated Polish translation by @xeophyte\n- Updated Turkish translation by @TRShadow33\n- Updated German translation by @Ichisich\n- Updated Ukrainian translation by @acid-jack\nNew Contributors\n- @VenusGirl made their first contribution in #675",
+      "release_notes_url": "https://github.com/RamonUnch/AltSnap/releases/tag/1.67",
+      "manifest_version": "1.10.0",
+      "manifest_dir": "manifests/a/AltSnap/AltSnap/1.67",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/RamonUnch/AltSnap/releases/download/1.67/AltSnap1.67-inst.exe",
+          "host": "github.com",
+          "filename": "AltSnap1.67-inst.exe",
+          "sha256": "b18d6da2eab6fde9ad9d589c73da476b8b31002523bbd06e2fd2a1b159f62d73",
+          "product_code": "AltSnap",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "product_code": "AltSnap"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/RamonUnch/AltSnap/releases/download/1.67/AltSnap1.67-x64-inst.exe",
+          "host": "github.com",
+          "filename": "AltSnap1.67-x64-inst.exe",
+          "sha256": "88902420c94876b4fa47024f473709eab90c8816aefcb1e4bd0f4158fb19127a",
+          "product_code": "AltSnap",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "product_code": "AltSnap"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.66",
+      "release_date": "2025-09-21",
+      "release_notes": "What's Changed\n- Add the MenuZoom option in the [Advanced] section of the ini to set zoom factor in percentage for the windows list menu.\n- Simplify resources #619\n- 1.65 zh_CN Translation by @yatli in #624\n- Fix NSI installer with new translations #634, #635\n- Use HungWindowFromGhostWindow() in the Kill action, #134, #637\n- Add next/previous layout actions N/P/NPLayout #632, #638\n  Also Show preview on layout change, use the ShowZonesOnChange variable\n  in the [Zones] section of the ini file to set the preview time in tenth\n  of seconds. set 0 to disable preview (default).\n- fix UWP apps identification #645, #646\n- Correction traduction FR by @TroudhuK in #649\n- Fix typo in AltSnap.dni after #533 for LoL by @sequencerr in #657\n- Add instructions for building on Windows on ARM64. @andrewachen, #659\n- Different actions for Wheel Up and Down #654, #658. Use the ScrollUp\n  and HScrollUp .ini entries to override Up actions only\nNew Contributors\n- @andrewachen made their first contribution in #659\nFull Changelog: 1.65...1.66",
+      "release_notes_url": "https://github.com/RamonUnch/AltSnap/releases/tag/1.66",
+      "manifest_version": "1.10.0",
+      "manifest_dir": "manifests/a/AltSnap/AltSnap/1.66",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/RamonUnch/AltSnap/releases/download/1.66/AltSnap1.66-inst.exe",
+          "host": "github.com",
+          "filename": "AltSnap1.66-inst.exe",
+          "sha256": "2b38c352e2b529d990c3c1c935f094e46f54036dca0f5d0473acc53bd5815d05",
+          "product_code": "AltSnap",
+          "elevation_requirement": "elevatesSelf",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "product_code": "AltSnap"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.65",
+      "release_date": "2025-05-30",
+      "release_notes": "Human notes\n- You can disable the WinEvent notification when moving a window with NotifyWinEvent=0 in the [Advanced] section of the .ini file.\n- You can now add a [ToolTip] section in the Translation ini file to add tooltips to any option.\n- More work was offloaded to a worker thread reducing the risk for stuck buttons/keys.\nWhat's Changed (auto)\n- dni: Add syntax highlighting by @brian6932 in #571\n- Make NotifyWinEvent optional #572, #573\n- NotifyWinEvent only After Drag started #580\n- reafactor language struct definition #584\n- Add ToolTips to the config dialog #586\n- fix: ERRORs and add a quality of life for both sch_off and sch_on batch\n  scripts by @devCKVargas in #608\n- Fix typos and improve clarity in README.md by @jefflord in #594\n- fix: dni/ini diffs - attempt 2 by @brian6932 in #605\n- Update zh_TW translation. by @undecV in #587\n- Update German translation by @Ichisich\n- Add Turkish translation by @TRShadow33\n- Make Use of a worker thread #609\n- get rid of reduntant windows #611\nNew Contributors (auto)\n- @devCKVargas made their first contribution in #608\n- @jefflord made their first contribution in #594\n- @undecV made their first contribution in #587\nFull Changelog: 1.64...1.65",
+      "release_notes_url": "https://github.com/RamonUnch/AltSnap/releases/tag/1.65",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/a/AltSnap/AltSnap/1.65",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/RamonUnch/AltSnap/releases/download/1.65/AltSnap1.65-inst.exe",
+          "host": "github.com",
+          "filename": "AltSnap1.65-inst.exe",
+          "sha256": "f18f4af781c1595ce10b4fd7c7841feb2187a7158ee6d5bcb15c36278db7ff92",
+          "product_code": "AltSnap",
+          "elevation_requirement": "elevatesSelf",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "product_code": "AltSnap"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.64",
+      "release_date": "2024-11-12",
+      "release_notes": "Quick release with mostly bug fixes,\n- Multi-user is now supported. Portable mode is still automatic if\n  AltSnap.ini is located next to AltSnap.exe. Otherwise the AltSnap.ini\n  file will be written to %APPDATA%\\AltSnap\\ and it will be copied from\n  the AltSnap.dni file if present in altsnap's folder.\n- uiAccess flag was added to the .manifest file, see #538 for more details.\n  Basically you can install AltSnap to the Program Files directorry,\n  run an AHK script that changes the uiAccess to true and self-sign\n  AltSnap.exe, to be able to move elevated windows without elevation.\n- Fix Compatibility with Komorebi #535 and other accessibility softwares,\n  Huge thanks to @alex-ds13 for the fix! #564\n- Fixed crash caused by zero-size window, Thanks to @gizabit #560\n- Account for the borders in CenterWindow thanks to @mbartlett21 #555\n- Fixed bad offset when restoring MDI window.\n- Add League of Legends to blacklist (not a joke). #533\n- Improve move to top/left/right/bottom. #534\n- Ignore Ctrl if simulated (vai Alt Gr for exmple). #518",
+      "release_notes_url": "https://github.com/RamonUnch/AltSnap/releases/tag/1.64",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/a/AltSnap/AltSnap/1.64",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/RamonUnch/AltSnap/releases/download/1.64/AltSnap1.64-inst.exe",
+          "host": "github.com",
+          "filename": "AltSnap1.64-inst.exe",
+          "sha256": "88883b87ede1ec34ce19dfb02cf4789ccc6663c3e86e2b44431bffce2d8812f8",
+          "product_code": "AltSnap",
+          "elevation_requirement": "elevatesSelf",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "product_code": "AltSnap"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.63",
+      "release_date": "2024-04-14",
+      "release_notes": "- Snap Layout preview #511, #359, #464.\nConfigure via the folowing options:\n   in the [Zones] section\n\n   ShowZonesPrevw=1\n   ; Enable/Disables Layout preview (default 1)\n\n   ZonesPrevwOpacity=160\n   ; Opacity from 0-255 of the Zone preview (default 160).\n   ; Use 0 if you disabled Desktop composition.\n\n   ZonesPrevwBGCol=FF FF FF\n   ZonesPrevwBDCol=00 00 00\n   ; Color of the Snap Layout preview, ZonesPrevwBGCol for background color\n   ; and ZonesPrevwBDCol for the border color. default are white and black.\n   ; Use a dark beckground and a light border if you use dark theme.\n\n- Fixed: Titlebar action now has precedence over Hotclick. #503\n- Fixed Scheduled task script #505, thanks to @VladKappa\n- Updated Polish translation, thanks to @xeophyte\n- Updated Chinese translation, thanks to @yatli\n- Updated Korean translation, thanks to @1kko",
+      "release_notes_url": "https://github.com/RamonUnch/AltSnap/releases/tag/1.63",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/a/AltSnap/AltSnap/1.63",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "user",
+          "url": "https://github.com/RamonUnch/AltSnap/releases/download/1.63/AltSnap1.63-inst.exe",
+          "host": "github.com",
+          "filename": "AltSnap1.63-inst.exe",
+          "sha256": "af9d5352479ab82e077ff1ccecaf059dcb653b0e45c89684f18f17298dcd5dd1",
+          "elevation_requirement": "elevatesSelf",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "url": "https://github.com/RamonUnch/AltSnap/releases/download/1.63/AltSnap1.63-x64-inst.exe",
+          "host": "github.com",
+          "filename": "AltSnap1.63-x64-inst.exe",
+          "sha256": "320c32c633b1018472ffb7667d02ff8efc884480cccf89b8dbaa387406f25476",
+          "elevation_requirement": "elevatesSelf",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.62",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/a/AltSnap/AltSnap/1.62",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "user",
+          "url": "https://github.com/RamonUnch/AltSnap/releases/download/1.62/AltSnap1.62-inst.exe",
+          "host": "github.com",
+          "filename": "AltSnap1.62-inst.exe",
+          "sha256": "1e15caca02ebeb46a9686dd298099f027c248c59a24b54000c56959673b057f2",
+          "elevation_requirement": "elevatesSelf",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "url": "https://github.com/RamonUnch/AltSnap/releases/download/1.62/AltSnap1.62-x64-inst.exe",
+          "host": "github.com",
+          "filename": "AltSnap1.62-x64-inst.exe",
+          "sha256": "af118e6f9b239fcd33cc07dc353514388ce14ee722826d77a0babbb118e44601",
+          "elevation_requirement": "elevatesSelf",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.61",
+      "release_date": "2023-09-01",
+      "release_notes": "Added the Focus Window action. #408\nAdd the Edit snap layout tray menu entry that re-opens all the windows fom the currently selected layout for easier edition. #407\nYou can now set RezTimer=3 in the [Performance] section of the .ini file to combine a timer based resizing with the usual MoveRate and ResizeRate multiplication factors. See #451 and #452 for more details.\nFix Action without click #455, #456. (huge regression, sorry for that).\nAlways focus the window on Always On Top toggle #442\nFixed: Allow xxbutton as hotclick (1.55 regression). #433\nFixed: the send Original click option must be shown on hotclick, not just for the titlebar action.\nFixed: AltSnap hotkeys not working properly when using AltSnap elevated with a non admin account (make use of the ChangeWindowMessageFilterEx() function when running on Windows 7 and later). #428\nPartially fixed window resizing when going to a monitor with a different DPI. #413\nFixed French translation, thanks to @TroudhuK\nUpdated Japanese translation, thanks to @kakakaya\nUpdated Korean translation, thanks to @1kko-ahnlabio\nAdd Finish Translation by @6sto based on AltDrag 1.0, see stefansundin/altdrag#170",
+      "release_notes_url": "https://github.com/RamonUnch/AltSnap/releases/tag/1.61",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/a/AltSnap/AltSnap/1.61",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "user",
+          "url": "https://github.com/RamonUnch/AltSnap/releases/download/1.61/AltSnap1.61-inst.exe",
+          "host": "github.com",
+          "filename": "AltSnap1.61-inst.exe",
+          "sha256": "09d8fcff65a98d6978e9e981f17b26d12c62c5512e73200023434b159acd45c6",
+          "elevation_requirement": "elevatesSelf",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "url": "https://github.com/RamonUnch/AltSnap/releases/download/1.61/AltSnap1.61-x64-inst.exe",
+          "host": "github.com",
+          "filename": "AltSnap1.61-x64-inst.exe",
+          "sha256": "ea10b8ced8c1cfdc393338513c35b4b73395bdc7c243f15ff7f8c8ee221aaefb",
+          "elevation_requirement": "elevatesSelf",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.60",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/a/AltSnap/AltSnap/1.60",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "user",
+          "url": "https://github.com/RamonUnch/AltSnap/releases/download/1.60/AltSnap1.60-inst.exe",
+          "host": "github.com",
+          "filename": "AltSnap1.60-inst.exe",
+          "sha256": "4e751a5d15d1cac9b747180742671c23754757f6598e1c88fa168aa7cbbe0421",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "url": "https://github.com/RamonUnch/AltSnap/releases/download/1.60/AltSnap1.60-x64-inst.exe",
+          "host": "github.com",
+          "filename": "AltSnap1.60-x64-inst.exe",
+          "sha256": "5e90ee129c65c73fdbbcad35d959850e168d03064ae1a3159a0910c7a40ebf52",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.56",
+      "release_date": "2022-08-21",
+      "release_notes_url": "https://github.com/RamonUnch/AltSnap/releases/tag/1.56",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/a/AltSnap/AltSnap/1.56",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "user",
+          "url": "https://github.com/RamonUnch/AltSnap/releases/download/1.56/AltSnap1.56-inst.exe",
+          "host": "github.com",
+          "filename": "AltSnap1.56-inst.exe",
+          "sha256": "8b32434b064e18e6225a0674e3995400c1babb1dade3c301d6a35c7eae087109",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "url": "https://github.com/RamonUnch/AltSnap/releases/download/1.56/AltSnap1.56-x64-inst.exe",
+          "host": "github.com",
+          "filename": "AltSnap1.56-x64-inst.exe",
+          "sha256": "c5a99efdb761037bdafabab32b8bcf6e929f4faabc47a8d9d9ffc095a0c54cd9",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.55",
+      "release_date": "2022-08-20",
+      "release_notes_url": "https://github.com/RamonUnch/AltSnap/releases/tag/1.55",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/a/AltSnap/AltSnap/1.55",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "user",
+          "url": "https://github.com/RamonUnch/AltSnap/releases/download/1.55/AltSnap1.55-inst.exe",
+          "host": "github.com",
+          "filename": "AltSnap1.55-inst.exe",
+          "sha256": "37914c1bb06935e0afa3fc469991517939218c31825bb5a6fd22d11d24d9e851",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "url": "https://github.com/RamonUnch/AltSnap/releases/download/1.55/AltSnap1.55-x64-inst.exe",
+          "host": "github.com",
+          "filename": "AltSnap1.55-x64-inst.exe",
+          "sha256": "ecd27bf8e1ee4581450fc52a64a878505f833fcaeaba89f06db012ed79aa4b76",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.54",
+      "release_date": "2022-08-02",
+      "release_notes_url": "https://github.com/RamonUnch/AltSnap/releases/tag/1.54",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/a/AltSnap/AltSnap/1.54",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "user",
+          "url": "https://github.com/RamonUnch/AltSnap/releases/download/1.54/AltSnap1.54-inst.exe",
+          "host": "github.com",
+          "filename": "AltSnap1.54-inst.exe",
+          "sha256": "68ab3fd8f554700a28a41ccab4fc2174093af56f6df6e6757e85c0fdd0a5f91a",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "url": "https://github.com/RamonUnch/AltSnap/releases/download/1.54/AltSnap1.54-x64-inst.exe",
+          "host": "github.com",
+          "filename": "AltSnap1.54-x64-inst.exe",
+          "sha256": "414aaa7afe8fbc4aeb18c068f293f5862be059bb1ee8b618ddf84c97346debb5",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.53",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/a/AltSnap/AltSnap/1.53",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "user",
+          "url": "https://github.com/RamonUnch/AltSnap/releases/download/1.53/AltSnap1.53-inst.exe",
+          "host": "github.com",
+          "filename": "AltSnap1.53-inst.exe",
+          "sha256": "c9786a05ede6c0a9ecb386d3b0e46da54e7c53905689d678cc8051873fe94a5e",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "url": "https://github.com/RamonUnch/AltSnap/releases/download/1.53/AltSnap1.53-x64-inst.exe",
+          "host": "github.com",
+          "filename": "AltSnap1.53-x64-inst.exe",
+          "sha256": "941fbc752f71d0af597c19f05feb744b5a058cfaeb1f65b5514612c47cded119",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.52",
+      "release_date": "2022-02-28",
+      "release_notes": "Again a bug-fix release, Update is strongly advised.\n• New: A help message was added to the test window to indicate how to setup snap layout (zones).\n• Changed: some code refactoring and unification inducing size reduction.\n• Fixed: Lag when dragging and resizing some programs (issue #160)\n• Fixed: #172, drag was locked down when combining and action and hotclick. Also, now if a hotclick is combined with the Move or Resize action then a long click will be forwarded to the pointed program is no drag occurred. This long click will not even be necessary if you enabled the Avoid blocking Alt+Click option in the General tab of the config.\n• Fixed: #124, A window will be restored to its original position when using the Move+Resize click combo without a drag.\n• Fixed: bugs in rolling and snapping code.\n• Updated French and Italian translations\n• Updated German translation, thanks to @Ichisich.",
+      "release_notes_url": "https://github.com/RamonUnch/AltSnap/releases/tag/1.52",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/a/AltSnap/AltSnap/1.52",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "user",
+          "url": "https://github.com/RamonUnch/AltSnap/releases/download/1.52/AltSnap1.52-inst.exe",
+          "host": "github.com",
+          "filename": "AltSnap1.52-inst.exe",
+          "sha256": "0c573f271c260dc49ad7dfee1564fbdc42cee0df62f08162742e6db0eccfba82",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "url": "https://github.com/RamonUnch/AltSnap/releases/download/1.52/AltSnap1.52-x64-inst.exe",
+          "host": "github.com",
+          "filename": "AltSnap1.52-x64-inst.exe",
+          "sha256": "4004b2bdfd705a51c4b5a982e72a35e069f2bcfaa22a85ccafbd10d6a6debfe8",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.51",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/a/AltSnap/AltSnap/1.51",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "user",
+          "url": "https://github.com/RamonUnch/AltSnap/releases/download/1.51/AltSnap1.51-inst.exe",
+          "host": "github.com",
+          "filename": "AltSnap1.51-inst.exe",
+          "sha256": "71edfb2f17a94192112dd0aa2f795b70b42e1281a76b1f3d4844c84699277173",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "url": "https://github.com/RamonUnch/AltSnap/releases/download/1.51/AltSnap1.51-x64-inst.exe",
+          "host": "github.com",
+          "filename": "AltSnap1.51-x64-inst.exe",
+          "sha256": "6b03140a649e1ed6373e619b3a42dd9e1f94f514c53101f2e411fbbe527515d5",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.50",
+      "release_date": "2022-02-18",
+      "release_notes_url": "https://github.com/RamonUnch/AltSnap/releases/tag/1.50",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/a/AltSnap/AltSnap/1.50",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "user",
+          "url": "https://github.com/RamonUnch/AltSnap/releases/download/1.50/AltSnap1.50-inst.exe",
+          "host": "github.com",
+          "filename": "AltSnap1.50-inst.exe",
+          "sha256": "2ca418b7da3c0b4b3d806b40216e03b0d8eaafb37a6e84ec03ada35d9c655f36",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "url": "https://github.com/RamonUnch/AltSnap/releases/download/1.50/AltSnap1.50-x64-inst.exe",
+          "host": "github.com",
+          "filename": "AltSnap1.50-x64-inst.exe",
+          "sha256": "23b11dd87fc8015bb9e3e41757a29c080d8d34e9c2503e67ebe72cfbe65875ae",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.49",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/a/AltSnap/AltSnap/1.49",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "user",
+          "url": "https://github.com/RamonUnch/AltSnap/releases/download/1.49/AltSnap1.49-inst.exe",
+          "host": "github.com",
+          "filename": "AltSnap1.49-inst.exe",
+          "sha256": "d6a1c08235eda3df79425407718c94373e63352074ef7262988eee8ba5caa331",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "url": "https://github.com/RamonUnch/AltSnap/releases/download/1.49/AltSnap1.49-x64-inst.exe",
+          "host": "github.com",
+          "filename": "AltSnap1.49-x64-inst.exe",
+          "sha256": "c0c208b8b72c0b344392043c637c1569d9db6d8b904b01d49a34e1dc1e8cbc74",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.48",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/a/AltSnap/AltSnap/1.48",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/RamonUnch/AltSnap/releases/download/1.48/AltSnap1.48-inst.exe",
+          "host": "github.com",
+          "filename": "AltSnap1.48-inst.exe",
+          "sha256": "e4cde3f0c195fd072257b5c86906e41d92d2a2d6e13738a5fc2af54bd8720600",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/RamonUnch/AltSnap/releases/download/1.48/AltSnap1.48-x64-inst.exe",
+          "host": "github.com",
+          "filename": "AltSnap1.48-x64-inst.exe",
+          "sha256": "61020b6d27e037c3177575bf0da47cfaf1fd60a245f461bcfe96281e356fb759",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.47",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/a/AltSnap/AltSnap/1.47",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/RamonUnch/AltSnap/releases/download/1.47/AltSnap1.47-inst.exe",
+          "host": "github.com",
+          "filename": "AltSnap1.47-inst.exe",
+          "sha256": "a3b0d8b63e42f965632fed8c1074afb740a20439474be3905435e33b1167a15a",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/RamonUnch/AltSnap/releases/download/1.47/AltSnap1.47-x64-inst.exe",
+          "host": "github.com",
+          "filename": "AltSnap1.47-x64-inst.exe",
+          "sha256": "405c290d2cf49f2a85a62e6368c6e2eef8eed7cb9bd4201c11b7b3801cb8d1e0",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "upgrade_behavior": "install"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "level": 0,
+    "label": "Hashes copied from upstream package manifests (winget-pkgs, Homebrew cask). Not independently re-computed; signatures not checked.",
+    "checks": {
+      "hash_in_manifest": true,
+      "hash_recomputed": false,
+      "signature_checked": false
+    }
+  },
+  "provenance": [
+    {
+      "source": "winget-pkgs",
+      "platform": "windows",
+      "repo": "https://github.com/microsoft/winget-pkgs",
+      "commit": "e9a0fb3cee4f7114177d489ec2bb64700724540a",
+      "retrieved_at": "2026-12-04T16:12:58.926Z",
+      "path": "manifests/a/AltSnap/AltSnap"
+    }
+  ]
+}

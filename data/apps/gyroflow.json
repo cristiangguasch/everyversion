@@ -1,0 +1,319 @@
+{
+  "schema_version": 2,
+  "slug": "gyroflow",
+  "name": "Gyroflow",
+  "publisher": "Gyroflow",
+  "author": "AdrianEddy and Elvin",
+  "ids": {
+    "winget": "Gyroflow.Gyroflow",
+    "moniker": "gyroflow",
+    "homebrew_cask": "gyroflow"
+  },
+  "platforms": [
+    "windows",
+    "macos"
+  ],
+  "summary": "Gyroflow is an application that can stabilize your video by using motion data from a gyroscope and optionally an accelerometer.",
+  "description": "Gyroflow is an application that can stabilize your video by using motion data from a gyroscope and optionally an accelerometer. Modern cameras record that data internally (GoPro, Sony, Insta360 etc), and this application stabilizes the captured footage precisely by using them. It can also use gyro data from an external source (eg. from Betaflight blackbox).",
+  "tags": [
+    "fpv",
+    "gopro",
+    "gpu",
+    "gpu-computing",
+    "gyroscope",
+    "insta360",
+    "rolling-shutter-undistortion",
+    "rust",
+    "sony-alpha-cameras",
+    "stabilization",
+    "video",
+    "video-processing"
+  ],
+  "locale": "en-US",
+  "urls": {
+    "homepage": "https://gyroflow.xyz/",
+    "publisher": "https://gyroflow.xyz/",
+    "support": "https://gyroflow.xyz/donate"
+  },
+  "license": {
+    "name": "GPL-3.0",
+    "url": "https://github.com/gyroflow/gyroflow/blob/HEAD/LICENSE",
+    "spdx": "GPL-3.0",
+    "copyright": "Gyroflow"
+  },
+  "pricing": {
+    "status": "open-source",
+    "source": "derived-from-license"
+  },
+  "latest_versions": {
+    "windows": "1.7.1",
+    "macos": "1.7.1"
+  },
+  "last_updated": "2026-11-20",
+  "versions_total": {
+    "windows": 6,
+    "macos": 1
+  },
+  "versions": [
+    {
+      "platform": "windows",
+      "version": "1.7.1",
+      "release_date": "2026-11-20",
+      "manifest_version": "1.28.0",
+      "manifest_dir": "manifests/g/Gyroflow/Gyroflow/1.7.1",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "zip",
+          "nested_type": "portable",
+          "url": "https://github.com/gyroflow/gyroflow/releases/download/v1.7.1/Gyroflow-windows64.zip",
+          "host": "github.com",
+          "filename": "Gyroflow-windows64.zip",
+          "sha256": "e882319e0455c452dd7c4dd69433d32bfd8271ba20fcf7f01ec9af669487b3d9",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "dependencies": {
+            "packages": [
+              "Microsoft.VCRedist.2015+.x64"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.7.0",
+      "release_date": "2026-11-07",
+      "release_notes": "✨ Improvements\n- New cameras: Canon, Z CAM, HOVERAir, XTRA and more, see below\n- Optical stabilization - New algorithm for stabilization without motion data that's actually good. It produces similar results to gyro-based stabilization on most videos with good tracking points and good lens profile. Enable in Motion data -> Optical correction. This fixes all O4 issues, vibrations, bad gyro, O4 Lite, DJI Neo shakes, Hero 7 on FPV, DJI with RockSteady, Sony with OSS etc. If you have a moving subject in frame, you can edit every tracked point and remove it from the solution. Valid lens profile is required.\n- New \"Optimal path\" smoothing - plans the camera path for the whole clip at once: it removes much more shake than \"Default\" at the same zoom, never lags behind pans, and keeps the frame within the zoom limit. Select it in the \"Stabilization\" panel and try on your footage - it has a completely different feel than Default.\n- GoPro now uses official calibrations - Lens profiles are more acurate and all new GoPro models are supported without changes to Gyroflow\n- All Sony issues have been fixed, including Dynamic Active support\n- Sony lens breathing compensation, using the data recorded by the supported lenses\n- RED gyro data is now accurately timed, autosync is no longer needed\n- Focal length stabilization - smooths out fast zooms and zoom \"pumping\" by cropping. Works with every file that records the focal length (Sony, Canon, Blackmagic, RED, Nikon, Z CAM). Enable in the \"Stabilization\" panel (by @Milchgsicht-star)\n- Manual zoom level for \"Static zoom\" - every video is zoomed by exactly the amount you set, like in-camera stabilization, and smoothing is lowered only where the frame doesn't fit (by @anton-belkin)\n- New horizon lock options: \"Lock pitch angle\" (by @Ivan1248) and \"Automatic lock\", which lets the horizon lean into banked turns (by @mihatsu)\n- Reworked lens math: \"Lens correction\" below 100% is now exact and changes the image evenly, underwater refraction is exact across the whole frame, and Gyroflow now supports lenses wider than 180°\n- Added \"Output projection\" (stereographic, equidistant, equisolid, orthographic) to show the whole picture of very wide lenses like Insta360 X4/X5 or fisheye adapters\n- Videos open faster, and play unstabilized while the motion data loads (by @TimoLehnertz)\n- Better support for variable frame rate and off-speed clips - every frame is matched to the motion data at its own timestamp (phones, cameras that drop frames), and off-speed recordings are timed by the rate the camera captured them at\n- AV1 export - GPU only: NVIDIA RTX 40, AMD RX 7000, Intel Arc or newer (Windows, Linux), or Android phones with an AV1 encoder (#1140)\n- \"Preserve other tracks\" now copies the camera metadata tracks and file metadata as-is, so apps like DJI Mimo recognize the export and show their dashboard overlays (#1078). For Mimo, keep \"Audio codec\" at AAC\n- New autosync method \"Optical analysis\", now the default - new fast and acurate autosync method. The other methods are still in Synchronization -> Advanced -> Offset method\n- Added \"Copy\" audio codec (falls back to AAC when the container can't store it)\n- Added \"Smooth\" keyframe easing, which passes through keyframes without stopping or overshooting (#1119)\n- Blackmagic, RED, Nikon and Z CAM now follow the recorded focal length\n- Added \"FL\" timeline chart with the original and smoothed focal length\n- Added \"Lens metadata delay\" for lenses that report the focal length late, e.g. some Tamron zooms on Sony (Lens profile -> Advanced, measured with \"Analyze\")\n- Added \"No distortion, focal length only\" lens option for already undistorted videos, using the 35 mm equivalent focal length you enter\n- Added support for Gyroflow Protobuf, an open format for embedding motion data, lens and IBIS/OIS info in video files or .jsonl sidecars\n- Image sequences now automatically use a matching .gcsv file (by @baso53)\n- Calibrator: added \"Distortion model\" selection and the \"Gyroflow\" calibration method, which fits all frames at once, handles fisheye lenses over 180° and skips frames that don't match the rest\n- Calibrator: changing the model or method no longer analyzes the video again\n- Camera data export: added iris (f/T-stop), focus distance, and gyro/accelerometer data in \"One sample per frame\". Fields missing in the file are greyed out\n- Added BRAW and R3D support on Windows ARM\n- Improved autosync with the DIS optical flow method (by @NiYien)\n- Added \"GMFlow (AI)\" optical flow for autosync and \"GMFlow (AI dense flow)\" tracking for \"Analyze image optically\": an AI model that follows fast motion and weak detail, but is much slower. It needs a GPU with Vulkan (Metal on Apple), and its model (about 30 MB) is downloaded the first time it's used. Not available on Android and iOS (by @yasumorishima)\n- Autosync's \"PyrLK\" optical flow now runs on the GPU\n- Added hardware encoding on Windows on ARM through Media Foundation, for Snapdragon and NVIDIA GPUs (by @cryptofyre)\n- The preview no longer freezes while the motion data is integrated and smoothed again, which takes seconds for long, high-rate logs\n- Rendering checks the output before it starts: it never writes over the video it's rendered from\n- Joining the files of one recording (split by the camera, e.g. at 4 GB) is more reliable: files with different timescales or edit lists keep the audio in sync, damaged or unfinished files are refused, an existing output is replaced only after asking, and a failed merge leaves no partial file\n- The frame rate of CinemaDNG image sequences is read from the files\n- DJI: the ISO, shutter speed and white balance of each frame are now read and shown in the video information, plus the aperture and focal length on the Avata 360 (by @spirokai)\n- Blackmagic RAW: ISO, shutter, iris and white balance are now shown in the video information\n- More accurate timing of DJI motion data in clips with dropped frames\n- Cooke /i lens metadata (.yml): added support for LockitPlus recordings, and improved the timing of their motion data\n- Many robustness fixes for damaged or unusual files: reading their metadata no longer crashes or takes huge amounts of memory\n- GPU memory is now released after rendering\n- \"Apply selected settings to all items in the render queue\" is now instant (by @TimoLehnertz)\n- Files added to the render queue together are now sorted by name\n- Added Serbian language\n- Updated translations\n📷 New supported cameras\nFull support:\n- Canon C50, C80, C400, EOS R5 Mark II, EOS R6 Mark III and EOS R6 V (MP4/MXF), including per-frame focal length, so no lens profile is needed and zooms are followed. RF lenses only for now (depends on Canon). Turn the lens image stabilizer (IS) off: Gyroflow can't stabilize clips recorded with it, and warns about them\n- SIGMA fp with the fpSup firmware mod (CinemaDNG)\n- Z CAM Mark II: E2-M4, E2-S6, E2-F6, E2-F8, E2-M4G, E2-S6G, E2N\n- XTRA Edge and Edge Pro\n- HOVERAir cameras\n- GoPro .LRV proxies (by @ioaur) and Insta360 .lrv proxies (by @OMG648)\nMotion data only - Gyroflow can't play these files. Open a playable copy as the video and load the original in Motion data -> Open file:\n- Canon Cinema RAW Light (.crm)\n- Z CAM ZRAW (.zraw)\n- MotionCam Pro (.mcraw), including its lens calibration\n- DJI Osmo 360 (by @Errorist79) and DJI Avata 360\n- Insta360 X5 (by @NeYoNmoos) and Insta360 Antigravity A1\nPlayback only - no motion data in the file, use an external gyro or Optical correction:\n- Nikon N-RAW (.nev), decoded with the RED SDK (downloaded on first use)\nLens metadata only - focal length, focus distance and iris, no motion data in the file:\n- ARRI ALEXA 35, ALEXA Mini, Mini LF, LF and 65 (.mxf, ARRIRAW .ari/.arx)\n⌨️ New shortcuts (Ctrl is Command on macOS)\n- Shift+Page Up, Shift+Page Down - previous/next keyframe (by @czukowski)\n- Ctrl+click on the previous/next frame buttons - move by 10 frames (by @czukowski)\n- Shift+click on the previous/next frame buttons - previous/next keyframe (by @czukowski)\n- Tracked points editor: Delete - remove selected, Ctrl+Z - undo, Ctrl+A - select all in the frame, Esc - clear selection\n⚙️ Behavior changes\n- Minimum macOS version is now 10.15\n- New keyframes use the \"Smooth\" easing by default. Projects with \"Smooth\" keyframes load without any keyframes in 1.6.x\n- Lens breathing compensation is enabled by default for Sony files with breathing data\n- VQF integration is now used for all clips (clips shorter than 10 s used Complementary)\n- Autosync on a file without motion data now runs the optical analysis\n- Zooming clips may be framed slightly differently, because the recorded focal length is now interpolated between frames\n- \"Static zoom\": the zoom limit now lowers the smoothing only around the moments that don't fit, not in the whole clip. Projects from older versions keep the old behavior (Stabilization -> Advanced -> Zoom limit lowers the smoothing of the whole clip)\n- \"Preserve other tracks\" no longer forces .mov and audio copy. Audio uses the selected \"Audio codec\", and the output stays .mp4 unless that is \"Copy\"\n- Autosync uses the new \"Optical analysis\" offset method by default, also in the CLI. The previous default, rs-sync, is in Synchronization -> Advanced -> Offset method\n🐛 Bug fixes\n- Fixed the horizon slowly rotating with horizon lock on some cameras, e.g. Sony a7 IV (#1233)\n- Fixed VQF drift, which could make the result shakier than the original (#1090)\n- Fixed \"Gyro bias\" being applied to the accelerometer too\n- Fixed corners cut off by a circle when lowering lens correction on some wide lenses, e.g. DJI Osmo Nano (#1185)\n- Fixed automatic zoom with lens correction below 100%\n- Fixed SuperView/HyperView changing shape with the zoom level when lens correction is below 100%\n- Fixed the \"black borders in view\" timeline indicator missing small borders\n- Fixed the preview being zoomed out and shaky outside the trim ranges (by @TimoLehnertz)",
+      "release_notes_url": "https://github.com/gyroflow/gyroflow/releases/tag/v1.7.0",
+      "manifest_version": "1.28.0",
+      "manifest_dir": "manifests/g/Gyroflow/Gyroflow/1.7.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "zip",
+          "nested_type": "portable",
+          "url": "https://github.com/gyroflow/gyroflow/releases/download/v1.7.0/Gyroflow-windows64.zip",
+          "host": "github.com",
+          "filename": "Gyroflow-windows64.zip",
+          "sha256": "04c044c17bf3f5b20172fd12a709ac95ce99aa1e01c247687c12d158677df916",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "dependencies": {
+            "packages": [
+              "Microsoft.VCRedist.2015+.x64"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.6.3",
+      "release_date": "2025-09-04",
+      "manifest_version": "1.10.0",
+      "manifest_dir": "manifests/g/Gyroflow/Gyroflow/1.6.3",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "zip",
+          "nested_type": "portable",
+          "url": "https://github.com/gyroflow/gyroflow/releases/download/v1.6.3/Gyroflow-windows64.zip",
+          "host": "github.com",
+          "filename": "Gyroflow-windows64.zip",
+          "sha256": "37ef4064adb6991ae2251e283e5888a02ea00024d0a6f1353501892bb5367e21",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "dependencies": {
+            "packages": [
+              "Microsoft.VCRedist.2015+.x64"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.6.2",
+      "release_date": "2025-08-19",
+      "manifest_version": "1.10.0",
+      "manifest_dir": "manifests/g/Gyroflow/Gyroflow/1.6.2",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "zip",
+          "nested_type": "portable",
+          "url": "https://github.com/gyroflow/gyroflow/releases/download/v1.6.2/Gyroflow-windows64.zip",
+          "host": "github.com",
+          "filename": "Gyroflow-windows64.zip",
+          "sha256": "de2239b112b5237562c8d6ef90d081744bfa7de6ac0cf6aca91ca620f0d267ff",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "dependencies": {
+            "packages": [
+              "Microsoft.VCRedist.2015+.x64"
+            ]
+          }
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "zip",
+          "nested_type": "portable",
+          "url": "https://github.com/gyroflow/gyroflow/releases/download/v1.6.2/Gyroflow-windows-arm64.zip",
+          "host": "github.com",
+          "filename": "Gyroflow-windows-arm64.zip",
+          "sha256": "21fa94289225e208f9f6c9ecfdbdc9c254928b2edef0300430e68f1b8f364e3d",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "dependencies": {
+            "packages": [
+              "Microsoft.VCRedist.2015+.x64"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.6.1",
+      "release_date": "2025-04-07",
+      "release_notes": "✨ Improvements\n- Added Median filter option for Motion Data\n- Image sequence fps is now remembered\n- Added \"Open data folder\" link in Advanced\n- Added CLI option to disable GPU decoding\n- Multiple improvements to automatic sync point algorithm (by @jhe)\n- Added a way to load all metadata in case video file is different than the motion data file\n- Improved detection of GoPro video sequence (by @wavexx)\n- Rendering now creates a .tmp file until the rendering is finished\n- Added the ability to skip the close confirmation dialog\n- Added a check of video metadata before merging video files, to make sure they match\n- Added support for Sony IBIS with manual lenses\n- Support for Freefly Ember gyro data\n🐛 Bug fixes\n- Fixed loading of long gcsv files\n- Fixed rendering colors of 10-bit files on AMD devices\n- Fixed rendering of certain Sony files on macOS\n- Fixed background mode \"Repeat edge pixels\"\n- Fixed SuperView/Hyperview on GoPro 10 and later\n- Fixed loading gyro data of some DJI files\n- Fixed handling Sony files without lens metadata\n- Fixed colors when converting YUV to RGB\n- Fixed crash on iOS when exporting gyro data\n📦 SDK Updates:\n- OpenCV is now 4.11\nInstalling from the platform store is recommended for most users. Downloading zip or dmg shouldn't be needed anymore.\nMicrosoft Store | macOS/iOS App Store | Google Play",
+      "release_notes_url": "https://github.com/gyroflow/gyroflow/releases/tag/v1.6.1",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/g/Gyroflow/Gyroflow/1.6.1",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "zip",
+          "nested_type": "portable",
+          "url": "https://github.com/gyroflow/gyroflow/releases/download/v1.6.1/Gyroflow-windows64.zip",
+          "host": "github.com",
+          "filename": "Gyroflow-windows64.zip",
+          "sha256": "3b32b7c946d32e68e3381573478042b4522f7a82ca0778e7088d6a91b7c2d7ef",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "dependencies": {
+            "packages": [
+              "Microsoft.VCRedist.2015+.x64"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.6.0",
+      "release_date": "2024-10-23",
+      "release_notes_url": "https://github.com/gyroflow/gyroflow/releases",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/g/Gyroflow/Gyroflow/1.6.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "zip",
+          "nested_type": "portable",
+          "url": "https://github.com/gyroflow/gyroflow/releases/download/v1.6.0/Gyroflow-windows64.zip",
+          "host": "github.com",
+          "filename": "Gyroflow-windows64.zip",
+          "sha256": "a4e73237fbc6df392f7982d2f08b00cb95d4224240a4c9bd9247462dfa52f8ca",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "dependencies": {
+            "packages": [
+              "Microsoft.VCRedist.2015+.x64"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "platform": "macos",
+      "version": "1.7.1",
+      "installers": [
+        {
+          "platform": "macos",
+          "architecture": "universal",
+          "type": "dmg",
+          "url": "https://github.com/gyroflow/gyroflow/releases/download/v1.7.1/Gyroflow-mac-universal.dmg",
+          "host": "github.com",
+          "filename": "Gyroflow-mac-universal.dmg",
+          "sha256": "2e2f3337c6fdda5db34d0f548c77542930fed8b0e1691723684078b62c46b406"
+        }
+      ],
+      "cask": {
+        "apps": [
+          "Gyroflow.app"
+        ],
+        "cleanup": {
+          "zap_paths": [
+            "~/Library/Application Support/Gyroflow",
+            "~/Library/Caches/Gyroflow"
+          ]
+        }
+      }
+    }
+  ],
+  "verification": {
+    "level": 0,
+    "label": "Hashes copied from upstream package manifests (winget-pkgs, Homebrew cask). Not independently re-computed; signatures not checked.",
+    "checks": {
+      "hash_in_manifest": true,
+      "hash_recomputed": false,
+      "signature_checked": false
+    }
+  },
+  "provenance": [
+    {
+      "source": "winget-pkgs",
+      "platform": "windows",
+      "repo": "https://github.com/microsoft/winget-pkgs",
+      "commit": "e9a0fb3cee4f7114177d489ec2bb64700724540a",
+      "retrieved_at": "2026-12-04T16:12:58.926Z",
+      "path": "manifests/g/Gyroflow/Gyroflow"
+    },
+    {
+      "source": "homebrew-cask",
+      "platform": "macos",
+      "repo": "https://github.com/Homebrew/homebrew-cask",
+      "commit": "fdcf42d713d96dea27224b36d851d7834fe242d5",
+      "retrieved_at": "2026-12-04T16:12:58.926Z",
+      "path": "Casks/g/gyroflow.rb",
+      "api_url": "https://formulae.brew.sh/api/cask/gyroflow.json"
+    }
+  ]
+}
