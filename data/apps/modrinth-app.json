@@ -26,7 +26,7 @@
     "publisher": "https://modrinth.com/",
     "support": "https://support.modrinth.com/en/",
     "privacy": "https://modrinth.com/legal/privacy",
-    "release_notes": "https://github.com/modrinth/code/releases/tag/v0.23.6",
+    "release_notes": "https://github.com/modrinth/code/releases/tag/v0.24.0",
     "documentation": [
       {
         "label": "Docs",
@@ -44,17 +44,45 @@
     "source": "derived-from-license"
   },
   "latest_versions": {
-    "windows": "0.23.6",
-    "macos": "0.23.6",
+    "windows": "0.24.0",
+    "macos": "0.24.0",
     "linux": "0.23.1"
   },
-  "last_updated": "2026-11-30",
+  "last_updated": "2026-12-02",
   "versions_total": {
-    "windows": 147,
+    "windows": 148,
     "macos": 1,
     "linux": 1
   },
   "versions": [
+    {
+      "platform": "windows",
+      "version": "0.24.0",
+      "release_date": "2026-12-02",
+      "release_notes": "Added\n- Sandboxing, which launches instances in an isolated environment that limits what mods can access on Windows, macOS, and Linux.\n  - The Sandboxing tab under Instance defaults in the app settings modal turns the sandbox on for all instances.\n  - Sandboxed instances can use the network and read the Downloads folder by default unless you turn these options off.\n  - Read-only access to the Documents folder and access to other folders you choose are available as toggle options.\n  - Turning off the sandbox opens a confirmation modal that lists what a malicious mod could do.\n  - Mods in a sandboxed instance can't read browser data, Discord data, SSH keys, or other launchers' account files.\n  - File pickers, links, opening folders, and dragging files into the game work in sandboxed instances.\n  - Multiplayer sign-in and Realms work in sandboxed instances, including on Minecraft 1.15 and older.\n  - For more information, read the news article.\n\nChanged\n- The Java and memory, Window, Launch hooks, and Sandboxing tabs of instance settings show whether the instance uses your app defaults.\n  - Select `Customize` to change these settings for that instance only.\n  - Select `Reset to app defaults` to go back to the defaults from the Settings modal.\n  - `App settings` replaces `Manage default settings` and opens the matching tab of the Settings modal.\n- Changes in the Settings modal, instance settings, and the Game settings modal now save as soon as you make them.\n  - Removed the save and discard bar and the prompt about unsaved changes when you switch tabs or close.\n\nFixed\n- Fixed modpack updates failing with \"Modpack data invalid\" when the installed version of the modpack was deleted from Modrinth.\n- Fixed install reports in \"Inspect details\" naming the wrong modpack version when a version could not be found.\n- Fixed the missing apostrophe in the `Don't install` button of the unrecognized files warning.\n\nSecurity\n- Fixed issue where drag and dropping jar files into the content tab would bypass external file warning alerts.",
+      "release_notes_url": "https://github.com/modrinth/code/releases/tag/v0.24.0",
+      "manifest_version": "1.28.0",
+      "manifest_dir": "manifests/m/Modrinth/ModrinthApp/0.24.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "url": "https://launcher-files.modrinth.com/versions/0.24.0/windows/Modrinth%20App_0.24.0_x64-setup.exe",
+          "host": "launcher-files.modrinth.com",
+          "filename": "Modrinth App_0.24.0_x64-setup.exe",
+          "sha256": "5807382373ae0dd6fe112c75e46127d93229dd321c806fcea59ddaefe46055d7",
+          "product_code": "Modrinth App",
+          "apps_and_features": [
+            {
+              "publisher": "ModrinthApp",
+              "product_code": "Modrinth App"
+            }
+          ]
+        }
+      ]
+    },
     {
       "platform": "windows",
       "version": "0.23.6",
@@ -2825,45 +2853,17 @@
       ]
     },
     {
-      "platform": "windows",
-      "version": "0.11.4",
-      "release_date": "2026-03-10",
-      "release_notes": "- Fix PostHog analytics\n- Improve language selector\n- Improve server play analytics tracking",
-      "release_notes_url": "https://github.com/modrinth/code/releases/tag/v0.11.4",
-      "manifest_version": "1.12.0",
-      "manifest_dir": "manifests/m/Modrinth/ModrinthApp/0.11.4",
-      "installers": [
-        {
-          "platform": "windows",
-          "architecture": "x64",
-          "type": "nullsoft",
-          "scope": "user",
-          "url": "https://launcher-files.modrinth.com/versions/0.11.4/windows/Modrinth%20App_0.11.4_x64-setup.exe",
-          "host": "launcher-files.modrinth.com",
-          "filename": "Modrinth App_0.11.4_x64-setup.exe",
-          "sha256": "46f02806e728824c1b801d44c26b0bacadae7e99f4512da117ce97486a26619e",
-          "product_code": "Modrinth App",
-          "apps_and_features": [
-            {
-              "publisher": "ModrinthApp",
-              "product_code": "Modrinth App"
-            }
-          ]
-        }
-      ]
-    },
-    {
       "platform": "macos",
-      "version": "0.23.6",
+      "version": "0.24.0",
       "installers": [
         {
           "platform": "macos",
           "architecture": "universal",
           "type": "dmg",
-          "url": "https://launcher-files.modrinth.com/versions/0.23.6/macos/Modrinth%20App_0.23.6_universal.dmg",
+          "url": "https://launcher-files.modrinth.com/versions/0.24.0/macos/Modrinth%20App_0.24.0_universal.dmg",
           "host": "launcher-files.modrinth.com",
-          "filename": "Modrinth App_0.23.6_universal.dmg",
-          "sha256": "3057b63a7a29815058f2cda94a59f96538bd41146d09d377d32c01bf4f0b011b"
+          "filename": "Modrinth App_0.24.0_universal.dmg",
+          "sha256": "a42f9596b5b9c07854effbfe4b15560d5d8435a25a2c92359ad3c050ff1c75a3"
         }
       ],
       "cask": {
@@ -2928,16 +2928,16 @@
       "source": "winget-pkgs",
       "platform": "windows",
       "repo": "https://github.com/microsoft/winget-pkgs",
-      "commit": "019c237a3b047212c4e414010ddd898a569bf56e",
-      "retrieved_at": "2026-12-02T00:47:15.304Z",
+      "commit": "e669a52312cee9d08f4bd5ae4f18fef3e3121daa",
+      "retrieved_at": "2026-12-04T00:02:39.860Z",
       "path": "manifests/m/Modrinth/ModrinthApp"
     },
     {
       "source": "homebrew-cask",
       "platform": "macos",
       "repo": "https://github.com/Homebrew/homebrew-cask",
-      "commit": "83400843380104202a2ff0f7cadbd43562a86a8d",
-      "retrieved_at": "2026-12-02T00:47:15.304Z",
+      "commit": "f0d6f353de69c9e6781f17ea535c2e1ec3723b4a",
+      "retrieved_at": "2026-12-04T00:02:39.860Z",
       "path": "Casks/m/modrinth.rb",
       "api_url": "https://formulae.brew.sh/api/cask/modrinth.json"
     },
@@ -2945,10 +2945,10 @@
       "source": "flathub",
       "platform": "linux",
       "repo": "https://github.com/flathub/com.modrinth.ModrinthApp",
-      "retrieved_at": "2026-12-02T00:47:37.760Z",
+      "retrieved_at": "2026-12-04T00:03:16.195Z",
       "path": "api/v2/appstream/com.modrinth.ModrinthApp",
       "api_url": "https://flathub.org/api/v2/appstream/com.modrinth.ModrinthApp",
-      "content_sha256": "8e7247ba5fb4cf22a8e77336e3dbe86a675c9b0d4aac7c7128f9a8307c8654e2"
+      "content_sha256": "76ec3e1067cdfc5a08d0c3f71dff61326287310475d8565bf4da4187465cfec3"
     }
   ],
   "flathub": {
@@ -2972,8 +2972,8 @@
       "AdventureGame",
       "Simulation"
     ],
-    "download_size": 56059547,
-    "installed_size": 90869760,
+    "download_size": 57146419,
+    "installed_size": 92824576,
     "arches": [
       "arm64",
       "x64"

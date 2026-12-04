@@ -35,7 +35,7 @@
     "support": "https://github.com/jgraph/drawio-desktop/issues",
     "bug_tracker": "https://github.com/jgraph/drawio-desktop/issues",
     "privacy": "https://www.diagrams.net/trust",
-    "release_notes": "https://github.com/jgraph/drawio-desktop/releases/tag/v32.7.4",
+    "release_notes": "https://github.com/jgraph/drawio-desktop/releases/tag/v32.8.0",
     "documentation": [
       {
         "label": "Documentation",
@@ -59,17 +59,100 @@
     "source": "derived-from-license"
   },
   "latest_versions": {
-    "windows": "32.7.4",
-    "macos": "32.7.4",
+    "windows": "32.8.0",
+    "macos": "32.8.0",
     "linux": "32.7.4"
   },
-  "last_updated": "2026-11-17",
+  "last_updated": "2026-12-03",
   "versions_total": {
-    "windows": 124,
+    "windows": 125,
     "macos": 1,
     "linux": 1
   },
   "versions": [
+    {
+      "platform": "windows",
+      "version": "32.8.0",
+      "release_date": "2026-12-03",
+      "release_notes": "Release Notes for 32.8.0\nWindows Installer\nWindows No Installer (zip)\nmacOS - Universal\nLinux - deb, AppImage or rpm\nChangeLog:\n- Uses electron 44.12.0\n- Ships the new Fusion interface: new installs start with it, existing installs keep their interface and are offered to try it without a restart, and the way back to the Classic interface is in the ... menu\n- Shows the menus of the editor in the macOS menu bar as well [#2551]\n- Adds -f json to the command line export, with the same output as File > Export as > JSON; an unknown export format now fails instead of writing a PDF [#2591]\n- Adds --optimize-svg to the command line export for smaller SVG files\n- Adds --all-layers-bounds to the command line export, so images of single layers have the same size and line up [hediet/vscode-drawio#559]\n- Opens a diagram file dropped onto the window without an error [jgraph/drawio#5863]\n- Exports diagrams whose file name contains a percent sign, which failed with an error before\n- Each export now gets its own diagram when several exports run at the same time, so a PDF file can no longer get the diagram of another window\n- Says why files inside the app's own program folder cannot be opened or saved, instead of only \"path not authorised\" [jgraph/drawio#5631]\n- Files on mapped and subst drives that version 31.5.2 or older remembered open again from Open Recent without being reopened through the file dialog\n- The macOS Quick Look preview can no longer load remote content or run script from a previewed diagram, and draws stencil shapes and formulas without the network\n- Updates to draw.io core 32.8.0. All changes from 32.7.4 to 32.8.0 are added in this build.\nTesting:\nVerified against the packaged, signed macOS build. Windows and Linux packages were verified from the produced release artifacts, their sizes and update manifests, rather than by running them.\nBase checks\n- Launch, open a file passed on the command line, add and edit shapes, change styles, undo and redo, copy and paste, save without a dialog, reopen, insert and remove pages, and zoom\n- Export to PNG, JPEG, SVG, PDF, XML and HTML from the command line, covering scale, border, transparency, cropping, page selection with -p and --size page, and to PNG and PDF from the app\n- Diagram round trip in an exported PNG and PDF, including reopening the exported PDF and recovering both pages and their contents\n- Mermaid and CSV import, and the --layout and --normalize options from the command line\n- Shape search, stencils and shape bundles, and the export dialogs\n- Settings survive a restart, drafts of unsaved changes are offered when the file is opened again, and a local library saves three times in a row\n- The macOS bundle is signed with a Developer ID certificate under the hardened runtime, is notarised and stapled, and the Quick Look app extension is sandboxed, separately signed and registered\n- The Electron security fuses are applied\n- The update manifests of all five platforms name this version and files that exist\n- 434 unit tests pass\nThe Fusion interface\n- A new install starts in Fusion with the hint to use the Classic interface instead, and Help > About shows the version\n- An install that started before keeps the Classic interface after the upgrade and is offered Fusion; Try it switches without a restart\nCommand line exports\n- -f json with all pages and an embedded diagram gives both pages, -p 2 gives only the second page, and CSV input exports as JSON; -f gif fails with exit code 1 and writes no file [#2591]\n- --optimize-svg makes a 20.7 KB SVG 3.9 KB with its labels, keeps the embedded diagram with -e, and other formats ignore it with one warning\n- --layers 1 with --all-layers-bounds gives an image the size of all layers (444 by 304 instead of 84 by 44) [hediet/vscode-drawio#559]\n- PNG exports of thin strokes at four zoom levels are identical to the previous release\nExports and files in the app\n- Three PDF exports started at the same time each contain their own diagram\n- PDF exports of files named \"100% plan\" and \"50%20off\" complete and keep those names as their titles\n- A PNG export carries the requested 300 DPI\n- .drawio.png and .drawio.pdf files save without a dialog, stay PNG and PDF, and keep a hidden layer hidden\n- A diagram file dropped onto the window opens with both pages [jgraph/drawio#5863]\n- Templates open in the new template dialog with their previews\nChecks around the changes\n- A file inside the app's program folder is refused with the new message, and a remembered path stored in other letter case is readable after the upgrade\n- Reads, writes and file checks of paths the user has not authorised are refused, also through a symbolic link in an authorised folder and into the settings folder, and file and javascript links are not opened externally\n- The editor hands its menus to the macOS menu bar, holds them while a dialog is open, and runs Select All and Duplicate when the menu bar asks for them\n- The Quick Look preview allows only scripts from its own files and carries the stencil and formula scripts it needs\n- Starting with DRAWIO_ENV=dev loads the packaged editor without errors",
+      "release_notes_url": "https://github.com/jgraph/drawio-desktop/releases/tag/v32.8.0",
+      "manifest_version": "1.28.0",
+      "manifest_dir": "manifests/j/JGraph/Draw/32.8.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "locale": "en-US",
+          "url": "https://github.com/jgraph/drawio-desktop/releases/download/v32.8.0/draw.io-32.8.0-windows-installer.exe",
+          "host": "github.com",
+          "filename": "draw.io-32.8.0-windows-installer.exe",
+          "sha256": "11740353ddb8affe1c5243f346a066b434ccf702c6598ad5caae194b00695d72",
+          "product_code": "27a75bf3-be48-5c35-934f-8491cf108abe",
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "drawio",
+            "vsdx"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "draw.io 32.8.0",
+              "display_version": "32.8.0",
+              "product_code": "27a75bf3-be48-5c35-934f-8491cf108abe"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "locale": "en-US",
+          "url": "https://github.com/jgraph/drawio-desktop/releases/download/v32.8.0/draw.io-32.8.0.msi",
+          "host": "github.com",
+          "filename": "draw.io-32.8.0.msi",
+          "sha256": "3e260fd0ee5533462b2e075241d8de769c0afe2c8640b7e9ab036ff00bf40bca",
+          "product_code": "{31D21206-F229-45A0-9A05-0A61D1D98490}",
+          "switches": {
+            "install_location": "APPLICATIONFOLDER=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "drawio",
+            "vsdx"
+          ],
+          "apps_and_features": [
+            {
+              "display_version": "32.8.0.0",
+              "product_code": "{31D21206-F229-45A0-9A05-0A61D1D98490}",
+              "upgrade_code": "{E01B4909-4024-58C7-9E77-0BB32AB02472}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "nullsoft",
+          "locale": "en-US",
+          "url": "https://github.com/jgraph/drawio-desktop/releases/download/v32.8.0/draw.io-arm64-32.8.0-windows-arm64-installer.exe",
+          "host": "github.com",
+          "filename": "draw.io-arm64-32.8.0-windows-arm64-installer.exe",
+          "sha256": "0d5d46d9fa0e4c3adba60a6bf9765155cfdc8e7fbbc147bf36f0a469859d59f7",
+          "product_code": "27a75bf3-be48-5c35-934f-8491cf108abe",
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "drawio",
+            "vsdx"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "draw.io 32.8.0",
+              "display_version": "32.8.0",
+              "product_code": "27a75bf3-be48-5c35-934f-8491cf108abe"
+            }
+          ]
+        }
+      ]
+    },
     {
       "platform": "windows",
       "version": "32.7.4",
@@ -83,6 +166,7 @@
           "platform": "windows",
           "architecture": "x64",
           "type": "nullsoft",
+          "scope": "machine",
           "url": "https://github.com/jgraph/drawio-desktop/releases/download/v32.7.4/draw.io-32.7.4-windows-installer.exe",
           "host": "github.com",
           "filename": "draw.io-32.7.4-windows-installer.exe",
@@ -98,6 +182,7 @@
           "platform": "windows",
           "architecture": "x64",
           "type": "wix",
+          "scope": "user",
           "url": "https://github.com/jgraph/drawio-desktop/releases/download/v32.7.4/draw.io-32.7.4.msi",
           "host": "github.com",
           "filename": "draw.io-32.7.4.msi",
@@ -121,6 +206,7 @@
           "platform": "windows",
           "architecture": "arm64",
           "type": "nullsoft",
+          "scope": "machine",
           "url": "https://github.com/jgraph/drawio-desktop/releases/download/v32.7.4/draw.io-arm64-32.7.4-windows-arm64-installer.exe",
           "host": "github.com",
           "filename": "draw.io-arm64-32.7.4-windows-arm64-installer.exe",
@@ -6641,71 +6727,27 @@
       ]
     },
     {
-      "platform": "windows",
-      "version": "18.1.3",
-      "release_date": "2022-05-27",
-      "release_notes_url": "https://github.com/jgraph/drawio-desktop/releases/tag/v18.1.3",
-      "manifest_version": "1.9.0",
-      "manifest_dir": "manifests/j/JGraph/Draw/18.1.3",
-      "installers": [
-        {
-          "platform": "windows",
-          "architecture": "x64",
-          "type": "nullsoft",
-          "scope": "machine",
-          "locale": "en-US",
-          "url": "https://github.com/jgraph/drawio-desktop/releases/download/v18.1.3/draw.io-18.1.3-windows-installer.exe",
-          "host": "github.com",
-          "filename": "draw.io-18.1.3-windows-installer.exe",
-          "sha256": "23f9656f862dd25d532bf4ceb4846327d277864721bc015b46559297235780b3",
-          "min_os_version": "10.0.0.0",
-          "install_modes": [
-            "interactive",
-            "silent"
-          ],
-          "upgrade_behavior": "install"
-        },
-        {
-          "platform": "windows",
-          "architecture": "x86",
-          "type": "nullsoft",
-          "scope": "machine",
-          "locale": "en-US",
-          "url": "https://github.com/jgraph/drawio-desktop/releases/download/v18.1.3/draw.io-ia32-18.1.3-windows-32bit-installer.exe",
-          "host": "github.com",
-          "filename": "draw.io-ia32-18.1.3-windows-32bit-installer.exe",
-          "sha256": "73d786ad8e136c24eeefa84c5c2eb03195d6ffacd97322a4b37a72407613a50c",
-          "min_os_version": "10.0.0.0",
-          "install_modes": [
-            "interactive",
-            "silent"
-          ],
-          "upgrade_behavior": "install"
-        }
-      ]
-    },
-    {
       "platform": "macos",
-      "version": "32.7.4",
+      "version": "32.8.0",
       "installers": [
         {
           "platform": "macos",
           "architecture": "x64",
           "type": "dmg",
-          "url": "https://github.com/jgraph/drawio-desktop/releases/download/v32.7.4/draw.io-x64-32.7.4.dmg",
+          "url": "https://github.com/jgraph/drawio-desktop/releases/download/v32.8.0/draw.io-x64-32.8.0.dmg",
           "host": "github.com",
-          "filename": "draw.io-x64-32.7.4.dmg",
-          "sha256": "ff7de8cf1cfe64e39683d042dfbb1677fd39463a304adfb6c86681dc253d7453",
+          "filename": "draw.io-x64-32.8.0.dmg",
+          "sha256": "8a929d0bedab633783e845ab5ad8d6584d47a39227b1e94a91ed6b84b2a804e3",
           "min_os_version": "13"
         },
         {
           "platform": "macos",
           "architecture": "arm64",
           "type": "dmg",
-          "url": "https://github.com/jgraph/drawio-desktop/releases/download/v32.7.4/draw.io-arm64-32.7.4.dmg",
+          "url": "https://github.com/jgraph/drawio-desktop/releases/download/v32.8.0/draw.io-arm64-32.8.0.dmg",
           "host": "github.com",
-          "filename": "draw.io-arm64-32.7.4.dmg",
-          "sha256": "b0ba01224cdc4817ebf218d73b2a45ff3569f8c9135ad422c5157655062900b3",
+          "filename": "draw.io-arm64-32.8.0.dmg",
+          "sha256": "8281abc30a2c7d02ce116b4339e5d542a51a81595f29c415d89e937c63de5303",
           "min_os_version": "13"
         }
       ],
@@ -6774,16 +6816,16 @@
       "source": "winget-pkgs",
       "platform": "windows",
       "repo": "https://github.com/microsoft/winget-pkgs",
-      "commit": "6581c2e6d1232e02fedb528e2ac8161089c09d39",
-      "retrieved_at": "2026-11-25T02:29:14.550Z",
+      "commit": "e669a52312cee9d08f4bd5ae4f18fef3e3121daa",
+      "retrieved_at": "2026-12-04T00:02:39.860Z",
       "path": "manifests/j/JGraph/Draw"
     },
     {
       "source": "homebrew-cask",
       "platform": "macos",
       "repo": "https://github.com/Homebrew/homebrew-cask",
-      "commit": "42ee51e5b48081af1fa14f213fd2cf3689467b55",
-      "retrieved_at": "2026-11-18T15:17:39.790Z",
+      "commit": "f0d6f353de69c9e6781f17ea535c2e1ec3723b4a",
+      "retrieved_at": "2026-12-04T00:02:39.860Z",
       "path": "Casks/d/drawio.rb",
       "api_url": "https://formulae.brew.sh/api/cask/drawio.json"
     },
