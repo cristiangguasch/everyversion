@@ -510,7 +510,7 @@ const flathubVerifiedText = (f) => {
 const flathubUnverifiedText = (f) => `The ownership of the ${f.app_id} app ID has not been verified and it may be a community package.`;
 // After a rename the H1 and <title> carry the old name too: "Letos (formerly SQLiteStudio)". The slug never changes.
 const nameWithFormer = (rec) => (rec.formerly ? `${rec.name} (formerly ${rec.formerly})` : rec.name);
-const pinCmd = (rec, v) => (rec.ids.winget && !v.from_feed ? `winget install --id ${v.winget_id || rec.ids.winget} --version ${v.version} --exact` : null);
+const pinCmd = (rec, v) => (rec.ids.winget && !v.from_feed && !v.winget_removed ? `winget install --id ${v.winget_id || rec.ids.winget} --version ${v.version} --exact` : null);
 
 const PLAT_ORDER = ['windows', 'macos', 'linux'];
 const platsOf = (rec) => PLAT_ORDER.filter((p) => rec.platforms.includes(p));

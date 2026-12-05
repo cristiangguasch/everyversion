@@ -462,6 +462,25 @@ async function main() {
 
     // ---- provenance: an entry only moves when that platform's content changed
     const prev = existing.get(id) ?? previous.map((p) => existing.get(p)).find(Boolean); // a renamed app's record still carries its old ID
+    // Windows versions winget-pkgs has deleted (a merge into a new ID, a clean-up) stay on the page: a version from the
+    // earlier record whose manifest folder is gone from the cache is carried over, marked `winget_removed` (no winget pin),
+    // unless the same version is still listed (trailing ".0" ignored, so 5.4.0 and 5.4.0.0 count as one).
+    // MAX_VERSIONS limits what is read from winget, not this history, so kept versions are never cut.
+    if (prev) {
+      const norm = (s) => String(s).replace(/(\.0+)+$/, '');
+      const win = rec.versions.filter((v) => (v.platform ?? 'windows') === 'windows');
+      const have = new Set(win.map((v) => norm(v.version)));
+      const gone = prev.versions.filter(
+        (v) => (v.platform ?? 'windows') === 'windows' && !v.from_feed && v.manifest_dir && !existsSync(join(CACHE, v.manifest_dir)) && !have.has(norm(v.version)),
+      );
+      if (gone.length) {
+        const merged = [...win, ...gone.map((v) => ({ ...v, winget_id: v.winget_id || (prev.ids.winget !== id ? prev.ids.winget : undefined), winget_removed: true }))]
+          .sort((a, b) => compareVersions(b.version, a.version))
+          .map(clean);
+        rec.versions = [...merged, ...rec.versions.filter((v) => (v.platform ?? 'windows') !== 'windows')];
+        rec.versions_total.windows += merged.length - win.length;
+      }
+    }
     // Linux (Flathub) data is owned by scripts/flathub.mjs, which runs after this step. Carry it over so a re-read of the
     // winget data does not drop it (and keeps its retrieved_at); flathub.mjs then refreshes it.
     if (prev?.ids?.flathub && prev.flathub) {
