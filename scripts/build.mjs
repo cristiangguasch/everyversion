@@ -12,7 +12,7 @@ import { createHash } from 'node:crypto';
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { summarise } from './lib/summary.mjs';
+import { GITHUB_DIGEST, summarise } from './lib/summary.mjs';
 import { statsPage } from './lib/stats-page.mjs';
 import { CASK_REPO, caskDisabledSentence } from './lib/cask.mjs';
 import { loadFeatures, featuresHtml, featuresMd, linkMentions } from './lib/features.mjs';
@@ -1032,7 +1032,7 @@ ${versionsOf(rec, p).slice(1, 1 + OLD_LISTED).map((v) => `<li>${esc(rec.name)} $
       const e = provOf(rec, p);
       if (isCustom(e)) {
         return `<tr><th scope="row">${esc(PLATFORM[p])}: source</th><td>${link(e.repo, e.path)}${e.api_url ? ` and ${link(e.api_url, new URL(e.api_url).pathname.split('/').pop())}` : ''} (the publisher’s release feeds)</td></tr>
-<tr><th scope="row">${esc(PLATFORM[p])}: SHA-256 from the publisher</th><td>${esc(hashState(p))}${latestOf[p].installers.some((i) => i.sha256 && !i.checksum_source) ? ' (the .sha256sum file next to each download)' : latestOf[p].installers.some((i) => i.checksum_source) ? ' (hashes pinned by a Homebrew cask, not posted by the publisher)' : ''}</td></tr>
+<tr><th scope="row">${esc(PLATFORM[p])}: SHA-256 from the publisher</th><td>${esc(hashState(p))}${latestOf[p].installers.some((i) => i.sha256 && !i.checksum_source) ? ' (the .sha256sum file next to each download)' : latestOf[p].installers.some((i) => i.checksum_source === GITHUB_DIGEST) ? ' (the SHA-256 GitHub computes for each release file on upload, not posted by the publisher)' : latestOf[p].installers.some((i) => i.checksum_source) ? ' (hashes pinned by a Homebrew cask, not posted by the publisher)' : ''}</td></tr>
 <tr><th scope="row">${esc(PLATFORM[p])}: feed content</th><td><code>${esc(e.content_sha256.slice(0, 12))}</code> · retrieved ${esc(e.retrieved_at.slice(0, 10))}</td></tr>`;
       }
       if (isFlathub(e)) {

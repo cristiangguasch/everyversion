@@ -189,7 +189,7 @@ An app with more than 25 old versions (`OLD_SPLIT` in `scripts/build.mjs`, count
 
 A cask that Homebrew has disabled (for example `fails_gatekeeper_check`, `unmaintained` or `discontinued`) is still matched, and its macOS download is kept. The record gets `homebrew_cask_disabled` (reason and date). The Downloads card shows a one-sentence warning with a link to the cask page and leaves out the `brew install` command. The Download button stays enabled, since it goes to the publisher, unless the link check finds the file dead. Deprecated casks that aren't disabled are skipped.
 
-### Custom sources (Ableton, CockroachDB)
+### Custom sources (Ableton, CockroachDB, GitHub releases)
 
 Some apps aren't in winget-pkgs or need more than it has, so they're read from the publisher's own pages (`scripts/sources/`, configured in `config/custom-sources.json`).
 
@@ -198,6 +198,15 @@ Some apps aren't in winget-pkgs or need more than it has, so they're read from t
 - **Verifying Live:** a new Live 12 release adds its entries, and verification then downloads and hashes the newest files: about 35 GB, one file at a time.
 - `node scripts/custom.mjs --only=ableton-live --full` reads every version again.
 - **Push** downloads are a fixed list in the config; update the URLs there when Ableton ships new firmware.
+
+### GitHub releases (OpenBoard)
+
+For apps that ship only as files on a GitHub Releases page, with no winget manifest and no Homebrew cask. The `github` adapter (`scripts/sources/github.mjs`) reads `api.github.com/repos/<repo>/releases`, 100 releases per request. Setting `GITHUB_TOKEN` (or `GH_TOKEN`) raises the API limit, but it isn't required.
+
+- **Config:** `repo` (`owner/name`) and `assets`, one rule per download: `match` (a list of file-name patterns, tried in order, so a versioned file name wins over a "latest" alias of the same file), `platform`, `architecture`, `type` and, optionally, `min_os_version` and `variant`. `tag_pattern` (default `^v?(.+)$`) turns the tag into the version, and `prerelease: true` also lists pre-releases. Drafts are never listed.
+- **Hashes:** the SHA-256 `digest` that GitHub computes for each release file on upload (shown as `checksum_source`). Files uploaded before GitHub added digests are listed with `no_checksum`, and verification computes their hash.
+- **Release notes:** the release's own text, with the Markdown markup stripped to plain text, plus its release page as the notes URL.
+- `node scripts/custom.mjs --only=<id>` re-reads one app.
 
 ### Supplement sources (JetBrains)
 

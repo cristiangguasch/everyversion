@@ -6,6 +6,9 @@
 // platform into one table, so a label must mean the same thing on each platform.
 // Facts the source does not state are left out rather than shown as "not stated".
 
+// checksum_source of an installer whose SHA-256 is the digest GitHub computed on upload (scripts/sources/github.mjs).
+export const GITHUB_DIGEST = 'GitHub release digest';
+
 const TYPE_LABEL = {
   exe: 'Setup program (.exe)',
   nullsoft: 'NSIS setup (.exe)',
@@ -196,9 +199,14 @@ export function summariseArchive(version) {
   // Where the checksum on this page comes from.
   const withSha = ins.filter((i) => i.sha256);
   const fromCask = withSha.filter((i) => i.checksum_source === 'Homebrew cask');
+  const fromGithub = withSha.filter((i) => i.checksum_source === GITHUB_DIGEST);
   out.push([
     'Checksum',
-    withSha.length === ins.length && !fromCask.length
+    fromGithub.length && fromGithub.length === withSha.length
+      ? withSha.length === ins.length
+        ? 'The publisher posts none; the SHA-256 shown on this page is the one GitHub computed when the file was uploaded to the release'
+        : 'The publisher posts none. Where a SHA-256 is shown, GitHub computed it when the file was uploaded; for the others we compute it from the file when we check it.'
+      : withSha.length === ins.length && !fromCask.length
       ? 'The publisher posts a SHA-256 file next to each download, and the checksum shown on this page is taken from it'
       : withSha.length === ins.length
         ? 'The publisher posts none; the SHA-256 shown on this page is the one a Homebrew cask pins for the file'
