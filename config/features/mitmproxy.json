@@ -1,0 +1,62 @@
+{
+  "slug": "mitmproxy",
+  "reviewed": "2026-12-05",
+  "best_for": "Developers and security testers who need to see, change or replay the HTTP and HTTPS traffic of a browser, an app or a phone.",
+  "description": "mitmproxy is a free, open-source intercepting proxy, started by Aldo Cortesi, Maximilian Hils and Thomas Kriechbaumer and now maintained by a core team. It comes as three tools: mitmproxy, which runs in the terminal; mitmweb, which gives you a similar view in your web browser; and mitmdump, for the command line and scripts.\n\nYou point a client at it and watch each request and response, decoded from HTML to Protobuf. You can pause a request, edit it before it goes on, replay it later, map a URL to a local file or block hosts, and write Python addons that change traffic automatically.",
+  "points": [
+    {
+      "title": "Free, and it never phones home",
+      "text": "The code is MIT-licensed. The docs say mitmproxy runs no update checks, so you have to watch for new releases yourself."
+    },
+    {
+      "title": "HTTPS needs its certificate on the client",
+      "text": "On first start it creates its own certificate authority in `~/.mitmproxy`, unique to that install. To read encrypted traffic, the client must trust it; browsing to mitm.it through the proxy offers the certificate for each platform."
+    },
+    {
+      "title": "More ways in than a proxy setting",
+      "text": "Besides the regular proxy on port 8080, it can capture one program by name or PID on the same machine, act as a WireGuard server for phones, or run as a reverse, transparent, upstream or SOCKS5 proxy. Local capture sees outgoing traffic only; on Linux it needs sudo and kernel 6.8 or later."
+    },
+    {
+      "title": "Windows: one x64 installer",
+      "text": "The installer puts all three tools on your PATH and runs unattended with `--mode unattended --unattendedmodeui none`. The project recommends Windows Terminal for the console view. A Microsoft Store version that updates itself also exists. This listing keeps 46 Windows versions."
+    },
+    {
+      "title": "Mac and Linux show only the latest",
+      "text": "The Homebrew cask installs the three commands for Intel or Apple silicon and keeps only the current release. The Flathub package is not verified, starts mitmproxy unless you pass `--command`, and was one release behind Windows and Mac at the time of reading."
+    },
+    {
+      "title": "Binary builds freeze their dependencies",
+      "text": "The installers bundle their own Python and OpenSSL, which are not updated between releases, so the project asks you to update regularly. If your addons need extra Python packages, install mitmproxy from PyPI instead."
+    }
+  ],
+  "sources": [
+    {
+      "label": "mitmproxy home",
+      "url": "https://mitmproxy.org/"
+    },
+    {
+      "label": "Installation",
+      "url": "https://docs.mitmproxy.org/stable/overview/installation/"
+    },
+    {
+      "label": "About certificates",
+      "url": "https://docs.mitmproxy.org/stable/concepts/certificates/"
+    },
+    {
+      "label": "Proxy modes",
+      "url": "https://docs.mitmproxy.org/stable/concepts/modes/"
+    },
+    {
+      "label": "GitHub repository",
+      "url": "https://github.com/mitmproxy/mitmproxy"
+    },
+    {
+      "label": "Flathub listing",
+      "url": "https://flathub.org/apps/org.mitmproxy.mitmproxy"
+    },
+    {
+      "label": "Homebrew cask",
+      "url": "https://formulae.brew.sh/cask/mitmproxy"
+    }
+  ]
+}

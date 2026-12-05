@@ -1,0 +1,743 @@
+{
+  "schema_version": 2,
+  "slug": "multipass",
+  "name": "Multipass",
+  "publisher": "Canonical Ltd",
+  "ids": {
+    "winget": "Canonical.Multipass",
+    "moniker": "multipass",
+    "homebrew_cask": "multipass"
+  },
+  "platforms": [
+    "windows",
+    "macos"
+  ],
+  "summary": "A lightweight VM Manager that supports cloud-deployment simulation",
+  "description": "Multipass is a lightweight VM manager for Linux, Windows and macOS.\nIt's designed for developers who want a fresh Ubuntu environment with a single command.\nIt uses KVM on Linux, Hyper-V on Windows and HyperKit on macOS to run the VM with minimal overhead.\nIt can also use VirtualBox on Windows and macOS.\nMultipass will fetch images for you and keep them up to date.",
+  "tags": [
+    "container",
+    "multipass"
+  ],
+  "locale": "en-US",
+  "urls": {
+    "homepage": "https://github.com/canonical/multipass",
+    "publisher": "https://github.com/canonical",
+    "support": "https://github.com/canonical/multipass/issues",
+    "bug_tracker": "https://github.com/canonical/multipass/issues",
+    "release_notes": "https://github.com/canonical/multipass/releases/tag/v1.17.0"
+  },
+  "license": {
+    "name": "GPL-3.0",
+    "url": "https://github.com/canonical/multipass/blob/HEAD/LICENSE",
+    "spdx": "GPL-3.0",
+    "copyright": "© 2024 Canonical Ltd"
+  },
+  "pricing": {
+    "status": "open-source",
+    "source": "derived-from-license"
+  },
+  "latest_versions": {
+    "windows": "1.17.0",
+    "macos": "1.17.2"
+  },
+  "last_updated": "2026-10-16",
+  "versions_total": {
+    "windows": 27,
+    "macos": 1
+  },
+  "versions": [
+    {
+      "platform": "windows",
+      "version": "1.17.0",
+      "release_date": "2026-10-16",
+      "release_notes": "These release notes cover new features and changes in Multipass 1.17.0.\nMultipass 1.17.0 is a large feature release. Besides a variety of small improvements, it introduces Availability Zones for resilient, zone-aware instance placement, and adds official support for Debian and Fedora images alongside Ubuntu.\nOn the platform support side, a new Windows driver using the Host Compute System (HCS) APIs was built which works on all editions of Windows and makes the support for Hyper-V and VirtualBox obsolete. This version also introduces a preview of a new macOS driver based on the Apple Virtualization framework, which will eventually replace QEMU and VirtualBox altogether.\nThis release completes the deprecation cycle announced in 1.16 by removing the LXD and libvirt drivers, blueprints, and appliances.\nNew features & improvements\n\nAvailability Zones for local cloud simulation\nVirtual machine instances can now be placed in named availability zones using multipass launch --zone to locally simulate a cloud environment by placing each virtual machine in an availability zone. Each zone has its own isolated subnet and when a zone is disabled, Multipass marks all instances in that zone as unavailable. The multipass disable-zones and multipass enable-zones commands can be used to toggle zone availability and multipass zones to list and view zone availability.\nAvailability Zones are supported on QEMU (Linux and macOS), the new Apple Virtualization framework on macOS, and on the Host Compute System (HCS) backend on Windows. When upgrading to Multipass 1.17, existing instances are placed into zone 1 automatically.\n\nBuilt-in Debian and Fedora support\nBuilding on the custom image support introduced in the previous release, Multipass 1.17 adds direct support for Linux distributions other than Ubuntu, in particular for Debian and Fedora. We are opening the door for other distributions such that users can benefit from these as new playgrounds. We'd love to get feedback from our users if that direction is worth exploring more in the future.\n\nRedesigned image catalog\nThe main screen of Multipass' GUI has been redesigned and groups releases per operating system leading to a compact view and improved usability.\n\nNew Host Compute System (HCS) driver on Windows\nThe new default driver on Windows is implemented on top of the Windows Host Compute System (HCS) APIs, replacing the previous Hyper-V-based integration with a more robust native foundation. The main benefit of the new driver is its support across all editions of Windows, including Windows Home. This change allows us to deprecate the VirtualBox and Hyper-V drivers on Windows. A migration path to upgrade existing Hyper-V virtual machines is available. For VirtualBox instances, there is no automatic migration path foreseen.\n\nNew Apple Virtualization framework backend on macOS\nOn macOS, a new driver based on Apple's Virtualization framework is offering faster startup and native ASIF disk image support on macOS 26. While this driver is still in preview, we continue to support QEMU and VirtualBox (Intel/x86 only). The new driver is Multipass' future default driver and once it supports all of Multipass' features, other drivers will be deprecated.\n\nNew CPU architectures: ppc64el and s390x\nMultipass now builds and runs on Linux on IBM POWER (ppc64el) and Z (s390x) machines, with official snaps published for both architectures.\n\nOther improvements and noteworthy changes\n- For scripted and automated environments, the new multipass wait-ready command is particularly helpful to block until the daemon/service is ready and CLI commands can be executed.\n- Launching virtual machines using cloud-init now supports rebooting the instance.\n- multipass exec now returns the exit code of the command run inside the instance.\n- Certificates for the client-daemon connection are now annotated and automatically regenerated which also includes improved reporting on client authentication errors.\n- Minimum resources for new instances have been raised to 512 MiB of memory and 1 GiB of disk, preventing silent cloud-init failures on undersized launches.\n- The Windows executables now carry version information.\n- The macOS installer is more robust when downgrading or reinstalling, and the uninstaller also removes client certificates and GUI data.\n\nGUI improvements\n- The latest Ubuntu LTS release is selected by default.\n- The memory and disk size sliders in the configuration form adapt to the selected image type.\n- The terminal remembers its font size, and offers a \"Select All\" context-menu entry.\n- The About section in the Settings tab provides information about the Multipass version in use.\n- The GUI was prepared for localization.\n\nRemoved functionality\nThe following features, deprecated in Multipass 1.16, have been removed:\n- Blueprints and Appliances\n- The LXD and libvirt drivers\n- The mem shortcut for the --memory option\n- The --all option of multipass info\n\nBreaking changes\n- CLI exit codes were unified: multipass shell and multipass exec propagate the exit code of the in-instance command, while 255 is reserved for Multipass' own failures\n- Mount target paths are fully normalized before use; in particular, trailing slashes are now trimmed\n- Key ordering in --format json output is no longer guaranteed\n\nBug fixes\n- Crashes (#4809, #4937, #4205, #5082)\n- Virtual machine instance management and lifetime issues (#4708, #4273, #4663, #4236, #4237)\n- Network issues (#4686, #4833, #4207, #4785, #5017)\n- Mount issues (#4288, #4964)\n\nDocumentation\nThe documentation was updated throughout for the changes above, including refreshed tutorials, and a new driver setup guide. Furthermore, documentation was moved from https://documentation.ubuntu.com/multipass to https://canonical.com/multipass/docs/.\n\nNew contributors\nSpecial thanks to our new contributors:\n- @0xSA7, with their first contribution in PR (#5057)\n- @AhmedMagdy9876, with their first contribution in PR (#4937)\n- @ayaankhan98, with their first contribution in PR (#4165)\n- @Basmala92, with their first contribution in PR (#4620)\n- @chrisndbg, with their first contribution in PR (#4943)\n- @deepakshirkem, with their first contribution in PR (#4657)\n- @edibotopic, with their first contribution in PR (#4150)\n- @geoffreynyaga, with their first contribution in PR (#4161)\n- @halildurmus, with their first contribution in PR (#4843)\n- @joelle-a-dev, with their first contribution in PR (#5127)\n- @JohnGahagan, with their first contribution in PR (#4514)\n- @Laefy, with their first contribution in PR (#5163)\n- @nicl4ssic, with their first contribution in PR (#4305)\n- @prachimaskar, with their first contribution in PR (#4203)\n- @ShadiBahaa, with their first contribution in PR (#4817)\n- @theartful, with their first contribution in PR (#4814)\n- @tonyandrewmeyer, with their first contribution in PR (#4481)\n- @xhon-pelushi, with their first contribution in PR (#5135)\n\nChanges\n\nFeedback\nPlease file issues in the Multipass GitHub repository for problems and feature requests, or join the Multipass Discourse forum to chat. You can also find us in the Multipass room on Matrix.",
+      "release_notes_url": "https://github.com/canonical/multipass/releases/tag/v1.17.0",
+      "manifest_version": "1.28.0",
+      "manifest_dir": "manifests/c/Canonical/Multipass/1.17.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://github.com/canonical/multipass/releases/download/v1.17.0/multipass-1.17.0+win-win64.msi",
+          "host": "github.com",
+          "filename": "multipass-1.17.0+win-win64.msi",
+          "sha256": "0efd5c9accb876a7dfbaf01669ab40ed0d95435e6cbea8f78cc5bde351d481e5",
+          "product_code": "{DB545ADA-67FA-49AE-ADF7-D64B92B6A645}",
+          "switches": {
+            "install_location": "INSTALLFOLDER=\"<INSTALLPATH>\""
+          },
+          "apps_and_features": [
+            {
+              "product_code": "{DB545ADA-67FA-49AE-ADF7-D64B92B6A645}",
+              "upgrade_code": "{FAEBC626-1491-49BB-8162-22B1684013D9}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.16.4",
+      "release_date": "2026-09-07",
+      "release_notes": "This Multipass 1.16.4 patch release fixes an issue related to expired certificates for client/daemon communication.\nBug fixes\n- [core] Regenerate expired certificates (#5202)\n\nChanges\n\nFeedback\nPlease file issues on the Multipass GitHub for problems and feature requests, or join the Multipass Discourse forum to chat. You can also find us in the Multipass room on Matrix.",
+      "release_notes_url": "https://github.com/canonical/multipass/releases/tag/v1.16.4",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/c/Canonical/Multipass/1.16.4",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://github.com/canonical/multipass/releases/download/v1.16.4/multipass-1.16.4+win-win64.msi",
+          "host": "github.com",
+          "filename": "multipass-1.16.4+win-win64.msi",
+          "sha256": "b0c417fb8254fa61e4aa63895f59354bb3717c58100816651a9300dd98124aea",
+          "product_code": "{A7AD2F65-C450-4440-9AD9-59591C1AA15E}",
+          "switches": {
+            "install_location": "INSTALLFOLDER=\"<INSTALLPATH>\""
+          },
+          "apps_and_features": [
+            {
+              "product_code": "{A7AD2F65-C450-4440-9AD9-59591C1AA15E}",
+              "upgrade_code": "{FAEBC626-1491-49BB-8162-22B1684013D9}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.16.3",
+      "release_date": "2026-05-26",
+      "release_notes": "This Multipass 1.16.3 patch release adds Ubuntu Core 26, fixes compatibility issues of QEMU on macOS with M4 chips, and patches two vulnerability issues.\nFeatures\n- [core] Added core26 to the list of available images (#4886)\n\nBug fixes\n- [macos] Fix M4 chip QEMU bug (#4852)\n- [sshfs] Sshfs path normalization (#4857)\n- [macos] Change ownership of binaries (#4858)\n\nChanges\n\nFeedback\nPlease file issues on the Multipass GitHub for problems and feature requests, or join the Multipass Discourse forum to chat. You can also find us in the Multipass room on Matrix.",
+      "release_notes_url": "https://github.com/canonical/multipass/releases/tag/v1.16.3",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/c/Canonical/Multipass/1.16.3",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://github.com/canonical/multipass/releases/download/v1.16.3/multipass-1.16.3+win-win64.msi",
+          "host": "github.com",
+          "filename": "multipass-1.16.3+win-win64.msi",
+          "sha256": "f5bff63d13fb1377a72b8dd6d277bbdd3369b1f278f4c85d2c8427a2e7d38d39",
+          "product_code": "{92BFA834-1CA1-4BF5-AC5C-EC7E4E810740}",
+          "switches": {
+            "install_location": "INSTALLFOLDER=\"<INSTALLPATH>\""
+          },
+          "apps_and_features": [
+            {
+              "product_code": "{92BFA834-1CA1-4BF5-AC5C-EC7E4E810740}",
+              "upgrade_code": "{FAEBC626-1491-49BB-8162-22B1684013D9}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.16.2",
+      "release_date": "2026-04-21",
+      "release_notes": "This Multipass 1.16.2 patch release fixes usage on the latest macOS 26, supports the new LXD backend, fixes backend issues in QEMU and HyperV, and improves process handling in Linux.\nBug fixes\n- Fix Qt object lifetime during VM creation (#4772)\n- Make image pruning resilient when last_used_at is missing and avoid timestamp overflow (#4336)\n- Fix MacOS Tahoe 26 subnet collision in vmnet (#4383)\n- Fix transition of suspended instances on change of snap revision (#4708)\n- Refresh management IP on VM reboot in Windows (#4207)\n- Allow signal propagation to dnsmasq in Ubuntu (#4237)\n- Improve shutdown behavior of dnsmasq in Ubuntu (#4236)\nNew features & improvements\n- Add inter-process locking + retry/backoff for transactional JSON writes (#4294)\n- Support the new LXD 6/stable backend (#4725)\n- Provide a stable UUID per VM (#4733)\nNew contributors\n- @tobe2098's first PR\n- @jimporter's first PR\nChanges\nSee also the v1.16.2 milestone and the full diff: v1.16.1...v1.16.2.\nFeedback\nPlease file issues on the Multipass GitHub for problems and feature requests, or join the Multipass Discourse forum to chat. You can also find us in the Multipass room on Matrix.",
+      "release_notes_url": "https://github.com/canonical/multipass/releases/tag/v1.16.2",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/c/Canonical/Multipass/1.16.2",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/canonical/multipass/releases/download/v1.16.2/multipass-1.16.2%2Bwin-win64.msi",
+          "host": "github.com",
+          "filename": "multipass-1.16.2+win-win64.msi",
+          "sha256": "8bd3c5dd29889caa406a6fd3fff92f87f077a42315050f850f9484733fd310de",
+          "product_code": "{C65A23B6-A2DE-4229-BF5B-98602CDF0D7D}",
+          "apps_and_features": [
+            {
+              "publisher": "Canonical Ltd",
+              "product_code": "{C65A23B6-A2DE-4229-BF5B-98602CDF0D7D}",
+              "upgrade_code": "{FAEBC626-1491-49BB-8162-22B1684013D9}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.16.1",
+      "release_date": "2025-08-27",
+      "release_notes": "Multipass version 1.16.1\nA patch release fixing issues with certificates and external directories, as well as in mounts:\n- [multipassd] regenerate gRPC server certificate on root ca mismatch (#4218)\n- Certificates inaccessible when MULTIPASS_STORAGE is set (#4246)\n- [sshfs-mount] make chown return 0 on Windows (#4288)\nSee also the v1.16.1 milestone and the full diff: v1.16.0...v1.16.1",
+      "release_notes_url": "https://github.com/canonical/multipass/releases/tag/v1.16.1",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/c/Canonical/Multipass/1.16.1",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/canonical/multipass/releases/download/v1.16.1/multipass-1.16.1%2Bwin-win64.msi",
+          "host": "github.com",
+          "filename": "multipass-1.16.1+win-win64.msi",
+          "sha256": "5b697c4312f2267041adf001ba750ff8b8fcf4fd68675493661cb30af742f283",
+          "product_code": "{0293AACE-6B34-4639-9725-B281E089A60E}",
+          "apps_and_features": [
+            {
+              "publisher": "Canonical Ltd",
+              "product_code": "{0293AACE-6B34-4639-9725-B281E089A60E}",
+              "upgrade_code": "{FAEBC626-1491-49BB-8162-22B1684013D9}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.16.0",
+      "release_date": "2025-07-09",
+      "release_notes": "Multipass version 1.16.0\nWe're pleased to announce Multipass 1.16.0, where the entire code base became fully open source! This is a consolidation release, bringing a ton of improvements to our GUI, fixes to the Multipass daemon/service, as well as important security enhancements.\nNotices 📣\n- Fully open source. Previously proprietary bits for Windows and macOS are now part of this repository.\n- Our documentation has been migrated to ReadTheDocs and included in this repository.\n- LXD and libvirt drivers are being deprecated, along with blueprints. The plan is to remove them in the next feature release.\n- This is also likely to be the last release that will support macOS 13.\nSpotlight 🌟\n- Custom image launch! It is now supported on macOS and Windows too (with file:// or https:// URLs).\n- GUI improvements:\n  - Facilitate reusing launch configurations with a button to \"Launch and configure next\"\n  - Support zoom in the terminal (use Ctrl or ⌘ together with +, -, or 0)\n- Support the QEMU driver on ARM Linux hosts\nOther highlights ✨\n- Start VMs with the \"Open shell\" button\n- Remember window size + better default sizes\n- Improve copy-paste support\n- Improve gRPC security with standard mTLS\n- Update almost all our dependencies and move some more to Vcpkg\n- Fix 5 different crash conditions (#3978, #4004, #4006, #4010, #4016)\n- Fix issues with mounts, file transfer, and SSH (#3902, #3971, #3959, #4007)\nSee also the v1.16.0 milestone for more details.\nNew contributors 🤝\nSpecial thanks to our new contributors 😉\n- @Artem-OSSRevival made their first contribution in #4138\n- @didrocks made their first contribution in #3931\n- @xmkg made their first contribution in #4058\n- @network-charles made their first contribution in #4051\n- @ntorresalberto made their first contribution in #3904\n- @rico33631 made their first contribution in #3880\n- @rshrj made their first contribution in #4012\nFeedback 🗣️\nPlease file issues on the Multipass GitHub for problems and feature requests, or join the Multipass Discourse forum to chat. You can also find us in the Multipass room on Matrix. See you there 🙂",
+      "release_notes_url": "https://github.com/canonical/multipass/releases/tag/v1.16.0",
+      "manifest_version": "1.10.0",
+      "manifest_dir": "manifests/c/Canonical/Multipass/1.16.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/canonical/multipass/releases/download/v1.16.0/multipass-1.16.0+win-win64.msi",
+          "host": "github.com",
+          "filename": "multipass-1.16.0+win-win64.msi",
+          "sha256": "82ed473ef8857e2c92e648e9b9105d02703b98bc585533c5e733bf649b03ddd0",
+          "product_code": "{E424DF29-D984-4992-B2E6-A1482F8F933C}",
+          "apps_and_features": [
+            {
+              "publisher": "Canonical Ltd",
+              "product_code": "{E424DF29-D984-4992-B2E6-A1482F8F933C}",
+              "upgrade_code": "{FAEBC626-1491-49BB-8162-22B1684013D9}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.15.1",
+      "release_date": "2025-02-26",
+      "release_notes": "Multipass version 1.15.1\nWe're pleased to announce Multipass 1.15.1, a bug fix release addressing various issues across platforms. Thanks to our contributors for their efforts in addressing these issues.\nHighlights\n- Mounts:\n  - “permission denied” errors were returned when editing, adding, or removing files. (#3834)\n  - Mount target and sources are now properly checked to prevent code injection (#3759)\n- GUI\n  - Corrected incorrect CPU and memory reporting (#3838)\n  - Resolved an intermittent “Connection is being forcefully terminated\" due to a premature disposal of RPC streams (#3829)\nWindows-specific fixes\n- Correctly restore console output settings after CLI test run that prevented remaining tests to use the console (#3788)\n- Fixed cursor color in Windows console (#3840)\n- Fixed GUI crash on close (#3910)\nAnd more\n- Error handling: Unified return codes for invalid states (#3764)\n- ARM64 support: Fixed a build failure on Ubuntu ARM64 due to missing dependencies (#3739)\n- Documentation: Clarified and updated the launch command help text (#3833)\n- Update the version in the GUI automatically (#3806)\n- Updated Multipass references to point to the correct website (#3839)\nExpanded changelog: v1.15.0...v1.15.1",
+      "release_notes_url": "https://github.com/canonical/multipass/releases/tag/v1.15.1",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/c/Canonical/Multipass/1.15.1",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/canonical/multipass/releases/download/v1.15.1/multipass-1.15.1+win-win64.msi",
+          "host": "github.com",
+          "filename": "multipass-1.15.1+win-win64.msi",
+          "sha256": "c39b45261d9540d0f03abcc63a1866394d9a5ab5917b042aab00a6093db9e550",
+          "product_code": "{EE530A9F-1ED8-4C4C-AAC0-D7780F58837B}",
+          "apps_and_features": [
+            {
+              "publisher": "Canonical Ltd",
+              "product_code": "{EE530A9F-1ED8-4C4C-AAC0-D7780F58837B}",
+              "upgrade_code": "{FAEBC626-1491-49BB-8162-22B1684013D9}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.14.1+win",
+      "release_date": "2024-10-17",
+      "release_notes": "Multipass version 1.14.1\nA bug fix release addressing a number of issues:\n- Missing snapcraft:24.04/core24 aliases (#3613)\n- Typo in help text (#3648)\n- Misplaced delete/shutdown errors (#3591)\n- stop --force on suspended instances (#3626)\n- Instance selection on the GUI (#3618)\n- Missing update notification in the GUI (#3621)\n- Errors when deleting suspended VMs (#3624, #3606)\n- Missing update notification on restart (#3672)\n- Missed failures on stop (#2907)\nOn Windows only:\n- Inability to detect Hyper-V with screen reader or other PowerShell warnings (#1632)\n- Missing icon on Windows Terminal profile (#3622)\nAnd on macOS:\n- Inability to start instance on macOS Sequoia (#3661)",
+      "release_notes_url": "https://github.com/canonical/multipass/releases/tag/v1.14.1",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/c/Canonical/Multipass/1.14.1+win",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://github.com/canonical/multipass/releases/download/v1.14.1/multipass-1.14.1+win-win64.exe",
+          "host": "github.com",
+          "filename": "multipass-1.14.1+win-win64.exe",
+          "sha256": "5469cc8a114925537f66174e608c59fa21a86753176f957fc005e95492a96599"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.14.0+win",
+      "release_date": "2024-07-24",
+      "release_notes": "Multipass version 1.14.0\nA new Multipass release candidate, and this one is packed with goodies! The main highlight is a brand new graphical user interface, but there are a number of other significant new features as well.\n1. The new graphical user interface (GUI) makes it easy and intuitive to manage your Multipass virtual machine instances. This is what we call a minimal viable product and, as time goes on, we will be adding more functionality and tweaking the interface. You can launch the new GUI by looking for \"Multipass\" in the ways you normally launch applications on your host platform. Please try it out and share your feedback!\n   - GUI settings were removed from the CLI and moved to the new GUI: client.gui.autostart and client.gui.hotkey\n2. You can now add an external bridged network to an existing instance. Much like what multipass launch --bridged does, but for an already existing instance. In order to do this, you must:\n   - Set a default bridge via multipass set local.bridged-network.\n   - Set the instance to use the bridged network via multipass set local.<instance-name>.bridged=true.\n3. Instances can now be force-stopped using the new --force option: multipass stop --force <instance-name>.\n4. Snapshots are now available on the VirtualBox backend, which joins QEMU and Hyper-V in this regard.\nYou can find links to the Windows and macOS installers below. The snap package is available in the stable snap channel:\nsnap refresh multipass --stable\n# or\nsnap install multipass --stable\nMore highlights\n- Classic mounts are more secure now (#3323).\n- User and group ID mappings in mounts have been improved to prevent overlaps.\n- The snap package has been greatly optimised: it is now ~48% smaller in size (122MB -> 64MB).\n- The date and time inside an instance are no longer skewed when resuming from suspend (#982).\n- Along with the aforementioned GUI, the icon set has been updated, including light and dark mode icons on macOS.\n- We switched to vcpkg for building the gRPC and POCO library dependencies.\n- New Bash completions for get and set.\nYou can find a larger selection of changes since 1.13.1 in our v1.14.0 milestone and even more details in the commit log.\nFeedback\nPlease file issues on the Multipass GitHub for problems and feature requests, or join the Multipass Discourse forum to chat. You can also find us in the Multipass room on Matrix. See you there :)",
+      "release_notes_url": "https://github.com/canonical/multipass/releases/tag/v1.14.0",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/c/Canonical/Multipass/1.14.0+win",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://github.com/canonical/multipass/releases/download/v1.14.0/multipass-1.14.0+win-win64.exe",
+          "host": "github.com",
+          "filename": "multipass-1.14.0+win-win64.exe",
+          "sha256": "2472070e2543e50400485157f3ed7f3ddb85a8050ab95841f1cfd9df8436109f"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.13.1+win",
+      "release_date": "2024-02-12",
+      "release_notes": "This is a bug fix release addressing the following issues:- [snapshots] Rollback of failed restore wrongly applies last snapshot #3362\n- [regression] multipass aliases command throws segmentation fault #3383\n- Images used for snapcraft do not report pollinate data #3390\n- [regression] Unhandled exception when converting qcow2 images for snapshot support #3399\nOn macOS only:- Instances won't start on Apple M3 silicon #3308",
+      "release_notes_url": "https://github.com/canonical/multipass/releases/tag/v1.13.1",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/c/Canonical/Multipass/1.13.1+win",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://github.com/canonical/multipass/releases/download/v1.13.1/multipass-1.13.1+win-win64.exe",
+          "host": "github.com",
+          "filename": "multipass-1.13.1+win-win64.exe",
+          "sha256": "4ff99151aeaf22909dcc7683ee1df7288a04ef10d2ee6572d6a746ff00a8dbe4"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.13.0+win",
+      "release_date": "2024-01-10",
+      "release_notes_url": "https://github.com/canonical/multipass/releases/tag/v1.13.0",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/c/Canonical/Multipass/1.13.0+win",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://github.com/canonical/multipass/releases/download/v1.13.0/multipass-1.13.0+win-win64.exe",
+          "host": "github.com",
+          "filename": "multipass-1.13.0+win-win64.exe",
+          "sha256": "aea8eda2467b16dd9a291c04bfc2f66350b6f804a3f03ac2235b3d732f7da2f1",
+          "min_os_version": "10.0.17134.0"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.12.2+win",
+      "release_date": "2023-07-17",
+      "release_notes": "- [regression][macos] Restarting daemon while tray GUI is running can hang the daemon (#3142)",
+      "release_notes_url": "https://github.com/canonical/multipass/releases/tag/v1.12.2",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/c/Canonical/Multipass/1.12.2+win",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://github.com/canonical/multipass/releases/download/v1.12.2/multipass-1.12.2+win-win64.exe",
+          "host": "github.com",
+          "filename": "multipass-1.12.2+win-win64.exe",
+          "sha256": "e5ceefb3ad69a77d75ce01844e0ae9c2717d44092e50ec364faf5a47582da841"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.11.1+win",
+      "release_date": "2023-02-07",
+      "release_notes_url": "https://github.com/canonical/multipass/releases/tag/v1.11.1",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/c/Canonical/Multipass/1.11.1+win",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://github.com/canonical/multipass/releases/download/v1.11.1/multipass-1.11.1+win-win64.exe",
+          "host": "github.com",
+          "filename": "multipass-1.11.1+win-win64.exe",
+          "sha256": "279a54da8e4529b3e55d819f35a8c4dcb3d29c244c27b7774fce25fb06cb7229",
+          "min_os_version": "10.0.17134.0"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.11.0+win",
+      "release_date": "2023-01-19",
+      "release_notes_url": "https://github.com/canonical/multipass/releases/tag/v1.11.0",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/c/Canonical/Multipass/1.11.0+win",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://github.com/canonical/multipass/releases/download/v1.11.0/multipass-1.11.0+win-win64.exe",
+          "host": "github.com",
+          "filename": "multipass-1.11.0+win-win64.exe",
+          "sha256": "e8b6221f798a9752c7016f93ad5697781f20c9db25aad69135cf70d96cd1dfcd",
+          "min_os_version": "10.0.17134.0"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.10.1+win",
+      "release_date": "2022-07-18",
+      "release_notes_url": "https://github.com/canonical/multipass/releases/tag/v1.10.1",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/c/Canonical/Multipass/1.10.1+win",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://github.com/canonical/multipass/releases/download/v1.10.1/multipass-1.10.1+win-win64.exe",
+          "host": "github.com",
+          "filename": "multipass-1.10.1+win-win64.exe",
+          "sha256": "171e5eaf350816414079fc26fbf1a54013443349b3b27e1bbbe273f0da983ccc",
+          "min_os_version": "10.0.17134.0"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.10.0+win",
+      "release_date": "2022-07-12",
+      "release_notes_url": "https://github.com/canonical/multipass/releases/tag/v1.10.0",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/c/Canonical/Multipass/1.10.0+win",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://github.com/canonical/multipass/releases/download/v1.10.0/multipass-1.10.0+win-win64.exe",
+          "host": "github.com",
+          "filename": "multipass-1.10.0+win-win64.exe",
+          "sha256": "cd893aef0670e80ee02c4eeb549f741d092b73138743ddcdb20ad479f8b4e8c4",
+          "min_os_version": "10.0.17134.0"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.9.2+win",
+      "release_date": "2022-05-25",
+      "release_notes_url": "https://github.com/canonical/multipass/releases/tag/v1.9.2",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/c/Canonical/Multipass/1.9.2+win",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://github.com/canonical/multipass/releases/download/v1.9.2/multipass-1.9.2+win-win64.exe",
+          "host": "github.com",
+          "filename": "multipass-1.9.2+win-win64.exe",
+          "sha256": "836ee03147ff9f25fe24186f68095ca0874ff34e20b3310eed204351f8f217d9",
+          "min_os_version": "10.0.17134.0"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.9.1+win",
+      "release_date": "2022-05-23",
+      "release_notes_url": "https://github.com/canonical/multipass/releases/tag/v1.9.1",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/c/Canonical/Multipass/1.9.1+win",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://github.com/canonical/multipass/releases/download/v1.9.1/multipass-1.9.1+win-win64.exe",
+          "host": "github.com",
+          "filename": "multipass-1.9.1+win-win64.exe",
+          "sha256": "4b14a94bff4b0360754fb086cb108b31a23ba3add17eba735d6e8687d7c30b2c",
+          "min_os_version": "10.0.17134.0"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.9.0+win",
+      "release_date": "2022-05-03",
+      "release_notes_url": "https://github.com/canonical/multipass/releases/tag/v1.9.0",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/c/Canonical/Multipass/1.9.0+win",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://github.com/canonical/multipass/releases/download/v1.9.0/multipass-1.9.0+win-win64.exe",
+          "host": "github.com",
+          "filename": "multipass-1.9.0+win-win64.exe",
+          "sha256": "658898852836bce5d05b04e71f9cb6a41cdcea3ea00db0a7f46106111cd419f8",
+          "min_os_version": "10.0.17134.0"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.8.0+win",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/c/Canonical/Multipass/1.8.0+win",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://github.com/canonical/multipass/releases/download/v1.8.0/multipass-1.8.0+win-win64.exe",
+          "host": "github.com",
+          "filename": "multipass-1.8.0+win-win64.exe",
+          "sha256": "60b01ed14d63c9759680abc5d706a53cca9875c9e2ff9daab635481fad90a879",
+          "min_os_version": "10.0.17134.0"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.7.2+win",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/c/Canonical/Multipass/1.7.2+win",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://github.com/canonical/multipass/releases/download/v1.7.2/multipass-1.7.2+win-win64.exe",
+          "host": "github.com",
+          "filename": "multipass-1.7.2+win-win64.exe",
+          "sha256": "07bbc644e61624362a97da6a36024310b6fb31a4fc081bb9a3b74393578fabdc",
+          "min_os_version": "10.0.17134.0"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.7.0+win",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/c/Canonical/Multipass/1.7.0+win",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://github.com/canonical/multipass/releases/download/v1.7.0/multipass-1.7.0+win-win64.exe",
+          "host": "github.com",
+          "filename": "multipass-1.7.0+win-win64.exe",
+          "sha256": "1e3b9854d27dace6f32e2279e330ff0ed1dd5e3d6a6c8e7d928d3e262f8f3db1",
+          "min_os_version": "10.0.17134.0"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.6.2+win",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/c/Canonical/Multipass/1.6.2+win",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "url": "https://github.com/canonical/multipass/releases/download/v1.6.2/multipass-1.6.2+win-win64.exe",
+          "host": "github.com",
+          "filename": "multipass-1.6.2+win-win64.exe",
+          "sha256": "beb8020a0aa663ccbc30d7b9a6031302b13ed1c51263d7c3a517d7989bd60c6a",
+          "min_os_version": "10.0.17134.0"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.6.1",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/c/Canonical/Multipass/1.6.1",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "url": "https://github.com/canonical/multipass/releases/download/v1.6.1/multipass-1.6.1+win-win64.exe",
+          "host": "github.com",
+          "filename": "multipass-1.6.1+win-win64.exe",
+          "sha256": "21de23d7ea95bd480411bd884fdb3c9d8bc4724e7c7ca5adcfa094d6e3eead7d",
+          "min_os_version": "10.0.17134.0"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.5.0",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/c/Canonical/Multipass/1.5.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "url": "https://github.com/canonical/multipass/releases/download/v1.5.0/multipass-1.5.0+win-win64.exe",
+          "host": "github.com",
+          "filename": "multipass-1.5.0+win-win64.exe",
+          "sha256": "039acaeba80ea2e6b78638e41cedf263d51cbc68f360bb358f474760661e257d",
+          "min_os_version": "10.0.0.0"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.4.0",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/c/Canonical/Multipass/1.4.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "exe",
+          "url": "https://github.com/canonical/multipass/releases/download/v1.4.0/multipass-1.4.0+win-win64.exe",
+          "host": "github.com",
+          "filename": "multipass-1.4.0+win-win64.exe",
+          "sha256": "e2081358cc39c162638f2bbce13d6112be7c2a30fa4929957a7926c562f2bc43",
+          "min_os_version": "10.0.0.0",
+          "switches": {
+            "silent": "/S",
+            "silent_with_progress": "/S"
+          }
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.2.1",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/c/Canonical/Multipass/1.2.1",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "exe",
+          "url": "https://github.com/canonical/multipass/releases/download/v1.2.1/multipass-1.2.1+win-win64.exe",
+          "host": "github.com",
+          "filename": "multipass-1.2.1+win-win64.exe",
+          "sha256": "a068d540c75b1dae8f23fa6f364218653feb9e46292200ccda71dea70a96566d",
+          "min_os_version": "10.0.0.0",
+          "switches": {
+            "silent": "/S",
+            "silent_with_progress": "/S"
+          }
+        }
+      ]
+    },
+    {
+      "platform": "macos",
+      "version": "1.17.2",
+      "installers": [
+        {
+          "platform": "macos",
+          "architecture": "universal",
+          "type": "pkg",
+          "url": "https://github.com/canonical/multipass/releases/download/v1.17.2/multipass-1.17.2+mac-Darwin.pkg",
+          "host": "github.com",
+          "filename": "multipass-1.17.2+mac-Darwin.pkg",
+          "sha256": "87bea28b67857eda23d61a5c5133dfd08da6bd082002d44585aa02bbb46dff0a",
+          "min_os_version": "14"
+        }
+      ],
+      "cask": {
+        "pkgs": [
+          "multipass-1.17.2+mac-Darwin.pkg"
+        ],
+        "cleanup": {
+          "launchctl": [
+            "com.canonical.multipassd"
+          ],
+          "pkgutil": [
+            "com.canonical.multipass.*"
+          ],
+          "remove": [
+            "$HOMEBREW_PREFIX/etc/bash_completion.d/multipass",
+            "/Applications/Multipass.app",
+            "/Library/Application Support/com.canonical.multipass",
+            "/Library/Logs/Multipass",
+            "/usr/local/bin/multipass",
+            "/usr/local/etc/bash_completion.d/multipass"
+          ],
+          "zap_paths": [
+            "~/Library/Application Support/com.canonical.multipassGui",
+            "~/Library/Application Support/multipass",
+            "~/Library/Application Support/multipass-gui",
+            "~/Library/LaunchAgents/com.canonical.multipass.gui.autostart.plist",
+            "~/Library/Preferences/multipass",
+            "~/Library/Saved Application State/com.canonical.multipassGui.savedState"
+          ]
+        }
+      }
+    }
+  ],
+  "verification": {
+    "level": 0,
+    "label": "Hashes copied from upstream package manifests (winget-pkgs, Homebrew cask). Not independently re-computed; signatures not checked.",
+    "checks": {
+      "hash_in_manifest": true,
+      "hash_recomputed": false,
+      "signature_checked": false
+    }
+  },
+  "provenance": [
+    {
+      "source": "winget-pkgs",
+      "platform": "windows",
+      "repo": "https://github.com/microsoft/winget-pkgs",
+      "commit": "a10e2574993eaef14ef4c8d2f15cc6d409ad5496",
+      "retrieved_at": "2026-12-05T15:09:36.478Z",
+      "path": "manifests/c/Canonical/Multipass"
+    },
+    {
+      "source": "homebrew-cask",
+      "platform": "macos",
+      "repo": "https://github.com/Homebrew/homebrew-cask",
+      "commit": "9b3b7926504b2df8650c49b17fc13f104ecb535c",
+      "retrieved_at": "2026-12-05T15:09:36.478Z",
+      "path": "Casks/m/multipass.rb",
+      "api_url": "https://formulae.brew.sh/api/cask/multipass.json"
+    }
+  ]
+}

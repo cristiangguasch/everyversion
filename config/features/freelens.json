@@ -1,0 +1,57 @@
+{
+  "slug": "freelens",
+  "reviewed": "2026-12-05",
+  "best_for": "DevOps engineers and developers who look after Kubernetes clusters and want a free desktop view of them on Windows, Mac or Linux instead of working only in kubectl.",
+  "description": "Freelens is a desktop app for working with Kubernetes clusters, built by the Freelens Authors community as an MIT-licensed fork of OpenLens, the open-source core of Lens Desktop. It reads your kubeconfig and lists every cluster you can reach.\n\nFrom one window you can browse workloads, networking, storage and configuration objects, open a shell in a pod or on a node, follow the logs of a pod or of a whole Deployment, edit objects as YAML, and look at Helm releases and cluster metrics. Extensions written by the community add further views.",
+  "points": [
+    {
+      "title": "Free, with no paid edition",
+      "text": "The app costs nothing and is released under the MIT license. The project is funded by donations, and anyone can put money on a specific issue through BountyHub."
+    },
+    {
+      "title": "Clusters need Kubernetes 1.22 or later",
+      "text": "The README says older clusters fall back to the kubectl that ships with the app, which may not work correctly with them. You can point Freelens at a different kubectl in Preferences."
+    },
+    {
+      "title": "Windows: per-user or machine-wide",
+      "text": "The listed installers are .exe files for x64 and Arm64 that install for the current user or, with admin rights, for all users (`/currentuser` and `/allusers`). Through winget, `--silent` and `--scope user` or `--scope machine` work. Windows 10 or later is required, and this listing keeps 29 Windows versions."
+    },
+    {
+      "title": "Mac needs Ventura or later",
+      "text": "The Homebrew cask installs the Intel or Apple silicon build and requires macOS 13. Homebrew keeps only the current release, so the Mac listing has one version."
+    },
+    {
+      "title": "The Flatpak runs in a sandbox",
+      "text": "On Flathub, where it is verified, for x64 and Arm64, Freelens bundles kubectl and helm and reads `~/.kube/config`. It calls aws, doctl, gke-gcloud-auth-plugin and kubelogin on the host. Folders such as `~/.minikube` need a `flatpak override`. Only the current version is listed."
+    },
+    {
+      "title": "Some Linux desktops need a flag for extensions",
+      "text": "Extensions keep tokens in the desktop's secret store. On desktops the app does not detect, such as sway, Hyprland or i3, you have to start it with `--password-store` and name GNOME Keyring or KWallet, or those values cannot be saved."
+    }
+  ],
+  "links": [
+    "lens"
+  ],
+  "sources": [
+    {
+      "label": "Freelens README",
+      "url": "https://github.com/freelensapp/freelens"
+    },
+    {
+      "label": "Freelens downloads",
+      "url": "https://freelens.app/"
+    },
+    {
+      "label": "Release notes 2.1.0",
+      "url": "https://github.com/freelensapp/freelens/releases/tag/v2.1.0"
+    },
+    {
+      "label": "Flathub listing",
+      "url": "https://flathub.org/apps/app.freelens.Freelens"
+    },
+    {
+      "label": "Homebrew cask",
+      "url": "https://formulae.brew.sh/cask/freelens"
+    }
+  ]
+}

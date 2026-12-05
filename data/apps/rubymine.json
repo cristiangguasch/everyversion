@@ -7,11 +7,13 @@
   "ids": {
     "winget": "JetBrains.RubyMine",
     "moniker": "rubymine",
-    "homebrew_cask": "rubymine"
+    "homebrew_cask": "rubymine",
+    "flathub": "com.jetbrains.RubyMine"
   },
   "platforms": [
     "windows",
-    "macos"
+    "macos",
+    "linux"
   ],
   "summary": "Empowering Ruby Developers",
   "description": "Cross-platform Ruby on Rails IDE with first-class support for Ruby-related technologies.",
@@ -53,12 +55,14 @@
   },
   "latest_versions": {
     "windows": "2026.3.1",
-    "macos": "2026.3.1"
+    "macos": "2026.3.1",
+    "linux": "2026.3.0.1"
   },
   "last_updated": "2026-12-04",
   "versions_total": {
     "windows": 212,
-    "macos": 211
+    "macos": 211,
+    "linux": 1
   },
   "versions": [
     {
@@ -10769,11 +10773,37 @@
           "sha256": "7a158d33c0e6a6d7b6cfc33f1c62cf6981211750bd88ea21e779fed0c75fd565"
         }
       ]
+    },
+    {
+      "platform": "linux",
+      "version": "2026.3.0.1",
+      "release_date": "2026-11-24",
+      "release_notes_url": "https://youtrack.jetbrains.com/articles/RUBY-A-220365405",
+      "installers": [
+        {
+          "platform": "linux",
+          "architecture": "arm64",
+          "type": "flatpak",
+          "url": "https://dl.flathub.org/repo/appstream/com.jetbrains.RubyMine.flatpakref",
+          "host": "dl.flathub.org",
+          "filename": "com.jetbrains.RubyMine.flatpakref",
+          "no_checksum": true
+        },
+        {
+          "platform": "linux",
+          "architecture": "x64",
+          "type": "flatpak",
+          "url": "https://dl.flathub.org/repo/appstream/com.jetbrains.RubyMine.flatpakref",
+          "host": "dl.flathub.org",
+          "filename": "com.jetbrains.RubyMine.flatpakref",
+          "no_checksum": true
+        }
+      ]
     }
   ],
   "verification": {
     "level": 0,
-    "label": "Hashes copied from upstream package manifests (winget-pkgs, Homebrew cask). Not independently re-computed; signatures not checked.",
+    "label": "Hashes copied from upstream package manifests (winget-pkgs, Homebrew cask). Not independently re-computed; signatures not checked. Linux (Flatpak) installs come from Flathub, whose repository is signed; Flathub publishes no file checksum.",
     "checks": {
       "hash_in_manifest": true,
       "hash_recomputed": false,
@@ -10819,6 +10849,36 @@
       "path": "products/releases",
       "content_sha256": "46f24bbab8bfe1acc21d629e217a8ea59e796508879f1f49e1b934f7030a2ce4",
       "added": 210
+    },
+    {
+      "source": "flathub",
+      "platform": "linux",
+      "repo": "https://github.com/flathub/com.jetbrains.RubyMine",
+      "retrieved_at": "2026-12-05T15:09:42.438Z",
+      "path": "api/v2/appstream/com.jetbrains.RubyMine",
+      "api_url": "https://flathub.org/api/v2/appstream/com.jetbrains.RubyMine",
+      "content_sha256": "312e97daf4cb66eba18493e636933ae02703950698b7fde338f3e2e6fd318d32"
     }
-  ]
+  ],
+  "flathub": {
+    "app_id": "com.jetbrains.RubyMine",
+    "page_url": "https://flathub.org/apps/com.jetbrains.RubyMine",
+    "repo_url": "https://github.com/flathub/com.jetbrains.RubyMine",
+    "install_command": "flatpak install flathub com.jetbrains.RubyMine",
+    "run_command": "flatpak run com.jetbrains.RubyMine",
+    "verified": false,
+    "license": "LicenseRef-proprietary=https://www.jetbrains.com/legal/docs/toolbox/license/",
+    "free_license": false,
+    "developer_name": "JetBrains s.r.o.",
+    "categories": [
+      "Development",
+      "IDE"
+    ],
+    "download_size": 1179412225,
+    "installed_size": 1181928705,
+    "arches": [
+      "arm64",
+      "x64"
+    ]
+  }
 }

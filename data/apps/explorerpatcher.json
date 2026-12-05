@@ -1,0 +1,731 @@
+{
+  "schema_version": 2,
+  "slug": "explorerpatcher",
+  "name": "ExplorerPatcher",
+  "publisher": "VALINET Solutions SRL",
+  "author": "valinet",
+  "ids": {
+    "winget": "valinet.ExplorerPatcher",
+    "moniker": "explorerpatcher"
+  },
+  "platforms": [
+    "windows"
+  ],
+  "summary": "This project aims to enhance the working environment on Windows",
+  "locale": "en-US",
+  "urls": {
+    "homepage": "https://github.com/valinet/ExplorerPatcher",
+    "publisher": "https://valinet.ro/",
+    "support": "https://github.com/valinet/ExplorerPatcher/issues",
+    "bug_tracker": "https://github.com/valinet/ExplorerPatcher/issues",
+    "privacy": "https://valinet.ro/privacy",
+    "release_notes": "https://github.com/valinet/ExplorerPatcher/releases/tag/26100.9711.71.3",
+    "documentation": [
+      {
+        "label": "Wiki",
+        "url": "https://github.com/valinet/ExplorerPatcher/wiki"
+      }
+    ]
+  },
+  "license": {
+    "name": "GPL-2.0",
+    "url": "https://github.com/valinet/ExplorerPatcher/blob/HEAD/LICENSE",
+    "spdx": "GPL-2.0",
+    "copyright": "Copyright (C) 2006-2024 VALINET Solutions SRL. All rights reserved."
+  },
+  "pricing": {
+    "status": "open-source",
+    "source": "derived-from-license"
+  },
+  "latest_versions": {
+    "windows": "26100.9711.71.3"
+  },
+  "last_updated": "2026-11-20",
+  "versions_total": {
+    "windows": 30
+  },
+  "versions": [
+    {
+      "platform": "windows",
+      "version": "26100.9711.71.3",
+      "release_date": "2026-11-20",
+      "release_notes": "Caution\nThis GitHub repository (valinet/ExplorerPatcher) is the only official distribution channel of ExplorerPatcher. Do not download \"ExplorerPatcher\" from any other places than this releases page, as they may contain malware that can compromise your data.\nCaution\n- Please verify that Smart App Control is turned off before installing this software. Otherwise there is a risk where explorer.exe would not start up on new EP versions.\n- Do not install this software on machines with SentinelOne installed. We have received reports that SentinelOne can hold EP's files hostage, preventing uninstallation.\nTip\nWindows Defender no longer flags ExplorerPatcher. It is no longer needed to configure Defender exclusions. However, if you use 3rd party security software, you might need to add these folders into its exclusions:\nPlease include the following files and folders in your antivirus' exclusion list to prevent issues due to antivirus detections:\n- C:\\Program Files\\ExplorerPatcher\n- %APPDATA%\\ExplorerPatcher\n- C:\\Windows\\dxgi.dll\n  ⚠️ IMPORTANT: explorer.exe will not start if this file exists but is blocked from being loaded.\n- C:\\Windows\\SystemApps\\Microsoft.Windows.StartMenuExperienceHost_cw5n1h2txyewy\n- C:\\Windows\\SystemApps\\ShellExperienceHost_cw5n1h2txyewy\nTested on OS builds 22621.4317 x64, 22631.7652 x64, 26100.8037 ARM64, 26300.9711 x64, 26340.9767 x64, 26100.33650 x64, 28000.3231 x64, 28120.3302 x64, 29695.1001 x64, and 29698.1000 x64.\n1\n- ep_taskbar now detects the ITrayUI binary interface compatibility before being activated, and gracefully reverts back to stock taskbar when it is not compatible. (b7377e5)\n- Fixed 10 (EP) taskbar crashlooping on 29634+ x64/ARM64. (#5128)\n- Fixed 10 (EP) taskbar crashing when entering fullscreen on 26220.9343+ and 26xxx.9550+ x64/ARM64. (#5191)\n- Fixed disabling Windows 11 Explorer context menus on builds with customizable menus enabled (ID 60813048). (f646262)\n- Fixed Google weather script runtime failures. Thanks @davids5! (#5198) (7283621)\n- Pattern scan keep-ups: (9435cf9, 9045e87)\n  - Fixed Windows 10 taskbar jump list positioning fix on 26100.9343+, 28000.3032+, and 29683+ x64. (#5205)\n  - Fixed Windows 10 Alt+Tab on 26100.9606+ x64 and 28000.2630+/29634+ ARM64.\n  - Fixed Windows 10 taskbar Win+X menu command execution on 28000.2630+/29634+ ARM64.\n  - Fixed classic Microsoft IME context menus on 28000.2630+/29634+ ARM64.\n  - Fixed Windows 10 Start menu open/close animations on 28000.3172+ x64 and 28000.2630+/29634+ ARM64.\n  - Fixed Windows 10 Start menu startup crashes on 28000.2630+ ARM64.\n  - Fixed Windows 10 Start menu tile layout engine restoration on 28000.2630+/29634+ ARM64.\n  - Fixed Windows 10 Start menu \"Pin to Start\" and \"Unpin from Start\" context menu commands on 28000.2630+/29634+ ARM64.\n  - Fixed Windows 10 Start menu context menu crash fix on 29671+ x64.\n  - Fixed Windows 10 battery flyout fix on 28000.2630+ x64/ARM64, 29570+ x64, and 29634+ ARM64.\n  - Fixed File Explorer address bar shrinking and dropdown/refresh button sizing on 26100.9343+, 28000.3142+, and 29591+ x64.\n  - Fixed incomplete address bar shrinking and up button sizing in File Explorer on 22000+ ARM64.\n  - Fixed disabling rounded window corners on 28000.2630+ and 29553+ x64/ARM64.\n- Fixed memory corruption when pinning/unpinning a tile via the reimplemented \"Pin to Start\" shell context menu handler. (ExplorerPatcher/ep_starttiledata@d8e0df6)\n- Fixed TrayThreadBSTA fix (initially introduced in 69.1) being applied to unrelated threads (c08a7d2).\n- Fixed buffer overrun when reading a VisiblePlaces registry value whose size is not a multiple of a GUID. (dded255)\n- More granular explorer.exe injection: only full-injects on explorer.exe processes that host the desktop and taskbar. (be4e412, 945fc1f)\n  - For example, explorer.exe /embedding when explorer.exe is not running is no longer full-injected.\n  - Helps reduce false repeated crash detection activations.\n- Localized \"Settings and Uninstall\" in Dutch. (valinet/ExplorerPatcher-L10N@f2bdf8e)\n2\n- Fixed ep_taskbar's display safe area publisher crashing Explorer on builds 26220.9757/26340.9767/28220.9836/26340.9843 due to an under the hood change by Microsoft. (#5209)\n- Fixed ep_taskbar's system tray crashing Explorer when attempting to show the tooltip of invalid tray icons.\n- Fixed Explorer crashing when opening a network's web sign-in page with the Windows 10 taskbar. (e1a0450) (#5235)\n- Fixed Explorer exiting unexpectedly while reading symbols when the user-folder path contains non-ASCII characters. Thanks @HosisoraLing! (valinet/libvalinet@797404f) (#2186)\n- Fixed disabling Windows 11 context menus in Explorer's navigation pane on 22000, 22621 builds before 22621.4974, 22631 builds before 22631.4974, and 26100 builds before 26100.3323 (x64/ARM64). (2e7f744)\n- Fixed Windows 10 Start menu closing animations not activating on some systems. (79d4c2f) (#5229)\n- Pattern scan keep-ups:\n  - Fixed Windows 10 Start menu alignment with top or side taskbars on ARM64 builds with movable taskbar code but with that feature disabled, such as 28000.3231. (e45df36) (#5240)\n  - Fixed Windows 10 taskbar Win+X power commands on 26220.9757+ and 26340.9767+ ARM64. (98f4497)\n  - Fixed Explorer address bar shrinking causing crashes on 29695+ x64. (98f4497)\n  - Fixed Explorer and taskbar menu skinning/unskinning on 28000.2630+ and 29634+ ARM64. (98f4497)\n3\n- Fixed leaked registry handles in UBR retrieval code. (b5c7609, valinet/libvalinet@a44465d, valinet/sws@e18b076) (#5245)\n✉️ A little message from @Amrsatrio: If you want to support my work of keeping ExplorerPatcher working with the latest Windows builds, please do so through my GitHub sponsors page. Thank you very much for the support!\nPlease consult the README for more details.\nA detailed change log is available here.\nAn archive containing all the files generated during the build process (including dxgi.dll and symbol files) is available here.\nThis release has been published automatically from commits up to and including 3aa2a99 in tag 26100.9711.71.3.",
+      "release_notes_url": "https://github.com/valinet/ExplorerPatcher/releases/tag/26100.9711.71.3",
+      "manifest_version": "1.28.0",
+      "manifest_dir": "manifests/v/valinet/ExplorerPatcher/26100.9711.71.3",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "exe",
+          "url": "https://github.com/valinet/ExplorerPatcher/releases/download/26100.9711.71.3/ep_setup.exe",
+          "host": "github.com",
+          "filename": "ep_setup.exe",
+          "sha256": "25de01dfb87fb98f7b41ed64e079db9d5e827f57032a307375182bbc5c6e03cc",
+          "switches": {
+            "silent": "/S",
+            "silent_with_progress": "/S"
+          },
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "exe",
+          "url": "https://github.com/valinet/ExplorerPatcher/releases/download/26100.9711.71.3/ep_setup_arm64.exe",
+          "host": "github.com",
+          "filename": "ep_setup_arm64.exe",
+          "sha256": "db8d8d68218f784b880b8a52631e6e13b339ac6905a55e06e25aff9484169fd3",
+          "switches": {
+            "silent": "/S",
+            "silent_with_progress": "/S"
+          },
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "26100.9711.71.1",
+      "release_date": "2026-10-29",
+      "release_notes": "Caution\nThis GitHub repository (valinet/ExplorerPatcher) is the only official distribution channel of ExplorerPatcher. Do not download \"ExplorerPatcher\" from any other places than this releases page, as they may contain malware that can compromise your data.\nCaution\n- Please verify that Smart App Control is turned off before installing this software. Otherwise there is a risk where explorer.exe would not start up on new EP versions.\n- Do not install this software on machines with SentinelOne installed. We have received reports that SentinelOne can hold EP's files hostage, preventing uninstallation.\nTip\nWindows Defender no longer flags ExplorerPatcher. It is no longer needed to configure Defender exclusions. However, if you use 3rd party security software, you might need to add these folders into its exclusions:\nPlease include the following files and folders in your antivirus' exclusion list to prevent issues due to antivirus detections:\n- C:\\Program Files\\ExplorerPatcher\n- %APPDATA%\\ExplorerPatcher\n- C:\\Windows\\dxgi.dll\n  ⚠️ IMPORTANT: explorer.exe will not start if this file exists but is blocked from being loaded.\n- C:\\Windows\\SystemApps\\Microsoft.Windows.StartMenuExperienceHost_cw5n1h2txyewy\n- C:\\Windows\\SystemApps\\ShellExperienceHost_cw5n1h2txyewy\nTested on OS builds 22621.4317 x64, 22631.7652 x64, 26100.8037 ARM64, 26300.9711 x64, 26340.9767 x64, 26100.33650 x64, 28000.3231 x64, 28120.3302 x64, and 29695.1001 x64.\n1\n- ep_taskbar now detects the ITrayUI binary interface compatibility before being activated, and gracefully reverts back to stock taskbar when it is not compatible. (b7377e5)\n- Fixed 10 (EP) taskbar crashlooping on 29634+ x64/ARM64. (#5128)\n- Fixed 10 (EP) taskbar crashing when entering fullscreen on 26220.9343+ and 26xxx.9550+ x64/ARM64. (#5191)\n- Fixed disabling Windows 11 Explorer context menus on builds with customizable menus enabled (ID 60813048). (f646262)\n- Fixed Google weather script runtime failures. Thanks @davids5! (#5198) (7283621)\n- Pattern scan keep-ups: (9435cf9, 9045e87)\n  - Fixed Windows 10 taskbar jump list positioning fix on 26100.9343+, 28000.3032+, and 29683+ x64. (#5205)\n  - Fixed Windows 10 Alt+Tab on 26100.9606+ x64 and 28000.2630+/29634+ ARM64.\n  - Fixed Windows 10 taskbar Win+X menu command execution on 28000.2630+/29634+ ARM64.\n  - Fixed classic Microsoft IME context menus on 28000.2630+/29634+ ARM64.\n  - Fixed Windows 10 Start menu open/close animations on 28000.3172+ x64 and 28000.2630+/29634+ ARM64.\n  - Fixed Windows 10 Start menu startup crashes on 28000.2630+ ARM64.\n  - Fixed Windows 10 Start menu tile layout engine restoration on 28000.2630+/29634+ ARM64.\n  - Fixed Windows 10 Start menu \"Pin to Start\" and \"Unpin from Start\" context menu commands on 28000.2630+/29634+ ARM64.\n  - Fixed Windows 10 Start menu context menu crash fix on 29671+ x64.\n  - Fixed Windows 10 battery flyout fix on 28000.2630+ x64/ARM64, 29570+ x64, and 29634+ ARM64.\n  - Fixed File Explorer address bar shrinking and dropdown/refresh button sizing on 26100.9343+, 28000.3142+, and 29591+ x64.\n  - Fixed incomplete address bar shrinking and up button sizing in File Explorer on 22000+ ARM64.\n  - Fixed disabling rounded window corners on 28000.2630+ and 29553+ x64/ARM64.\n- Fixed memory corruption when pinning/unpinning a tile via the reimplemented \"Pin to Start\" shell context menu handler. (ExplorerPatcher/ep_starttiledata@d8e0df6)\n- Fixed TrayThreadBSTA fix (initially introduced in 69.1) being applied to unrelated threads (c08a7d2).\n- Fixed buffer overrun when reading a VisiblePlaces registry value whose size is not a multiple of a GUID. (dded255)\n- More granular explorer.exe injection: only full-injects on explorer.exe processes that host the desktop and taskbar. (be4e412, 945fc1f)\n  - For example, explorer.exe /embedding when explorer.exe is not running is no longer full-injected.\n  - Helps reduce false repeated crash detection activations.\n- Localized \"Settings and Uninstall\" in Dutch. (valinet/ExplorerPatcher-L10N@f2bdf8e)\n✉️ A little message from @Amrsatrio: If you want to support my work of keeping ExplorerPatcher working with the latest Windows builds, please do so through my GitHub sponsors page. Thank you very much for the support!\nPlease consult the README for more details.\nA detailed change log is available here.\nAn archive containing all the files generated during the build process (including dxgi.dll and symbol files) is available here.\nThis release has been published automatically from commits up to and including cc555ca in tag 26100.9711.71.1.",
+      "release_notes_url": "https://github.com/valinet/ExplorerPatcher/releases/tag/26100.9711.71.1",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/v/valinet/ExplorerPatcher/26100.9711.71.1",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "exe",
+          "url": "https://github.com/valinet/ExplorerPatcher/releases/download/26100.9711.71.1/ep_setup.exe",
+          "host": "github.com",
+          "filename": "ep_setup.exe",
+          "sha256": "2165c7d12f10b1a137472de5b64abdc64dcdd9fc31362c7ff41d7c5b57c8e9e6",
+          "switches": {
+            "silent": "/S",
+            "silent_with_progress": "/S"
+          },
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "exe",
+          "url": "https://github.com/valinet/ExplorerPatcher/releases/download/26100.9711.71.1/ep_setup_arm64.exe",
+          "host": "github.com",
+          "filename": "ep_setup_arm64.exe",
+          "sha256": "28891243b046d310f5401b21bd480b900dfd4f80812c7c0c1357ba9c7d3237ba",
+          "switches": {
+            "silent": "/S",
+            "silent_with_progress": "/S"
+          },
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "26100.8457.70.3",
+      "release_date": "2026-06-20",
+      "release_notes": "Caution\nThis GitHub repository (valinet/ExplorerPatcher) is the only official distribution channel of ExplorerPatcher. Do not download \"ExplorerPatcher\" from any other places than this releases page, as they may contain malware that can compromise your data.\nCaution\n- Please verify that Smart App Control is turned off before installing this software. Otherwise there is a risk where explorer.exe would not start up on new EP versions.\n- Do not install this software on machines with SentinelOne installed. We have received reports that SentinelOne can hold EP's files hostage, preventing uninstallation.\nTip\nWindows Defender no longer flags ExplorerPatcher. It is no longer needed to configure Defender exclusions. However, if you use 3rd party security software, you might need to add these folders into its exclusions:\nPlease include the following files and folders in your antivirus' exclusion list to prevent issues due to antivirus detections:\n- C:\\Program Files\\ExplorerPatcher\n- %APPDATA%\\ExplorerPatcher\n- C:\\Windows\\dxgi.dll\n  ⚠️ IMPORTANT: explorer.exe will not start if this file exists but is blocked from being loaded.\n- C:\\Windows\\SystemApps\\Microsoft.Windows.StartMenuExperienceHost_cw5n1h2txyewy\n- C:\\Windows\\SystemApps\\ShellExperienceHost_cw5n1h2txyewy\nTested on OS builds 22621.4317, 22631.7079, 26100.6899, 26100.8037, 26200.8246, 26200.8457, 26300.8493, and 28000.2113.\n1\n- 🚨 Important: Fixed 10 taskbar and 10 Start menu crashing on 26220.8474 (Beta) and 26300.8493 (Experimental).\n  - Please update EP as soon as possible to ensure future updates run smoothly, otherwise explorer.exe will not run with EP's 10 taskbar and StartMenuExperienceHost.exe will not run when 10 Start menu is selected.\n  - Those builds have removed remnants of the 10 Start menu in StartTileData.dll. Consequently, the 10 Start menu option has been removed on those builds and future builds without the required stuff in the DLL. (bf36cde, 8a5b8ba)\n    - If you want it back, the temporary solution would be to manually swap C:\\Windows\\System32\\StartTileData.dll with a version from 26xxx.8457 (x64; ARM64). But do not expect this to work for long.\n    - We are confident that this is not the end of the road yet for 10 Start menu. Stay tuned for updates.\n- Highlight: Fixed Windows 10 battery flyout crashing on 25951+. (659c2d0)\n  - As a side effect, the network flyout buttons had to be reverted to pre-24H2. Fixes #4691.\n- Changes to \"Primary taskbar location on screen\" in EP properties now reflect immediately. (6c9b41d)\n- Windows 11 taskbar autohide is no longer modified on Explorer boot. (e6becc9)\n- \"Open Start in All apps by default\" is now hidden when the new 11 Start menu is enabled. (#4648) (d8f1d1c)\n- Windows 10 Start menu on 21996-22000.51 now no longer crashes. (39ac219)\n- Fixed regedit.exe crashing when switching to thumbnail view in the import/export registry file dialog. (#3940) (80be85d)\n- Updated pattern matching code to support recent builds especially with 26H1 ARM64. (677fd9f, e641e0a, e77123a, 3c8e79f, 854770b, 04dd52b, ce22476, baf0fdb, b532116, c0adee2, eefa0bf, 420e112, 3be4f3f, 1bf0d81, 47d7481, 31d2c23, bdf95c3, fe8cc2b, 1be3c79)\n  - Improved efficiency on ARM64.\n- Added Greek translations. Thanks @KonVetsos!\nep_taskbar:\n- Now supports all 43 Windows 11 languages.\n- Fixed reimplementation mistakes in system tray and some other places.\n- [For mod developers] Changed ep_taskbar's DLL names from numbers to the codename of the first major release a single variant supports. (cc36e34)\n- [For mod developers] TrayUI no longer inherits Microsoft::WRL::RuntimeClass; vtables are now stable on builds with multiple ITrayUI revisions like ep_taskbar.ge.dll (formerly ep_taskbar.5.dll).\n2\n- Introduced a reimplemented 10 Start menu tile layout engine that was removed in 26xxx.8474. (688514f)\n  - Note that the restoration is partial. Tiles can overlap when pinned not by dragging from apps list; this can be worked around by restarting StartMenuExperienceHost.exe or explorer.exe as a whole to repair the layout.\n  - Stay tuned on #4960 and the Discord server for updates.\n- Added an executable name blacklist to prevent shell extension from loading in certain applications. (#4819) (991b8ca)\n- Updated 10 Start menu animation patterns for 28xxx.2149+ ARM64. (c480fc2)\nep_taskbar:\n- Fixed a deadlock relating to base EP reporting taskbar position and the taskbar reporting search/task view button location and size both to WindowsUdk.ShellCommon.dll during taskbar initialization.\n3\n- Start10: Mitigated a new breakage related to removal of tablet mode code currently being rolled out on 25H2 Experimental builds 8553, 8687, 8697, and beyond. Thanks @AllieTheFox! (94cc68e)\n- Start10: Pinned tiles are no longer reset after 5 consecutive crashes. Thanks @AllieTheFox! (cc85aaf)\n- GUI: Fixed the wording of some strings. Thanks @sefinek! (626ebf2)\n✉️ A little message from @Amrsatrio: If you want to support my work of keeping ExplorerPatcher working with the latest Windows builds, please do so through my GitHub sponsors page or through these crypto addresses. Thank you very much for the support!\n- BTC: 13BDBbyTGsifywotv3kAX618rvfTFYr8FT\n- LTC: ltc1q27gwddq0pmgzw5fdufrhqenhdfp5sruljx546j\nPlease consult the README for more details.\nA detailed change log is available here.\nAn archive containing all the files generated during the build process (including dxgi.dll and symbol files) is available here.\nThis release has been published automatically from commits up to and including db5ec1c in tag 26100.8457.70.3.",
+      "release_notes_url": "https://github.com/valinet/ExplorerPatcher/releases#release-26100.8457.70.3",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/v/valinet/ExplorerPatcher/26100.8457.70.3",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "exe",
+          "url": "https://github.com/valinet/ExplorerPatcher/releases/download/26100.8457.70.3/ep_setup.exe",
+          "host": "github.com",
+          "filename": "ep_setup.exe",
+          "sha256": "8146db4d3a87201fb80ad1d3712ba8f56883e9a0811758bd39f62d73a9f2c586",
+          "switches": {
+            "silent": "/S",
+            "silent_with_progress": "/S"
+          },
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "22631.5335.68.2",
+      "release_date": "2025-05-20",
+      "release_notes": "Warning\nExplorerPatcher has a history of being falsely detected as malware by antiviruses (including Defender). This is likely due to its behavior, such as placing binaries in C:\\Windows and performing in-memory patches on system components (notably explorer.exe and twinui.pcshell.dll) which is similar to how some game cheats operate.\n- Currently, Defender does not flag this release, but it is likely that future updates may being flagged by Defender's machine learning-based detection systems within a few days of release.\n- If Defender or another antivirus detects any part of EP as malware, it may prevent proper installation/uninstallation or cause explorer.exe to fail to start, leaving your computer with a non-working shell..\n- Issues related to antivirus detections will be closed immediately. Discuss this in #3670 or #3228.\nWe strongly recommend excluding EP's binaries from antivirus scans. Expand the section below for which paths to exclude and more information:\nPlease include the following files and folders in your antivirus' exclusion list to prevent issues due to antivirus detections:\n- C:\\Program Files\\ExplorerPatcher\n- %APPDATA%\\ExplorerPatcher\n- C:\\Windows\\dxgi.dll\n  ⚠️ IMPORTANT: explorer.exe will not start if this file exists but is blocked from being loaded.\n- C:\\Windows\\SystemApps\\Microsoft.Windows.StartMenuExperienceHost_cw5n1h2txyewy\n- C:\\Windows\\SystemApps\\ShellExperienceHost_cw5n1h2txyewy\nFor Defender, you can run the following script in PowerShell as an administrator:\nAdd-MpPreference -ExclusionPath \"C:\\Program Files\\ExplorerPatcher\"\nAdd-MpPreference -ExclusionPath \"$env:APPDATA\\ExplorerPatcher\"\nAdd-MpPreference -ExclusionPath \"C:\\Windows\\dxgi.dll\"\nAdd-MpPreference -ExclusionPath \"C:\\Windows\\SystemApps\\Microsoft.Windows.StartMenuExperienceHost_cw5n1h2txyewy\"\nAdd-MpPreference -ExclusionPath \"C:\\Windows\\SystemApps\\ShellExperienceHost_cw5n1h2txyewy\"\n- If your antivirus deletes the downloaded setup file, you may need to temporarily disable real-time protection or save the file in an excluded folder.\n- If you are uncomfortable with this process, or if your antivirus is managed by your company, we advise against using ExplorerPatcher. Please consider alternative solutions instead.\nCaution\nWe DO NOT recommend using the Windows 10 (ExplorerPatcher) taskbar on work and mission-critical machines. Microsoft's monthly cumulative and \"security\" updates (which also bring new features and under the hood changes) can cause Explorer to be unstable or fail to start at all if EP has not been updated accordingly. More info here.\nWe typically release a new version with the fix within a day after such a breaking change, but we cannot control whether users install the update promptly.\nTested on OS builds 22621.3296, 22631.5189, 22631.5335, 26100.3476, 26100.4061, and 26100.4188.\n1\n- Start10: Fixed Pin to Start on 226x1.4541+ and 261xx.2454+. (#3984) (4ef3667, 123ea8b)\n- sws: Added support for 24H2. (#3765)\n- ep_dwm: Added support for 24H2. (#3555)\n- ep_dwm.exe has been renamed to ep_dwm_svc.exe to get around 24H2 upgrade blocks. (115b462)\n- ep_dwm: Now always unregistered on uninstallation, regardless of whether it was running during the uninstallation or not. (858b634)\n- Setup: The failure message now displays the associated code line number that failed, to assist in troubleshooting. (c64a17e)\n- Taskbar10: Fixed disabling immersive menus on ARM64. (8b4d8db)\n- Taskbar10: Fixed Win+X menu still having Windows Terminal entries when Windows Terminal is not installed, that crashes Explorer when selected. (1b20cbd, 207f669)\n  - For now, if you want to have PowerShell entries, Windows Terminal must be uninstalled.\n- Taskbar10: Fixed Win+X entry clicks doing nothing on 26xxx.5551+ ARM64.\n- GUI: Added dropdown indicators to dropdown entries. (9f71a5c)\n- GUI: The language names now include the country name. (3f11766)\n- Localization: Added Czech translations. (Thanks @9hb, @andrewz1986, and @Panzimy!)\n- Localization: Added Spanish (Spain) translations. (Thanks @AlejandroMartiGisbert!)\n- ep_taskbar: Added support for \"Show desktop button: Hidden\" setting. (#4020) (1be6658)\n- ep_taskbar: Fixed a bug that prevented shortcut global hotkeys from working on 24H2. (#3777, #4016)\n- ep_taskbar: Fixed a bug that prevented the taskbar from resizing properly after DPI changes. (#3796)\n- ep_taskbar: Added the following languages: German, French, Hungarian, Indonesian, Italian, Korean, Lithuanian, Dutch, Polish, Portuguese (Brazil), Romanian, Spanish (Spain), Turkish, Ukrainian, Chinese (Simplified).\n- ep_taskbar: Fixed a number of memory leaks and code/behavior inaccuracies.\n2\n- ❗ ep_taskbar: Fixed incompatibility with 26200.5603 (Dev), 26120.4151 (Beta), and 26100.4188 (Release Preview). (#4321)\n- ep_taskbar: Now supports all Windows 10 versions supported by EP (17763/1809+). (aec8c70, 1edb989)\nPlease consult the README for more details.\nA detailed change log is available here.\nAn archive containing all the files generated during the build process (including dxgi.dll and symbol files) is available here.\nThis release has been published automatically from commits up to and including 14807a5 in branch master.",
+      "release_notes_url": "https://github.com/valinet/ExplorerPatcher/releases/tag/22631.5335.68.2_14807a5",
+      "manifest_version": "1.10.0",
+      "manifest_dir": "manifests/v/valinet/ExplorerPatcher/22631.5335.68.2",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "exe",
+          "url": "https://github.com/valinet/ExplorerPatcher/releases/download/22631.5335.68.2_14807a5/ep_setup.exe",
+          "host": "github.com",
+          "filename": "ep_setup.exe",
+          "sha256": "3680aa912d3ed60fd4762b349701e280a3d34771b659f14809d3882ababd64f0",
+          "switches": {
+            "silent": "/S",
+            "silent_with_progress": "/S"
+          },
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "22621.4317.67.1",
+      "release_date": "2024-11-02",
+      "release_notes_url": "https://github.com/valinet/ExplorerPatcher/releases/tag/22621.4317.67.1_b93337a",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/v/valinet/ExplorerPatcher/22621.4317.67.1",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "exe",
+          "url": "https://github.com/valinet/ExplorerPatcher/releases/download/22621.4317.67.1_b93337a/ep_setup.exe",
+          "host": "github.com",
+          "filename": "ep_setup.exe",
+          "sha256": "8c5a3597666f418b5c857e68c9a13b7b6d037ea08a988204b572f053450add67",
+          "switches": {
+            "silent": "/S",
+            "silent_with_progress": "/S"
+          },
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "22621.3527.65.5",
+      "release_date": "2024-05-15",
+      "release_notes": "1 Taskbar10_ The Windows 10 taskbar option is now no longer available on 26002+. (#3053, e57a6b0) This is to comply with Microsoft's removal of the stock Windows 10 taskbar in explorer.exe of said builds. Start10_ Fixed Pin to Start on 226xx.3420+ (22H2, 23H2) and 25169+ (24H2). (232fe6b) Start10_ Reverted the menu closing delay fix when EP is injected only into StartMenuExperienceHost.exe for now. (e59c34c) 2 Start10_ Fixed a bug where the recently introduced \"account suggestions\" prevents the user tile menu from opening on later 22H2/23H2 builds and 24H2. (d11445a) 3 All_ Updated some patterns to work with 22635.3430+ (Beta) and recent 24H2 builds. (b51ef38) This should fix the Windows 10 start menu crashing and Win+X not working on both aforementioned builds when symbols are not yet downloaded. 4 Updates_ Support for ep_make, a new script which builds ExplorerPatcher locally on your computer. Read more here. (80592f6) GUI_ Reorganized \"About\" and \"Uninstall\" sections. (4794713) ep_weather_ Fixed alignment. 5 Weather_ Layout fixes. (57b44d2, 2112a18) Please consult the README for more details. A detailed change log is available here. An archive containing all the files generated during the build process (including dxgi.dll and symbol files) is available here. This release has been published automatically from commits up to and including 6f6666b in branch master.",
+      "release_notes_url": "https://github.com/valinet/ExplorerPatcher/releases/tag/22621.3527.65.5_6f6666b",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/v/valinet/ExplorerPatcher/22621.3527.65.5",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "exe",
+          "url": "https://github.com/valinet/ExplorerPatcher/releases/download/22621.3527.65.5_6f6666b/ep_setup.exe",
+          "host": "github.com",
+          "filename": "ep_setup.exe",
+          "sha256": "6942de4845ca2bff1665cc1a0fb1a46eaa36404b7e4436dee9552ea5f2216f92",
+          "switches": {
+            "silent": "/S",
+            "silent_with_progress": "/S"
+          },
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "22621.3296.64.1",
+      "release_date": "2024-03-13",
+      "release_notes_url": "https://github.com/valinet/ExplorerPatcher/releases/tag/22621.3007.63.2_fb28688",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/v/valinet/ExplorerPatcher/22621.3296.64.1",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "exe",
+          "scope": "machine",
+          "url": "https://github.com/valinet/ExplorerPatcher/releases/download/22621.3296.64.1_9e9c016/ep_setup.exe",
+          "host": "github.com",
+          "filename": "ep_setup.exe",
+          "sha256": "167f90fad0d3df4e2bfd4a6b07e459a6e414f63fa20e473aedc8c82f3b21eaef",
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "22621.2861.62.2",
+      "release_date": "2023-12-22",
+      "release_notes": "1\n- Taskbar10: Various important fixes: (ec68783)\n- Revised the method for enabling the old taskbar due to a very rare issue where the old taskbar couldn't be enabled with the previous method. (#2499)\n- Fixed crash on 25921+ due to the removal of pnidui.dll. (#2558)\n- Fixed potential stability issues when using the new taskbar on 22621.2787+.\n- Taskbar10: Fixed white boxes on submenus when context menu skinning is disabled. (72f1458)\n- File Explorer: Fixed crashes when using Windows 7/10 control interface on OS builds 22635.2915+. (3a1b8b8)\n- Localization: Added translations for French, German, Hungarian, Korean, Romanian, and Ukrainian.\n- The properties window has been made slightly wider to accomodate the newly added languages. (#2574)\n- Localization: Added a language switcher to the About section of Properties window. (7c3be29, a7a3d27)\n2\n- Symbols: Fixed languages with longer strings such as French crashing Explorer when attempting to download symbols. (ce9f973)",
+      "release_notes_url": "https://github.com/valinet/ExplorerPatcher/releases/tag/22621.2861.62.2_9b68cc0",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/v/valinet/ExplorerPatcher/22621.2861.62.2",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "exe",
+          "url": "https://github.com/valinet/ExplorerPatcher/releases/download/22621.2861.62.2_9b68cc0/ep_setup.exe",
+          "host": "github.com",
+          "filename": "ep_setup.exe",
+          "sha256": "e44790e25db09d1fdcaa1b4a8e868a31d646a260c9df4923aea7be8efa0d8e1d",
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "22621.2861.62.1",
+      "release_date": "2023-12-15",
+      "release_notes": "1\n- Taskbar10: Various important fixes: (ec68783)\n- Revised the method for enabling the old taskbar due to a very rare issue where the old taskbar couldn't be enabled with the previous method. (#2499)\n- Fixed crash on 25921+ due to the removal of pnidui.dll. (#2558)\n- Fixed potential stability issues when using the new taskbar on 22621.2787+.\n- Taskbar10: Fixed white boxes on submenus when context menu skinning is disabled. (72f1458)\n- File Explorer: Fixed crashes when using Windows 7/10 control interface on OS builds 22635.2915+. (3a1b8b8)\n- Localization: Added translations for French, German, Hungarian, Korean, Romanian, and Ukrainian.\n- The properties window has been made slightly wider to accomodate the newly added languages. (#2574)\n- Localization: Added a language switcher to the About section of Properties window. (7c3be29, a7a3d27)",
+      "release_notes_url": "https://github.com/valinet/ExplorerPatcher/releases/tag/22621.2861.62.1_9444eee",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/v/valinet/ExplorerPatcher/22621.2861.62.1",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "exe",
+          "url": "https://github.com/valinet/ExplorerPatcher/releases/download/22621.2861.62.1_9444eee/ep_setup.exe",
+          "host": "github.com",
+          "filename": "ep_setup.exe",
+          "sha256": "9cd553ce031aac425bcceaff3bdcbbde2c45e51999e3c311bd6cadc459d5175c",
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "22621.2506.60.1",
+      "release_date": "2023-11-18",
+      "release_notes": "1\n- Taskbar10: Fixed Windows 11 Start menu and Search positioning on builds 22621.2787+ and 23545+ (Dev). (ac268b1, 7d0cdde)\n- File Explorer: Added option to disable the modern navigation bar of Moment 4. (2dc1340)\n- File Explorer: Restored \"Apply Mica\" functionality on OS builds 22621+. (f62c532)\n- Localization: Officially added translations for the following languages: Chinese (Simplified), Chinese (Traditional), Dutch, Indonesian, Japanese\n- Thanks to everyone involved!\n- GUI: Decoupled the Properties window into ep_gui.dll from the main DLL in order to reduce the main DLL size and to allow scalable localization. (f6f6d89, 639d7aa)\n- rundll32 C:\\Windows\\dxgi.dll,ZZGUI will continue to work as before.\n- The English texts have been put together into here and here.\n- Non-English texts have been designed to be put into this separate repository.\n  Feel free to make a PR there if you want to contribute to translations.\n- Some texts have been updated to be more concise and accurate, so for existing translation fork maintainers, please double check the translations before making a PR to the said repository.\n- Also for translation fork maintainers, a large number of conflicts will happen if you decide to continue merging changes from the main repository.\n- Please let us know through Issues if there are still user-facing parts of ExplorerPatcher that are not localizable.",
+      "release_notes_url": "https://github.com/valinet/ExplorerPatcher/releases/tag/22621.2506.60.1_9e7c1e6",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/v/valinet/ExplorerPatcher/22621.2506.60.1",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "exe",
+          "url": "https://github.com/valinet/ExplorerPatcher/releases/download/22621.2506.60.1_9e7c1e6/ep_setup.exe",
+          "host": "github.com",
+          "filename": "ep_setup.exe",
+          "sha256": "80c19df6e5070b0c013d4ac7e7b4f2cca2d085b71e0b102aaf930a469089f8ef",
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "22621.2428.59.1",
+      "release_date": "2023-10-25",
+      "release_notes": "- Taskbar10: Fixed Control Center and Toast Center positioning on build 25951 (Canary). (dca0b3a)\n- Taskbar10: Fixed start menu position when the taskbar is at the left or right side on Moment 4 builds. (a57471f)\n- Taskbar10: Fixed the Windows 10 taskbar background patch to not crash anymore on build 25951 (Canary). (b52bd79)\n- Taskbar10: Made classic theme taskbar fonts more accurate.\n  Thanks @aubymori! (8fc53a1)\n- Start10: Fixed a bug where certain texts in the Windows 10 Start menu stayed in English. (655e62c, 5321766)\n- Start10: Properly fixed start menu showing/hiding along with its original animations on builds 22000.65+. (7e2f768)\n- GUI: Fixed a bug where \"Remember last used section\" doesn't remember the current page after being enabled. (11160c8)\n- Symbols: Reworked how symbols are managed so that symbols don't need to be successfully downloaded in succession. (8412bd6)\n- Setup: Fixed uninstallation of EP installations that have went through upgrades before the proper Pin to Start fix. (845d2b5, a7c87ce)",
+      "release_notes_url": "https://github.com/valinet/ExplorerPatcher/releases/tag/22621.2428.59.1_a7c87ce",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/v/valinet/ExplorerPatcher/22621.2428.59.1",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "exe",
+          "url": "https://github.com/valinet/ExplorerPatcher/releases/download/22621.2428.59.1_a7c87ce/ep_setup.exe",
+          "host": "github.com",
+          "filename": "ep_setup.exe",
+          "sha256": "b8325541afddc6cf781f0e5b6086cb5cc2a6a514ddb03d5d37b25083b6559d07",
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "22621.2361.58.4",
+      "release_date": "2023-10-06",
+      "release_notes": "1\n- Taskbar10: Fixed Windows 10 taskbar not showing up on Windows 11 builds with \"Never combine\" on the new taskbar. (bc3bbc7)\n- Taskbar10: Fixed pen menu crashing explorer.exe on 22621.2134+. (1977d78)\n- Taskbar11: Fixed a bug that crashed explorer.exe when right clicking the new taskbar on Windows 11 builds with \"Never combine\" on the new taskbar. (6023718)\n- File Explorer: EP now tries to avoid crashes related to the new Windows App SDK views. (b426d2c)\n- On OS builds 22621+, fixed a bug that crashed explorer.exe when required functions in twinui.pcshell.dll (for Win+X and Windows 10 Alt+Tab) could not be found using the fallback method. (6023718)\n2\n- Taskbar11: Fixed a bug that reset the \"never combine\" setting on OS builds 22621.2361+ (#2207) (085b3dd)\n- Taskbar10: Fixed Wi-Fi flyout buttons on OS build 22621 (0706393)\n- Start10: Fixed start menu folders, show recently added, and show frequently used apps settings not being applied on OS builds 22621.2134+ (e28940d)\n3\n- Start10: Pin to Start/Unpin from Start has been properly fixed on Start Menu and Explorer (but not Search yet) of all Windows 11 builds. (15c07a0)\n- Start10: Fixed non-UWP apps not appearing on Dev channel builds 23545+. (a4f5bd0)\n- File Explorer: Fixed command bar settings not being applied on non-primary Explorer instances on Windows 11. (001e8d8)\n4\n- Taskbar11: Restored the fix for the bug that reset the \"never combine\" setting on OS builds 22621.2361+, which was removed in 22621.2361.58.3 by accident. (9f04110)\n- Start: \"Start menu style\" now requires restart so that Pin to Start/Unpin from Start on Explorer works properly. (bdd71ef)\n- Taskbar10: Disabled the patch for proper acrylic background on Canary builds (25000+) for now. (4ee742f)",
+      "release_notes_url": "https://github.com/valinet/ExplorerPatcher/releases/tag/22621.2361.58.4_b157aba",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/v/valinet/ExplorerPatcher/22621.2361.58.4",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "exe",
+          "url": "https://github.com/valinet/ExplorerPatcher/releases/download/22621.2361.58.4_b157aba/ep_setup.exe",
+          "host": "github.com",
+          "filename": "ep_setup.exe",
+          "sha256": "186a49e45181bd76e91fa6b4f1ea265373cb81cecadc2d07c788a97715acc9b9",
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "22621.2361.58.3",
+      "release_date": "2023-10-06",
+      "release_notes": "1\n- Taskbar10: Fixed Windows 10 taskbar not showing up on Windows 11 builds with \"Never combine\" on the new taskbar. (bc3bbc7)\n- Taskbar10: Fixed pen menu crashing explorer.exe on 22621.2134+. (1977d78)\n- Taskbar11: Fixed a bug that crashed explorer.exe when right clicking the new taskbar on Windows 11 builds with \"Never combine\" on the new taskbar. (6023718)\n- File Explorer: EP now tries to avoid crashes related to the new Windows App SDK views. (b426d2c)\n- On OS builds 22621+, fixed a bug that crashed explorer.exe when required functions in twinui.pcshell.dll (for Win+X and Windows 10 Alt+Tab) could not be found using the fallback method. (6023718)\n2\n- Taskbar11: Fixed a bug that reset the \"never combine\" setting on OS builds 22621.2361+ (#2207) (085b3dd)\n- Taskbar10: Fixed Wi-Fi flyout buttons on OS build 22621 (0706393)\n- Start10: Fixed start menu folders, show recently added, and show frequently used apps settings not being applied on OS builds 22621.2134+ (e28940d)\n3\n- Start10: Pin to Start/Unpin from Start has been properly fixed on Start Menu and Explorer (but not Search yet) of all Windows 11 builds. (15c07a0)\n- Start10: Fixed non-UWP apps not appearing on Dev channel builds 23545+. (a4f5bd0)\n- File Explorer: Fixed command bar settings not being applied on non-primary Explorer instances on Windows 11. (001e8d8)",
+      "release_notes_url": "https://github.com/valinet/ExplorerPatcher/releases/tag/22621.2361.58.3_0b57e78",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/v/valinet/ExplorerPatcher/22621.2361.58.3",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "exe",
+          "url": "https://github.com/valinet/ExplorerPatcher/releases/download/22621.2361.58.3_0b57e78/ep_setup.exe",
+          "host": "github.com",
+          "filename": "ep_setup.exe",
+          "sha256": "9b5bf9b03d470f3851e765a9f579da4323e130ab566ea4ca9a6b447b82c8303a",
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "22621.2361.58.1",
+      "release_date": "2023-09-25",
+      "release_notes": "1\n- Taskbar10: Fixed Windows 10 taskbar not showing up on Windows 11 builds with \"Never combine\" on the new taskbar. (bc3bbc7)\n- Taskbar10: Fixed pen menu crashing explorer.exe on 22621.2134+. (1977d78)\n- Taskbar11: Fixed a bug that crashed explorer.exe when right clicking the new taskbar on Windows 11 builds with \"Never combine\" on the new taskbar. (6023718)\n- File Explorer: EP now tries to avoid crashes related to the new Windows App SDK views. (b426d2c)\n- On OS builds 22621+, fixed a bug that crashed explorer.exe when required functions in twinui.pcshell.dll (for Win+X and Windows 10 Alt+Tab) could not be found using the fallback method. (6023718)",
+      "release_notes_url": "https://github.com/valinet/ExplorerPatcher/releases/tag/22621.2361.58.1_05611dd",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/v/valinet/ExplorerPatcher/22621.2361.58.1",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "exe",
+          "url": "https://github.com/valinet/ExplorerPatcher/releases/download/22621.2361.58.1_05611dd/ep_setup.exe",
+          "host": "github.com",
+          "filename": "ep_setup.exe",
+          "sha256": "fa25f6619a21a28e28262733ec4bccf2bcd03d7471faac911484ecee475725ee",
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "22621.2283.57.2",
+      "release_date": "2023-09-23",
+      "release_notes": "1\n- Taskbar10: Fixed Action Center, Control Center, and notification toasts placements on OS builds 22621.2134+ (thanks @Amrsatrio).\n- Taskbar10: Fixed a bug that prevented Task View and/or the window switcher (Alt+Tab) from working on OS builds 22621.2134+ (thanks @Amrsatrio).\n- Taskbar10: Fixed a bug that prevented the volume and brightness flyouts from displaying (thanks @Amrsatrio).\n- Taskbar10: Fixed a bug that prevented the Win+A (Action Center), Win+N (Control Center), and Win+B (Focus on tray overflow button) shortcuts from working on OS builds 22621.2134+ (thanks @Amrsatrio).\n- Taskbar10: Fixed the context menu of the new IME button OS builds 22621.2134+ (thanks @Amrsatrio).\n- Taskbar11: Fixed a bug that crashed explorer.exe when right clicking the taskbar on OS builds 22621.2134+.\n- Quality of life improvements regarding symbol data (thanks @Amrsatrio).\n2\n- Fixed a bug that crashed explorer.exe on OS builds lower than 22621 (Windows 11 22H2). (dfee1ae)",
+      "release_notes_url": "https://github.com/valinet/ExplorerPatcher/releases/tag/22621.2283.57.2_40d63f1",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/v/valinet/ExplorerPatcher/22621.2283.57.2",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "exe",
+          "url": "https://github.com/valinet/ExplorerPatcher/releases/download/22621.2283.57.2_40d63f1/ep_setup.exe",
+          "host": "github.com",
+          "filename": "ep_setup.exe",
+          "sha256": "05c15c6bfb56b3b18063a829f66b25f037857292666e54d40e006a9095f9fece",
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "22621.2283.57.1",
+      "release_date": "2023-09-23",
+      "release_notes": "1\n- Taskbar10: Fixed Action Center, Control Center, and notification toasts placements on OS builds 22621.2134+ (thanks @Amrsatrio).\n- Taskbar10: Fixed a bug that prevented Task View and/or the window switcher (Alt+Tab) from working on OS builds 22621.2134+ (thanks @Amrsatrio).\n- Taskbar10: Fixed a bug that prevented the volume and brightness flyouts from displaying (thanks @Amrsatrio).\n- Taskbar10: Fixed a bug that prevented the Win+A (Action Center), Win+N (Control Center), and Win+B (Focus on tray overflow button) shortcuts from working on OS builds 22621.2134+ (thanks @Amrsatrio).\n- Taskbar10: Fixed the context menu of the new IME button OS builds 22621.2134+ (thanks @Amrsatrio).\n- Taskbar11: Fixed a bug that crashed explorer.exe when right clicking the taskbar on OS builds 22621.2134+.\n- Quality of life improvements regarding symbol data (thanks @Amrsatrio).",
+      "release_notes_url": "https://github.com/valinet/ExplorerPatcher/releases/tag/22621.2283.57.1_a7b29c5",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/v/valinet/ExplorerPatcher/22621.2283.57.1",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "exe",
+          "url": "https://github.com/valinet/ExplorerPatcher/releases/download/22621.2283.57.1_a7b29c5/ep_setup.exe",
+          "host": "github.com",
+          "filename": "ep_setup.exe",
+          "sha256": "b3c0ee7f735de2c96160903feaba52ebc28e534095f84e4f6a0d84c0e095a2d2",
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "22621.1992.56.3",
+      "release_date": "2023-08-23",
+      "release_notes": "1\n- Windows 10 Start menu: Fixed a bug that prevented the menu from working on OS builds 22621.1413 and newer (46c5041).\n  Please read these important notes regarding the fix here.\n2\n- Windows 10 Start menu: Fixed a bug that prevented centering on Windows 10 (275a91f).\n3\n- Windows 10 taskbar: Correct centering of taskbar items when search box is enabled in Windows 10 (2e43c67).",
+      "release_notes_url": "https://github.com/valinet/ExplorerPatcher/releases/tag/22621.1992.56.3_5bda71f",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/v/valinet/ExplorerPatcher/22621.1992.56.3",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "exe",
+          "url": "https://github.com/valinet/ExplorerPatcher/releases/download/22621.1992.56.3_5bda71f/ep_setup.exe",
+          "host": "github.com",
+          "filename": "ep_setup.exe",
+          "sha256": "08a5017e3119978abd3a71519613e94feff9890a80b2d8aadd31e2e55c8cf120",
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "22621.1992.56.2",
+      "release_date": "2023-08-23",
+      "release_notes": "1\n- Windows 10 Start menu: Fixed a bug that prevented the menu from working on OS builds 22621.1413 and newer (46c5041).\n  Please read these important notes regarding the fix here.\n2\n- Windows 10 Start menu: Fixed a bug that prevented centering on Windows 10 (275a91f).",
+      "release_notes_url": "https://github.com/valinet/ExplorerPatcher/releases/tag/22621.1992.56.2_cfd53c9",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/v/valinet/ExplorerPatcher/22621.1992.56.2",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "exe",
+          "url": "https://github.com/valinet/ExplorerPatcher/releases/download/22621.1992.56.2_cfd53c9/ep_setup.exe",
+          "host": "github.com",
+          "filename": "ep_setup.exe",
+          "sha256": "cafa6416433f04a0651868f360fce9eb8c6caecbac1c2de99c4145b1899770e9",
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "22621.1992.56.1",
+      "release_date": "2023-07-26",
+      "release_notes": "1\n- Windows 10 Start menu: Fixed a bug that prevented the menu from working on OS builds 22621.1413 and newer (46c5041).\n  Please read these important notes regarding the fix here.",
+      "release_notes_url": "https://github.com/valinet/ExplorerPatcher/releases/tag/22621.1992.56.1_53ff541",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/v/valinet/ExplorerPatcher/22621.1992.56.1",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "exe",
+          "url": "https://github.com/valinet/ExplorerPatcher/releases/download/22621.1992.56.1_53ff541/ep_setup.exe",
+          "host": "github.com",
+          "filename": "ep_setup.exe",
+          "sha256": "55fccc26a7b473a2bd91d59c126c3bb952c51430516523d62f700fad7ed292e7",
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "22621.1555.55.1",
+      "release_date": "2023-04-22",
+      "release_notes": "1\n- Weather: Fixed a bug that prevented the widget from loading when using the Microsoft icon pack. (968d969)",
+      "release_notes_url": "https://github.com/valinet/ExplorerPatcher/releases/tag/22621.1555.55.1_a95a688",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/v/valinet/ExplorerPatcher/22621.1555.55.1",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "exe",
+          "url": "https://github.com/valinet/ExplorerPatcher/releases/download/22621.1555.55.1_a95a688/ep_setup.exe",
+          "host": "github.com",
+          "filename": "ep_setup.exe",
+          "sha256": "86cdd45ac68defa94d56cb5535a04facb4520e0533e313b175af23e53c068b91",
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "22621.1413.54.5",
+      "release_date": "2023-03-20",
+      "release_notes": "1\n- Windows 10 taskbar: Fixed a bug that made the following functionalities have issues or stop working: Task View button, Win-Tab, Alt-Tab after pressing Win-Tab, flyouts alignment, notification center alignment, Win key shortcuts on OS build 22621.1413+ (thanks @CthRio for the heads up). (0ad140c)\n- Setup: Fixed a bug that prevented File Explorer from starting automatically after servicing the application if the installer run using different credentials than the logged on user (thanks @Abestanis). (1738b45)\n- Weather: Fixed widget icons when using Microsoft icon pack. (2a1aad2)\n- Implemented a mechanism to stop repeated crashes. (d7e5b7d)\n2\n- Weather: Fixed a bug that prevented the widget from displaying correctly. (a5e5287)\n3\n- Windows 11 Start menu: Better enforcement for disabling the \"Recommended\" section. (27a8fd9)\n4\n- Windows 11 Start menu: Fixed a bug that prevented the menu from working when the setting \"Disable Recommended section\" is used and the display scaling is 125%. (5649a83)\n5\n- Fixed a bug that could crash File Explorer on older OS builds, like 17763 (LTSC 2019). (6bc2ea5)",
+      "release_notes_url": "https://github.com/valinet/ExplorerPatcher/releases/tag/22621.1413.54.5_0344a5e",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/v/valinet/ExplorerPatcher/22621.1413.54.5",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "exe",
+          "url": "https://github.com/valinet/ExplorerPatcher/releases/download/22621.1413.54.5_0344a5e/ep_setup.exe",
+          "host": "github.com",
+          "filename": "ep_setup.exe",
+          "sha256": "dd135821a63843b9a44401a78bbc7369f21221dbf8c174d8f459dcd3dce13850",
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "22621.1413.54.3",
+      "release_notes_url": "https://github.com/valinet/ExplorerPatcher/blob/master/CHANGELOG.md",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/v/valinet/ExplorerPatcher/22621.1413.54.3",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "exe",
+          "url": "https://github.com/valinet/ExplorerPatcher/releases/download/22621.1413.54.3_4e55fee/ep_setup.exe",
+          "host": "github.com",
+          "filename": "ep_setup.exe",
+          "sha256": "401e9d22347428511b3364e666a1c465e38dec5caf684d5d54305abefaf947cc",
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "22621.1413.54.2",
+      "release_notes_url": "https://github.com/valinet/ExplorerPatcher/blob/master/CHANGELOG.md",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/v/valinet/ExplorerPatcher/22621.1413.54.2",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "exe",
+          "url": "https://github.com/valinet/ExplorerPatcher/releases/download/22621.1413.54.2_9687eed/ep_setup.exe",
+          "host": "github.com",
+          "filename": "ep_setup.exe",
+          "sha256": "a8c2c111f4e44c1a56f4db6f650ff7db3f99e2ac4e42b8d8a52b449458775da2",
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "22621.1413.54.1",
+      "release_notes_url": "https://github.com/valinet/ExplorerPatcher/blob/master/CHANGELOG.md",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/v/valinet/ExplorerPatcher/22621.1413.54.1",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "exe",
+          "url": "https://github.com/valinet/ExplorerPatcher/releases/download/22621.1413.54.1_8b5443d/ep_setup.exe",
+          "host": "github.com",
+          "filename": "ep_setup.exe",
+          "sha256": "8a2d0b507ff72f1155334783705f75ed752ebbfc9919c52b682beeea7f4ddfec",
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "22621.1344.53.1",
+      "release_notes_url": "https://github.com/valinet/ExplorerPatcher/blob/master/CHANGELOG.md",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/v/valinet/ExplorerPatcher/22621.1344.53.1",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "exe",
+          "url": "https://github.com/valinet/ExplorerPatcher/releases/download/22621.1344.53.1_4f3dab5/ep_setup.exe",
+          "host": "github.com",
+          "filename": "ep_setup.exe",
+          "sha256": "98c6dc7f371c61dc516e3424857cc6d8fe4a941f99232437afc5565f14eb8b2f",
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "22000.795.48.1",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/v/valinet/ExplorerPatcher/22000.795.48.1",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "inno",
+          "url": "https://github.com/valinet/ExplorerPatcher/releases/download/22000.795.48.1_953a984/ep_setup.exe",
+          "host": "github.com",
+          "filename": "ep_setup.exe",
+          "sha256": "856b184fafa717d9335c64aebcd7b92ffac0a199cb64c4963e1b1aebbb8ab411",
+          "min_os_version": "10.0.0.0",
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "22000.778.47.1",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/v/valinet/ExplorerPatcher/22000.778.47.1",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "inno",
+          "url": "https://github.com/valinet/ExplorerPatcher/releases/download/22000.778.47.1_0ff6b1b/ep_setup.exe",
+          "host": "github.com",
+          "filename": "ep_setup.exe",
+          "sha256": "545bcd91352a38f1805bd154b5b637a632bcf74300b401dd6815900f46aefc08",
+          "min_os_version": "10.0.0.0",
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "22000.469.41.16",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/v/valinet/ExplorerPatcher/22000.469.41.16",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "inno",
+          "url": "https://github.com/valinet/ExplorerPatcher/releases/download/22000.469.41.16_677b196/ep_setup.exe",
+          "host": "github.com",
+          "filename": "ep_setup.exe",
+          "sha256": "b49e85051a2ebbc52ad69978c6419296d9c8777325261c0c082cf5f3855b8b4d",
+          "min_os_version": "10.0.0.0",
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "22000.376.40.21",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/v/valinet/ExplorerPatcher/22000.376.40.21",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "inno",
+          "url": "https://github.com/valinet/ExplorerPatcher/releases/download/22000.376.40.21_3921927/ep_setup.exe",
+          "host": "github.com",
+          "filename": "ep_setup.exe",
+          "sha256": "25790494c72c78153e9d7df9f871fdd076cbcc04d2913c603985eec40c201b37",
+          "min_os_version": "10.0.0.0",
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "22000.348.39.1",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/v/valinet/ExplorerPatcher/22000.348.39.1",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "inno",
+          "url": "https://github.com/valinet/ExplorerPatcher/releases/download/22000.348.39.1_493cf27/ep_setup.exe",
+          "host": "github.com",
+          "filename": "ep_setup.exe",
+          "sha256": "fa0437336aeb6e9414ec3ba9b32e425aa6aab5e918d59a06364bf5dba91026d0",
+          "min_os_version": "10.0.0.0",
+          "upgrade_behavior": "install"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "level": 0,
+    "label": "Hashes copied from upstream package manifests (winget-pkgs, Homebrew cask). Not independently re-computed; signatures not checked.",
+    "checks": {
+      "hash_in_manifest": true,
+      "hash_recomputed": false,
+      "signature_checked": false
+    }
+  },
+  "provenance": [
+    {
+      "source": "winget-pkgs",
+      "platform": "windows",
+      "repo": "https://github.com/microsoft/winget-pkgs",
+      "commit": "a10e2574993eaef14ef4c8d2f15cc6d409ad5496",
+      "retrieved_at": "2026-12-05T15:09:36.478Z",
+      "path": "manifests/v/valinet/ExplorerPatcher"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "slug": "multipass",
+  "reviewed": "2026-12-05",
+  "best_for": "Developers on Windows or Mac who need throwaway Ubuntu, Debian or Fedora virtual machines from the command line, for example to try a cloud-init setup before it goes to a real cloud.",
+  "description": "Multipass is a virtual machine manager from Canonical, the company behind Ubuntu. One command, multipass launch, downloads a current Linux image and starts a VM from it, and Multipass keeps those images up to date.\n\nYou can open a shell in an instance or run a single command inside it, mount folders from your computer, take snapshots, clone instances and set CPUs, memory and disk for each VM. Because it reads cloud-init metadata, you can rehearse a small cloud deployment on a laptop. A graphical app sits beside the CLI for launching and managing instances.",
+  "points": [
+    {
+      "title": "Free and open source",
+      "text": "Multipass is licensed under GPL-3.0 and costs nothing. Ubuntu images are the default, and version 1.17 added built-in Debian and Fedora images."
+    },
+    {
+      "title": "Windows 10 or 11, Home edition included",
+      "text": "Windows needs version 1809 or later of Windows 10 or 11, on Home, Pro or Enterprise, with the Virtual Machine Platform feature turned on. The installer asks for administrator rights. Since 1.17 the default driver uses the Windows Host Compute System; the Hyper-V and VirtualBox drivers still work but are deprecated."
+    },
+    {
+      "title": "Mac needs macOS 14 Sonoma",
+      "text": "Intel and Apple silicon Macs need macOS 14 or later, and installing or upgrading needs an administrator account. QEMU is the default driver, a driver built on Apple's Virtualization framework is in preview, and the deprecated VirtualBox driver works only on Intel Macs."
+    },
+    {
+      "title": "Instances stay tied to their driver",
+      "text": "After you switch drivers, VMs made with the old one stay hidden until you switch back. Canonical documents a way to move Hyper-V instances to the new Windows driver, but there is no automatic migration for VirtualBox instances."
+    },
+    {
+      "title": "Features removed in 1.17",
+      "text": "Blueprints, appliances and the LXD and libvirt drivers are gone as of 1.17, as is the mem shortcut for --memory. Scripts that read --format json output can no longer count on a fixed key order."
+    },
+    {
+      "title": "Upgrading on Windows",
+      "text": "On Windows you upgrade by running the new installer, which first removes the old version and asks whether to delete all data. Keep the default answer, No, to keep your instances."
+    },
+    {
+      "title": "What this listing covers",
+      "text": "The Windows MSI is x64 only, installs for the whole machine, and the listing keeps 27 versions. The Mac listing comes from Homebrew, which the Multipass team says is community-maintained: one universal .pkg, current release only. The Linux build is a Snap and is not listed here."
+    }
+  ],
+  "links": [
+    "qemu"
+  ],
+  "sources": [
+    {
+      "label": "GitHub repository",
+      "url": "https://github.com/canonical/multipass"
+    },
+    {
+      "label": "Install Multipass",
+      "url": "https://canonical.com/multipass/docs/stable/how-to-guides/install-multipass/"
+    },
+    {
+      "label": "How to set up the driver",
+      "url": "https://canonical.com/multipass/docs/stable/how-to-guides/customise-multipass/set-up-the-driver/"
+    },
+    {
+      "label": "Release notes 1.17.0",
+      "url": "https://github.com/canonical/multipass/releases/tag/v1.17.0"
+    },
+    {
+      "label": "Homebrew cask",
+      "url": "https://formulae.brew.sh/cask/multipass"
+    }
+  ]
+}

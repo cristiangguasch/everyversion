@@ -1,0 +1,3041 @@
+{
+  "schema_version": 2,
+  "slug": "freelens",
+  "name": "Freelens",
+  "publisher": "Freelens Authors",
+  "ids": {
+    "winget": "Freelensapp.Freelens",
+    "homebrew_cask": "freelens",
+    "flathub": "app.freelens.Freelens"
+  },
+  "platforms": [
+    "windows",
+    "macos",
+    "linux"
+  ],
+  "summary": "FOSS IDE for Kubernetes",
+  "tags": [
+    "cloud-native",
+    "containers",
+    "devops",
+    "kubernetes",
+    "kubernetes-dashboard",
+    "kubernetes-ui"
+  ],
+  "locale": "en-US",
+  "urls": {
+    "homepage": "https://github.com/freelensapp/freelens",
+    "publisher": "https://freelens.app/",
+    "support": "https://github.com/freelensapp/freelens/issues",
+    "bug_tracker": "https://github.com/freelensapp/freelens/issues",
+    "release_notes": "https://github.com/freelensapp/freelens/releases/tag/v2.1.0"
+  },
+  "license": {
+    "name": "MIT",
+    "url": "https://github.com/freelensapp/freelens/blob/HEAD/LICENSE",
+    "spdx": "MIT"
+  },
+  "pricing": {
+    "status": "open-source",
+    "source": "derived-from-license"
+  },
+  "latest_versions": {
+    "windows": "2.1.0",
+    "macos": "2.1.0",
+    "linux": "2.1.0"
+  },
+  "last_updated": "2026-11-21",
+  "versions_total": {
+    "windows": 29,
+    "macos": 1,
+    "linux": 1
+  },
+  "versions": [
+    {
+      "platform": "windows",
+      "version": "2.1.0",
+      "release_date": "2026-11-21",
+      "release_notes": "The first feature release after v2.0.0, with the security fixes of Node v24.22.3.\n\nIt is a release full of fixes and new features made by the wonderful Freelens community, and special thanks go to everyone who contributed to it.\n\n## What's new:\n\nv2.1.0 brings themes as files with eight built-in themes, a choice of accent color and zoom level, overviews as cards, combined logs for the pods of a workload, debugging a pod in an ephemeral container, copying the values of the details in one click, the certificate details of secrets, the mutating admission policies, metrics for GKE clusters from Google Managed Prometheus, and Helm releases read straight from the Kubernetes API. The extension API gains a credential store encrypted with the secret store of the system, the certificate view of secrets, the overview cards, the copy controls and the generic components the views of Freelens are built from. It also fixes the connection to clusters whose kubeconfig has a colon in its file name or is written in UTF-16, Windows shells given by name, custom extension registries served under a path, the metrics of several setups, and several issues of the logs, the sidebar and the details.\n\n### New Features\n\n* Themes are YAML files with a dark and a light variant, chosen in Preferences → Personalization. Eight are built in: Freelens, Ayu, Ayu Mirage, Dracula, Graphite, Catppuccin, Solarized and High Contrast, whose text reaches a contrast of 7:1. A theme can be exported, and imported from a file or a URL. See [the theme format](https://github.com/freelensapp/freelens/blob/main/docs/themes.md). See #3029, #3035, #3036, #3037, #3038, #3040, #3041, #3043, #3045, #3049, #3046, #3052, #3047, #3054, #3053, #3055\n* The accent color can be chosen for the dark and the light variant, from named swatches or as any color, with a palette and a field for its hex code. See #1280, #1431, #3032, #3033, #3034\n* Preferences → Personalization sets the zoom level, from 67% to 200%, and keeps it across restarts. See #3044, #3050\n* The cluster overview and the workloads overview can show cards that state the numbers, with line charts for the cluster metrics, instead of the ring and pie charts. Overview style in Preferences → Personalization chooses them. See #3042, #3051\n* Combined logs for a workload: the Logs item of a Deployment, DaemonSet, StatefulSet, ReplicaSet or Job opens one tab with the logs of all its pods, interleaved by time, each pod in a colour of its own. A new preference under Kubernetes sets how many pods such a tab reads. See #687, #2418, #3004, #3006\n* The details of a secret show the certificates it holds in PEM: subject, issuer, DNS names and IP addresses, serial number, validity, and the expiry, marked when it is near or past. The certificates are parsed in the main process. See #3002, #3003, #3008, #3010\n* MutatingAdmissionPolicies and MutatingAdmissionPolicyBindings under Config, next to the validating ones, on clusters that serve them as v1, v1beta1 or v1alpha1. The details of the validating and mutating policies and bindings show their namespace and object selectors. See #2434, #2511\n* The Google Managed Prometheus provider reads the GKE system metrics, which GKE collects for every cluster at no extra charge, through the query frontend of Google Cloud Managed Service for Prometheus. The cluster, nodes, pods, workloads and PVCs get their charts without node-exporter or kube-state-metrics. Auto Detect finds the frontend, and the Metrics settings of the cluster link to Google's instructions for deploying it. See #3097, #3099, #3107\n* The ingresses list has a Class column, and the details of an ingress show its IngressClass, with a link when it comes from `spec.ingressClassName`. See #2936, #2945\n* The General settings of a cluster set an Icon Label of up to four characters and an Icon Color, so that the clusters of one environment look alike in every region. See #1908, #2994\n* The pods list and the pods of a workload have a Ports column, searchable, with the name and protocol of each port in its tooltip. See #2827\n* The nodes list has a Kernel Version column, hidden until it is enabled in the column menu. See #2411\n* The details of an object show its Last Applied Configuration, from the annotation of `kubectl apply`, as YAML. The default container of a pod, from the `kubectl.kubernetes.io/default-container` annotation, is marked in the pod details, the pod menu and the logs, and is the one Shell, Attach and Logs open. See #2988, #2989\n* Debug... in the menu of a pod adds an ephemeral container to it with `kubectl debug`, from the image, profile, environment variables and custom container spec given in its dialog, and opens a terminal attached to it. Closing the terminal leaves the container running: Attach and Stop in the details of the pod connect to it again or stop it. The default image is a setting of the cluster, next to the image of the node shell. See #962, #2453, #3127\n* The values in the details have a copy icon: the data of a ConfigMap, the values of a Helm release, the validation of a CustomResourceDefinition, the affinities of a pod, the managed fields and the last applied configuration of any object, and the keys of a Secret, whose value is copied decoded whether it is shown or not. See #2992, #3117\n* The menu of a dock tab can close the tabs to the left of it. See #2508, #2995\n* The YAML editor folds a key together with the list written at its indentation, such as `containers:` or `volumes:`, as well as each item of the list. See #2524, #2996\n* The Help menu has a \"What's new\" item that opens the release notes of the running version. See #2909, #2910\n\n### Extensions API\n\n* `Common.Credentials.forExtension(this)` keeps the tokens and passwords of an extension encrypted at rest with Electron `safeStorage`, in both processes, bound to the extension instance and removed when the extension is uninstalled. It promises encryption at rest only: it is not a boundary between extensions. On Linux it is available with libsecret or KWallet, and a desktop Electron does not recognise can name one with `--password-store`. See [the contract](https://github.com/freelensapp/freelens/blob/main/docs/extensions/api.md#credentials-keeps-an-extensions-values-encrypted-at-rest). See #2782, #3011, #3012\n* `Renderer.Component.SecretCertificates` renders the certificate section of the secret details for the data of any secret, such as the `certSecretRef` of a Flux source, with the parsing done by the host. See #3008, #3010\n* `Renderer.Component.CapacityCard` and `Renderer.Component.StatusCard` render the cards of the overviews from the data of an extension, and `Common.App.Preferences.getOverviewStyle()` tells whether the user chose Cards or Charts. See #3042, #3051\n* `Renderer.Component.CopyToClipboardIcon`, `Renderer.Component.CopyableMonacoEditor` and `Renderer.Component.CopyableInput` copy a value as the details of Freelens do, the editor and the input with an unsaved edit included. See [the contract](https://github.com/freelensapp/freelens/blob/main/docs/extensions/api.md#the-copy-controls-copy-what-a-view-shows). See #2992, #3117\n* `Renderer.Component` exports the generic components the views of Freelens are built from: `ErrorBoundary`, `Animate`, `ResizingAnchor`, `ColorSwatch`, `ColorSwatchGroup`, `CustomColorSwatch`, `OrderableList` and `OrderableItem`, and `VirtualList` again, whose `scrollToItem` takes a `VirtualListAlign` instead of a type of `react-window`. Their classes are global, so that an extension can restyle them. See #3121, #3123\n* `Renderer.Component.ImageReference` shows an image as the details of a pod do: a badge with the image as the object names it, and the digest of the image the node pulled as its tooltip. `K8sApi` types `PodContainerStatus.volumeMounts`, which carries the digest of an image volume. See [the contract](https://github.com/freelensapp/freelens/blob/main/docs/extensions/api.md#an-image-shows-the-image-the-node-pulled-for-it). See #3130\n* `Node.getWarningConditions()` reports only the conditions Kubernetes defines: `Ready` when it is not true, and the pressure conditions and `NetworkUnavailable` when they are. A condition such as `EtcdIsVoter` of k3s is no longer a warning. See #2924\n* `Common.Types` names the helper types of the signatures of the API: `JsonValue`, `PartialDeep`, `ReadonlyDeep`, `RequireAtLeastOne`, `RequireExactlyOne`, `SetRequired` and `ValueOf`. `type-fest` is no longer a dependency of `@freelensapp/extensions`: an extension that imports it declares it in its own `devDependencies`. See #3064, #3065\n* The declared `orderNumber` of `clusterPageMenus` orders the menus of an extension, and their children, in the sidebar again. See #2959, #2987\n* `K8sApi` has the `MutatingAdmissionPolicy` and `MutatingAdmissionPolicyBinding` models, `Node.getKernelVersion()`, `Ingress.getIngressClassName()`, `PodSpec.os` typed with `OSName` and `PodOS`, `podsStore.getPodsByNamespace()` and `podsStore.getPodsByPersistentVolumeClaim()`, and the pod lookups of `podsStore`, `jobStore.getJobsByOwner()` and the `getById` and `getByPath` of every store read an index instead of scanning the store. `isAllowedResource` finds the admissionregistration resources, which it looked up under a wrong API group before. See #2411, #2453, #2511, #2945, #3066, #3067, #3069, #3072, #3074\n* `Common.Util.sortCompare` and the stores sort names with numbers by the value of the number, and lowercase and uppercase letters together. See #2974\n* `Renderer.Component.Chart`, `BarChart` and `PieChart` keep the datasets they draw across updates, so a chart no longer replays its opening animation when its data changes, and a field that the new data of a dataset lacks is no longer kept from the previous data. See #3128, #3129\n\n...\n\nFull release notes: https://github.com/freelensapp/freelens/releases/tag/v2.1.0",
+      "release_notes_url": "https://github.com/freelensapp/freelens/releases/tag/v2.1.0",
+      "manifest_version": "1.10.0",
+      "manifest_dir": "manifests/f/Freelensapp/Freelens/2.1.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/freelensapp/freelens/releases/download/v2.1.0/Freelens-2.1.0-windows-amd64.exe",
+          "host": "github.com",
+          "filename": "Freelens-2.1.0-windows-amd64.exe",
+          "sha256": "dbbfeec8f1535e538a23485ec0b8cdb72029ce92004030f8b7bb11119297cfd0",
+          "elevation_requirement": "elevationRequired",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/allusers"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "freelens"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "Freelens 2.1.0"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/freelensapp/freelens/releases/download/v2.1.0/Freelens-2.1.0-windows-amd64.exe",
+          "host": "github.com",
+          "filename": "Freelens-2.1.0-windows-amd64.exe",
+          "sha256": "dbbfeec8f1535e538a23485ec0b8cdb72029ce92004030f8b7bb11119297cfd0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/currentuser"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "freelens"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "Freelens 2.1.0"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/freelensapp/freelens/releases/download/v2.1.0/Freelens-2.1.0-windows-arm64.exe",
+          "host": "github.com",
+          "filename": "Freelens-2.1.0-windows-arm64.exe",
+          "sha256": "83b9ad9999438bc19a307dfc13cb90346c202c5ae4d5dcd440df0bc90f0e5f3e",
+          "elevation_requirement": "elevationRequired",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/allusers"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "freelens"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "Freelens 2.1.0"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/freelensapp/freelens/releases/download/v2.1.0/Freelens-2.1.0-windows-arm64.exe",
+          "host": "github.com",
+          "filename": "Freelens-2.1.0-windows-arm64.exe",
+          "sha256": "83b9ad9999438bc19a307dfc13cb90346c202c5ae4d5dcd440df0bc90f0e5f3e",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/currentuser"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "freelens"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "Freelens 2.1.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2.0.0",
+      "release_date": "2026-10-28",
+      "release_notes": "The major release that modernizes Freelens internals and unlocks further development.\n\nv2.0.0 is a full internal rewrite of how Freelens is built, bundled, and tested. The application, its internal packages, and the extension API are now ESM-first, compiled by a single [Vite](https://vite.dev/) (electron-vite) pipeline directly from TypeScript sources, and tested with [Vitest](https://vitest.dev/). The UI runs on React 19, and the extension API has been redesigned as a specified, frozen contract, checked by porting real extensions to it. Most of the work is in the foundation, but the release also brings a standalone terminal, faster and more reliable cluster connections over HTTP/2, custom resources for users who may not list their definitions, verified binary downloads, and a long list of fixes. The extension API is **not compatible with v1 extensions**.\n\n## What's new:\n\n### Breaking Changes\n\n* The extension API has been reorganized and is **not compatible with Freelens v1 extensions**. Extensions must be updated for v2 before they will load. Extensions may now be authored as either ESM or CommonJS, and must target React 19. See the [migration guide](https://github.com/freelensapp/freelens/blob/main/docs/extensions/migrating-from-v1.md). See #2102, #2110, #2304, #2465\n* Extensions are now installed under the application data directory (`<userData>/extensions`) instead of `~/.freelens/extensions`. Extensions installed for v1 are not migrated and have to be installed again in their v2 versions. See #2400, #2467\n* Renderer extensions get no guarantee of Node or Electron, `require()` included; Node work belongs in the main process, reached over IPC. See #2483, #2484\n* Freelens is now ESM-first throughout — the main process, the renderer, all internal modules, and the extension API ship as ES modules. See #2102, #1718\n* macOS 13 Ventura or later is required: Electron 44 no longer supports macOS 12. See #2864\n* Removed the hierarchical-namespaces (HNC) tree view from the namespace details, together with the deprecated `@mui/lab` it was built on. See #2290\n* Downloaded kubectl versions start at Kubernetes 1.22, and the China package mirror option is gone (the mirror stopped syncing). Older clusters use the bundled kubectl. See #2348, #2351\n\n### New Features\n\n* Open a terminal outside a cluster session: a standalone terminal page with its own tabs, reachable from the Welcome page, the Catalog, the hotbar and the command palette. It uses your own shell environment, `KUBECONFIG` and `kubectl`/`helm`, and the application's proxy as `HTTPS_PROXY`. See #2359, #2364\n* Custom resources work for users who may list them but not their `CustomResourceDefinitions`: the sidebar, the list views and the details are built from the cluster's API discovery instead. See #2675, #2676, #2677, #2679\n* Resource search matches across dashes and underscores, so `nginxingress` finds `nginx-ingress`. See #1937, #2711\n* Cluster settings to skip the namespace authorization and metrics endpoint checks, for faster connection to large clusters. See #1699\n* Terminal tabs show startup progress, including the kubectl download and its verification, instead of a stalled \"Connecting ...\". See #2357, #2358, #2367, #2368\n* macOS natural text editing shortcuts in the embedded terminal (Option+Arrow word navigation, Command+Arrow line navigation, Command/Option+Delete). See #1051, #2338, #2354, #2355\n* Installing an extension that is already installed and enabled offers to replace it, or to reinstall the same version, instead of failing with \"Disable or uninstall it first\". See #2798, #2799\n* The Extensions page shows \"Failed to load\" for an enabled extension whose code did not load, with the process, the stage and the error in its tooltip, and labels each install as `verified`, `unverified` or `development` in colour. See #2780, #2787, #2788\n* Downloaded log files have a timestamp in their name, so repeated downloads no longer overwrite each other. See #1884, #2565\n* The Node Group column of the nodes list recognizes kops instance groups. See #2454\n* The installers have their own icon, the application icon with an install badge, so they are no longer mistaken for the application. See #2838\n* The HTTP Proxy preference accepts `socks5://` proxies as well as `http://` and `https://`, and becomes `HTTPS_PROXY` in the terminal outside clusters, as the proxy of a cluster already is in its terminal. Both proxy settings now say what goes through them. See #2433, #2878\n\n### Extensions API\n\n* **A specified contract.** The v2 API is described by normative contracts — the guarantee, the stable surface and the failure mode of each part — and everything it exports stays frozen until the next major. See [api.md](https://github.com/freelensapp/freelens/blob/main/docs/extensions/api.md), [binaries.md](https://github.com/freelensapp/freelens/blob/main/docs/extensions/binaries.md) and the [migration guide](https://github.com/freelensapp/freelens/blob/main/docs/extensions/migrating-from-v1.md) with the v1 → v2 rename table. See #2304, #2465, #2501, #2562\n* **Proven by porting real extensions.** The contract and the migration guide were checked by porting the example, Gateway API, Flux CD, AI, Karpenter, Velero and Freelens for Claude extensions to v2, and every gap found on the way was fixed in the host or in the documentation. The documentation points to [freelens-example-extension](https://github.com/freelensapp/freelens-example-extension) as the reference template, and to its agent skills for creating and porting an extension. See #2653, #2654, #2655, #2662, #2663, #2664, #2665, #2666, #2686, #2687, #2694, #2696, #2705, #2706, #2719, #2723, #2732, #2761, #2770\n* **New delivery mechanism.** A built-in installer replaces pnpm (and drops 20 MB of it from every build): install from a package name, a URL, a `.tgz` file or a local directory, with integrity checked at install time. Extensions are served over a privileged `freelens-extension://` scheme and loaded by URL, and a development extension reloads when it is rebuilt — once per rebuild, also for a build that writes its main and renderer entries in two runs. Installing from a typed Windows drive path now works. See #2400, #2467, #2468, #2469, #2471, #2472, #2500, #2710\n* **Host singletons.** React, ReactDOM, the JSX runtime, MobX, mobx-react and Monaco are shared with extensions through the `FreelensExtensionApi` global, so an extension never ships its own copy. `@ogre-tools/*` is no longer part of the contract; an extension that wants dependency injection bundles its own. See #2450, #2474, #2534, #2535\n* **Complete Kubernetes types.** `K8sApi` re-exports the whole kube-object and kube-api type surfaces, and `KubeApi` and the other type-and-value pairs can be named as types again. The concrete host store classes are no longer exported. See #2365, #2475, #2478, #2480, #2504, #2505\n* **Typed registrations.** `Renderer.K8sApi.detailsFor()` and `menuItemFor()` build detail and menu registrations from the model class, so a component written for another kind does not compile. Pages, preference inputs and hints, menu items and cluster frame components are typed with the props the host actually passes. See #2655, #2656, #2670, #2671, #2672, #2692\n* **Custom resources.** A new `customResources` field lists the custom resources an extension presents with pages of its own, and hides them from the Custom Resources tree of the sidebar while the extension is enabled. The host registers an API and a store for every served version of a CRD, prefers the served storage version, and drops the APIs and stores of a deleted CRD. See #2655, #2656, #2668, #2674, #2698, #2700\n* **The host's kubectl, helm and terminal environment** are available to main-process extensions through `Main.Shell`: the binaries Freelens runs for a cluster, with the download and verification phases reported, and the environment its terminals get. The same code now prepares the cluster, node shell and standalone terminals. See #2704, #2709, #2712, #2715\n* **Renderer-safe utilities.** `Main.Util.fetch`, the host's proxy-aware `fetch`, typed as the standard `fetch` (the renderer uses Chromium's global `fetch`), `createReactKey`, `sha256Hex` and `kustomizeHash` hashing helpers, a Node-free event emitter for `CatalogCategory`, and the Node-bound members removed from `Util`. `Catalog.getAllClusters()` and `getClusterById()` are observable by contract in both processes. See #2395, #2396, #2481, #2482, #2487, #2488, #2489, #2490, #2723, #2732\n* **Fixes found by the ports.** `KubeJsonApi.forCluster` is callable, `objectConstructor` of an API object is the class itself, so a store over a host API applies its watch events, `ExtensionStore` accepts a model declared as an interface, disabling an extension stops the sync of its stores instead of leaving two copies saving each other in an endless loop, stylesheets load without console errors, and `Renderer.Navigation.navigate` warns about a relative pathname. An unset boolean query value of `KubeApi` (`follow`, `watch`, `previous`, `timestamps`) is no longer sent as `true`, and `PodApi.deleteWithFinalizers()` really clears the finalizers. See #2651, #2652, #2667, #2669, #2707, #2708, #2721, #2722, #2759, #2767, #2770\n* **A leaner published package.** `@freelensapp/extensions` ships a self-contained declaration built with TypeScript 7 and rolldown-plugin-dts. Unused members that pulled Electron, `react-window`, `@xterm/xterm`, MUI, `forRemoteCluster` and several abandoned packages into the declaration are gone, every external package it imports is declared, and the build fails if it ever references Node. See #2360, #2363, #2375, #2388, #2445, #2446, #2485, #2486, #2498, #2499, #2545, #2557, #2559\n* An in-repo fixture extension tests the contract in the unit and integration suites on all three platforms. See #2451, #2452, #2492, #2500\n\n...\n\nFull release notes: https://github.com/freelensapp/freelens/releases/tag/v2.0.0",
+      "release_notes_url": "https://github.com/freelensapp/freelens/releases/tag/v2.0.0",
+      "manifest_version": "1.10.0",
+      "manifest_dir": "manifests/f/Freelensapp/Freelens/2.0.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/freelensapp/freelens/releases/download/v2.0.0/Freelens-2.0.0-windows-amd64.exe",
+          "host": "github.com",
+          "filename": "Freelens-2.0.0-windows-amd64.exe",
+          "sha256": "b777e99397aeec525f7d8a8e0f29b9550266a385c283338fd18c1003928d95b6",
+          "elevation_requirement": "elevationRequired",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/allusers"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "freelens"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "Freelens 2.0.0"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/freelensapp/freelens/releases/download/v2.0.0/Freelens-2.0.0-windows-amd64.exe",
+          "host": "github.com",
+          "filename": "Freelens-2.0.0-windows-amd64.exe",
+          "sha256": "b777e99397aeec525f7d8a8e0f29b9550266a385c283338fd18c1003928d95b6",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/currentuser"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "freelens"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "Freelens 2.0.0"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/freelensapp/freelens/releases/download/v2.0.0/Freelens-2.0.0-windows-arm64.exe",
+          "host": "github.com",
+          "filename": "Freelens-2.0.0-windows-arm64.exe",
+          "sha256": "894fb8370ffb509975bc407c5b12667ba5d274ce3f9c90eef586fcff1ddb4847",
+          "elevation_requirement": "elevationRequired",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/allusers"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "freelens"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "Freelens 2.0.0"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/freelensapp/freelens/releases/download/v2.0.0/Freelens-2.0.0-windows-arm64.exe",
+          "host": "github.com",
+          "filename": "Freelens-2.0.0-windows-arm64.exe",
+          "sha256": "894fb8370ffb509975bc407c5b12667ba5d274ce3f9c90eef586fcff1ddb4847",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/currentuser"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "freelens"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "Freelens 2.0.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.10.3",
+      "release_date": "2026-07-07",
+      "release_notes": "This is a patch release that adds support for admission policy resources and new Nodes list columns, respects the default-container annotation, and fixes node and pod metrics, cluster loading, cluster events, pod logs, and kubectl binary handling.\n\n## What's new:\n\n### New Features\n\n* Added support for the `ValidatingAdmissionPolicy` and `ValidatingAdmissionPolicyBinding` resources. See #2089, #1688\n\n### Bug Fixes\n\n* Clusters no longer get stuck on the loading screen when the CRD store subscription fires before the cluster proxy is ready. See #2093, #1617\n* Node CPU usage in the Nodes list view is now formatted in cores instead of being rendered as `0.0Ki`. See #2084, #1883\n* The \"Show previous terminated container\" log option is no longer persisted as a global default, so new pod log tabs no longer start with it enabled. See #2096, #2095\n* The bundled kubectl binary is no longer removed when its self-check hits a transient `EBUSY` error (e.g. when the file is briefly locked on Windows). See #2063\n* The default kubectl download mirror is now used as a fallback when the custom mirror preference is left empty. See #2064\n* Prometheus metrics queries no longer fail when `kube_pod_info` exposes duplicate series that differ only by a flapping `pod_ip` / `host_ip` label. See #2086\n\n### Improvements\n\n* The Kubernetes API proxy now supports SOCKS5 proxies for upgrade requests (used by exec, attach, and port-forward), so these features work behind a SOCKS5 proxy. See #2092\n* Freelens now respects the `kubectl.kubernetes.io/default-container` annotation: the Attach, Pod Shell, and Pod Logs actions target the annotated container instead of always using the first one, falling back to the first container when the annotation is missing or invalid. See #2098, #1557\n* The Nodes list view gained pods, instance type, node group, and capacity columns (hidden by default, sortable and searchable) plus a resource requests overlay, which are especially useful on managed-cloud clusters. See #2097, #1940\n* Node memory usage now shows `N/A` instead of `NaN` when metrics-server data is missing. See #2084\n* Pod logs now use a light background in the Light theme instead of always rendering dark. See #2019\n* Cluster sidebar pages that were previously unreachable from the command palette can now be found there. See #2090, #1782\n* Events from the newer `events.k8s.io/v1` API now show their source and repeat count. See #2074\n* Kubeconfigs stored on a WSL 9p share are now watched via polling, so newly added clusters appear without restarting Freelens. See #2083\n* Prometheus/Thanos query errors are now logged with the actual server error to make failing queries easier to diagnose. See #2085\n* The bundled binaries directory is now added to `PATH` in PowerShell and fish terminals, matching the behavior of other shells. See #2062\n\n### Updates\n\n* 17 dependencies have been updated in total.\n* Uses Electron v41.10.0 with Chromium 146.0.7680.216 and Node v24.18.0\n* Has bundled kubectl v1.36.2 and Helm v4.2.2",
+      "release_notes_url": "https://github.com/freelensapp/freelens/releases/tag/v1.10.3",
+      "manifest_version": "1.10.0",
+      "manifest_dir": "manifests/f/Freelensapp/Freelens/1.10.3",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/freelensapp/freelens/releases/download/v1.10.3/Freelens-1.10.3-windows-amd64.exe",
+          "host": "github.com",
+          "filename": "Freelens-1.10.3-windows-amd64.exe",
+          "sha256": "34fe949a895b2bcf5659b8a522498b3bac32a7e87019866562302ed7df9539c5",
+          "elevation_requirement": "elevationRequired",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/allusers"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "freelens"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "Freelens 1.10.3"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/freelensapp/freelens/releases/download/v1.10.3/Freelens-1.10.3-windows-amd64.exe",
+          "host": "github.com",
+          "filename": "Freelens-1.10.3-windows-amd64.exe",
+          "sha256": "34fe949a895b2bcf5659b8a522498b3bac32a7e87019866562302ed7df9539c5",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/currentuser"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "freelens"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "Freelens 1.10.3"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/freelensapp/freelens/releases/download/v1.10.3/Freelens-1.10.3-windows-arm64.exe",
+          "host": "github.com",
+          "filename": "Freelens-1.10.3-windows-arm64.exe",
+          "sha256": "6277ab3414fc9b54d8fb0f6f511522e09a7e7a1bb4e51ab0ce84ab74748ccf9a",
+          "elevation_requirement": "elevationRequired",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/allusers"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "freelens"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "Freelens 1.10.3"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/freelensapp/freelens/releases/download/v1.10.3/Freelens-1.10.3-windows-arm64.exe",
+          "host": "github.com",
+          "filename": "Freelens-1.10.3-windows-arm64.exe",
+          "sha256": "6277ab3414fc9b54d8fb0f6f511522e09a7e7a1bb4e51ab0ce84ab74748ccf9a",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/currentuser"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "freelens"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "Freelens 1.10.3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.10.2",
+      "release_date": "2026-06-28",
+      "release_notes": "This is a patch release containing signed binaries for Windows that should bypass false positive alerts from antivirus programs.\n\n## What's new:\n\n### Bug Fixes\n\n* Fixed extension installs failing when the user-data directory did not contain a `package.json`. See #2016\n* Fixed the pod context menu staying open after clicking a sub-menu item. See #2054\n\n### Improvements\n\n* Windows binaries are now signed, which should prevent false-positive alerts from antivirus programs.\n* `node-pty` now ships as a prebuilt binary to avoid antivirus false positives in `conpty_console_list.node` (Win64.Trojan.Ulise). See #2023, #2018\n* The Helm binary path and the Helm server-side apply preference are now persisted. See #2046\n\n### Updates\n\n* 20 dependencies have been updated in total.\n* Uses Electron v41.9.0 with Chromium 146.0.7680.216 and Node v24.17.0\n* Has bundled kubectl v1.36.2 and Helm v4.2.2",
+      "release_notes_url": "https://github.com/freelensapp/freelens/releases/tag/v1.10.2",
+      "manifest_version": "1.10.0",
+      "manifest_dir": "manifests/f/Freelensapp/Freelens/1.10.2",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/freelensapp/freelens/releases/download/v1.10.2/Freelens-1.10.2-windows-amd64.exe",
+          "host": "github.com",
+          "filename": "Freelens-1.10.2-windows-amd64.exe",
+          "sha256": "d1c9971b6db72293a240df9653d3f34b44777e3dda6bdd10238db3498e1e7018",
+          "elevation_requirement": "elevationRequired",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/allusers"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "freelens"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "Freelens 1.10.2"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/freelensapp/freelens/releases/download/v1.10.2/Freelens-1.10.2-windows-amd64.exe",
+          "host": "github.com",
+          "filename": "Freelens-1.10.2-windows-amd64.exe",
+          "sha256": "d1c9971b6db72293a240df9653d3f34b44777e3dda6bdd10238db3498e1e7018",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/currentuser"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "freelens"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "Freelens 1.10.2"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/freelensapp/freelens/releases/download/v1.10.2/Freelens-1.10.2-windows-arm64.exe",
+          "host": "github.com",
+          "filename": "Freelens-1.10.2-windows-arm64.exe",
+          "sha256": "df5df4312d95a5d1d34334d9c010b5dddfdb4085aa8ed5549ee683a60393a38e",
+          "elevation_requirement": "elevationRequired",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/allusers"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "freelens"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "Freelens 1.10.2"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/freelensapp/freelens/releases/download/v1.10.2/Freelens-1.10.2-windows-arm64.exe",
+          "host": "github.com",
+          "filename": "Freelens-1.10.2-windows-arm64.exe",
+          "sha256": "df5df4312d95a5d1d34334d9c010b5dddfdb4085aa8ed5549ee683a60393a38e",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/currentuser"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "freelens"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "Freelens 1.10.2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.10.1",
+      "release_date": "2026-06-20",
+      "release_notes": "## What's new:\n\nThis is a patch release with fixes and updates for v1.10.0 that couldn't be released as Flatpak because of the issue with the `app.asar` archive.\n\n### Bug Fixes\n\n* Fixed empty lines accumulating below word-wrapped log blocks in the log viewer. See #2006\n* Synchronous spawn errors from external binaries (e.g. kubectl, helm) are now reported as failures instead of crashing the app. See #2001\n\n### Improvements\n\n* Reduced packaged app size by excluding cross-platform native binaries at pack time instead of pruning `app.asar`. See #2000\n* Release artifacts now include a Software Bill of Materials (SBOM). See #2005\n\n### Updates\n\n* 5 dependencies have been updated in total, including 3 security updates.\n* Uses Electron v41.7.2 with Chromium 146.0.7680.216 and Node v24.15.0\n* Has bundled kubectl v1.36.2 and Helm v4.2.2",
+      "release_notes_url": "https://github.com/freelensapp/freelens/releases/tag/v1.10.1",
+      "manifest_version": "1.10.0",
+      "manifest_dir": "manifests/f/Freelensapp/Freelens/1.10.1",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/freelensapp/freelens/releases/download/v1.10.1/Freelens-1.10.1-windows-amd64.exe",
+          "host": "github.com",
+          "filename": "Freelens-1.10.1-windows-amd64.exe",
+          "sha256": "88a7bcfec8094a96edfbca45a791e219cab65ce6da9f7c235d0f2740867b0f94",
+          "elevation_requirement": "elevationRequired",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/allusers"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "freelens"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "Freelens 1.10.1"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/freelensapp/freelens/releases/download/v1.10.1/Freelens-1.10.1-windows-amd64.exe",
+          "host": "github.com",
+          "filename": "Freelens-1.10.1-windows-amd64.exe",
+          "sha256": "88a7bcfec8094a96edfbca45a791e219cab65ce6da9f7c235d0f2740867b0f94",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/currentuser"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "freelens"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "Freelens 1.10.1"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/freelensapp/freelens/releases/download/v1.10.1/Freelens-1.10.1-windows-arm64.exe",
+          "host": "github.com",
+          "filename": "Freelens-1.10.1-windows-arm64.exe",
+          "sha256": "74e95ad720d94c9929aa32688bf6e0b6d4f7588f370577ca464617b83790cec3",
+          "elevation_requirement": "elevationRequired",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/allusers"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "freelens"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "Freelens 1.10.1"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/freelensapp/freelens/releases/download/v1.10.1/Freelens-1.10.1-windows-arm64.exe",
+          "host": "github.com",
+          "filename": "Freelens-1.10.1-windows-arm64.exe",
+          "sha256": "74e95ad720d94c9929aa32688bf6e0b6d4f7588f370577ca464617b83790cec3",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/currentuser"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "freelens"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "Freelens 1.10.1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.9.0",
+      "release_date": "2026-05-05",
+      "release_notes": "## What's new:\n\n* Pods can be resized by patching their resources or container resources. See #1805, #1840\n* Logs can be wrapped for better readability. See #1674\n* When pressing `Ctrl+F`/`Cmd+F` in the pod logs view, the search input is now prefilled with the currently selected text. See #1672\n* Fixed search input when too fast typing caused dropping characters while typing. See #1646, #1809\n* OpenShift Prometheus support with bearer token authentication. See #1647\n* Prometheus HTTP request method can be switched from GET to POST. See #1824\n* Correct service labels are used to detect Helm chart with Prometheus. See #1783\n* Gracefully exiting remote shell to prevent orphaning shell sessions. See #1691\n* Better handling for high-volume terminal traffic during large file transfers. See #1694\n* Added a warning column for pods with K8s warning events. See #1540, #1539\n* The default color theme now is \"Sync with system\". See #1834\n* 109 dependencies have been updated in total.\n* Uses Electron v39.8.9 with Chrome v142.0.7444.265 and Node v22.22.1\n* Has bundled kubectl v1.36.0 and Helm v4.1.4",
+      "release_notes_url": "https://github.com/freelensapp/freelens/releases/tag/v1.9.0",
+      "manifest_version": "1.10.0",
+      "manifest_dir": "manifests/f/Freelensapp/Freelens/1.9.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/freelensapp/freelens/releases/download/v1.9.0/Freelens-1.9.0-windows-amd64.exe",
+          "host": "github.com",
+          "filename": "Freelens-1.9.0-windows-amd64.exe",
+          "sha256": "ceedd0b4ed36c79bc467c4903425c26313f37983bf1a2a309d35db1bc5237827",
+          "elevation_requirement": "elevationRequired",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/allusers"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "freelens"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "Freelens 1.9.0"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/freelensapp/freelens/releases/download/v1.9.0/Freelens-1.9.0-windows-amd64.exe",
+          "host": "github.com",
+          "filename": "Freelens-1.9.0-windows-amd64.exe",
+          "sha256": "ceedd0b4ed36c79bc467c4903425c26313f37983bf1a2a309d35db1bc5237827",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/currentuser"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "freelens"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "Freelens 1.9.0"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/freelensapp/freelens/releases/download/v1.9.0/Freelens-1.9.0-windows-arm64.exe",
+          "host": "github.com",
+          "filename": "Freelens-1.9.0-windows-arm64.exe",
+          "sha256": "eb4988f6d09629f37a3bfaf5c68a620a8fdb4d3b6f0eaea7d75c85d3236a04aa",
+          "elevation_requirement": "elevationRequired",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/allusers"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "freelens"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "Freelens 1.9.0"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/freelensapp/freelens/releases/download/v1.9.0/Freelens-1.9.0-windows-arm64.exe",
+          "host": "github.com",
+          "filename": "Freelens-1.9.0-windows-arm64.exe",
+          "sha256": "eb4988f6d09629f37a3bfaf5c68a620a8fdb4d3b6f0eaea7d75c85d3236a04aa",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/currentuser"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "freelens"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "Freelens 1.9.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.8.1",
+      "release_date": "2026-02-13",
+      "release_notes": "# What's new\n\n* New section for favorite items in a sidebar menu. See #1565\n* Fixed a regression when Freelens stopped working with active HTTP proxy. See #1552, #1526\n* Fixed an issue where the line progress for CPU and memory was not visible in PodDetailsList. See #1556\n* Fixed HPA metrics for type ContainerResource. See #1537\n* Fixed Prometheus Operator support. See #1529\n* Fixed typos in the template names. See #1548\n* Electron v39.5.2 with Chrome v142.0.7444.265 and Node v22.22.0.\n* kubectl 1.35.1\n* Helm 4.1.1",
+      "release_notes_url": "https://github.com/freelensapp/freelens/releases/tag/v1.8.1",
+      "manifest_version": "1.10.0",
+      "manifest_dir": "manifests/f/Freelensapp/Freelens/1.8.1",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/freelensapp/freelens/releases/download/v1.8.1/Freelens-1.8.1-windows-amd64.exe",
+          "host": "github.com",
+          "filename": "Freelens-1.8.1-windows-amd64.exe",
+          "sha256": "c25f5b58df5828a40d5f0d2bf073ef7c4e8b20c622f0577b6237e8dce605bcd1",
+          "elevation_requirement": "elevationRequired",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/allusers"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "freelens"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "Freelens 1.8.1"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/freelensapp/freelens/releases/download/v1.8.1/Freelens-1.8.1-windows-amd64.exe",
+          "host": "github.com",
+          "filename": "Freelens-1.8.1-windows-amd64.exe",
+          "sha256": "c25f5b58df5828a40d5f0d2bf073ef7c4e8b20c622f0577b6237e8dce605bcd1",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/currentuser"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "freelens"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "Freelens 1.8.1"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/freelensapp/freelens/releases/download/v1.8.1/Freelens-1.8.1-windows-arm64.exe",
+          "host": "github.com",
+          "filename": "Freelens-1.8.1-windows-arm64.exe",
+          "sha256": "c14ea8cf83bcd9c491ca3400d989fbc6593e73847ab7e0b83ffc11bff7589c60",
+          "elevation_requirement": "elevationRequired",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/allusers"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "freelens"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "Freelens 1.8.1"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/freelensapp/freelens/releases/download/v1.8.1/Freelens-1.8.1-windows-arm64.exe",
+          "host": "github.com",
+          "filename": "Freelens-1.8.1-windows-arm64.exe",
+          "sha256": "c14ea8cf83bcd9c491ca3400d989fbc6593e73847ab7e0b83ffc11bff7589c60",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/currentuser"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "freelens"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "Freelens 1.8.1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.8.0",
+      "release_date": "2025-12-29",
+      "release_notes": "## What's new\n\n* Menu items can be reordered. See #1248\n* Columns can be resized. See #1514\n* Correctly install helm chart with edited values. See #1510 \n* API: New API for multi-cluster operations in extensions. See #1430\n* Internals: explicit registration of DI components. See #1474\n* Electron v39.2.7 with Chromium 142.0.7444.235 and Node 22.21.1\n* Kubernetes 1.35.0\n* Helm 4.0.4",
+      "release_notes_url": "https://github.com/freelensapp/freelens/releases/tag/v1.8.0",
+      "manifest_version": "1.10.0",
+      "manifest_dir": "manifests/f/Freelensapp/Freelens/1.8.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/freelensapp/freelens/releases/download/v1.8.0/Freelens-1.8.0-windows-amd64.exe",
+          "host": "github.com",
+          "filename": "Freelens-1.8.0-windows-amd64.exe",
+          "sha256": "d6488a98e6c4763f48244a7f353780ef460e2fae2762bcc0a4d0493c89d801ac",
+          "elevation_requirement": "elevationRequired",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/allusers"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "freelens"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "Freelens 1.8.0"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/freelensapp/freelens/releases/download/v1.8.0/Freelens-1.8.0-windows-amd64.exe",
+          "host": "github.com",
+          "filename": "Freelens-1.8.0-windows-amd64.exe",
+          "sha256": "d6488a98e6c4763f48244a7f353780ef460e2fae2762bcc0a4d0493c89d801ac",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/currentuser"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "freelens"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "Freelens 1.8.0"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/freelensapp/freelens/releases/download/v1.8.0/Freelens-1.8.0-windows-arm64.exe",
+          "host": "github.com",
+          "filename": "Freelens-1.8.0-windows-arm64.exe",
+          "sha256": "e38e575af062519250b7b8dee54aea61c42ea3981b5a15bf72a942a9cdba82ba",
+          "elevation_requirement": "elevationRequired",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/allusers"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "freelens"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "Freelens 1.8.0"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/freelensapp/freelens/releases/download/v1.8.0/Freelens-1.8.0-windows-arm64.exe",
+          "host": "github.com",
+          "filename": "Freelens-1.8.0-windows-arm64.exe",
+          "sha256": "e38e575af062519250b7b8dee54aea61c42ea3981b5a15bf72a942a9cdba82ba",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/currentuser"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "freelens"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "Freelens 1.8.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.7.0",
+      "release_date": "2025-12-03",
+      "release_notes": "New features and some bug fixes.\n\n* Optional modes for YAML editor: to show managed fields or sort keys. See #1427, #1399, #814\n* Windows Portable distribution target is available to download. See #1436, #1416\n* More safe dereferencing of values in env and envFrom fields that fixes crashes. See #1390, #1389\n* Presentation of host and pod IPs that fixes crashes. See #1415, \n* Presentation of pod-level resource requests and limits. See #1426, #1251\n* Presentation of managed fields. See #1411\n* Middle mouse click doesn't open the default browser. See #1395\n* Custom User-Agent is used for Kubernetes API queries. See #1412\n* Additional notification about the new version of Freelens. See #1393, #714\n* Extensions API changes: New functions to query registered Kubernetes clusters. See #1422, #1421, #1429, #1173\n* Helm upgraded to v4.0.1. See #1363",
+      "release_notes_url": "https://github.com/freelensapp/freelens/releases/tag/v1.7.0",
+      "manifest_version": "1.10.0",
+      "manifest_dir": "manifests/f/Freelensapp/Freelens/1.7.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/freelensapp/freelens/releases/download/v1.7.0/Freelens-1.7.0-windows-amd64.exe",
+          "host": "github.com",
+          "filename": "Freelens-1.7.0-windows-amd64.exe",
+          "sha256": "cf42a52483907223fc30eda513cde281b23f29eaf1f44e0fa4f8c16d4a5eda52",
+          "elevation_requirement": "elevationRequired",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/allusers"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "freelens"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "Freelens 1.7.0"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/freelensapp/freelens/releases/download/v1.7.0/Freelens-1.7.0-windows-amd64.exe",
+          "host": "github.com",
+          "filename": "Freelens-1.7.0-windows-amd64.exe",
+          "sha256": "cf42a52483907223fc30eda513cde281b23f29eaf1f44e0fa4f8c16d4a5eda52",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/currentuser"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "freelens"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "Freelens 1.7.0"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/freelensapp/freelens/releases/download/v1.7.0/Freelens-1.7.0-windows-arm64.exe",
+          "host": "github.com",
+          "filename": "Freelens-1.7.0-windows-arm64.exe",
+          "sha256": "ffbd65caa5ff3e4cb24d41baf021b499a6317deed6d1ff1f8510bd80dd4d8a69",
+          "elevation_requirement": "elevationRequired",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/allusers"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "freelens"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "Freelens 1.7.0"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/freelensapp/freelens/releases/download/v1.7.0/Freelens-1.7.0-windows-arm64.exe",
+          "host": "github.com",
+          "filename": "Freelens-1.7.0-windows-arm64.exe",
+          "sha256": "ffbd65caa5ff3e4cb24d41baf021b499a6317deed6d1ff1f8510bd80dd4d8a69",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/currentuser"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "freelens"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "Freelens 1.7.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.6.2",
+      "release_date": "2025-11-19",
+      "release_notes": "## What's Changed\n\n* New column with direct access to logs of the main container. See #1301\n* Right-click open context menu on resources list view. See #1294, #1318\n* Persistent mode for search with the option to link views and namespaces. See #722, #1303, #1317, #1321\n* Option to auto-hide the toolbar. See #780, #1291\n* Option to hide systray icon. See #1307, #1369, #1371\n* Pods present value from resourceFieldref. See #1366\n* Cluster search and port forwards are available from the command palette. See #925, #1272, #1330\n* Less confusing indicator for restarted containers. See #1237, #1315\n* Annotations are not a part of the search field. See #1335\n* CRDs store refresh after changes. See #1250\n* New components LinkToStorageClass and LinkToConfigMap. See #1365\n* Turborepo is used for faster builds. See #1331\n* Licenses of used libraries and components are listed under the Help menu. See #1316\n* Kubernetes 1.34.2\n* Helm 3.19.2\n* freelens-k8s-proxy 1.4.1.\n\n**Full Changelog**: https://github.com/freelensapp/freelens/compare/v1.6.1...v1.6.2",
+      "release_notes_url": "https://github.com/freelensapp/freelens/releases/tag/v1.6.2",
+      "manifest_version": "1.10.0",
+      "manifest_dir": "manifests/f/Freelensapp/Freelens/1.6.2",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/freelensapp/freelens/releases/download/v1.6.2/Freelens-1.6.2-windows-amd64.exe",
+          "host": "github.com",
+          "filename": "Freelens-1.6.2-windows-amd64.exe",
+          "sha256": "84f82fb1b9e88d9b1cd0951a6280cefa73d1e475b85a6914687f1ee8b1833833",
+          "elevation_requirement": "elevationRequired",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/allusers"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "freelens"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "Freelens 1.6.2"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/freelensapp/freelens/releases/download/v1.6.2/Freelens-1.6.2-windows-amd64.exe",
+          "host": "github.com",
+          "filename": "Freelens-1.6.2-windows-amd64.exe",
+          "sha256": "84f82fb1b9e88d9b1cd0951a6280cefa73d1e475b85a6914687f1ee8b1833833",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/currentuser"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "freelens"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "Freelens 1.6.2"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/freelensapp/freelens/releases/download/v1.6.2/Freelens-1.6.2-windows-arm64.exe",
+          "host": "github.com",
+          "filename": "Freelens-1.6.2-windows-arm64.exe",
+          "sha256": "d9818982073a529a8ffa35730c7025865996ee14c05254959f7faa4cbd6b2d4e",
+          "elevation_requirement": "elevationRequired",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/allusers"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "freelens"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "Freelens 1.6.2"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/freelensapp/freelens/releases/download/v1.6.2/Freelens-1.6.2-windows-arm64.exe",
+          "host": "github.com",
+          "filename": "Freelens-1.6.2-windows-arm64.exe",
+          "sha256": "d9818982073a529a8ffa35730c7025865996ee14c05254959f7faa4cbd6b2d4e",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/currentuser"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "freelens"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "Freelens 1.6.2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.6.1",
+      "release_date": "2025-09-26",
+      "release_notes": "Bugfixing release that address the problem on Windows with opening the terminal.\n\n* Removed security patch that broke application on Windows (#1228, #1232)\n\n## Notes from v1.6.0:\n\nReady for Kubernetes v1.34. New improvements and bug fixes.\n\n* Views for (cluster) role bindings show more details and hyperlinks to (cluster) roles and service accounts. (#1125)\n* Added HTTPS support and custom prefix in Prometheus settings. (#1131)\n* Pods and other resources can be force deleted or force finalized. (#1147)\n* Pods and Deployments lists have some additional columns that are hidden by default. (#1136)\n  * New column with pod IP address (hidden by default).\n  * New (old) column with number of deployment replicas in `N/N` format (hidden by default).\n  * Columns with node and QoS are now hidden by default.\n  * More hyperlinks in the details.\n* Node list shows Ready/NotReady condition and has a column if the node is schedulable. (#1196, #1207)\n* CronJob and Job have a field \"Resumed\" rather than \"Suspend\". (#1141)\n* Items to the list of allowed namespaces or groups and roles to the bindings can be added from a single comma-separated string. (#1144) \n* Only the first load balancer and the rule of the ingress are shown in the list and more in the tooltip. (#1146, #1217)\n* Better compatibility with VictoriaMetrics. (#1111, #1202)\n* Paste action works for the search box in the editor, too. (#1216)\n* More assertions to prevent crashes. (#1145, #1201)\n* Fixed CVE-2025-7783, CVE-2025-54798, CVE-2025-5889 in dependencies. (#1209, #1210, #1211, #1213)\n* Updated Electron 35.7.5\n* Updated Helm 3.19.0\n* Updated kubectl 1.34.1\n* 55 other dependencies have been updated in total.",
+      "release_notes_url": "https://github.com/freelensapp/freelens/releases/tag/v1.6.1",
+      "manifest_version": "1.10.0",
+      "manifest_dir": "manifests/f/Freelensapp/Freelens/1.6.1",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/freelensapp/freelens/releases/download/v1.6.1/Freelens-1.6.1-windows-amd64.exe",
+          "host": "github.com",
+          "filename": "Freelens-1.6.1-windows-amd64.exe",
+          "sha256": "aa6fe845ac19708b08e3ef12ecfc2b8bdf7f5c65d3e602735629ba222147daff",
+          "elevation_requirement": "elevationRequired",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/allusers"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "freelens"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "Freelens 1.6.1"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/freelensapp/freelens/releases/download/v1.6.1/Freelens-1.6.1-windows-amd64.exe",
+          "host": "github.com",
+          "filename": "Freelens-1.6.1-windows-amd64.exe",
+          "sha256": "aa6fe845ac19708b08e3ef12ecfc2b8bdf7f5c65d3e602735629ba222147daff",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/currentuser"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "freelens"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "Freelens 1.6.1"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/freelensapp/freelens/releases/download/v1.6.1/Freelens-1.6.1-windows-arm64.exe",
+          "host": "github.com",
+          "filename": "Freelens-1.6.1-windows-arm64.exe",
+          "sha256": "0b95b3b8338d8618a9e36c5b1c8a5d06df7f60329777cc3dc80b5a02bca39c9e",
+          "elevation_requirement": "elevationRequired",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/allusers"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "freelens"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "Freelens 1.6.1"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/freelensapp/freelens/releases/download/v1.6.1/Freelens-1.6.1-windows-arm64.exe",
+          "host": "github.com",
+          "filename": "Freelens-1.6.1-windows-arm64.exe",
+          "sha256": "0b95b3b8338d8618a9e36c5b1c8a5d06df7f60329777cc3dc80b5a02bca39c9e",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/currentuser"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "freelens"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "Freelens 1.6.1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.6.0",
+      "release_date": "2025-09-24",
+      "release_notes": "Ready for Kubernetes v1.34. New improvements and bug fixes.\n\n* Views for (cluster) role bindings show more details and hyperlinks to (cluster) roles and service accounts. (#1125)\n* Added HTTPS support and custom prefix in Prometheus settings. (#1131)\n* Pods and other resources can be force deleted or force finalized. (#1147)\n* Pods and Deployments lists have some additional columns that are hidden by default. (#1136)\n  * New column with pod IP address (hidden by default).\n  * New (old) column with number of deployment replicas in `N/N` format (hidden by default).\n  * Columns with node and QoS are now hidden by default.\n  * More hyperlinks in the details.\n* Node list shows Ready/NotReady condition and has a column if the node is schedulable. (#1196, #1207)\n* CronJob and Job have a field \"Resumed\" rather than \"Suspend\". (#1141)\n* Items to the list of allowed namespaces or groups and roles to the bindings can be added from a single comma-separated string. (#1144) \n* Only the first load balancer and the rule of the ingress are shown in the list and more in the tooltip. (#1146, #1217)\n* Better compatibility with VictoriaMetrics. (#1111, #1202)\n* Paste action works for the search box in the editor, too. (#1216)\n* More assertions to prevent crashes. (#1145, #1201)\n* Fixed CVE-2025-7783, CVE-2025-54798, CVE-2025-5889 in dependencies. (#1209, #1210, #1211, #1213)\n* Updated Electron to 35.7.5\n* Updated Helm to 3.19.0\n* Updated kubectl to 1.34.1\n* Updated freelens-k8s-proxy to 1.4.0 \n* 55 other dependencies have been updated in total.",
+      "release_notes_url": "https://github.com/freelensapp/freelens/releases/tag/v1.6.0",
+      "manifest_version": "1.10.0",
+      "manifest_dir": "manifests/f/Freelensapp/Freelens/1.6.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/freelensapp/freelens/releases/download/v1.6.0/Freelens-1.6.0-windows-amd64.exe",
+          "host": "github.com",
+          "filename": "Freelens-1.6.0-windows-amd64.exe",
+          "sha256": "525e7dea52d048b9539947dd18f9aa662b03f645c2d222feb54abff19051ddf6",
+          "elevation_requirement": "elevationRequired",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/allusers"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "freelens"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "Freelens 1.6.0"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/freelensapp/freelens/releases/download/v1.6.0/Freelens-1.6.0-windows-amd64.exe",
+          "host": "github.com",
+          "filename": "Freelens-1.6.0-windows-amd64.exe",
+          "sha256": "525e7dea52d048b9539947dd18f9aa662b03f645c2d222feb54abff19051ddf6",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/currentuser"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "freelens"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "Freelens 1.6.0"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/freelensapp/freelens/releases/download/v1.6.0/Freelens-1.6.0-windows-arm64.exe",
+          "host": "github.com",
+          "filename": "Freelens-1.6.0-windows-arm64.exe",
+          "sha256": "ec2d013ef17e53a4dbe47637f7c175bcefe2990e3f892ad9a77277096d0072f9",
+          "elevation_requirement": "elevationRequired",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/allusers"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "freelens"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "Freelens 1.6.0"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/freelensapp/freelens/releases/download/v1.6.0/Freelens-1.6.0-windows-arm64.exe",
+          "host": "github.com",
+          "filename": "Freelens-1.6.0-windows-arm64.exe",
+          "sha256": "ec2d013ef17e53a4dbe47637f7c175bcefe2990e3f892ad9a77277096d0072f9",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/currentuser"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "freelens"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "Freelens 1.6.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.5.3",
+      "release_date": "2025-08-18",
+      "release_notes": "The maintenance release with some improvements and bug fixes:\n\n* The timestamps with duration are presented in Cronjob, Event, Job, and Pod details (#1066)\n* The timestamp is shown in the object details when the object is deleted (#1074)\n* Consistent presentation of Kubernetes object conditions (#1077)\n* All available resources are shown for the nodes (#1098)\n* Events are ordered (#1095)\n* CRDs views show short names list (#1088)\n* Application should not crash if pod metrics do not have information about containers (#1068, #1073)\n* API: DurationAbsoluteTimestamp is exported (#1066)\n* API: DrawerItem component has name optional (#1070)\n* Updated Electron 35.7.4 with Chrome 134.0.6998.205 and Node 22.16.0\n* Updated Helm 3.18.5\n* Updated kubectl 1.33.4\n* 39 dependencies updated in total",
+      "release_notes_url": "https://github.com/freelensapp/freelens/releases/tag/v1.5.3",
+      "manifest_version": "1.10.0",
+      "manifest_dir": "manifests/f/Freelensapp/Freelens/1.5.3",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/freelensapp/freelens/releases/download/v1.5.3/Freelens-1.5.3-windows-amd64.exe",
+          "host": "github.com",
+          "filename": "Freelens-1.5.3-windows-amd64.exe",
+          "sha256": "6db3ca065b96d9372fd958338707c8ba95d51dbf2c2a87618c27f5a155326b35",
+          "elevation_requirement": "elevationRequired",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/allusers"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "freelens"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "Freelens 1.5.3"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/freelensapp/freelens/releases/download/v1.5.3/Freelens-1.5.3-windows-amd64.exe",
+          "host": "github.com",
+          "filename": "Freelens-1.5.3-windows-amd64.exe",
+          "sha256": "6db3ca065b96d9372fd958338707c8ba95d51dbf2c2a87618c27f5a155326b35",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/currentuser"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "freelens"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "Freelens 1.5.3"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/freelensapp/freelens/releases/download/v1.5.3/Freelens-1.5.3-windows-arm64.exe",
+          "host": "github.com",
+          "filename": "Freelens-1.5.3-windows-arm64.exe",
+          "sha256": "9ecfa7a1884472dc9a597745c641e845b62b9d63a1d3f9b7950a604ff1aab8e7",
+          "elevation_requirement": "elevationRequired",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/allusers"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "freelens"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "Freelens 1.5.3"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/freelensapp/freelens/releases/download/v1.5.3/Freelens-1.5.3-windows-arm64.exe",
+          "host": "github.com",
+          "filename": "Freelens-1.5.3-windows-arm64.exe",
+          "sha256": "9ecfa7a1884472dc9a597745c641e845b62b9d63a1d3f9b7950a604ff1aab8e7",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/currentuser"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "freelens"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "Freelens 1.5.3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.5.2",
+      "release_date": "2025-07-20",
+      "release_notes": "## What's Changed\n* Updates dependency `compression` to ^v1.8.1 that uses `on-headers` with fix for CVE-2025-7339 (#1023)\n* Fixes incorrect presentation of the restarted containers in Pods list and details view (#1016, #1018)\n* Restarted containers should be shown as running again (#1015)\n* More types are exported in Extensions API (#1019)\n\n**Full Changelog**: https://github.com/freelensapp/freelens/compare/v1.5.1...v1.5.2\n\n**Discussion**: https://github.com/freelensapp/freelens/discussions/1024",
+      "release_notes_url": "https://github.com/freelensapp/freelens/releases/tag/v1.5.2",
+      "manifest_version": "1.10.0",
+      "manifest_dir": "manifests/f/Freelensapp/Freelens/1.5.2",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/freelensapp/freelens/releases/download/v1.5.2/Freelens-1.5.2-windows-amd64.exe",
+          "host": "github.com",
+          "filename": "Freelens-1.5.2-windows-amd64.exe",
+          "sha256": "d62742bafffda896ca2e64abf6a88bc784e2b9ca824240b56dbe3e6f975b0f53",
+          "elevation_requirement": "elevationRequired",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/allusers"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "freelens"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "Freelens 1.5.2"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/freelensapp/freelens/releases/download/v1.5.2/Freelens-1.5.2-windows-amd64.exe",
+          "host": "github.com",
+          "filename": "Freelens-1.5.2-windows-amd64.exe",
+          "sha256": "d62742bafffda896ca2e64abf6a88bc784e2b9ca824240b56dbe3e6f975b0f53",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/currentuser"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "freelens"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "Freelens 1.5.2"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/freelensapp/freelens/releases/download/v1.5.2/Freelens-1.5.2-windows-arm64.exe",
+          "host": "github.com",
+          "filename": "Freelens-1.5.2-windows-arm64.exe",
+          "sha256": "f9fa26c2aded1672cb19fe159d2bf973844715ed6ae25dee53219023fe0bb699",
+          "elevation_requirement": "elevationRequired",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/allusers"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "freelens"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "Freelens 1.5.2"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/freelensapp/freelens/releases/download/v1.5.2/Freelens-1.5.2-windows-arm64.exe",
+          "host": "github.com",
+          "filename": "Freelens-1.5.2-windows-arm64.exe",
+          "sha256": "f9fa26c2aded1672cb19fe159d2bf973844715ed6ae25dee53219023fe0bb699",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/currentuser"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "freelens"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "Freelens 1.5.2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.5.1",
+      "release_date": "2025-07-17",
+      "release_notes": "## What's Changed\n* Fixed regression in Extensions API (#997)\n* Restarted containers are shown as green square and with a yellow border rather than grey (#1004)\n* Freelens can fetch metrics from Mimir (#1002)\n* Electron 35.7.2\n* kubectl 1.33.3\n* freelens-k8s-proxy 1.3.6 for Kubernetes 1.33.3\n\n**Full Changelog**: https://github.com/freelensapp/freelens/compare/v1.5.0...v1.5.1\n\n**Discussion**: https://github.com/freelensapp/freelens/discussions/1009",
+      "release_notes_url": "https://github.com/freelensapp/freelens/releases/tag/v1.5.1",
+      "manifest_version": "1.10.0",
+      "manifest_dir": "manifests/f/Freelensapp/Freelens/1.5.1",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/freelensapp/freelens/releases/download/v1.5.1/Freelens-1.5.1-windows-amd64.exe",
+          "host": "github.com",
+          "filename": "Freelens-1.5.1-windows-amd64.exe",
+          "sha256": "ea682c9caaba60f822799d6664c7c902d014ffb5a892e1c1c6fa8ea2d7ac794f",
+          "elevation_requirement": "elevationRequired",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/allusers"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "freelens"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "Freelens 1.5.1"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/freelensapp/freelens/releases/download/v1.5.1/Freelens-1.5.1-windows-amd64.exe",
+          "host": "github.com",
+          "filename": "Freelens-1.5.1-windows-amd64.exe",
+          "sha256": "ea682c9caaba60f822799d6664c7c902d014ffb5a892e1c1c6fa8ea2d7ac794f",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/currentuser"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "freelens"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "Freelens 1.5.1"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/freelensapp/freelens/releases/download/v1.5.1/Freelens-1.5.1-windows-arm64.exe",
+          "host": "github.com",
+          "filename": "Freelens-1.5.1-windows-arm64.exe",
+          "sha256": "dd285d0d10bb795d941b35e1eb894c7773bed1119bab6063ab7e1f62f1ed012d",
+          "elevation_requirement": "elevationRequired",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/allusers"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "freelens"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "Freelens 1.5.1"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/freelensapp/freelens/releases/download/v1.5.1/Freelens-1.5.1-windows-arm64.exe",
+          "host": "github.com",
+          "filename": "Freelens-1.5.1-windows-arm64.exe",
+          "sha256": "dd285d0d10bb795d941b35e1eb894c7773bed1119bab6063ab7e1f62f1ed012d",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/currentuser"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "freelens"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "Freelens 1.5.1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.5.0",
+      "release_date": "2025-07-14",
+      "release_notes": "## What's Changed\n* Ephemeral containers are presented in Pods views and menus (#958, #966)\n* Nodes list shows metrics from metrics-server if Prometheus is not available (#986)\n* Better presentation for boolean values (#953, #956)\n* New format of port details for Pods and Services (#982)\n* More details are presented for Services (#983, #989)\n* Removed Kubernetes API batch/v1beta1 (#972)\n* Extension API has all utilities exported in `Common.Util` and all stores and APIs exported in `Renderer.K8sApi` (#950)\n* Extension API has a new class LensExtensionKubeObject that simplifies new classes for CRDs (#991)\n* Electron: 35.7.0 with Chrome: 134.0.6998.205 and Node: 22.16.0\n* Helm v3.18.4\n* 16 dependencies updated in total\n\n**Full Changelog**: https://github.com/freelensapp/freelens/compare/v1.4.0...v1.5.0\n\n**Discussion**: https://github.com/freelensapp/freelens/discussions/935",
+      "release_notes_url": "https://github.com/freelensapp/freelens/releases/tag/v1.5.0",
+      "manifest_version": "1.10.0",
+      "manifest_dir": "manifests/f/Freelensapp/Freelens/1.5.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/freelensapp/freelens/releases/download/v1.5.0/Freelens-1.5.0-windows-amd64.exe",
+          "host": "github.com",
+          "filename": "Freelens-1.5.0-windows-amd64.exe",
+          "sha256": "dd6a96d9b1107e8f7721bc45d9c7eb8b6949ca45ec75ad6d9616ce59f95c898b",
+          "elevation_requirement": "elevationRequired",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/allusers"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "freelens"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "Freelens 1.5.0"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/freelensapp/freelens/releases/download/v1.5.0/Freelens-1.5.0-windows-amd64.exe",
+          "host": "github.com",
+          "filename": "Freelens-1.5.0-windows-amd64.exe",
+          "sha256": "dd6a96d9b1107e8f7721bc45d9c7eb8b6949ca45ec75ad6d9616ce59f95c898b",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/currentuser"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "freelens"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "Freelens 1.5.0"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/freelensapp/freelens/releases/download/v1.5.0/Freelens-1.5.0-windows-arm64.exe",
+          "host": "github.com",
+          "filename": "Freelens-1.5.0-windows-arm64.exe",
+          "sha256": "63885870595eff1a370ed064c797beb48e18a393613c78a1ec3438b611eaebf3",
+          "elevation_requirement": "elevationRequired",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/allusers"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "freelens"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "Freelens 1.5.0"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/freelensapp/freelens/releases/download/v1.5.0/Freelens-1.5.0-windows-arm64.exe",
+          "host": "github.com",
+          "filename": "Freelens-1.5.0-windows-arm64.exe",
+          "sha256": "63885870595eff1a370ed064c797beb48e18a393613c78a1ec3438b611eaebf3",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/currentuser"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "freelens"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "Freelens 1.5.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.4.0",
+      "release_date": "2025-06-29",
+      "release_notes": "Minor improvements in UI. More components and other changes in the Extensions API.\n\n## What's Changed\n\n* New APIs are exported, then extensions can use ie, an event list with filtering for chosen resources. See #841, #858, #859\n* A New view for endpoint slices is added to the Network menu. See #846\n* React JSX runtime is exported in the API so extensions can use it instead of the plain `React.createElement`. See #902 \n* All views have tooltips for items that can be too long to present in the tables. See #882\n* Redesigned view for Jobs that presents all properties from Batch/v1 API. Jobs can be suspended/resumed. See #882\n* Schedules for CronJobs are presented in human-readable form. See #882 \n* Column with number of pods in Deployments and DaemonSets is split to separate columns.\n* Column with labels in Secrets list is removed.\n* IngressClass is not namespaced, and the link to parameters is clickable. See #894, #917\n* \"About Freelens\"  checks if a newer version is available. See #898\n* HTTP proxy from the settings is used to download kubectl matching the cluster version. See #909\n* YAML editor handles `\"yes\"` and `\"no\"` strings correctly. See #881, #886\n* Events from all namespaces are shown in the cluster overview. See #856, #880\n* State files used by pnpm are moved to the application directory. See #920\n* Allow installing extensions on Windows arm64. See #924\n* Validate extensions before installing them. See #924\n* Project uses Biome 2.0 with organized imports. See #869, #874\n* Electron 35.6.0 with Chrome: 134.0.6998.205 and Node 22.15.1\n* Helm 3.18.3\n* kubectl 1.33.2\n* freelens-k8s-proxy 1.3.4 (Update kubernetes packages to v0.33.2)\n\n**Full Changelog**: https://github.com/freelensapp/freelens/compare/v1.3.2...v1.4.0\n\n**Discussion**: https://github.com/freelensapp/freelens/discussions/857",
+      "release_notes_url": "https://github.com/freelensapp/freelens/releases/tag/v1.4.0",
+      "manifest_version": "1.10.0",
+      "manifest_dir": "manifests/f/Freelensapp/Freelens/1.4.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/freelensapp/freelens/releases/download/v1.4.0/Freelens-1.4.0-windows-amd64.exe",
+          "host": "github.com",
+          "filename": "Freelens-1.4.0-windows-amd64.exe",
+          "sha256": "207277a7e24bd39999da329ceda8a97aa655f4d920303693c74fe6583d4e38ed",
+          "elevation_requirement": "elevationRequired",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/allusers"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "freelens"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "Freelens 1.4.0"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/freelensapp/freelens/releases/download/v1.4.0/Freelens-1.4.0-windows-amd64.exe",
+          "host": "github.com",
+          "filename": "Freelens-1.4.0-windows-amd64.exe",
+          "sha256": "207277a7e24bd39999da329ceda8a97aa655f4d920303693c74fe6583d4e38ed",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/currentuser"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "freelens"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "Freelens 1.4.0"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/freelensapp/freelens/releases/download/v1.4.0/Freelens-1.4.0-windows-arm64.exe",
+          "host": "github.com",
+          "filename": "Freelens-1.4.0-windows-arm64.exe",
+          "sha256": "3b41330f5b258e139dd070ba75b6b30cec1f6fbc1ce4054dc17995561b8a93df",
+          "elevation_requirement": "elevationRequired",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/allusers"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "freelens"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "Freelens 1.4.0"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/freelensapp/freelens/releases/download/v1.4.0/Freelens-1.4.0-windows-arm64.exe",
+          "host": "github.com",
+          "filename": "Freelens-1.4.0-windows-arm64.exe",
+          "sha256": "3b41330f5b258e139dd070ba75b6b30cec1f6fbc1ce4054dc17995561b8a93df",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/currentuser"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "freelens"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "Freelens 1.4.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.3.2",
+      "release_date": "2025-06-09",
+      "release_notes": "## What's Changed\n* Provided KubeObjectAge and MarkdownViewer in Extensions API.\n* Proxy is restarted if the port number is not found.\n* The terminal is not auto-closed after the process exits.\n* YAML dump has consistent formatting.\n* Electron v35.5.1 with Chrome 134.0.6998.205 and Node 22.15.1 with fixes for CVE-2025-5419, CVE-2025-4609 and CVE-2025-4664.\n* kubectl v1.33.1 (same as previous).\n* helm v3.18.2.\n* freelens-k8s-proxy v1.3.3 compiled with Go v1.24.4.\n* 24 dependencies updated in total.\n\n**Full Changelog**: https://github.com/freelensapp/freelens/compare/v1.3.1...v1.3.2\n\n**Discussion**: https://github.com/freelensapp/freelens/discussions/799",
+      "release_notes_url": "https://github.com/freelensapp/freelens/releases/tag/v1.3.2",
+      "manifest_version": "1.10.0",
+      "manifest_dir": "manifests/f/Freelensapp/Freelens/1.3.2",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/freelensapp/freelens/releases/download/v1.3.2/Freelens-1.3.2-windows-amd64.exe",
+          "host": "github.com",
+          "filename": "Freelens-1.3.2-windows-amd64.exe",
+          "sha256": "2baf5e21d8bd1cb1b30400e4f613a46a0ba2cc7dfe8e44e32f77abfa103f1292",
+          "elevation_requirement": "elevationRequired",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/allusers"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "freelens"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "Freelens 1.3.2"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/freelensapp/freelens/releases/download/v1.3.2/Freelens-1.3.2-windows-amd64.exe",
+          "host": "github.com",
+          "filename": "Freelens-1.3.2-windows-amd64.exe",
+          "sha256": "2baf5e21d8bd1cb1b30400e4f613a46a0ba2cc7dfe8e44e32f77abfa103f1292",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/currentuser"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "freelens"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "Freelens 1.3.2"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/freelensapp/freelens/releases/download/v1.3.2/Freelens-1.3.2-windows-arm64.exe",
+          "host": "github.com",
+          "filename": "Freelens-1.3.2-windows-arm64.exe",
+          "sha256": "036baf419d5121c9c22944d81d331ccf73de21ca26947bd8fe2f85274227d4f1",
+          "elevation_requirement": "elevationRequired",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/allusers"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "freelens"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "Freelens 1.3.2"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/freelensapp/freelens/releases/download/v1.3.2/Freelens-1.3.2-windows-arm64.exe",
+          "host": "github.com",
+          "filename": "Freelens-1.3.2-windows-arm64.exe",
+          "sha256": "036baf419d5121c9c22944d81d331ccf73de21ca26947bd8fe2f85274227d4f1",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/currentuser"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "freelens"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "Freelens 1.3.2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.3.1",
+      "release_date": "2025-05-28",
+      "release_notes": "## What's Changed\n* Added CPU and Memory usage metric column for pods view.\n* Confirmation of namespace deletion.\n* Correct tray icon on macOS.\n* No default Helm repository for new config.\n* Terminal is closed with delay of 15s even if command finished with success.\n* Editor sorts keys and skips managedFields.\n* Listen address can be set for port-forward command.\n* List of the Helm repos is refreshed from hub.helm.sh.\n* Shell name handling supports case-insensitivity and \".exe\" suffix removal.\n* Icon property is optional in extensions.\n* Types for extensions are tweaked to avoid unnecessary casting to any.\n* Electron 35.4.0 with Chrome 134.0.6998.205 and Node 22.15.0.\n* kubectl v1.33.1.\n* helm v3.18.0.\n* freelens-k8s-proxy v1.3.2.\n* 56 dependencies updated in total.\n\n**Full Changelog**: https://github.com/freelensapp/freelens/compare/v1.3.0...v1.3.1\n\n**Discussion**: https://github.com/freelensapp/freelens/discussions/772",
+      "release_notes_url": "https://github.com/freelensapp/freelens/releases/tag/v1.3.1",
+      "manifest_version": "1.10.0",
+      "manifest_dir": "manifests/f/Freelensapp/Freelens/1.3.1",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/freelensapp/freelens/releases/download/v1.3.1/Freelens-1.3.1-windows-amd64.exe",
+          "host": "github.com",
+          "filename": "Freelens-1.3.1-windows-amd64.exe",
+          "sha256": "3b33b31878baa74126ba8fa3a1d9d5de3f5f9077203b251ecbdfaa5369c1dfbe",
+          "elevation_requirement": "elevationRequired",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/allusers"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "freelens"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "Freelens 1.3.1"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/freelensapp/freelens/releases/download/v1.3.1/Freelens-1.3.1-windows-amd64.exe",
+          "host": "github.com",
+          "filename": "Freelens-1.3.1-windows-amd64.exe",
+          "sha256": "3b33b31878baa74126ba8fa3a1d9d5de3f5f9077203b251ecbdfaa5369c1dfbe",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/currentuser"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "freelens"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "Freelens 1.3.1"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/freelensapp/freelens/releases/download/v1.3.1/Freelens-1.3.1-windows-arm64.exe",
+          "host": "github.com",
+          "filename": "Freelens-1.3.1-windows-arm64.exe",
+          "sha256": "dd911e7f9ef13721d9ae83e4463708fa9be52622a8759b41cd367802de3801c6",
+          "elevation_requirement": "elevationRequired",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/allusers"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "freelens"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "Freelens 1.3.1"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/freelensapp/freelens/releases/download/v1.3.1/Freelens-1.3.1-windows-arm64.exe",
+          "host": "github.com",
+          "filename": "Freelens-1.3.1-windows-arm64.exe",
+          "sha256": "dd911e7f9ef13721d9ae83e4463708fa9be52622a8759b41cd367802de3801c6",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/currentuser"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "freelens"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "Freelens 1.3.1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.3.0",
+      "release_date": "2025-05-09",
+      "release_notes": "## What's Changed\n* Updated dependency @kubernetes/client-node to 1.2.0 which fully supports Kubernetes 1.33.\n* Correct depedencies for Freelens extensions that fixes problems with building extensions.\n* All dependencies are checked with https://knip.dev tool now.\n* Modified light theme for primary and sub menu active state colors.\n* New extension @freelensapp/extension-example is provided for tests and as a template for developers.\n* Electron updated to 35.3.0 with Chrome 134.0.6998.205.\n* freelens-k8s-proxy updated to v1.3.1 (compiled with Go 1.24.4).\n* 29 dependencies updated in total.\n* Number of dependencies with known security issues are reduced to zero.\n* Windows arm64 version is provided.\n\n**Full Changelog**: https://github.com/freelensapp/freelens/compare/v1.2.1...v1.3.0\n\n**Discussion**: https://github.com/freelensapp/freelens/discussions/671",
+      "release_notes_url": "https://github.com/freelensapp/freelens/releases/tag/v1.3.0",
+      "manifest_version": "1.10.0",
+      "manifest_dir": "manifests/f/Freelensapp/Freelens/1.3.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/freelensapp/freelens/releases/download/v1.3.0/Freelens-1.3.0-windows-amd64.exe",
+          "host": "github.com",
+          "filename": "Freelens-1.3.0-windows-amd64.exe",
+          "sha256": "ac79d7bf5a2ab8f3b15fe187ff22258c7077115647861a617c783ec09091d876",
+          "elevation_requirement": "elevationRequired",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/allusers"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "freelens"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "Freelens 1.3.0"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/freelensapp/freelens/releases/download/v1.3.0/Freelens-1.3.0-windows-amd64.exe",
+          "host": "github.com",
+          "filename": "Freelens-1.3.0-windows-amd64.exe",
+          "sha256": "ac79d7bf5a2ab8f3b15fe187ff22258c7077115647861a617c783ec09091d876",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/currentuser"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "freelens"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "Freelens 1.3.0"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/freelensapp/freelens/releases/download/v1.3.0/Freelens-1.3.0-windows-arm64.exe",
+          "host": "github.com",
+          "filename": "Freelens-1.3.0-windows-arm64.exe",
+          "sha256": "dd24a9054b898dd3ada43969df51e8fba9d38039312bd8fc210e8d36663f1187",
+          "elevation_requirement": "elevationRequired",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/allusers"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "freelens"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "Freelens 1.3.0"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/freelensapp/freelens/releases/download/v1.3.0/Freelens-1.3.0-windows-arm64.exe",
+          "host": "github.com",
+          "filename": "Freelens-1.3.0-windows-arm64.exe",
+          "sha256": "dd24a9054b898dd3ada43969df51e8fba9d38039312bd8fc210e8d36663f1187",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/currentuser"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "freelens"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "Freelens 1.3.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.2.1",
+      "release_date": "2025-04-28",
+      "release_notes": "What's Changed\n- Pnpm is used instead of NPM for development and for installing extensions.\n- Biome is used instead ESlint and Prettier for development.\n- Custom Resource Definition filter works now correctly.\n- Some messages in the settings have correct application name now.\n- Updated Electron to 35.2.1 with Node.js 22.14.0 and Chrome 134.0.6998.205\n- Updated bundled kubectl to 1.33.0\n- Updated bundledHelm to 3.17.3\n- Updated bundled Freelens K8s Proxy to 1.3.0\n- Updated 54 other dependencies.\nFull Changelog: https://github.com/freelensapp/freelens/compare/v1.2.0...v1.2.1Full notes and discussions:",
+      "release_notes_url": "https://github.com/freelensapp/freelens/releases/tag/v1.2.1",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/f/Freelensapp/Freelens/1.2.1",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/freelensapp/freelens/releases/download/v1.2.1/Freelens-1.2.1-windows-amd64.exe",
+          "host": "github.com",
+          "filename": "Freelens-1.2.1-windows-amd64.exe",
+          "sha256": "6abfbdcdcb326c7fdff3fe32518f5b96c55095fdfe47a04ca694b8c1b556da8d",
+          "product_code": "{E7F5AF27-ACFF-4381-8003-43EF52AA1BA4}",
+          "install_modes": [
+            "silent"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "Freelens 1.2.1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.2.0",
+      "release_date": "2025-04-06",
+      "release_notes": "What's Changed\n- Updated Electron to 35.1.4 with Node.js 22.14.0 and Chrome 134.0.6998.179\n- Updated MUI to 5.\n- Updated 27 other dependencies.\n- Uses Dart Sass modern API.\n- Removed carousel with welcome banners.\n- APT repository has set Origin and Label.\n- Bundled k8sproxy v1.2.8.\nFull Changelog: https://github.com/freelensapp/freelens/compare/v1.1.2...v1.2.0Discussions:",
+      "release_notes_url": "https://github.com/freelensapp/freelens/releases/tag/v1.2.0",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/f/Freelensapp/Freelens/1.2.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/freelensapp/freelens/releases/download/v1.2.0/Freelens-1.2.0-windows-amd64.exe",
+          "host": "github.com",
+          "filename": "Freelens-1.2.0-windows-amd64.exe",
+          "sha256": "cc7d3170a09ae8a3e314bbd3a58855555190361c7ca9ff8a1d24a12f70718f4e",
+          "product_code": "{E7F5AF27-ACFF-4381-8003-43EF52AA1BA4}",
+          "install_modes": [
+            "silent"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "Freelens 1.2.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.1.2",
+      "release_date": "2025-03-26",
+      "release_notes": "What's Changed\n- Adapts themes to the newer @xterm/xterm that fixes selection in terminal with white theme.\n- Fixes spacing issue in error boundary.\n- More file patterns are ignored during scanning kube folder, including kubectx and kubens caches.\n- 7 dependencies has been updated.\nFull Changelog: https://github.com/freelensapp/freelens/compare/v1.1.1...v1.1.2Discussions:",
+      "release_notes_url": "https://github.com/freelensapp/freelens/releases/tag/v1.1.2",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/f/Freelensapp/Freelens/1.1.2",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/freelensapp/freelens/releases/download/v1.1.2/Freelens-1.1.2-windows-amd64.exe",
+          "host": "github.com",
+          "filename": "Freelens-1.1.2-windows-amd64.exe",
+          "sha256": "c084a40fc6e93c0abd255db29f848e64ba479443bd6a3eb410f1b8efb20f2f3e",
+          "product_code": "{E7F5AF27-ACFF-4381-8003-43EF52AA1BA4}",
+          "install_modes": [
+            "silent"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "Freelens 1.1.2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.1.1",
+      "release_date": "2025-03-24",
+      "release_notes": "What's Changed\n- Fix for problem that paste operation doesn't work in an editor.\n- Removed text selection style causing readability issues in light theme.\n- Update to Electron v34.3.4\n- 15 dependencies has been updated.\nFull Changelog: https://github.com/freelensapp/freelens/compare/v1.1.0...v1.1.1Discussions:",
+      "release_notes_url": "https://github.com/freelensapp/freelens/releases/tag/v1.1.1",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/f/Freelensapp/Freelens/1.1.1",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/freelensapp/freelens/releases/download/v1.1.1/Freelens-1.1.1-windows-amd64.exe",
+          "host": "github.com",
+          "filename": "Freelens-1.1.1-windows-amd64.exe",
+          "sha256": "fcb0e39aea1211581f672c38cb7303398f05bf59309411ff5d6c624bbe527b23",
+          "product_code": "{E7F5AF27-ACFF-4381-8003-43EF52AA1BA4}",
+          "install_modes": [
+            "silent"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "Freelens 1.1.1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.1.0",
+      "release_date": "2025-03-18",
+      "release_notes": "What's Changed\n- Update to Electron 34.3.3 with Node 20.18.3 and Chrome 132.0.6834.210.\n- More than 60 security issues has been fixed.\n- More than 150 dependencies has been updated.\n- New Nerd Fonts in the terminal and the editor.\n- Fixed issue when a cluster couldn't be connected without the current context set.\n- The \"Remove Hotbar\" menu does not appear when more than one hotbar is present.\n- kubectl v1.32.3\n- helm v3.17.2\nFull Changelog: https://github.com/freelensapp/freelens/compare/v1.0.0...v1.1.0",
+      "release_notes_url": "https://github.com/freelensapp/freelens/releases/tag/v1.1.0",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/f/Freelensapp/Freelens/1.1.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/freelensapp/freelens/releases/download/v1.1.0/Freelens-1.1.0-windows-amd64.exe",
+          "host": "github.com",
+          "filename": "Freelens-1.1.0-windows-amd64.exe",
+          "sha256": "a9276dcccc5b21c1972cd12308faaefd9c2d84704e1661bc78837f58dadb5356",
+          "product_code": "{E7F5AF27-ACFF-4381-8003-43EF52AA1BA4}",
+          "install_modes": [
+            "silent"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "Freelens 1.1.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.0.0",
+      "release_date": "2025-02-16",
+      "release_notes": "What's Changed\n- Update dependency helm/helm to v3.17.1 by @renovate in #143\n- Use annotation rather than label for marking manual edits by @dex4er in #142\n- Defining the mountpoints per cluster for the filesystem metrics by @dex4er in #146\n- Allows to run node shell on Bootlerocket and Windows nodes by @dex4er in #147\n- Automated update of kubectl versions (bundled 1.32.2) by @freelensbot in #148\n- Update dependency freelensapp/freelens-k8s-proxy to v1.2.4 by @renovate in #151\n- Updated apiVersion for CronJobs from batch/v1beta1 to batch/v1 by @dex4er in #153\nFull Changelog: https://github.com/freelensapp/freelens/compare/v0.1.4...v1.0.0",
+      "release_notes_url": "https://github.com/freelensapp/freelens/releases/tag/v1.0.0",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/f/Freelensapp/Freelens/1.0.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/freelensapp/freelens/releases/download/v1.0.0/Freelens-1.0.0-windows-amd64.msi",
+          "host": "github.com",
+          "filename": "Freelens-1.0.0-windows-amd64.msi",
+          "sha256": "f766a5a8f2f3e5929549ddf7678b5ecd487be37433ccdd179c5fdf60ccbb08dd",
+          "product_code": "{E7F5AF27-ACFF-4381-8003-43EF52AA1BA4}",
+          "install_modes": [
+            "silent"
+          ],
+          "apps_and_features": [
+            {
+              "display_version": "1.0.0.0",
+              "product_code": "{E7F5AF27-ACFF-4381-8003-43EF52AA1BA4}",
+              "upgrade_code": "{A32550D9-3BC4-58AA-97E6-1195F6B61C2A}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "0.1.4",
+      "release_date": "2025-02-10",
+      "release_notes": "What's Changed\n- node-pod-menu extension is a part of the main application by @mariomamo in #134\n- Signed Windows MSI and EXE by @dex4er in #137\n- Regenerated icons for all OSes by @dex4er in #128\n- Linux metainfo fixes by @dex4er in #120\n- Changed protocol name for deep links by @dex4er in #122\n- Update dependency freelensapp/freelens-k8s-proxy to v1.2.2 by @renovate in #123\nFull Changelog: https://github.com/freelensapp/freelens/compare/v0.1.3...v0.1.4",
+      "release_notes_url": "https://github.com/freelensapp/freelens/releases/tag/v0.1.4",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/f/Freelensapp/Freelens/0.1.4",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/freelensapp/freelens/releases/download/v0.1.4/Freelens-0.1.4-windows-amd64.msi",
+          "host": "github.com",
+          "filename": "Freelens-0.1.4-windows-amd64.msi",
+          "sha256": "a76e42de148a3a6b08cfc44e97ac039881d4423d8e0fb5585ca336ec5573d7e6",
+          "product_code": "{FD8FB1CE-D0F8-47B3-9088-34627E634B5F}",
+          "install_modes": [
+            "silent"
+          ],
+          "apps_and_features": [
+            {
+              "display_version": "0.1.4.0",
+              "product_code": "{FD8FB1CE-D0F8-47B3-9088-34627E634B5F}",
+              "upgrade_code": "{A32550D9-3BC4-58AA-97E6-1195F6B61C2A}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "0.1.3",
+      "release_date": "2025-01-28",
+      "release_notes": "What's Changed\n- APT repository added to the DEB package by @dex4er in #90\n- Tweaks postinstall and postrm scripts by @dex4er in #101\n- Includes AppData metainfo in the binary packages by @dex4er in #95\n- Fixes the issue when wrong plugin installation never ends by @mariomamo in #102\n- Adds an advertisement of @freelensapp/freelens-node-pod-menu by @dex4er in #104\nNew Contributors\n- @mariomamo made their first contribution in #102\n- @gonmmarques made their first contribution in #105\nFull Changelog: https://github.com/freelensapp/freelens/compare/v0.1.2...v0.1.3",
+      "release_notes_url": "https://github.com/freelensapp/freelens/releases/tag/v0.1.3",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/f/Freelensapp/Freelens/0.1.3",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/freelensapp/freelens/releases/download/v0.1.3/Freelens-0.1.3-windows-amd64.msi",
+          "host": "github.com",
+          "filename": "Freelens-0.1.3-windows-amd64.msi",
+          "sha256": "8055f7fc704d04a834569204d582adf51d69b88590ed1d6a377c98ee8bb49273",
+          "product_code": "{08D07A41-C0B6-4867-916D-3F2D5F0E8533}",
+          "install_modes": [
+            "silent"
+          ],
+          "apps_and_features": [
+            {
+              "display_version": "0.1.3.0",
+              "product_code": "{08D07A41-C0B6-4867-916D-3F2D5F0E8533}",
+              "upgrade_code": "{A32550D9-3BC4-58AA-97E6-1195F6B61C2A}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "0.1.2",
+      "release_notes_url": "https://github.com/freelensapp/freelens/releases",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/f/Freelensapp/Freelens/0.1.2",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/freelensapp/freelens/releases/download/v0.1.2/Freelens-0.1.2-windows-amd64.msi",
+          "host": "github.com",
+          "filename": "Freelens-0.1.2-windows-amd64.msi",
+          "sha256": "746e421748682adac29d13cf2e0e77e57d5b5d6959d85cc11f9dd530aa10d21e",
+          "product_code": "{84E3B935-9690-4BB0-8851-DA5D32478AB0}",
+          "install_modes": [
+            "silent"
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "macos",
+      "version": "2.1.0",
+      "installers": [
+        {
+          "platform": "macos",
+          "architecture": "x64",
+          "type": "dmg",
+          "url": "https://github.com/freelensapp/freelens/releases/download/v2.1.0/Freelens-2.1.0-macos-amd64.dmg",
+          "host": "github.com",
+          "filename": "Freelens-2.1.0-macos-amd64.dmg",
+          "sha256": "f283b3dea60206e0bc60b1941091aa63635a909d424e5fc89c2c115e2c3791b3",
+          "min_os_version": "13"
+        },
+        {
+          "platform": "macos",
+          "architecture": "arm64",
+          "type": "dmg",
+          "url": "https://github.com/freelensapp/freelens/releases/download/v2.1.0/Freelens-2.1.0-macos-arm64.dmg",
+          "host": "github.com",
+          "filename": "Freelens-2.1.0-macos-arm64.dmg",
+          "sha256": "d4e0155c429e828edd5c0fdd111e0dfd21810e638d2baac951a677f7d89e6300",
+          "min_os_version": "13"
+        }
+      ],
+      "cask": {
+        "apps": [
+          "Freelens.app"
+        ],
+        "cleanup": {
+          "zap_paths": [
+            "~/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/app.freelens.freelens.sfl*",
+            "~/Library/Application Support/Freelens",
+            "~/Library/Logs/Freelens",
+            "~/Library/Preferences/app.freelens.Freelens.plist"
+          ]
+        }
+      }
+    },
+    {
+      "platform": "linux",
+      "version": "2.1.0",
+      "release_date": "2026-11-21",
+      "release_notes_url": "https://github.com/freelensapp/freelens/releases/tag/v2.1.0",
+      "installers": [
+        {
+          "platform": "linux",
+          "architecture": "arm64",
+          "type": "flatpak",
+          "url": "https://dl.flathub.org/repo/appstream/app.freelens.Freelens.flatpakref",
+          "host": "dl.flathub.org",
+          "filename": "app.freelens.Freelens.flatpakref",
+          "no_checksum": true
+        },
+        {
+          "platform": "linux",
+          "architecture": "x64",
+          "type": "flatpak",
+          "url": "https://dl.flathub.org/repo/appstream/app.freelens.Freelens.flatpakref",
+          "host": "dl.flathub.org",
+          "filename": "app.freelens.Freelens.flatpakref",
+          "no_checksum": true
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "level": 0,
+    "label": "Hashes copied from upstream package manifests (winget-pkgs, Homebrew cask). Not independently re-computed; signatures not checked. Linux (Flatpak) installs come from Flathub, whose repository is signed; Flathub publishes no file checksum.",
+    "checks": {
+      "hash_in_manifest": true,
+      "hash_recomputed": false,
+      "signature_checked": false
+    }
+  },
+  "provenance": [
+    {
+      "source": "winget-pkgs",
+      "platform": "windows",
+      "repo": "https://github.com/microsoft/winget-pkgs",
+      "commit": "a10e2574993eaef14ef4c8d2f15cc6d409ad5496",
+      "retrieved_at": "2026-12-05T15:09:36.478Z",
+      "path": "manifests/f/Freelensapp/Freelens"
+    },
+    {
+      "source": "homebrew-cask",
+      "platform": "macos",
+      "repo": "https://github.com/Homebrew/homebrew-cask",
+      "commit": "9b3b7926504b2df8650c49b17fc13f104ecb535c",
+      "retrieved_at": "2026-12-05T15:09:36.478Z",
+      "path": "Casks/f/freelens.rb",
+      "api_url": "https://formulae.brew.sh/api/cask/freelens.json"
+    },
+    {
+      "source": "flathub",
+      "platform": "linux",
+      "repo": "https://github.com/flathub/app.freelens.Freelens",
+      "retrieved_at": "2026-12-05T15:09:42.438Z",
+      "path": "api/v2/appstream/app.freelens.Freelens",
+      "api_url": "https://flathub.org/api/v2/appstream/app.freelens.Freelens",
+      "content_sha256": "35542de5ce51bbe08084ff7787e87acd5df6a6d35ddb279838951087f2b7148b"
+    }
+  ],
+  "flathub": {
+    "app_id": "app.freelens.Freelens",
+    "page_url": "https://flathub.org/apps/app.freelens.Freelens",
+    "repo_url": "https://github.com/flathub/app.freelens.Freelens",
+    "install_command": "flatpak install flathub app.freelens.Freelens",
+    "run_command": "flatpak run app.freelens.Freelens",
+    "verified": true,
+    "verification": {
+      "method": "website",
+      "website": "freelens.app",
+      "verified_on": "2025-01-28"
+    },
+    "license": "MIT",
+    "free_license": true,
+    "developer_name": "Freelens Authors",
+    "categories": [
+      "Development",
+      "Network"
+    ],
+    "download_size": 216911301,
+    "installed_size": 613283328,
+    "arches": [
+      "arm64",
+      "x64"
+    ]
+  }
+}
