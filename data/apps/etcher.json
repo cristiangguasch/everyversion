@@ -7,7 +7,7 @@
   "ids": {
     "winget": "Balena.Etcher",
     "moniker": "etcher",
-    "homebrew_cask": "balenaetcher"
+    "homebrew_cask": "etcher"
   },
   "platforms": [
     "windows",
@@ -16,14 +16,14 @@
   "summary": "Flash OS images to SD cards & USB drives, safely and easily.",
   "description": "Etcher is a powerful OS image flasher built with web technologies to ensure flashing an SD card or USB drive is a pleasant and safe experience. It protects you from accidentally writing to your hard drives, ensures every byte of data was written correctly, and much more. It can also directly flash Raspberry Pi devices that support USB device boot mode.",
   "tags": [
-    "usb-boot-drive",
-    "sd-card-flasher",
-    "disk-formatter",
     "disk-flashing",
-    "os-image-flasher",
-    "operating-system-image-flasher",
+    "disk-formatter",
     "img-flasher",
     "iso-flasher",
+    "operating-system-image-flasher",
+    "os-image-flasher",
+    "sd-card-flasher",
+    "usb-boot-drive",
     "usb-flashing"
   ],
   "locale": "en-US",
@@ -31,8 +31,8 @@
     "homepage": "https://etcher.balena.io/",
     "publisher": "https://www.balena.io/",
     "support": "https://github.com/balena-io/etcher/blob/HEAD/docs/SUPPORT.md",
-    "privacy": "https://www.balena.io/privacy-policy",
-    "release_notes": "https://github.com/balena-io/etcher/releases/tag/v2.1.9",
+    "privacy": "https://www.balena.io/privacy-statement",
+    "release_notes": "https://github.com/balena-io/etcher/releases/tag/v2.1.12",
     "documentation": [
       {
         "label": "Docs",
@@ -52,15 +52,48 @@
     "source": "derived-from-license"
   },
   "latest_versions": {
-    "windows": "2.1.9",
-    "macos": "2.1.9"
+    "windows": "2.1.12",
+    "macos": "2.1.12"
   },
-  "last_updated": "2026-10-22",
+  "last_updated": "2026-12-07",
   "versions_total": {
-    "windows": 40,
+    "windows": 41,
     "macos": 1
   },
   "versions": [
+    {
+      "platform": "windows",
+      "version": "2.1.12",
+      "release_date": "2026-12-07",
+      "release_notes_url": "https://github.com/balena-io/etcher/releases/tag/v2.1.12",
+      "manifest_version": "1.28.0",
+      "manifest_dir": "manifests/b/Balena/Etcher/2.1.12",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "exe",
+          "scope": "user",
+          "url": "https://github.com/balena-io/etcher/releases/download/v2.1.12/Etcher-2.1.12.Setup.exe",
+          "host": "github.com",
+          "filename": "Etcher-2.1.12.Setup.exe",
+          "sha256": "6d05593b1b08ae886ff85c4bb70db494d7c628538b18aecd54a436fcb19c078e",
+          "product_code": "Etcher",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "silent": "--silent",
+            "silent_with_progress": "--silent"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "etcher"
+          ]
+        }
+      ]
+    },
     {
       "platform": "windows",
       "version": "2.1.9",
@@ -1318,40 +1351,40 @@
     },
     {
       "platform": "macos",
-      "version": "2.1.9",
+      "version": "2.1.12",
       "installers": [
         {
           "platform": "macos",
           "architecture": "x64",
           "type": "dmg",
-          "url": "https://github.com/balena-io/etcher/releases/download/v2.1.9/balenaEtcher-2.1.9-x64.dmg",
+          "url": "https://github.com/balena-io/etcher/releases/download/v2.1.12/Etcher-2.1.12-x64.dmg",
           "host": "github.com",
-          "filename": "balenaEtcher-2.1.9-x64.dmg",
-          "sha256": "1e896b335987afda8a2b97d92a4113e18a3cf3f52a46b9ce86ec5f4d8aecc884",
+          "filename": "Etcher-2.1.12-x64.dmg",
+          "sha256": "f3b5c747450109a90482262349600f92196f9961f8f1554ca0112e8697caf043",
           "min_os_version": "13"
         },
         {
           "platform": "macos",
           "architecture": "arm64",
           "type": "dmg",
-          "url": "https://github.com/balena-io/etcher/releases/download/v2.1.9/balenaEtcher-2.1.9-arm64.dmg",
+          "url": "https://github.com/balena-io/etcher/releases/download/v2.1.12/Etcher-2.1.12-arm64.dmg",
           "host": "github.com",
-          "filename": "balenaEtcher-2.1.9-arm64.dmg",
-          "sha256": "44baa43cc425e6e236a7e6fc405fe9562e4955ddedc6e6f27e22d6e5905759fe",
+          "filename": "Etcher-2.1.12-arm64.dmg",
+          "sha256": "93e01f2fc970e8f6d6fd3a5eded7c3e3bf102a31514476868a9dd72113691ebf",
           "min_os_version": "13"
         }
       ],
       "cask": {
         "apps": [
-          "balenaEtcher.app"
+          "Etcher.app"
         ],
         "cleanup": {
           "quit": [
             "io.balena.etcher.*"
           ],
           "zap_paths": [
-            "~/Library/Application Support/balenaEtcher",
             "~/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/io.balena.etcher.sfl*",
+            "~/Library/Application Support/Etcher",
             "~/Library/Preferences/io.balena.etcher.helper.plist",
             "~/Library/Preferences/io.balena.etcher.plist",
             "~/Library/Saved Application State/io.balena.etcher.savedState"
@@ -1374,18 +1407,18 @@
       "source": "winget-pkgs",
       "platform": "windows",
       "repo": "https://github.com/microsoft/winget-pkgs",
-      "commit": "b53dc9c81f7ab9bf6ba1e980f4d12b1b147e670a",
-      "retrieved_at": "2026-12-05T18:31:27.167Z",
+      "commit": "b96bab8c1cd27cf0af558cbe83f961f9a6846a85",
+      "retrieved_at": "2026-12-09T15:14:24.025Z",
       "path": "manifests/b/Balena/Etcher"
     },
     {
       "source": "homebrew-cask",
       "platform": "macos",
       "repo": "https://github.com/Homebrew/homebrew-cask",
-      "commit": "1f44ba636b3c070723431b7ab5848c15eb34396a",
-      "retrieved_at": "2026-11-04T01:08:54.374Z",
-      "path": "Casks/b/balenaetcher.rb",
-      "api_url": "https://formulae.brew.sh/api/cask/balenaetcher.json"
+      "commit": "32e604d0e2b04c8aac57be2fc6d887e4440249c1",
+      "retrieved_at": "2026-12-09T17:22:29.982Z",
+      "path": "Casks/e/etcher.rb",
+      "api_url": "https://formulae.brew.sh/api/cask/etcher.json"
     }
   ]
 }

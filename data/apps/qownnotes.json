@@ -28,7 +28,7 @@
     "publisher": "https://github.com/pbek/QOwnNotes",
     "support": "https://github.com/pbek/QOwnNotes/issues",
     "bug_tracker": "https://github.com/pbek/QOwnNotes/issues",
-    "release_notes": "https://github.com/pbek/QOwnNotes/releases/tag/v26.11.6"
+    "release_notes": "https://github.com/pbek/QOwnNotes/releases/tag/v26.12.5"
   },
   "license": {
     "name": "GPL-2.0",
@@ -40,17 +40,56 @@
     "source": "derived-from-license"
   },
   "latest_versions": {
-    "windows": "26.11.6",
+    "windows": "26.12.5",
     "macos": "26.9.0",
-    "linux": "26.12.0"
+    "linux": "26.12.5"
   },
-  "last_updated": "2026-11-07",
+  "last_updated": "2026-12-07",
   "versions_total": {
-    "windows": 230,
+    "windows": 231,
     "macos": 1,
     "linux": 1
   },
   "versions": [
+    {
+      "platform": "windows",
+      "version": "26.12.5",
+      "release_date": "2026-12-07",
+      "release_notes": "26.12.5\n- The Note search panel now lets you save named searches with their tag and\n  subfolder filters. Use Saved searches to rerun, rename, update, or remove\n  them in the current note folder (for #3872).\n- Auto-completion of previous note searches is now off by default. Turn it on\n  in Settings → Panels. Previously saved preferences are kept.\n- In Scripting settings, create local scripts from examples or edit existing\n  QML scripts with syntax highlighting, line numbers, and a syntax check. New\n  scripts start disabled, and the scripting documentation is linked from the\n  editor (for #3882).\n- Scripts can read, add, update, and remove YAML note properties, including\n  setting defaults before a new note is saved\n  (for #3869).\n- Quick Open Note now offers to create a note in the active folder when no\n  title or filename matches exactly. Press Enter to create it when there\n  are no matches (for #3881).\n- In Note properties, edit, add, remove, and reorder individual list items\n  without writing YAML. The Name field also suggests property names already\n  used in the current note folder (for #3869).\n- Saved property views now docks on the left by default. Existing saved\n  layouts keep their placement (for #3869).\n- Long URLs now wrap in the Note preview when using QLiteHtml\n  (for #3880).\n- Fixed jumpy Cmd+trackpad zoom in the note editor and preview on macOS.\n  Zoom now follows trackpad movement and momentum\n  (for #3879).\n- There was a new release of the QOwnNotes Web Companion browser extension\n  2026.12.0\n  - The New bookmark dialog warns about bookmarks with a matching name or URL,\n    lists the matches, and still lets you save anyway\n    (for #138)\n  - Updated dependencies\n- There was a new release of QOwnNotes TUI,\n  v1.4.0\n  - Create folders and nested subfolders with N, or create and register a\n    separate TUI note root with Alt-n\n    (for #4)\nReleased files\n- QOwnNotes-x86_64.AppImage: Portable Linux AppImage build with Qt 6\n- QOwnNotes-x86_64.AppImage.zsync: Metadata for AppImage delta updates\n- QOwnNotes-x86_64.AppImage.sha256sum: SHA-256 checksum for the AppImage\n- QOwnNotes-amd64.snap: Linux Snap build with Qt 6\n- QOwnNotes-amd64.snap.sha256sum: SHA-256 checksum for the Qt 6 Snap package\n- QOwnNotes.zip: Windows ZIP package built with Qt 6\n- QOwnNotes.zip.sha256: SHA-256 checksum for the Qt 6 Windows ZIP package\n- QOwnNotes.zip.sha256sum: Alternative SHA-256 checksum file for the Qt 6 Windows ZIP package\n- QOwnNotes.msi: Windows installer built with Qt 6\n- QOwnNotes.msi.sha256sum: SHA-256 checksum for the Qt 6 Windows installer\n- QOwnNotes.dmg: macOS disk image built with Qt 6\n- QOwnNotesQt5.dmg: macOS disk image built with Qt 5 for older systems",
+      "release_notes_url": "https://github.com/pbek/QOwnNotes/releases/tag/v26.12.5",
+      "manifest_version": "1.28.0",
+      "manifest_dir": "manifests/p/pbek/QOwnNotes/26.12.5",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "url": "https://github.com/pbek/QOwnNotes/releases/download/v26.12.5/QOwnNotes.msi",
+          "host": "github.com",
+          "filename": "QOwnNotes.msi",
+          "sha256": "64ef19e4e2ea19a76a4c3b1bf776786bf4b459df99afd69fa577d0abff6ef193",
+          "product_code": "{8DA1CD40-5EB8-47A2-B3B3-0A9FA3D567B0}",
+          "apps_and_features": [
+            {
+              "publisher": "Patrizio Bekerle",
+              "display_version": "26.12.5",
+              "product_code": "{8DA1CD40-5EB8-47A2-B3B3-0A9FA3D567B0}",
+              "upgrade_code": "{B54EFB98-5068-4979-BC71-57C1E0318C24}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "neutral",
+          "type": "zip",
+          "nested_type": "portable",
+          "url": "https://github.com/pbek/QOwnNotes/releases/download/v26.12.5/QOwnNotes.zip",
+          "host": "github.com",
+          "filename": "QOwnNotes.zip",
+          "sha256": "5d6bb2310ca29a61064768a84e6d2b4568a68532f2c1db8fc04891ccbd0ff1c0"
+        }
+      ]
+    },
     {
       "platform": "windows",
       "version": "26.11.6",
@@ -2145,27 +2184,6 @@
       ]
     },
     {
-      "platform": "windows",
-      "version": "26.4.6",
-      "release_date": "2026-04-06",
-      "release_notes": "26.4.6\n- Fixed a wrong settings path in portable mode when running as an AppImage\n  launched from a desktop file (or any context where the working directory differs\n  from the AppImage's directory): portableDataPath() was called before the\n  QApplication object was constructed, so qApp was nullptr and the path fell\n  back to \".\" (the current working directory) instead of the AppImage's directory;\n  the function now directly reads the $APPIMAGE environment variable (always set by\n  the AppImage runtime) when qApp is not yet available, and also accepts the\n  argv[0] path as a fallback for non-AppImage portable builds to ensure the\n  correct base directory is used in all cases (for #3542)\n- Trailing unbalanced brackets (), {}, [], and <> are now stripped from\n  bare URLs during both syntax highlighting and Ctrl+Click link opening in the\n  note text editor, so that URLs wrapped in parentheses or other bracket types\n  are detected correctly (for #2510)\n- Fixed a build failure on Debian 9.0 (Qt 5.7.1) caused by the use of\n  QNetworkRequest::RedirectPolicyAttribute and\n  QNetworkRequest::NoLessSafeRedirectPolicy which were only introduced in\n  Qt 5.9; the call is now guarded with #if QT_VERSION >= QT_VERSION_CHECK(5, 9, 0)\n  (for #1254)",
-      "release_notes_url": "https://github.com/pbek/QOwnNotes/releases/tag/v26.4.6",
-      "manifest_version": "1.12.0",
-      "manifest_dir": "manifests/p/pbek/QOwnNotes/26.4.6",
-      "installers": [
-        {
-          "platform": "windows",
-          "architecture": "neutral",
-          "type": "zip",
-          "nested_type": "portable",
-          "url": "https://github.com/pbek/QOwnNotes/releases/download/v26.4.6/QOwnNotes.zip",
-          "host": "github.com",
-          "filename": "QOwnNotes.zip",
-          "sha256": "260028f2eff9a72e9bc2eda898838f05142fc959fa9b09e90e82e42b2f9a3e1b"
-        }
-      ]
-    },
-    {
       "platform": "macos",
       "version": "26.9.0",
       "installers": [
@@ -2198,9 +2216,9 @@
     },
     {
       "platform": "linux",
-      "version": "26.12.0",
-      "release_date": "2026-12-01",
-      "release_notes_url": "https://github.com/pbek/QOwnNotes/releases/tag/v26.12.0",
+      "version": "26.12.5",
+      "release_date": "2026-12-07",
+      "release_notes_url": "https://github.com/pbek/QOwnNotes/releases/tag/v26.12.5",
       "installers": [
         {
           "platform": "linux",
@@ -2241,8 +2259,8 @@
       "source": "winget-pkgs",
       "platform": "windows",
       "repo": "https://github.com/microsoft/winget-pkgs",
-      "commit": "6581c2e6d1232e02fedb528e2ac8161089c09d39",
-      "retrieved_at": "2026-11-25T02:29:14.550Z",
+      "commit": "b96bab8c1cd27cf0af558cbe83f961f9a6846a85",
+      "retrieved_at": "2026-12-09T15:14:24.025Z",
       "path": "manifests/p/pbek/QOwnNotes"
     },
     {
@@ -2258,10 +2276,10 @@
       "source": "flathub",
       "platform": "linux",
       "repo": "https://github.com/flathub/org.qownnotes.QOwnNotes",
-      "retrieved_at": "2026-12-04T16:13:05.812Z",
+      "retrieved_at": "2026-12-09T15:15:08.625Z",
       "path": "api/v2/appstream/org.qownnotes.QOwnNotes",
       "api_url": "https://flathub.org/api/v2/appstream/org.qownnotes.QOwnNotes",
-      "content_sha256": "4e7a9a45be94bd459932859fd590b0904a87e2788fd76ce2ac3d81b06860c30a"
+      "content_sha256": "50b1a80e5a70b9027d8de94d9a580b9468e48fbd461ae75aa058459d7e859dbf"
     }
   ],
   "flathub": {
@@ -2283,8 +2301,8 @@
       "Utility",
       "TextEditor"
     ],
-    "download_size": 30908940,
-    "installed_size": 78275584,
+    "download_size": 32628063,
+    "installed_size": 81521664,
     "arches": [
       "arm64",
       "x64"

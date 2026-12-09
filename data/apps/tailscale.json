@@ -53,7 +53,7 @@
   },
   "last_updated": "2026-12-03",
   "versions_total": {
-    "windows": 135,
+    "windows": 136,
     "macos": 1
   },
   "versions": [
@@ -191,6 +191,155 @@
           "filename": "tailscale-setup-1.106.4-arm64.msi",
           "sha256": "366413e70031a8f1768a1b30e0b836b7339e62160796451412561ca716073338",
           "product_code": "{50589C53-D18A-5496-85FE-D9C325D55DD2}",
+          "switches": {
+            "install_location": "INSTALLDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "tailscale"
+          ],
+          "apps_and_features": [
+            {
+              "upgrade_code": "{C8F0A9CE-39DE-47FE-93B4-F33AC23790B5}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.106.3",
+      "release_date": "2026-12-02",
+      "release_notes": "Note: 1.106.0, 1.106.1, and 1.106.2 were release candidates intended for testing only.\nAll Platforms\n- New: WireGuard handshakes between supported peers include ML-KEM-768 (Noise IKhfs), protecting against store now, decrypt later post-quantum attacks.\n- New: Auto generation of ID tokens for the workload identity federation authentication flow is supported on Microsoft Azure.\n- New: The auth-exchange-attempts flag in tailscale up specifies the number of workload identity federation or OAuth client token exchange flow attempts.\n- Fixed: An issue where client logs could stop uploading after a network outage until Tailscale was restarted is resolved.\n- Fixed: An issue where tailscale status briefly displayed irrelevant health warnings during Tailscale startup is resolved.\nLinux\n- New: Throughput improves when Tailscale communicates with multiple peers concurrently.\n- Fixed: An issue where tailscale status failed to report when a newer Tailscale version was available is resolved.\nWindows\n- New: Windowed UI mode (beta) is available on 64-bit devices running Windows 10 version 1903 or later with side loading enabled and is installed by default on eligible devices.\n- New: The HideWindowedUI system policy blocks the use of the Windowed UI mode on Windows.\n- New: The HiddenNetworkDevices system policy is available on Windows.\n- New: Device posture warnings and notifications are available for Windows devices with Windowed UI mode.\n- Fixed: An issue where tailscale status failed to report when a newer Tailscale version was available is resolved.\n- Fixed: An issue where a failure to restart the Tailscale GUI during an upgrade could roll back the entire upgrade is resolved.\n- Fixed: An issue where Tailscale could fail to apply the DNS configuration and show a persistent health warning when another process, such as the Windows DNS Client service, had the hosts file open is resolved. Hosts file updates cause the DNS Client service to reload the hosts file less frequently.\n- Fixed: An issue where system policy settings changed directly in the registry (rather than via Group Policy or MDM) were reported by tailscale syspolicy reload but not enforced until the service was restarted is resolved.\n- Fixed: Outbound connections, including DNS-over-HTTPS (DOH) queries to upstream resolvers, are initialized faster on devices with many routes or network interfaces, and put less load on the Windows DNS Client service.\n- Fixed: The system tray menu reflects changes to the AlwaysOn.Enabled system policy without restarting the client.\n- Fixed: An issue where the client could appear disconnected after starting, despite being connected, when the AlwaysOn.OverrideWithReason system policy was enforced and the user had previously disconnected with a reason is resolved.\nmacOS\n- Fixed: An issue with the Launch Tailscale at login setting that could prevent the app from starting properly is resolved.\n- Fixed: An issue where MagicDNS could erroneously choose a suffix-scoped local resolver as the global resolver is resolved.\n- Fixed: An issue where Tailscale could accept user-writable local defaults over MDM-deployed settings is resolved, ensuring managed configurations take precedence.\n- Fixed: An issue that prevented MagicSock from receiving packets is resolved.\n- Fixed: Memory consumption during large Taildrop transfers is reduced.\n- Fixed: An issue where the DNS cache was not flushed when peer changes required it, which could lead to stale MagicDNS results, is resolved.\niOS\n- New: Tailscale on iOS can be used to log in to Tailscale on a tvOS device.\n- New: Full screen UI is available for the iPhone Duo.\n- Fixed: An issue that prevented MagicSock from receiving packets is resolved.\n- Fixed: Memory consumption during large Taildrop transfers is reduced.\n- Fixed: An issue where the DNS cache was not flushed when peer changes required it, which could lead to stale MagicDNS results, is resolved.\n- Fixed: An issue with staged packet buffering that could cause connections to stall is resolved.\n- Fixed: The exit node picker is hidden when the ExitNodesPicker=hide system policy is set.\ntvOS\n- New: The default login method for tvOS is to use nearby iOS devices. The QR code and auth key methods remain accessible by clicking the play/pause button.\n- New: When Tailscale is placed on the Top Shelf of the tvOS Home Screen, quick action cards let you toggle Tailscale connection, toggle exit node use, enable or disable running as an exit node, and jump to the Devices list.\n- Fixed: An issue where the DNS cache was not flushed when peer changes required it, which could lead to stale MagicDNS results, is resolved.\n- Fixed: An issue with staged packet buffering that could cause connections to stall is resolved.\nAndroid\n- New: Launcher shortcuts to connect and disconnect Tailscale are available by long-pressing the Android app icon and can be used by automation apps.\n- Fixed: An issue with staged packet buffering that could cause connections to stall is resolved.\n- Fixed: DNS resolution is more reliable when switching between networks, such as from Wi-Fi to mobile data.\n- Fixed: An issue that could cause a crash to occur when the app was running in the background due to an uninitialized lateinit property app is resolved.\n- Fixed: An issue where the app could stop receiving updates from the backend on large or busy tailnets, leaving stale information on screen, is resolved.\n- Fixed: An issue where the device list could display devices from the previous tailnet after logging out or switching accounts is resolved.",
+      "release_notes_url": "https://tailscale.com/changelog/#2026-12-02-client",
+      "manifest_version": "1.28.0",
+      "manifest_dir": "manifests/t/Tailscale/Tailscale/1.106.3",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "burn",
+          "scope": "machine",
+          "url": "https://pkgs.tailscale.com/stable/tailscale-setup-full-1.106.3.exe",
+          "host": "pkgs.tailscale.com",
+          "filename": "tailscale-setup-full-1.106.3.exe",
+          "sha256": "da122b1c85d1474f36c8adb7d84f0ea83ec0bac100e20a6e37611ea14b85ffb1",
+          "product_code": "{DB1D9F46-3CAE-4C43-AD4A-7C19764BF9AB}",
+          "switches": {
+            "install_location": "INSTALLDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "tailscale"
+          ],
+          "apps_and_features": [
+            {
+              "upgrade_code": "{97CFFA70-7F18-4B2D-A038-285B45D0B4D0}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "burn",
+          "scope": "machine",
+          "url": "https://pkgs.tailscale.com/stable/tailscale-setup-full-1.106.3.exe",
+          "host": "pkgs.tailscale.com",
+          "filename": "tailscale-setup-full-1.106.3.exe",
+          "sha256": "da122b1c85d1474f36c8adb7d84f0ea83ec0bac100e20a6e37611ea14b85ffb1",
+          "product_code": "{DB1D9F46-3CAE-4C43-AD4A-7C19764BF9AB}",
+          "switches": {
+            "install_location": "INSTALLDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "tailscale"
+          ],
+          "apps_and_features": [
+            {
+              "upgrade_code": "{97CFFA70-7F18-4B2D-A038-285B45D0B4D0}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "burn",
+          "scope": "machine",
+          "url": "https://pkgs.tailscale.com/stable/tailscale-setup-full-1.106.3.exe",
+          "host": "pkgs.tailscale.com",
+          "filename": "tailscale-setup-full-1.106.3.exe",
+          "sha256": "da122b1c85d1474f36c8adb7d84f0ea83ec0bac100e20a6e37611ea14b85ffb1",
+          "product_code": "{DB1D9F46-3CAE-4C43-AD4A-7C19764BF9AB}",
+          "switches": {
+            "install_location": "INSTALLDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "tailscale"
+          ],
+          "apps_and_features": [
+            {
+              "upgrade_code": "{97CFFA70-7F18-4B2D-A038-285B45D0B4D0}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://pkgs.tailscale.com/stable/tailscale-setup-1.106.3-x86.msi",
+          "host": "pkgs.tailscale.com",
+          "filename": "tailscale-setup-1.106.3-x86.msi",
+          "sha256": "77da617c1538ea6eca6b6ae671891486d5993506ac04959521c8e4a54ae2da64",
+          "product_code": "{C19F0BED-0BE9-55EA-9698-6FE9F0CEDBA3}",
+          "switches": {
+            "install_location": "INSTALLDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "tailscale"
+          ],
+          "apps_and_features": [
+            {
+              "upgrade_code": "{C8F0A9CE-39DE-47FE-93B4-F33AC23790B5}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://pkgs.tailscale.com/stable/tailscale-setup-1.106.3-amd64.msi",
+          "host": "pkgs.tailscale.com",
+          "filename": "tailscale-setup-1.106.3-amd64.msi",
+          "sha256": "e395695f0dda1d6cbf50331f497c64de67afa2033d5f23bcb80c17e5d84e8f2f",
+          "product_code": "{866B83EA-DEF5-58B7-9BFC-2022A59BE452}",
+          "switches": {
+            "install_location": "INSTALLDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "tailscale"
+          ],
+          "apps_and_features": [
+            {
+              "upgrade_code": "{C8F0A9CE-39DE-47FE-93B4-F33AC23790B5}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://pkgs.tailscale.com/stable/tailscale-setup-1.106.3-arm64.msi",
+          "host": "pkgs.tailscale.com",
+          "filename": "tailscale-setup-1.106.3-arm64.msi",
+          "sha256": "5f4074b95fa03cec789f0b43f1bc37965b3e8ffa610992d79432e1e205bc59d1",
+          "product_code": "{12C34E57-1559-53B1-B41D-95D378B7EF9F}",
           "switches": {
             "install_location": "INSTALLDIR=\"<INSTALLPATH>\""
           },
@@ -7761,33 +7910,6 @@
       ]
     },
     {
-      "platform": "windows",
-      "version": "1.22.2",
-      "release_date": "2022-03-18",
-      "release_notes_url": "https://github.com/tailscale/tailscale/releases/tag/v1.22.2",
-      "manifest_version": "1.9.0",
-      "manifest_dir": "manifests/t/Tailscale/Tailscale/1.22.2",
-      "installers": [
-        {
-          "platform": "windows",
-          "architecture": "x86",
-          "type": "nullsoft",
-          "scope": "machine",
-          "locale": "en-US",
-          "url": "https://pkgs.tailscale.com/stable/tailscale-ipn-setup-1.22.2.exe",
-          "host": "pkgs.tailscale.com",
-          "filename": "tailscale-ipn-setup-1.22.2.exe",
-          "sha256": "47d24098ff439649fc3c59cfce3cd3ee9460817dd106df4255f36d7c1d1d6a43",
-          "min_os_version": "10.0.0.0",
-          "install_modes": [
-            "interactive",
-            "silent"
-          ],
-          "upgrade_behavior": "install"
-        }
-      ]
-    },
-    {
       "platform": "macos",
       "version": "1.106.4",
       "installers": [
@@ -7861,8 +7983,8 @@
       "source": "winget-pkgs",
       "platform": "windows",
       "repo": "https://github.com/microsoft/winget-pkgs",
-      "commit": "02fb6a73cce437c8c5a035d6bd28b2615dae72d3",
-      "retrieved_at": "2026-12-04T20:38:22.976Z",
+      "commit": "b96bab8c1cd27cf0af558cbe83f961f9a6846a85",
+      "retrieved_at": "2026-12-09T15:14:24.025Z",
       "path": "manifests/t/Tailscale/Tailscale"
     },
     {

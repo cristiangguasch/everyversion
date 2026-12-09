@@ -43,15 +43,84 @@
     "source": "derived-from-license"
   },
   "latest_versions": {
-    "windows": "35.0.3",
-    "macos": "35.0.3"
+    "windows": "35.1.0",
+    "macos": "35.1.0"
   },
-  "last_updated": "2026-10-27",
+  "last_updated": "2026-12-08",
   "versions_total": {
-    "windows": 10,
+    "windows": 11,
     "macos": 1
   },
   "versions": [
+    {
+      "platform": "windows",
+      "version": "35.1.0",
+      "release_date": "2026-12-08",
+      "release_notes": "This is a significant web compatibility, performance and security update.\n\nNew features:\n- Take 2 on CSS :has() - this has seen multiple fix-ups and performance improvements, and has been enabled for all users again by default.\n- Implemented support for import maps.\n- Implemented hardware-accelerated decoding of VP9 using DXVA2 (non-MFT).\n- Implemented support for FFmpeg 8.0/libavcodec 62 and FFmpeg 9.0/libavcodec 63.\n- Implemented checkVisibility() on HTML elements.\n- Implemented mostly-complete support for parsing @container CSS media queries.\n- Implemented locale-dependent separators and AM/PM mode for date and time form input elements.\n- Implemented -webkit-line-clamp CSS for compatibility.\nChanges/fixes:\n- Improved integrity of internal ICU data and performed minor cleanup of internationalization code.\n- Improved performance of garbage collection and cycle collection.\n- Improved stability of JavaScript garbage collection. This fixes some commonly-seen crashes.\n- Improved handling of webm videos with uncommonly mismatched audio delay data.\n- Improved performance of array.prototype.slice() significantly.\n- Improved performance of http/2 handling significantly. See implementation notes.\n- Enabled CSS contain by default (also required for @container).\n- Fixed a crash related to BigInttypes.\n- Hooked up the native ARM64 Baseline JIT compiler.\n- Fixed an issue where explicitly stated \"no preference\" for full motion web content would result in reduced motion.\n- Updated libjxl to 0.13.0 to pick up several upstream fixes.\n- Updated our brotli lib to 1.2.1.\n- Fixed the use of Dav1d on 32-bit builds and enabled it in release builds for (much) better AV1 decoding performance.\n- Fixed an issue where a single \"auto\" keyword for two-value CSS properties would be rejected.\n- Fixed some minor theming issues in the devtools.\n- Fixed an issue with videos using the rarely-used planar GBRP color space (green tint).\n- Fixed an issue with BigInt use erroring out on string conversion due to failing default locale lookup.\n- Fixed compatibility of building Pale Moon on 32-bit Linux that migrated to 64-bit time handling.\n- Fixed several crashes related to WeakRef and FinalizationRegistry. See implementation notes.\n- Fixed multiple crashes related to garbage collection marking of objects.\n- Fixed issues with shadow DOM document linking.\n- Fixed a memory leak in CSS frame constructors that could lead to memory inflation on single-page web apps that do not actually refresh.\n- Fixed CSS sizing and aspect ratio issues.\n- Fixed an issue where bottom padding in scrollable list boxes was being ignored.\nSecurity notes:\n- Over 260(!) Mozilla security reports have been investigated and, where applicable, addressed.\n- Several independently reported security issues have been addressed (credit: pwn2nice).\n- Removed vulnerable stund 0.96 support code from WebRTC (DiD for Pale Moon as we don't build with WebRTC, but may benefit other browsers).\n- Fixes for: CVE-2026-124866 (DiD), CVE-2026-124867 (DiD), CVE-2026-124932 (DiD), CVE-2026-124896, CVE-2026-124865, CVE-2026-124886, CVE-2026-124902 (AA), CVE-2026-124895 (DiD), CVE-2026-117932 (DiD), CVE-2026-118004 (DiD), CVE-2026-117943, CVE-2026-117937, CVE-2026-118014, CVE-2026-117950 (DiD), CVE-2026-117968 (DiD), CVE-2026-118002 (DiD), CVE-2026-117881, CVE-2026-117883, CVE-2026-117963 (DiD), CVE-2026-117924, CVE-2026-117902 (DiD), CVE-2026-117867 (DiD), and CVE-2026-117899.\nImplementation notes:\n- Our WeakRef implementation has been significantly improved once more. In the process of doing this, it became clear that our previous \"stub\" implementation to retain a firm barrier between web content and browser garbage collection internals was architecturally incompatible with FinalizationRegistry's necessary behaviour, which could lead to hard to troubleshoot crashes. It was decided to remove the stub implementation and fully implement everything to spec, even if WeakRef use remains strongly discouraged on production sites.\n- Our http/2 implementation has received significant upgrades and fixes for bugs that led to performance loss, poor queueing of multiplexed requests, or, in the worst case, very slow sequential loading of website elements. This is especially noticeable where websites would make use of third-party CDNs that would throttle certificate verification requests (looking at you, CloudFlare). It should be noted that verification of the CDN's coalesced \"preferred\" host is per spec, but it is assumed that browsers only perform a single request for it and trust the response for the session.\n  We should now have approximately 65% better handling of resource downloads and request handling over http/2, as well as full parallel downloading of data with considerably reduced coalescing overhead from 3rd party CDN hosts even if they are very restrictive.",
+      "release_notes_url": "https://www.palemoon.org/releasenotes.shtml",
+      "manifest_version": "1.28.0",
+      "manifest_dir": "manifests/m/MoonchildProductions/PaleMoon/35.1.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://rm-eu.palemoon.org/release/palemoon-35.1.0.win32.installer.exe",
+          "host": "rm-eu.palemoon.org",
+          "filename": "palemoon-35.1.0.win32.installer.exe",
+          "sha256": "82b640e64eb6bb987cde7a34692693e83c0ad21c25d3e5624294ebd72db04638",
+          "product_code": "Pale Moon 33.8.0 (x86 en-US)",
+          "switches": {
+            "silent": "/S /PreventRebootRequired=true",
+            "silent_with_progress": "/S /PreventRebootRequired=true",
+            "install_location": "/InstallDirectoryPath=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "ftp",
+            "http",
+            "https"
+          ],
+          "file_extensions": [
+            "htm",
+            "html",
+            "shtml",
+            "xht",
+            "xhtml"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://rm-eu.palemoon.org/release/palemoon-35.1.0.win64.installer.exe",
+          "host": "rm-eu.palemoon.org",
+          "filename": "palemoon-35.1.0.win64.installer.exe",
+          "sha256": "e56f3697d8b7d7bed3f7821aad52b512e82eaa328013ce252ef2e4dfd745ed07",
+          "product_code": "Pale Moon 33.8.0 (x64 en-US)",
+          "switches": {
+            "silent": "/S /PreventRebootRequired=true",
+            "silent_with_progress": "/S /PreventRebootRequired=true",
+            "install_location": "/InstallDirectoryPath=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "ftp",
+            "http",
+            "https"
+          ],
+          "file_extensions": [
+            "htm",
+            "html",
+            "shtml",
+            "xht",
+            "xhtml"
+          ]
+        }
+      ]
+    },
     {
       "platform": "windows",
       "version": "35.0.3",
@@ -744,16 +813,16 @@
     },
     {
       "platform": "macos",
-      "version": "35.0.3",
+      "version": "35.1.0",
       "installers": [
         {
           "platform": "macos",
           "architecture": "arm64",
           "type": "dmg",
-          "url": "https://rm-us.palemoon.org/release/palemoon-35.0.3.arm64.dmg",
+          "url": "https://rm-us.palemoon.org/release/palemoon-35.1.0.arm64.dmg",
           "host": "rm-us.palemoon.org",
-          "filename": "palemoon-35.0.3.arm64.dmg",
-          "sha256": "b4de335b8e5325037a5fd1beb46824b736722335c75616d65f04fdf74d6b13db"
+          "filename": "palemoon-35.1.0.arm64.dmg",
+          "sha256": "f658034aee97fe1a6e8fe7578a90f746b5dd97a060c567054028d17ca3db5922"
         }
       ],
       "cask": {
@@ -789,16 +858,16 @@
       "source": "winget-pkgs",
       "platform": "windows",
       "repo": "https://github.com/microsoft/winget-pkgs",
-      "commit": "c8243709110429d9c50be9d01deea3091eecfebf",
-      "retrieved_at": "2026-12-02T02:11:48.956Z",
+      "commit": "b96bab8c1cd27cf0af558cbe83f961f9a6846a85",
+      "retrieved_at": "2026-12-09T15:14:24.025Z",
       "path": "manifests/m/MoonchildProductions/PaleMoon"
     },
     {
       "source": "homebrew-cask",
       "platform": "macos",
       "repo": "https://github.com/Homebrew/homebrew-cask",
-      "commit": "8a4ed4657a5c4d798ffb47f4f32a786978e6d5f4",
-      "retrieved_at": "2026-12-02T02:11:48.956Z",
+      "commit": "d1f5c4a32333bf26b4581a543a84c5f9e8886977",
+      "retrieved_at": "2026-12-09T15:14:24.025Z",
       "path": "Casks/p/pale-moon.rb",
       "api_url": "https://formulae.brew.sh/api/cask/pale-moon.json"
     }
