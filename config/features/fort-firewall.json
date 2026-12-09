@@ -1,0 +1,58 @@
+{
+  "slug": "fort-firewall",
+  "reviewed": "2026-12-09",
+  "best_for": "Windows users who want a free, open-source firewall that asks or blocks per program and can also cap speeds, and who can live with turning off Memory integrity.",
+  "description": "Fort Firewall is a free firewall for Windows written by Nodir Temirkhodjaev and published on GitHub. It uses its own filtering driver, usually driven by a background service, and works independently of the firewall built into Windows.\n\nIt can learn the programs you use for a short time after it starts, then block anything not on the list, or pause each new connection and ask you. Rules can be per program or global, by address, port and protocol, and programs can be matched by wildcard paths, parent process or service name. It also logs connections, keeps traffic statistics and draws a bandwidth graph.",
+  "points": [
+    {
+      "title": "Free and open source",
+      "text": "Fort is released under the GPL-3.0 license and costs nothing. There is no paid edition; the author takes donations through GitHub Sponsors, Patreon and Buy Me a Coffee."
+    },
+    {
+      "title": "Memory integrity must be off",
+      "text": "Because of how its driver loads, Fort does not work with Memory integrity (HVCI, Core isolation) on Windows 10 and 11. A new install stops if it is on, and the project's guide notes that turning it off removes a layer of kernel protection, so check your organization's policy first."
+    },
+    {
+      "title": "Groups, speed limits and blocklists",
+      "text": "Programs can be put in groups that you switch from the tray or on a schedule, each program can get its own download and upload speed limit, and blocklists called Zones can update themselves from a URL. A built-in DNS forwarder can use DNS-over-HTTPS and filter by host name."
+    },
+    {
+      "title": "Pick the right installer",
+      "text": "The x64 build needs Windows 10 1809 or newer, the Arm64 build needs Windows 10 on ARM 2004 or newer, and the x86 build runs on Windows 7 SP1 through 11. Windows 7 also needs update KB4474419. Installing the driver takes administrator rights."
+    },
+    {
+      "title": "Portable mode and password lock",
+      "text": "You can run Fort from a folder with its data kept next to the program, though the driver still needs administrator rights and there is no uninstaller in that mode. A password can protect the settings and the uninstaller, and Fort can also be managed from the command line."
+    },
+    {
+      "title": "Updates are off by default",
+      "text": "The built-in update checker has to be turned on in the schedule options. Once on, it can download and install new releases silently, but those switches are also off until you enable them."
+    },
+    {
+      "title": "What this listing has",
+      "text": "There are Inno Setup installers for x86, x64 and Arm64, all installing for the whole machine, and each depends on the matching Visual C++ 2015 or newer runtime. Only Windows is covered, and the listing keeps 56 versions."
+    }
+  ],
+  "sources": [
+    {
+      "label": "GitHub repository",
+      "url": "https://github.com/tnodir/fort"
+    },
+    {
+      "label": "README",
+      "url": "https://github.com/tnodir/fort/blob/master/README.md"
+    },
+    {
+      "label": "User guide",
+      "url": "https://github.com/tnodir/fort/wiki/Fort-Firewall-User-Guide"
+    },
+    {
+      "label": "License",
+      "url": "https://github.com/tnodir/fort/blob/master/LICENSE"
+    },
+    {
+      "label": "Release 3.20.8",
+      "url": "https://github.com/tnodir/fort/releases/tag/v3.20.8"
+    }
+  ]
+}

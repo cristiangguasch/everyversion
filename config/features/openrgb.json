@@ -1,0 +1,66 @@
+{
+  "slug": "openrgb",
+  "reviewed": "2026-12-09",
+  "best_for": "PC builders with RGB lighting from several brands who want one program to control it all instead of running each maker's own app, including on Linux where those apps don't exist.",
+  "description": "OpenRGB is a free, open-source program for controlling RGB lighting, started by Adam Honse and developed with a community of contributors under the GNU GPL version 2 or later. It talks directly to lighting controllers on motherboards, memory, graphics cards, keyboards, mice and other parts, using protocols the project has worked out itself.\n\nIn one window you see each detected device and a view of its LEDs, pick colors and the effect modes built into the hardware, and save the result as a profile you can load again. A command-line interface lets you set the same things from scripts.",
+  "points": [
+    {
+      "title": "Close the other RGB apps first",
+      "text": "Before starting OpenRGB, the project asks you to quit other lighting software such as ASUS Aura, Corsair iCUE, MSI Mystic Light or SignalRGB, including their background services. On the system bus used for memory and motherboards, two programs talking to a device at once can leave it undetected or in a bad state."
+    },
+    {
+      "title": "Use at your own risk",
+      "text": "The protocols are reverse-engineered, and the README says some hardware has been damaged or bricked in the past. That code was fixed or disabled, but the project says it cannot promise it won't happen again, and installing OpenRGB means accepting that risk."
+    },
+    {
+      "title": "Windows needs admin rights for some devices",
+      "text": "Memory and some motherboard lighting go through the PawnIO driver, which needs OpenRGB to run as administrator every time. The MSI can install a background service that always runs elevated, so the main window doesn't have to. Kernel anti-cheat or antivirus tools can block the driver. The listing installs PawnIO and the Visual C++ runtime alongside."
+    },
+    {
+      "title": "Windows installer details",
+      "text": "The Windows listing is the 64-bit MSI, which installs for the whole machine to C:\\Program Files\\OpenRGB by default and accepts `INSTALLDIR` for another folder. It keeps 5 versions. The project also offers 32-bit and 64-bit portable zip files, which are not listed here."
+    },
+    {
+      "title": "Mac listing stuck on a release candidate",
+      "text": "The Homebrew cask `openrgb` was disabled on 2026-09-01 because the app fails Apple's Gatekeeper check, so the Mac listing stays at 1.0rc3. The project's releases page has newer Mac builds of 1.1 for Intel and Apple silicon."
+    },
+    {
+      "title": "Linux needs udev rules",
+      "text": "Linux gets the Flathub package for x64 and Arm64, and only the current version is listed. With the Flatpak or AppImage you must install OpenRGB's latest udev rules before it can reach your devices. The project also publishes AppImage, Debian and Fedora packages."
+    },
+    {
+      "title": "SDK, plugins and multi-PC sync",
+      "text": "A network SDK, with client libraries in C++, Python, C#, Java and other languages, lets games and other programs drive your lights. OpenRGB can run as a headless server and link several PCs to sync their lighting. Plugins add an effects engine, an E1.31 receiver and a visual layout editor; the Windows background service cannot use plugins."
+    }
+  ],
+  "sources": [
+    {
+      "label": "OpenRGB home",
+      "url": "https://openrgb.org/"
+    },
+    {
+      "label": "Releases",
+      "url": "https://openrgb.org/releases.html"
+    },
+    {
+      "label": "README",
+      "url": "https://gitlab.com/CalcProgrammer1/OpenRGB/-/blob/master/README.md"
+    },
+    {
+      "label": "Windows setup and usage",
+      "url": "https://gitlab.com/OpenRGBDevelopers/OpenRGB-Wiki/-/blob/stable/User-Documentation/OpenRGB-Windows-Setup-and-Usage.md"
+    },
+    {
+      "label": "FAQ",
+      "url": "https://gitlab.com/OpenRGBDevelopers/OpenRGB-Wiki/-/blob/stable/User-Documentation/Frequently-Asked-Questions.md"
+    },
+    {
+      "label": "Homebrew cask (disabled)",
+      "url": "https://formulae.brew.sh/cask/openrgb"
+    },
+    {
+      "label": "Flathub",
+      "url": "https://flathub.org/apps/org.openrgb.OpenRGB"
+    }
+  ]
+}

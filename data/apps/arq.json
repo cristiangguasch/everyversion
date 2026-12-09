@@ -1,0 +1,1086 @@
+{
+  "schema_version": 2,
+  "slug": "arq",
+  "name": "Arq",
+  "publisher": "Haystack Software LLC",
+  "author": "Haystack Software LLC",
+  "ids": {
+    "winget": "HaystackSoftware.Arq",
+    "homebrew_cask": "arq"
+  },
+  "platforms": [
+    "windows",
+    "macos"
+  ],
+  "summary": "A backup software for your Mac or Windows PC.",
+  "tags": [
+    "backup"
+  ],
+  "locale": "en-US",
+  "urls": {
+    "homepage": "https://arqbackup.com/download/",
+    "publisher": "https://arqbackup.com/",
+    "privacy": "https://arqbackup.com/privacy/",
+    "purchase": "https://arqbackup.com/pricing/",
+    "release_notes": "https://arqbackup.com/download/arqbackup/arq7windows_release_notes.html",
+    "documentation": [
+      {
+        "label": "Learn",
+        "url": "https://arqbackup.com/learn/"
+      },
+      {
+        "label": "Documentation",
+        "url": "https://arqbackup.com/docs/"
+      }
+    ]
+  },
+  "license": {
+    "name": "Proprietary",
+    "copyright": "Copyight © 2009-2026 Haystack Software LLC. All rights reserved."
+  },
+  "pricing": {
+    "status": "unknown",
+    "source": "none"
+  },
+  "latest_versions": {
+    "windows": "7.53.0.0",
+    "macos": "7.53"
+  },
+  "last_updated": "2026-12-04",
+  "versions_total": {
+    "windows": 30,
+    "macos": 1
+  },
+  "versions": [
+    {
+      "platform": "windows",
+      "version": "7.53.0.0",
+      "release_date": "2026-12-04",
+      "release_notes": "Improvements\n- Added a \"Remember app password\" option to the app password prompt and to Preferences, so a user who isn't an administrator doesn't have to enter the app password every time they open Arq. The password is saved in the user's login keychain. It's off by default.",
+      "release_notes_url": "https://arqbackup.com/download/arqbackup/arq7windows_release_notes.html",
+      "manifest_version": "1.28.0",
+      "manifest_dir": "manifests/h/HaystackSoftware/Arq/7.53.0.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://www.arqbackup.com/download/arqbackup/Arq7.53.0.0.msi",
+          "host": "www.arqbackup.com",
+          "filename": "Arq7.53.0.0.msi",
+          "sha256": "6886cb7a9e92485aed4037d30fcdf205f139fe04a3f2e69f51fc72acc4e1ce4c",
+          "product_code": "{5D91ADB2-0DF9-4FCF-894E-3C85964B1076}",
+          "switches": {
+            "install_location": "INSTALLDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "upgrade_code": "{A51C8077-BCEF-4206-BC6B-B85B22A9D4B3}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "7.52.0.0",
+      "release_date": "2026-12-03",
+      "release_notes": "Improvements\nThis release removes mechanisms that a Windows user without administrator rights could use to gain SYSTEM privileges through Arq.\n- If no app password is set, only administrators can control Arq. The Arq window, ArqMonitor and arqc keep working for members of the Administrators group, with or without elevation. Other users see \"Ask an administrator to set an app password\". If people with standard accounts need to use Arq on this computer, set an app password in Arq's settings. The app password gives full control of backups and restores on this computer, so treat it like an administrator password. Programs running at low integrity (for example, sandboxed programs) are refused even when run by an administrator.\n- Pre- and post-backup scripts are checked before they run. Arq runs these scripts as SYSTEM, so it now runs a script only if all of these are true:\n  - The path is a full path on a local NTFS or ReFS drive (for example C:\\Program Files (x86)\\Arq Scripts\\backup.bat), and the file name has an extension such as .bat, .cmd or .exe.\n  - No folder in the path is a symbolic link or junction.\n  - Only Administrators, SYSTEM and TrustedInstaller can change the script or any folder above it.\n  - Other users can't create files or folders in the script's own folder. This means a script stored directly in C:\\ is refused.\n  - Script arguments are used only with .bat and .cmd files, and may contain only letters, digits, spaces and _ - . : \\ / = , + @. To pass other arguments, or to run a PowerShell script, put the command in a .bat or .cmd file and choose that file as the script.\n  If a script doesn't pass these checks, the backup fails and the activity log names the script and the reason. The installer now creates C:\\Program Files (x86)\\Arq Scripts, which only administrators can change; moving your scripts there is the easiest fix.\n- ArqMonitor now runs from a separate copy for each Windows user, instead of from a folder shared by all users.\n- Updated SSH.NET (used for SFTP storage locations) to version 2026.0.1 to fix a security vulnerability.\n- Faster uploads: Arq now reuses network connections between uploads instead of opening a new connection for almost every one.\n- View Cache Statistics now shows the size of each table in the backup set database.\nBug Fixes\n- Fixed a backup never finishing when a file or folder name ended in the Unicode replacement character (�).\n- Fixed an error during backup record thinning when a backup plan was set to keep a very large number of hourly, daily, weekly or monthly backups.\n- Fixed the Arq Premium web site linking to a backup record that had been deleted.\n- The folder tree in a backup folder's settings no longer lets you expand symbolic links and junctions, since backups store the link itself and don't follow it.",
+      "release_notes_url": "https://arqbackup.com/download/arqbackup/arq7windows_release_notes.html",
+      "manifest_version": "1.28.0",
+      "manifest_dir": "manifests/h/HaystackSoftware/Arq/7.52.0.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://www.arqbackup.com/download/arqbackup/Arq7.52.0.0.msi",
+          "host": "www.arqbackup.com",
+          "filename": "Arq7.52.0.0.msi",
+          "sha256": "7e27e89d1a3e80a110f90928d593d3534cea9dffe6ed2df4776d9faf648fc9ac",
+          "product_code": "{29DCEE1D-5843-4DAC-AEA2-EB8CB848EF87}",
+          "switches": {
+            "install_location": "INSTALLDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "upgrade_code": "{A51C8077-BCEF-4206-BC6B-B85B22A9D4B3}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "7.51.0.0",
+      "release_date": "2026-11-05",
+      "release_notes": "Improvements\n- Arq Premium's email report limits now apply to each backup plan instead of to the whole computer, so a report from one backup plan no longer holds back a report from another.\n- The Edit Backup Plan window now explains Arq Premium's email report limits when Arq Premium sends the reports, with a \"Learn More...\" link to the help.\nBug Fixes\n- Arq Pro: Fixed a computer no longer syncing with Arq Pro after a failed license refresh (for example, because of a network error) until a later refresh succeeded or the Arq7Agent service restarted.",
+      "release_notes_url": "https://arqbackup.com/download/arqbackup/arq7windows_release_notes.html",
+      "manifest_version": "1.28.0",
+      "manifest_dir": "manifests/h/HaystackSoftware/Arq/7.51.0.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://www.arqbackup.com/download/arqbackup/Arq7.51.0.0.msi",
+          "host": "www.arqbackup.com",
+          "filename": "Arq7.51.0.0.msi",
+          "sha256": "b6fe13cd4e207c02cc58716cb31ce76b7ab6634e530b33fa7cf5322ede152e32",
+          "product_code": "{61E90BF8-8A0E-4EBF-9F55-03014636DC89}",
+          "switches": {
+            "install_location": "INSTALLDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "upgrade_code": "{A51C8077-BCEF-4206-BC6B-B85B22A9D4B3}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "7.50.0.0",
+      "release_date": "2026-11-03",
+      "release_notes": "Improvements\n- Added Help > View Cache Statistics..., which shows how much space Arq's local cache uses and why that data is kept, with a button to send the report to Arq Support. \"arqc cacheUsage\" prints the same report.\n- Browsing a very large directory in an Arq 5 backup set is much faster and no longer runs out of memory. The Arq window and ArqMonitor now run as 64-bit processes.\n- Improved the performance of collapsing a directory with a very large number of entries in the backup browser.\n- Removing unreferenced data after a backup is much faster for large backup sets, and its progress is now written to the activity log.\n- Arq now uses Backblaze B2's v4 authorization API, so bucket-restricted application keys created with the current B2 command-line tool or Terraform work. If the key doesn't have access to the configured bucket, Arq says so clearly.\n- Google Drive: Arq merges duplicate folders within the storage location's folder.\n- The restore activity log now includes the date of the backup record being restored.\n- Tightened permissions on the Arq7Agent service's configuration file so that only SYSTEM and Administrators can read it.\nBug Fixes\n- Fixed two backup plans with the same UUID (for example after adopting a backup set at a second storage location) interfering with each other's schedules, so that one plan's backup could block or stand in for the other's.\n- Fixed Google Drive backups failing repeatedly with \"File not found\" when a cached file ID was no longer valid. Arq now refreshes the ID and retries.\n- Fixed the Arq Premium storage dashboard showing wrong \"last updated\" dates (or \"Unknown\") in locales that write the day before the month.\n- Fixed a deleted backup plan's status file being left behind.",
+      "release_notes_url": "https://arqbackup.com/download/arqbackup/arq7windows_release_notes.html",
+      "manifest_version": "1.28.0",
+      "manifest_dir": "manifests/h/HaystackSoftware/Arq/7.50.0.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://www.arqbackup.com/download/arqbackup/Arq7.50.0.0.msi",
+          "host": "www.arqbackup.com",
+          "filename": "Arq7.50.0.0.msi",
+          "sha256": "5e5148f3b2220db44cf07aba20ce33d6a1eab35708aa8675ea64905248e15e37",
+          "product_code": "{12583E76-C3DB-4E8C-9891-2ACFCC59E62F}",
+          "switches": {
+            "install_location": "INSTALLDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "upgrade_code": "{A51C8077-BCEF-4206-BC6B-B85B22A9D4B3}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "7.49.0.0",
+      "release_date": "2026-09-28",
+      "release_notes": "Improvements\n- Building the backup set database (needed after \"adopting\" a backup set) is much faster for large backup sets.\n- Improved OneDrive performance in the case of unstable or slow internet connectivity.\n- Updated the Mega S4 region picker to use the latest endpoints. Existing Mega S4 storage locations are unaffected.\n- Budget enforcement now removes unreferenced data first, so that the stored size is measured accurately before any backup records are deleted. The stored size before and after enforcement is logged.\n- The Arq Premium storage dashboard's note about deleting oldest backup records now makes clear that this happens only if a storage budget is set.\n- When adding an S3-compatible storage location, if the URL entered includes the bucket name as part of the host name (for example https://mybucket.s3.nl-ams.scw.cloud, as shown in Scaleway's console), Arq now removes the bucket name and uses the provider's endpoint.\nBug Fixes\n- Fixed a backup plan's sidebar icon staying frozen at \"play\" after the Arq window reconnected to the Arq7Agent service while a backup was running, even after the backup finished with errors.\n- Fixed a backup run that failed during its cleanup steps (stopping workers, deleting VSS snapshots, running the postflight script) being recorded as still in progress.\n- Fixed the Arq window showing stale state when the service failed to deliver a status update to it. The service now closes the connection instead, and the window reconnects and reloads everything.\n- Fixed in-progress backup records never being deleted from storage locations with immutable backup records. Arq now leaves an in-progress backup record alone until its immutability period has ended, and deletes it on the next backup after that.\n- Fixed backup plans whose storage location had already been deleted still appearing in ArqMonitor's menu and in \"arqc listBackupPlans\", and still running on schedule, even though the Arq window didn't show them. The Arq7Agent service now deactivates such plans when it starts.\n- Fixed new backup plans on Scaleway Object Storage (and other S3-compatible providers that declare XML namespaces differently than the way AWS does it) failing with \"Backup plan has no encryption key\" or \"Backup set directory ... is missing or empty\", because Arq's parsing of the object listing found no objects.\n- Fixed a missing object encountered while initializing the backup set database during a back-up-and-validate run being recorded as a backup error. That blocked retention rules and budget enforcement and forced a full rescan on the next backup. Arq now logs the unreadable backup record and continues, as it does in a normal backup.",
+      "release_notes_url": "https://arqbackup.com/download/arqbackup/arq7windows_release_notes.html",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/h/HaystackSoftware/Arq/7.49.0.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://www.arqbackup.com/download/arqbackup/Arq7.49.0.0.msi",
+          "host": "www.arqbackup.com",
+          "filename": "Arq7.49.0.0.msi",
+          "sha256": "068a71a7cdcdc808211778e3eaab4b6f7714165c692b1cd6679217e9ccd84225",
+          "product_code": "{559E6D6E-205D-4691-A492-7D3550324A0B}",
+          "switches": {
+            "install_location": "INSTALLDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "upgrade_code": "{A51C8077-BCEF-4206-BC6B-B85B22A9D4B3}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "7.48.0.0",
+      "release_date": "2026-09-03",
+      "release_notes": "Improvements\n- Improved the way cached data is managed, reducing the amount of cached data stored over time.\n- The Budget/Stored Size row in the main window now shows the current stored size, refreshed while a backup is running and again when it finishes.\n- Google Cloud Storage: Arq now refreshes its access token before it expires instead of waiting for a request to fail. A token that expired in the middle of a large upload previously caused the whole upload to be retried, which could be time-consuming.\n- Arq Pro: computers managed by an Arq Pro group no longer show the \"update available\" notification when auto-update is off, since updates are controlled from the Arq Pro console.\nBug Fixes\n- Fixed the Arq7Agent service becoming unresponsive to the Service Control Manager (Windows event 7011) during a Remote Desktop logon. Arq7Agent asked Windows for device-arrival notifications for every device interface class, so RDP device redirection (the client's drives, printers, smart cards and ports) delivered a burst of notifications Arq had no use for. Arq now registers for volume notifications only; removable-drive detection is unchanged.\n- Fixed a failed read of the previous backup's directory data being reported as a backup error. That skipped thinning and budget enforcement and forced a full rescan on the next run, which could make a transient failure repeat indefinitely. Arq now logs the failure to the activity log and backs the directory up as new.\n- Fixed a race at the end of a backup where the pass that computes the progress-bar totals could still be reading backup records that retention thinning, budget enforcement, or unreferenced-data removal had just deleted. This also fixes the progress bar dropping to zero during cleanup on plans whose scan hadn't finished.\n- Fixed the emailed backup report showing 0 for scanned bytes and files when the scan-ahead pass hadn't finished.\n- Fixed a backup plan's \"last backed up\" date being updated by an aborted backup, which could silence the \"no backups in N days\" alert.\n- Fixed a backup plan's \"last backed up\" date never being updated when every backup was a back-up-and-validate run. This affected plans backed up to folder, SFTP, or pCloud destinations less often than every 30 days, such as rotating removable disks, and caused false \"no backups in N days\" alerts.\n- Fixed retry loops for Google Cloud Storage, Google token refresh, OneDrive, and pCloud that could retry a failing request indefinitely on certain network errors. Arq now gives up after a bounded time, while still waiting out genuine network outages.",
+      "release_notes_url": "https://arqbackup.com/download/arqbackup/arq7windows_release_notes.html",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/h/HaystackSoftware/Arq/7.48.0.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://www.arqbackup.com/download/arqbackup/Arq7.48.0.0.msi",
+          "host": "www.arqbackup.com",
+          "filename": "Arq7.48.0.0.msi",
+          "sha256": "1f35c3e29e9213d838b28cbd391b23c7fc0dc3e564e3fbfe52a517e8b64b0a92",
+          "product_code": "{54950908-D6B3-4D02-9D08-AA2412FC723B}",
+          "switches": {
+            "install_location": "INSTALLDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "upgrade_code": "{A51C8077-BCEF-4206-BC6B-B85B22A9D4B3}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "7.47.3.0",
+      "release_date": "2026-08-03",
+      "release_notes": "Bug Fixes\n- Fixed an active backup plan disappearing from the Back Up list, from the Arq Monitor menu, and from \"arqc\" when another backup plan record referred to the same backup set. This could happen after adopting a backup set, or after re-pointing a backup plan to a different destination over time. The plan kept backing up on schedule throughout — only its display was affected, and no backup data was lost.",
+      "release_notes_url": "https://arqbackup.com/download/arqbackup/arq7windows_release_notes.html",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/h/HaystackSoftware/Arq/7.47.3.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://www.arqbackup.com/download/arqbackup/Arq7.47.3.0.msi",
+          "host": "www.arqbackup.com",
+          "filename": "Arq7.47.3.0.msi",
+          "sha256": "665e7aa4bb3dc863cb16370d0f1f8b39be5418bcf7d179adf94619b1d3db96e4",
+          "product_code": "{B22F9ACB-24E7-40ED-8099-8C10B07C0988}",
+          "switches": {
+            "install_location": "INSTALLDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "upgrade_code": "{A51C8077-BCEF-4206-BC6B-B85B22A9D4B3}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "7.47.1.0",
+      "release_date": "2026-07-31",
+      "release_notes_url": "https://arqbackup.com/download/arqbackup/arq7windows_release_notes.html",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/h/HaystackSoftware/Arq/7.47.1.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://www.arqbackup.com/download/arqbackup/Arq7.47.1.0.msi",
+          "host": "www.arqbackup.com",
+          "filename": "Arq7.47.1.0.msi",
+          "sha256": "bb87c7ea4be3d855f289363b7def501fafb56df79993a6fff35e4445a8cd3d0b",
+          "product_code": "{322CAA1D-1410-46FA-8ED3-2EFFFCFE459C}",
+          "switches": {
+            "install_location": "INSTALLDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "upgrade_code": "{A51C8077-BCEF-4206-BC6B-B85B22A9D4B3}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "7.46.0.0",
+      "release_date": "2026-06-22",
+      "release_notes": "Improvements\n- pCloud uploads now retry transient errors for several minutes before giving up, improving reliability when pCloud is temporarily unavailable.\n- Added a workaround for Cloudflare R2 which isn't quite S3-compatible -- it returns an x-amz-version-id response header on object writes even though the object isn't versioned.\nChanges\n- Arq now logs the S3 bucket versioning status at the start of each backup.",
+      "release_notes_url": "https://arqbackup.com/download/arqbackup/arq7windows_release_notes.html",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/h/HaystackSoftware/Arq/7.46.0.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://www.arqbackup.com/download/arqbackup/Arq7.46.0.0.msi",
+          "host": "www.arqbackup.com",
+          "filename": "Arq7.46.0.0.msi",
+          "sha256": "24b14580565d34ac1e5aa0da3666955be0b60d4dfd6653ccf906067f97cec7ce",
+          "product_code": "{D1EE6A66-41A9-4998-8FAD-542D698C7544}",
+          "switches": {
+            "install_location": "INSTALLDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "product_code": "{D1EE6A66-41A9-4998-8FAD-542D698C7544}",
+              "upgrade_code": "{A51C8077-BCEF-4206-BC6B-B85B22A9D4B3}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "7.45.0.0",
+      "release_date": "2026-06-16",
+      "release_notes": "Improvements\n- pCloud uploads now retry transient errors with backoff for improved reliability.\nChanges\n- The Arq Cloud storage-usage badge in the main window no longer adds \"!\" / \"!!\" warning markers when usage exceeds the included 1 TB.",
+      "release_notes_url": "https://arqbackup.com/download/arqbackup/arq7windows_release_notes.html",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/h/HaystackSoftware/Arq/7.45.0.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://www.arqbackup.com/download/arqbackup/Arq7.45.0.0.msi",
+          "host": "www.arqbackup.com",
+          "filename": "Arq7.45.0.0.msi",
+          "sha256": "b08729c2f87e250a83d07325c90bbcba57131875ab5d5f142c0cd1e3fed37897",
+          "product_code": "{D814D0F0-31EE-4EC6-934D-71A7A9A681A2}",
+          "switches": {
+            "install_location": "INSTALLDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "product_code": "{D814D0F0-31EE-4EC6-934D-71A7A9A681A2}",
+              "upgrade_code": "{A51C8077-BCEF-4206-BC6B-B85B22A9D4B3}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "7.44.1.0",
+      "release_date": "2026-05-21",
+      "release_notes": "Bug Fixes\n- Fixed a regression introduced in 7.44.0.0 in which fully-downloaded cloud-files-API (\"Files On-Demand\") files — Dropbox, OneDrive, OneDrive for Business, iCloud-on-Windows, Box, Google Drive, and other CFAPI sync providers — were in some cases backed up as their placeholder metadata instead of the file's actual content. Arq now backs up the file's content for hydrated CFAPI files. Arq re-reads each affected file once, then resumes normal incremental backups.",
+      "release_notes_url": "https://arqbackup.com/download/arqbackup/arq7windows_release_notes.html",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/h/HaystackSoftware/Arq/7.44.1.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://www.arqbackup.com/download/arqbackup/Arq7.44.1.0.msi",
+          "host": "www.arqbackup.com",
+          "filename": "Arq7.44.1.0.msi",
+          "sha256": "ac959ae80f1ddb11a7206851fefcd678bafa8283b1eb19c95055a130ab2deeae",
+          "product_code": "{085D00EB-4FD9-4815-9D1D-05E2CA5C49C0}",
+          "switches": {
+            "install_location": "INSTALLDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "product_code": "{085D00EB-4FD9-4815-9D1D-05E2CA5C49C0}",
+              "upgrade_code": "{A51C8077-BCEF-4206-BC6B-B85B22A9D4B3}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "7.44.0.0",
+      "release_date": "2026-05-19",
+      "release_notes": "Improvements\n- When a cloud-files sync provider (OneDrive, Dropbox) is offline and Arq cannot enumerate a cloud-placeholder directory, the failure is now handled per the backup plan's dataless-files policy: \"Ignore\" silently skips the directory, \"Error\" records a per-directory error, and \"Materialize\" logs that the directory could not be materialized. (There is no Windows API to force-populate a dataless directory beyond the enumeration call itself, so \"Materialize\" on a failed enumeration is best-effort and reports an error.)\n- Added \"Skipped dataless file\" and \"Skipped dataless directory\" lines to the activity log when the dataless-files policy is set to \"Ignore\", so users can audit what was omitted from a backup.\n- When a pCloud upload fails with a size or sha1 mismatch (pCloud occasionally stores fewer bytes than were sent) or a transient network error, Arq now retries the upload (up to 8 non-transient attempts) instead of failing the whole backup record. Cancellation is honored within one retry iteration.\nBug Fixes\n- Fixed OneDrive and Dropbox folders being silently skipped when the backup plan's dataless-files policy was set to \"Ignore\", even when every file inside was fully downloaded locally. Arq now always recurses into cloud-managed (CFAPI) directories regardless of the folder's cloud-placeholder reparse tag; the per-file dataless-files policy still governs whether individual dataless files are skipped, errored, or materialized. Behavior change: users on \"Ignore\" who previously had whole OneDrive/Dropbox subtrees omitted from their backup will now see the locally-present files inside those trees backed up. Note: backing up a OneDrive folder that has never been opened locally may stall up to 60 seconds while OneDrive populates the placeholder listing.\n- Fixed reading reparse points (directory junctions, symbolic links, cloud placeholders) at paths longer than 260 characters failing with \"The system cannot find the path specified.\" (HRESULT 0x80070003).",
+      "release_notes_url": "https://arqbackup.com/download/arqbackup/arq7windows_release_notes.html",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/h/HaystackSoftware/Arq/7.44.0.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://www.arqbackup.com/download/arqbackup/Arq7.44.0.0.msi",
+          "host": "www.arqbackup.com",
+          "filename": "Arq7.44.0.0.msi",
+          "sha256": "6131bee49e4425cc9efeddff1c13d315d274e77792d789f738e01ffa93684c6b",
+          "product_code": "{B044B502-E401-46D0-9D75-5E56CDA230BA}",
+          "switches": {
+            "install_location": "INSTALLDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "product_code": "{B044B502-E401-46D0-9D75-5E56CDA230BA}",
+              "upgrade_code": "{A51C8077-BCEF-4206-BC6B-B85B22A9D4B3}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "7.43.0.0",
+      "release_date": "2026-05-14",
+      "release_notes": "New Features\n- Added a backup plan option to specify whether to report, ignore, or materialize dataless (\"cloud-only\") files such as OneDrive Files On-Demand and Dropbox files. When set to \"Materialize\", Arq triggers the user's sync engine to hydrate the file before reading it. A free-disk-space safety gate skips materialize when free space drops below a configurable threshold.",
+      "release_notes_url": "https://arqbackup.com/download/arqbackup/arq7windows_release_notes.html",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/h/HaystackSoftware/Arq/7.43.0.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://www.arqbackup.com/download/arqbackup/Arq7.43.0.0.msi",
+          "host": "www.arqbackup.com",
+          "filename": "Arq7.43.0.0.msi",
+          "sha256": "4745b67b62bb353b42942dce8aec210d6a198dcd884906cd462e39ea7857ab21",
+          "product_code": "{B5F87A30-3AA8-4D4D-AF34-050D1B76D256}",
+          "switches": {
+            "install_location": "INSTALLDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "product_code": "{B5F87A30-3AA8-4D4D-AF34-050D1B76D256}",
+              "upgrade_code": "{A51C8077-BCEF-4206-BC6B-B85B22A9D4B3}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "7.42.0.0",
+      "release_date": "2026-05-12",
+      "release_notes": "Improvements\n- pCloud uploads are now additionally verified by fetching the file's checksum from pCloud after upload and comparing it to the expected value. This was added after a case where pCloud failed to save all bytes of a file; the post-upload checksum check (suggested by pCloud support) confirms pCloud has received and stored the file correctly.\n- Log the backup plan's immutability settings (object-lock days range) to the activity log when a backup starts.\n- Prefix B2 error messages with \"B2 error:\" in the activity log so the source of the error is clear.\n- Color the budget progress bar in the backup-plan detail view based on usage; the bar turns red when the plan is over budget.\n- Confirm before sending the agent log to support.\n- Preserve expanded items in the backup record's tree view across re-selection of the same backup record.\n- Disable the \"Exclude\" and \"Reveal in Explorer\" buttons in the activity errors view when the selected error has no file path.\nBug Fixes\n- Fixed active backup plans disappearing from the UI on databases where the SQL plan_uuid column was empty. Plans are now deduped in memory by the planUUID loaded from JSON, then re-sorted by creation date.\n- Fixed the Arq Cloud storage dashboard showing \"Inactive\" for a plan that was actually active when more than one backup_plans row shared the same plan UUID. AllBackupPlans now returns one row per plan UUID, picking the row with the newest updated_time.\n- On a GCS retention 403 during cleanup, parse the retain-until time out of the error message and update the local locked_until so the same blob is not re-attempted every cleanup cycle.\n- Match the backup plan's WiFi network names case-insensitively when deciding whether the current network is included.\n- Rename the Arq Premium storage location after a trial converts to paid (it was still showing \"Arq Cloud Storage free trial\" after payment).",
+      "release_notes_url": "https://arqbackup.com/download/arqbackup/arq7windows_release_notes.html",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/h/HaystackSoftware/Arq/7.42.0.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://www.arqbackup.com/download/arqbackup/Arq7.42.0.0.msi",
+          "host": "www.arqbackup.com",
+          "filename": "Arq7.42.0.0.msi",
+          "sha256": "7376f6216ed262dfe745f992ec1a564d779270a1e806c2ca1a29f0f855c15a0c",
+          "product_code": "{8FE6B223-7322-4ED9-88BC-2A3C471F31A6}",
+          "switches": {
+            "install_location": "INSTALLDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "product_code": "{8FE6B223-7322-4ED9-88BC-2A3C471F31A6}",
+              "upgrade_code": "{A51C8077-BCEF-4206-BC6B-B85B22A9D4B3}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "7.40.1.0",
+      "release_date": "2026-05-01",
+      "release_notes": "Bug Fixes\n- Fixed the backup-plan detail view still saying \"Y GB budget (not yet backed up)\" after the first backup. The budget row now updates immediately when the backup set is initialized.\n- Fixed the budget progress bar in the backup-plan detail view overlapping the value text. The bar is now anchored to the right edge and the value text expands with the window width.\n- Fixed budget enforcement on all-drives backup plans, which previously logged \"No backup records available to delete\" without making any progress.\n- Cleanup of unreferenced data now skips objects whose object-lock retention has not yet expired, avoiding long cleanup runs.",
+      "release_notes_url": "https://arqbackup.com/download/arqbackup/arq7windows_release_notes.html",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/h/HaystackSoftware/Arq/7.40.1.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://www.arqbackup.com/download/arqbackup/Arq7.40.1.0.msi",
+          "host": "www.arqbackup.com",
+          "filename": "Arq7.40.1.0.msi",
+          "sha256": "2c10d3ad7375a29fa1e916dca88c6329e14d9d042d038225eedb9fb7a36c56c9",
+          "product_code": "{8C8285E6-9236-4CB7-9A3A-6E4071DECB3A}",
+          "switches": {
+            "install_location": "INSTALLDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "product_code": "{8C8285E6-9236-4CB7-9A3A-6E4071DECB3A}",
+              "upgrade_code": "{A51C8077-BCEF-4206-BC6B-B85B22A9D4B3}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "7.40.0.0",
+      "release_date": "2026-04-29",
+      "release_notes": "New Features\n- Added Arq Premium storage dashboard with usage bar, backup set table, and recommendations.\n- Show Arq Premium stored size in the main window.\n- Added a new activity errors view on the activity detail panel, with per-run error capture, a severity column, and buttons to exclude or reveal the item in Explorer.\n- Per-file backup errors are now classified by severity and summarized as a red/orange/green status on the activity list and backup-record views. The Activity detail view shows an error table with \"Exclude\" and \"Reveal in Finder\" actions.\n- Added support for reading the latest macOS backup format (tree version 4), including Finder \"Date Added\", APFS document IDs, and sparse-file metadata.\n- Added a \"Download Last Included Version...\" flow that appears when a license's update period has expired or the user tries to activate a too-old license, so the user can roll back to the most recent build covered by their license without having to hunt for an installer.\nImprovements\n- Back up unrecognized reparse points (Microsoft Store APPEXECLINK, WSL AF_UNIX/LX_*, ProjFS, etc.) by capturing their raw reparse data instead of failing with \"Unexpected reparse-point type\".\n- Arq now detects when an Arq Premium computer has been removed from the subscription and offers to re-add it.\n- Show the plan-created date in the active backup plan detail pane.\n- Loaded the activities list on a background thread during startup to improve launch responsiveness.\n- Moved OAuth storage location checks to a background thread.\n- Log total stored size before and after cleanup in the activity log.\n- Upload Arq Premium stats after a \"Remove Unreferenced Objects\" cleanup so the storage dashboard reflects the new size right away.\n- Added support for TLS email servers as well as STARTTLS, and replaced the STARTTLS checkbox on the Report tab with a None/STARTTLS/TLS combo box.\n- Upgraded MailKit from 4.7.0 to 4.16.0 to pick up a security fix.\n- Verify pCloud uploads by checking the file size in the upload-file response metadata.\n- Switched Windows AES-CBC encryption to use Windows CAPI (AesCryptoServiceProvider), enabling AES-NI hardware acceleration on Intel/AMD CPUs.\n- Refresh the Arq Premium sidebar badge on activity updates and when the storage location node is expanded, so stored size stays current during long backups and after deletes.\n- Fixed an issue which could lead to long-term memory growth in ArqAgent.\nBug Fixes\n- Fixed \"HMAC of agent response doesn't match expected\" errors caused by a date-format mismatch between the agent and the UI.\n- Prevented adding a network volume with a path that matches an existing network volume (duplicate UNC path).\n- GCS (Google Cloud Storage) backups with the \"immutable\" option no longer report an error when deleting in-progress backup records that are subject to the bucket's retention policy. Cleanup of unreferenced pack files and unpacked blobs no longer surfaces GCS retention-policy errors either.\n- Refuse to restore Microsoft Store APPEXECLINK reparse points up-front with a clear \"reinstall the Store app\" message instead of failing later with ERROR_INVALID_FUNCTION.\n- The \"Computer removed from subscription\" dialog no longer pops up twice for the same backup run.\n- Hide the Enter License Code button for Arq Premium trial users, and right-align the Buy Now button in the trial footer when the Enter License Code button is hidden.\n- Show stored size of 0 (instead of nothing) when an Arq Premium backup plan has not yet reported to the server.",
+      "release_notes_url": "https://arqbackup.com/download/arqbackup/arq7windows_release_notes.html",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/h/HaystackSoftware/Arq/7.40.0.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://www.arqbackup.com/download/arqbackup/Arq7.40.0.0.msi",
+          "host": "www.arqbackup.com",
+          "filename": "Arq7.40.0.0.msi",
+          "sha256": "39c6629f2f623a7afc8db700f3e40238ad80a3e21f4c88bb3f67e569fa157c0d",
+          "product_code": "{086907FE-D870-4AF2-A075-3CC403055E57}",
+          "switches": {
+            "install_location": "INSTALLDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "product_code": "{086907FE-D870-4AF2-A075-3CC403055E57}",
+              "upgrade_code": "{A51C8077-BCEF-4206-BC6B-B85B22A9D4B3}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "7.39.0.0",
+      "release_date": "2026-03-30",
+      "release_notes": "New Features\n- Added support for immutable backups using Google Cloud Storage.\n- Added a \"Recover\" button for storage locations that support immutable backups. Clicking \"Recover\" causes Arq to scan the backup set and attempt to recover all objects that have been \"deleted\" (\"delete marker\" created in S3, or \"live\" item deleted in Google Cloud Storage).\n- Enabled periodic back-up-and-validate for pCloud backup plans.\nImprovements\n- Updated MimeKit from 4.15.0 to 4.15.1 which has a security fix.\n- When editing a backup plan, if \"Include\" is selected for network interfaces (or WiFi networks) but the list is empty, Arq now shows a warning before saving.\n- Updated the encryption-password prompt to remind users to save the password in a password manager.\n- Added a \"Learn More\" link when object lock is not available for the chosen storage location.",
+      "release_notes_url": "https://arqbackup.com/download/arqbackup/arq7windows_release_notes.html",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/h/HaystackSoftware/Arq/7.39.0.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://www.arqbackup.com/download/arqbackup/Arq7.39.0.0.msi",
+          "host": "www.arqbackup.com",
+          "filename": "Arq7.39.0.0.msi",
+          "sha256": "613a5cbe2e0ec072c9cb00d06b954e28d716fdfcd0859aabe3116fb4e0f61365",
+          "product_code": "{BEEC2EA9-A244-46E9-8460-534BA62B1C4D}",
+          "switches": {
+            "install_location": "INSTALLDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "product_code": "{BEEC2EA9-A244-46E9-8460-534BA62B1C4D}",
+              "upgrade_code": "{A51C8077-BCEF-4206-BC6B-B85B22A9D4B3}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "7.38.6.0",
+      "release_date": "2026-03-09",
+      "release_notes_url": "https://arqbackup.com/download/arqbackup/arq7windows_release_notes.html",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/h/HaystackSoftware/Arq/7.38.6.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://www.arqbackup.com/download/arqbackup/Arq7.38.6.0.msi",
+          "host": "www.arqbackup.com",
+          "filename": "Arq7.38.6.0.msi",
+          "sha256": "3ef84ee70385e10a7939beb03407f2e74689b84c2363bb4bc042fae808415f95",
+          "product_code": "{BCC58DA7-E0BA-4681-84A9-94DD163299AB}",
+          "switches": {
+            "install_location": "INSTALLDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "product_code": "{BCC58DA7-E0BA-4681-84A9-94DD163299AB}",
+              "upgrade_code": "{A51C8077-BCEF-4206-BC6B-B85B22A9D4B3}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "7.38.5.0",
+      "release_date": "2026-03-03",
+      "release_notes": "Fixed Issues\n- Decode the OAuth code that Microsoft returns before attempting to query for an OAuth refresh token; Microsoft seems to be now returning codes with URL-encoded values in them. This resolves the \"HTTP 400 error\" message which sometimes occurs when attempting to add OneDrive as a storage location.",
+      "release_notes_url": "https://arqbackup.com/download/arqbackup/arq7windows_release_notes.html",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/h/HaystackSoftware/Arq/7.38.5.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://www.arqbackup.com/download/arqbackup/Arq7.38.5.0.msi",
+          "host": "www.arqbackup.com",
+          "filename": "Arq7.38.5.0.msi",
+          "sha256": "4421bdeb38d5b1324036021c849053c8caaad5e46a3a81d65bcd80abe5a601ef",
+          "product_code": "{08CD090D-CAC4-43D7-AE48-0032FEF6703F}",
+          "switches": {
+            "install_location": "INSTALLDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "product_code": "{08CD090D-CAC4-43D7-AE48-0032FEF6703F}",
+              "upgrade_code": "{A51C8077-BCEF-4206-BC6B-B85B22A9D4B3}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "7.38.4.0",
+      "release_date": "2026-03-03",
+      "release_notes": "Fixed Issues\n- Fixed an issue which caused ArqMonitor to fail to start.",
+      "release_notes_url": "https://arqbackup.com/download/arqbackup/arq7windows_release_notes.html",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/h/HaystackSoftware/Arq/7.38.4.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://www.arqbackup.com/download/arqbackup/Arq7.38.4.0.msi",
+          "host": "www.arqbackup.com",
+          "filename": "Arq7.38.4.0.msi",
+          "sha256": "fce1e938afe195e54315a508a1a63a2b288efffb93aced5c8df4f9092b244701",
+          "product_code": "{AD1BC0B1-BC83-4981-B1A4-26491604C968}",
+          "switches": {
+            "install_location": "INSTALLDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "product_code": "{AD1BC0B1-BC83-4981-B1A4-26491604C968}",
+              "upgrade_code": "{A51C8077-BCEF-4206-BC6B-B85B22A9D4B3}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "7.38.2.0",
+      "release_date": "2026-03-03",
+      "release_notes": "Fixed Issues\n- Fixed an issue which caused ArqMonitor to fail to start.",
+      "release_notes_url": "https://arqbackup.com/download/arqbackup/arq7windows_release_notes.html",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/h/HaystackSoftware/Arq/7.38.2.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://www.arqbackup.com/download/arqbackup/Arq7.38.2.0.msi",
+          "host": "www.arqbackup.com",
+          "filename": "Arq7.38.2.0.msi",
+          "sha256": "c9974e1cde0b91c77a240c5fc1679e534d7b6063723b381f5829ba83ba2a3fe2",
+          "product_code": "{E0FB08AC-B38A-4209-A44B-E64272762FCB}",
+          "switches": {
+            "install_location": "INSTALLDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "product_code": "{E0FB08AC-B38A-4209-A44B-E64272762FCB}",
+              "upgrade_code": "{A51C8077-BCEF-4206-BC6B-B85B22A9D4B3}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "7.38.1.0",
+      "release_date": "2026-03-03",
+      "release_notes": "Fixed Issues\n- Fixed an issue which could prevent rollback when installation of an Arq update results in an error.\n- Improved the flow for Arq Premium trial users trying to convert to a paid subscription by redirecting to the \"Convert to Paid\" web page rather than the new-user web page.",
+      "release_notes_url": "https://arqbackup.com/download/arqbackup/arq7windows_release_notes.html",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/h/HaystackSoftware/Arq/7.38.1.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://www.arqbackup.com/download/arqbackup/Arq7.38.1.0.msi",
+          "host": "www.arqbackup.com",
+          "filename": "Arq7.38.1.0.msi",
+          "sha256": "15a57dc6e09a95d6ec6095dbf1430371291d0e282494d6818a07905b95283cb5",
+          "product_code": "{E3D5A6DC-C97D-4641-96F6-8B05A4209C67}",
+          "switches": {
+            "install_location": "INSTALLDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "product_code": "{E3D5A6DC-C97D-4641-96F6-8B05A4209C67}",
+              "upgrade_code": "{A51C8077-BCEF-4206-BC6B-B85B22A9D4B3}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "7.38.0.0",
+      "release_date": "2026-03-02",
+      "release_notes": "Fixed Issues\n- Fixed an issue which could prevent rollback when installation of an Arq update results in an error.\n- Improved the flow for Arq Premium trial users trying to convert to a paid subscription by redirecting to the \"Convert to Paid\" web page rather than the new-user web page.",
+      "release_notes_url": "https://arqbackup.com/download/arqbackup/arq7windows_release_notes.html",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/h/HaystackSoftware/Arq/7.38.0.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://www.arqbackup.com/download/arqbackup/Arq7.38.0.0.msi",
+          "host": "www.arqbackup.com",
+          "filename": "Arq7.38.0.0.msi",
+          "sha256": "332e5388dcc0d291e48c2b190d5c794c21742f2950f1698bd579e6867ab43f0f",
+          "product_code": "{8D2DB9A2-DD9B-4EAF-8DC5-DBDEE62993CD}",
+          "switches": {
+            "install_location": "INSTALLDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "product_code": "{8D2DB9A2-DD9B-4EAF-8DC5-DBDEE62993CD}",
+              "upgrade_code": "{A51C8077-BCEF-4206-BC6B-B85B22A9D4B3}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "7.36.2.0",
+      "release_date": "2025-08-12",
+      "release_notes": "Fixed Issues\n- Fixed a restore issue where 'overwrite existing files' is not checked when starting the restore job, but files that exist but don't match the size of the file in the backup record are still overwritten.",
+      "release_notes_url": "https://arqbackup.com/download/arqbackup/arq7windows_release_notes.html",
+      "manifest_version": "1.10.0",
+      "manifest_dir": "manifests/h/HaystackSoftware/Arq/7.36.2.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://www.arqbackup.com/download/arqbackup/Arq7.36.2.0.msi",
+          "host": "www.arqbackup.com",
+          "filename": "Arq7.36.2.0.msi",
+          "sha256": "c7ae9178ea452709d77eb2736b69f396066cc528fb0fad23a1744f6cc1d89000",
+          "product_code": "{5680FDEA-CEB3-4456-9DB6-9916EB9807CF}",
+          "switches": {
+            "install_location": "INSTALLDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "product_code": "{5680FDEA-CEB3-4456-9DB6-9916EB9807CF}",
+              "upgrade_code": "{A51C8077-BCEF-4206-BC6B-B85B22A9D4B3}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "7.36.0.0",
+      "release_date": "2025-08-04",
+      "release_notes": "New Features\n- Added built-in support for Mega's S4 cloud storage service.",
+      "release_notes_url": "https://arqbackup.com/download/arqbackup/arq7windows_release_notes.html",
+      "manifest_version": "1.10.0",
+      "manifest_dir": "manifests/h/HaystackSoftware/Arq/7.36.0.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://www.arqbackup.com/download/arqbackup/Arq7.36.0.0.msi",
+          "host": "www.arqbackup.com",
+          "filename": "Arq7.36.0.0.msi",
+          "sha256": "fbc9a5ff88fe6465f799b28b82ef4fe4855ba05c45ffe2b78c2a863251132b95",
+          "product_code": "{09BB1DBE-545E-4439-8711-9A65AEA6C50F}",
+          "switches": {
+            "install_location": "INSTALLDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "product_code": "{09BB1DBE-545E-4439-8711-9A65AEA6C50F}",
+              "upgrade_code": "{A51C8077-BCEF-4206-BC6B-B85B22A9D4B3}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "7.35.1.0",
+      "release_date": "2025-05-23",
+      "release_notes": "Fixed Issues\n- Fixed an issue where ArqAgent wouldn't allow startup for newer updates to .NET 4.7.",
+      "release_notes_url": "https://arqbackup.com/download/arqbackup/arq7windows_release_notes.html",
+      "manifest_version": "1.10.0",
+      "manifest_dir": "manifests/h/HaystackSoftware/Arq/7.35.1.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://www.arqbackup.com/download/arqbackup/Arq7.35.1.0.msi",
+          "host": "www.arqbackup.com",
+          "filename": "Arq7.35.1.0.msi",
+          "sha256": "a8d30b344ed241de7299fdc2949aa284d1c98e9bccd0261dc7dca1da417b24b6",
+          "product_code": "{5EF6951D-0953-447A-A042-792A4EC0B438}",
+          "switches": {
+            "install_location": "INSTALLDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "product_code": "{5EF6951D-0953-447A-A042-792A4EC0B438}",
+              "upgrade_code": "{A51C8077-BCEF-4206-BC6B-B85B22A9D4B3}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "7.35.0.0",
+      "release_date": "2025-02-25",
+      "release_notes": "Changes\n- If the user manually renews their license via the web site and then manually installs the latest version (instead of using 'Check for Update' within the app), check for a renewed license before displaying an error that the license doesn't include the latest version.",
+      "release_notes_url": "https://arqbackup.com/download/arqbackup/arq7windows_release_notes.html",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/h/HaystackSoftware/Arq/7.35.0.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://www.arqbackup.com/download/arqbackup/Arq7.35.0.0.msi",
+          "host": "www.arqbackup.com",
+          "filename": "Arq7.35.0.0.msi",
+          "sha256": "41a9bb97b6993b2ee0c5da7f4c5fdfa166373cdbb53ac7912b19aa034b848d01",
+          "product_code": "{137FE780-DE3B-413E-A8D6-0430816F5FFD}",
+          "switches": {
+            "install_location": "INSTALLDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "product_code": "{137FE780-DE3B-413E-A8D6-0430816F5FFD}",
+              "upgrade_code": "{A51C8077-BCEF-4206-BC6B-B85B22A9D4B3}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "7.33.1.0",
+      "release_date": "2025-01-20",
+      "release_notes": "Fixed Issues\n- Fixed an issue which could cause Arq to report an error when communicating with Dropbox: \"When performing a write operation with AllowWriteStreamBuffering set to false, you must either set ContentLength to a non-negative number or set SendChunked to true.\"",
+      "release_notes_url": "https://arqbackup.com/download/arqbackup/arq7windows_release_notes.html",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/h/HaystackSoftware/Arq/7.33.1.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://www.arqbackup.com/download/arqbackup/Arq7.33.1.0.msi",
+          "host": "www.arqbackup.com",
+          "filename": "Arq7.33.1.0.msi",
+          "sha256": "c40236f5e7b64d3d818250fb60642eea61bb0387587010036811fae922eddb23",
+          "product_code": "{1E806C91-84C8-458F-BD06-5F7A5BE759BE}",
+          "switches": {
+            "install_location": "INSTALLDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "product_code": "{1E806C91-84C8-458F-BD06-5F7A5BE759BE}",
+              "upgrade_code": "{A51C8077-BCEF-4206-BC6B-B85B22A9D4B3}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "7.33.0.0",
+      "release_date": "2025-01-10",
+      "release_notes": "New Features\n- Added support for new Wasabi eu-west-3 region.",
+      "release_notes_url": "https://arqbackup.com/download/arqbackup/arq7windows_release_notes.html",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/h/HaystackSoftware/Arq/7.33.0.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://www.arqbackup.com/download/arqbackup/Arq7.33.0.0.msi",
+          "host": "www.arqbackup.com",
+          "filename": "Arq7.33.0.0.msi",
+          "sha256": "621a0d540b93b5763b9e7e3ba8f914ebb6b0b4de6794d4d47a9066253dfd7f89",
+          "product_code": "{E26835B6-32AF-4AD7-A0AD-8126FF3B54DB}",
+          "switches": {
+            "install_location": "INSTALLDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "product_code": "{E26835B6-32AF-4AD7-A0AD-8126FF3B54DB}",
+              "upgrade_code": "{A51C8077-BCEF-4206-BC6B-B85B22A9D4B3}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "7.32.0.0",
+      "release_date": "2024-09-05",
+      "release_notes": "Changes\n- Added support for new Wasabi Milan (eu-south-1) region.",
+      "release_notes_url": "https://arqbackup.com/download/arqbackup/arq7windows_release_notes.html",
+      "manifest_version": "1.6.0",
+      "manifest_dir": "manifests/h/HaystackSoftware/Arq/7.32.0.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://www.arqbackup.com/download/arqbackup/Arq7.32.0.0.msi",
+          "host": "www.arqbackup.com",
+          "filename": "Arq7.32.0.0.msi",
+          "sha256": "b20e2c288f284082870bc9d9da6f27f8320334be96c9d5c18f5ae25304751297",
+          "product_code": "{25FAD84E-1E3A-41AD-9F52-AD152D118C4D}",
+          "switches": {
+            "install_location": "INSTALLDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "product_code": "{25FAD84E-1E3A-41AD-9F52-AD152D118C4D}",
+              "upgrade_code": "{A51C8077-BCEF-4206-BC6B-B85B22A9D4B3}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "macos",
+      "version": "7.53",
+      "installers": [
+        {
+          "platform": "macos",
+          "architecture": "universal",
+          "type": "pkg",
+          "url": "https://www.arqbackup.com/download/arqbackup/Arq7.53.pkg",
+          "host": "www.arqbackup.com",
+          "filename": "Arq7.53.pkg",
+          "sha256": "6a463fe1d43f2b0020256274a326374c549508e00321d9295574c870d2737dc6"
+        }
+      ],
+      "cask": {
+        "pkgs": [
+          "Arq7.53.pkg"
+        ],
+        "binaries": [
+          "arqc"
+        ],
+        "auto_updates": true,
+        "cleanup": {
+          "quit": [
+            "com.haystacksoftware.Arq"
+          ],
+          "launchctl": [
+            "com.haystacksoftware.arqagent",
+            "com.haystacksoftware.ArqMonitor"
+          ],
+          "pkgutil": [
+            "com.haystacksoftware.Arq"
+          ],
+          "remove": [
+            "/Applications/Arq.app"
+          ],
+          "zap_paths": [
+            "/Library/Application Support/ArqAgent",
+            "/Library/Application Support/ArqAgentAPFS",
+            "~/Library/Application Support/Arq *",
+            "~/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.haystacksoftware.arqmonitor.sfl*",
+            "~/Library/Arq *",
+            "~/Library/Arq",
+            "~/Library/HTTPStorages/com.haystacksoftware.Arq*",
+            "~/Library/Logs/Arq*",
+            "~/Library/Preferences/com.haystacksoftware.Arq.plist",
+            "~/Library/Preferences/com.haystacksoftware.ArqMonitor.plist",
+            "/Library/Logs/ArqAgent"
+          ]
+        }
+      }
+    }
+  ],
+  "verification": {
+    "level": 0,
+    "label": "Hashes copied from upstream package manifests (winget-pkgs, Homebrew cask). Not independently re-computed; signatures not checked.",
+    "checks": {
+      "hash_in_manifest": true,
+      "hash_recomputed": false,
+      "signature_checked": false
+    }
+  },
+  "provenance": [
+    {
+      "source": "winget-pkgs",
+      "platform": "windows",
+      "repo": "https://github.com/microsoft/winget-pkgs",
+      "commit": "f8c7bfe712cba037429225300522163787c4bed8",
+      "retrieved_at": "2026-12-09T19:18:05.170Z",
+      "path": "manifests/h/HaystackSoftware/Arq"
+    },
+    {
+      "source": "homebrew-cask",
+      "platform": "macos",
+      "repo": "https://github.com/Homebrew/homebrew-cask",
+      "commit": "ded784d7f9395e0a29cc504f06e99490fd4b0d55",
+      "retrieved_at": "2026-12-09T19:18:05.170Z",
+      "path": "Casks/a/arq.rb",
+      "api_url": "https://formulae.brew.sh/api/cask/arq.json"
+    }
+  ]
+}
