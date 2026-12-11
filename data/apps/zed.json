@@ -30,7 +30,7 @@
     "support": "https://zed.dev/support",
     "privacy": "https://zed.dev/privacy-policy",
     "purchase": "https://zed.dev/pricing",
-    "release_notes": "https://github.com/zed-industries/zed/releases/tag/v1.31.0",
+    "release_notes": "https://github.com/zed-industries/zed/releases/tag/v1.32.0",
     "documentation": [
       {
         "label": "Community Links",
@@ -53,17 +53,76 @@
     "source": "derived-from-license"
   },
   "latest_versions": {
-    "windows": "1.31.0",
-    "macos": "1.31.0",
+    "windows": "1.32.0",
+    "macos": "1.32.0",
     "linux": "v1.31.0"
   },
-  "last_updated": "2026-12-02",
+  "last_updated": "2026-12-09",
   "versions_total": {
-    "windows": 5,
+    "windows": 6,
     "macos": 1,
     "linux": 1
   },
   "versions": [
+    {
+      "platform": "windows",
+      "version": "1.32.0",
+      "release_date": "2026-12-09",
+      "release_notes": "This week's release includes a quick way to compare new themes with your current one as you browse the theme picker, a way to switch between staged and unstaged changes in a single-file Git diff, and performance improvements across the app, from more responsive editing and rendering to lower memory use in large projects.\nFeatures\nGit\n- Improved single-file diffs opened from the Git Panel to show staged or unstaged changes based on the selected section. The diff toolbar now has a picker for switching between uncommitted, unstaged, and staged changes without opening a new tab. (#61507, #67661; thanks ApplY3D)\n- Improved scrolling performance with the Git blame gutter visible. (#67574; thanks ptweezy)\nCollaboration\n- Improved performance when viewing a screen share on macOS. (#67568; thanks ptweezy)\nRemote Development\n- Improved memory usage after closing files in remote projects. (#67440; thanks ptweezy)\nmacOS\n- Improved input latency on macOS 14 and later. (#67486)\nWindows\n- Improved terminal shell discovery for MSIX PowerShell installations. (#66687; thanks bconnell)\nOther\n- Added the ability to hold alt or press and hold the Compare button in theme selector: toggle and icon theme selector: toggle to compare the highlighted theme with your active theme. (#66930)\n- Improved agent and terminal thread alerts to use native system notifications instead of custom popups. (#66287)\n- Improved editor performance with many cursors, including when editing JSX and TSX files. (#67508, #67549, #67559; thanks RemcoSmitsDev)\n- Improved rendering performance in views such as the Project Panel and Agent Panel. (#67446)\n- Improved rendering performance for auto-height editors. (#67224)\n- Improved editor rendering performance by reusing display snapshots. (#67612, #67673; thanks RemcoSmitsDev)\n- Improved responsiveness in large multibuffers such as project search results. (#67584, #67593; thanks RemcoSmitsDev)\n- Improved responsiveness during heavy filesystem activity. (#67293; thanks RemcoSmitsDev)\n- Improved memory usage in projects with many files. (#67572; thanks ptweezy)\n- Improved performance when sorting lines case-insensitively or by length. (#67570; thanks ptweezy)\nBug Fixes\n- Fixed GPU memory leaks when displaying animated GIFs or large images, or when closing image viewer tabs and windows. (#67659)\n- Fixed Zed failing to open a window after a newer version migrated its database. If the database is incompatible, Zed opens with temporary workspace state and prompts you to update. (#67494; thanks ptweezy)\n- Fixed programs launched from Zed hanging when they crash on macOS. (#67378; thanks ptweezy)\n- Fixed agent terminal permission prompts hiding Allow and Deny for long commands or output. (#67514; thanks Chukwuebuka-2003)\n- Fixed replace-next and replace-all doing nothing when the editor retained focus during buffer search. Also fixed search commands in the terminal panel targeting the editor and enter not selecting the next terminal match in Vim mode. (#67470; thanks ptweezy)\n- Fixed Go to Definition jumping to the wrong symbol when a word was selected. (#67513; thanks Zhattis4)\n- Fixed Zed opening next to its pinned taskbar icon on Windows instead of grouping under it. (#67860)\n- Fixed certain named pipes in a project stalling agent threads and Git scans. (#67356)\n- Fixed Dev Containers failing to start when a feature option in devcontainer.json was an array, number, null, or object. (#64025; thanks harshaygadekar)\n- Fixed Dev Containers ignoring readonly on bind mounts. Existing containers need to be removed and recreated to pick up the corrected mounts. (#66071; thanks masonliiu)\n- Fixed Dev Container uploads failing when the remote user included a group or had no group of the same name, when a Podman remote user's UID wasn't updated, or when the container lacked CAP_CHOWN. (#67492, #67528; thanks blue42u)\n- Fixed switching Git worktrees failing with Remote server exited with status 15 when a project was open in a Dev Container. (#63613; thanks senid231)\n- Fixed Python debugging with debugpy in Dev Containers. (#65778; thanks cadmi)\n- Fixed Dev Container feature installs failing with Podman on SELinux-enabled systems. (#58500; thanks KyleBarton)\n- Fixed quoted arguments in postStartCommand in devcontainer.json being parsed incorrectly. (#62271; thanks voedipus)\n- Fixed Dev Container ${localEnv:...} variables resolving to empty strings when the shell environment couldn't be loaded. (#66581; thanks michele-xilo)\n- Fixed Dev Container feature installs receiving an empty username when the image used its default root user. (#67608; thanks Aaravkhanal)\n- Fixed input lag in Uncommitted Changes when many files changed. (#67638)\n- Fixed project settings, tasks, and debug scenarios not loading on Windows when a trusted folder's saved local drive path differed only in ASCII letter casing. (#67078; thanks karthik-258-code)\n- Fixed project-external files missing from Agent Panel @file search results. (#67737; thanks Parth2684)\n- Fixed opening absolute paths outside the workspace from the file finder on Windows when connected to WSL or another Unix remote. (#67739; thanks ayanamist)\n- Fixed settings profiles applying before confirmation when Preview was off. (#67511; thanks karleone)\n- Fixed a crash when deleting the first keybinding in keymap files with CRLF line endings or trailing commas. (#67581; thanks zennnnnnn11)\n- Fixed color emoji and symbol fonts other than Noto Color Emoji and Apple Color Emoji rendering as monochrome or blank on Linux and macOS. (#67539; thanks hexadecimal233)\n- Fixed notification and call sounds keeping the audio stream open and preventing idle sleep on macOS. (#67705; thanks reld)\n- Fixed direct Gemini API requests failing when responses included citation metadata without citation sources. (#67474)\n- Fixed OpenRouter requests failing when data_collection was set to \"disallow\". (#67624; thanks Yugveer06)\n- Fixed subagent cards still showing an error after a successful retry. (#67156; thanks ManasDasri)\n- Fixed truncated or missing “Always for … commands” entries in the Agent Panel terminal permission menu for commands containing non-ASCII characters. (#67592; thanks zennnnnnn11)\n- Fixed inlay hints duplicating when a language server restarted. (#67265)\n- Fixed language server requests failing for open files after their worktree root was moved outside Zed. (#67329; thanks ManasDasri)\n- Fixed an empty call hierarchy popup repeatedly sending requests after language server progress completed. (#67266)\n- Fixed Organize Imports ignoring indentation settings when using vtsls. (#67428; thanks cleissonom)\n- Fixed a memory leak when language extensions were updated or uninstalled. (#67573; thanks ptweezy)\n- Fixed the Git Panel reporting unrelated Git failures as dubious ownership and not refreshing after Trust Directory. (#67538)\n- Fixed the Git Panel hiding its tab bar when the commit editor was expanded. (#67632)\n- Fixed the Git Panel going blank when pressing alt-shift-escape while the commit editor was collapsed. (#67692; thanks lingyaochu)\n- Fixed a bug where opening diffs for multiple Git Panel entries could show staged changes for unstaged entries or vice versa. (#67661; thanks ApplY3D)\n- Fixed GitLab merge request links missing from the blame popover for commits with a body. (#67626; thanks krrprnv)\n- Fixed Chrome and Microsoft Edge shutting down when a browser debug target exited. (#67657)\n- Fixed shift-escape not closing the Git and Debug panels in the JetBrains keymap. (#67555; thanks jtaub)\n- Fixed Vim's yank highlight not showing when yanking in characterwise visual mode. (#67158; thanks corthx)\n- Fixed search within a selection missing matches on the selected lines in Vim visual line mode. (#67394; thanks ptweezy)\n- Fixed file_finder.skip_focus_for_active_in_search not skipping the active file when searching by directory with project_panel.hide_root enabled. (#67393; thanks ptweezy)\n- Fixed project search query text not lining up with the Include and Exclude filters, and removed extra left padding from search and replace inputs. (#67493; thanks kitakitaaura)\n- Fixed terminal text jitter when resizing the panel. (#67607; thanks Parth2684)\n- Fixed terminal text drawing one column too far left after a tab moved the cursor over it. (#67471; thanks ptweezy)\n- Fixed triple-clicking a line in a rendered Markdown code block selecting the whole block instead of one line. (#67392; thanks ptweezy)\n- Fixed # sql comments not highlighting SQL in the first statement of a Python block. (#67625; thanks Yugveer06)\n- Fixed updating or deleting deeply nested short keys in JSON settings files. (#67678; thanks zennnnnnn11)\n- Fixed outline_panel.expand_outlines_with_depth not taking effect at startup until switching tabs. (#67516; thanks Chukwuebuka-2003)\n- Fixed blank space in place of a directory icon or chevron in the Outline Panel when outline_panel.file_icons was enabled and outline_panel.folder_indicator was set to \"icon\" or \"chevron\". (#67500)\n- Fixed file drops landing in the wrong place on X11 with display scaling. (#66866; thanks akramcodez)\n- Fixed the Linux window resize cursor not matching the draggable area. (#67630; thanks lucytang1)\n- Fixed the macOS window tab strip showing only one tab after restarting Zed with merged windows. (#66556; thanks akramcodez)\n- Fixed an unwanted system border around pop-up windows on Windows 11. (#66680; thanks brunocordioli072)",
+      "release_notes_url": "https://github.com/zed-industries/zed/releases/tag/v1.32.0",
+      "manifest_version": "1.28.0",
+      "manifest_dir": "manifests/z/ZedIndustries/Zed/1.32.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "inno",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/zed-industries/zed/releases/download/v1.32.0/Zed-x86_64.exe",
+          "host": "github.com",
+          "filename": "Zed-x86_64.exe",
+          "sha256": "d42f86ec6ee91b26a33cceaea2a2ded8c04dd78fa164cc03e1a4ba40c4d3aa51",
+          "product_code": "{2DB0DA96-CA55-49BB-AF4F-64AF36A86712}_is1",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_version": "1.32.0",
+              "product_code": "{2DB0DA96-CA55-49BB-AF4F-64AF36A86712}_is1"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "inno",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/zed-industries/zed/releases/download/v1.32.0/Zed-aarch64.exe",
+          "host": "github.com",
+          "filename": "Zed-aarch64.exe",
+          "sha256": "c2a1fa62d3bd8628017808f07109485a20f7af1bd7aec210951af59ec43c5e37",
+          "product_code": "{2DB0DA96-CA55-49BB-AF4F-64AF36A86712}_is1",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_version": "1.32.0",
+              "product_code": "{2DB0DA96-CA55-49BB-AF4F-64AF36A86712}_is1"
+            }
+          ]
+        }
+      ]
+    },
     {
       "platform": "windows",
       "version": "1.31.0",
@@ -357,30 +416,31 @@
             }
           ]
         }
-      ]
+      ],
+      "winget_removed": true
     },
     {
       "platform": "macos",
-      "version": "1.31.0",
+      "version": "1.32.0",
       "installers": [
         {
           "platform": "macos",
           "architecture": "x64",
           "type": "dmg",
-          "url": "https://github.com/zed-industries/zed/releases/download/v1.31.0/Zed-x86_64.dmg",
+          "url": "https://github.com/zed-industries/zed/releases/download/v1.32.0/Zed-x86_64.dmg",
           "host": "github.com",
           "filename": "Zed-x86_64.dmg",
-          "sha256": "98abce659bd96daaa19ede1861fb99db3e6bf6c21dcb7987558375310e846350",
+          "sha256": "5cd5b054c87d5610102c1a2c62e509c6314a590feb9a3c4b660dd33c132d3f8a",
           "min_os_version": "12"
         },
         {
           "platform": "macos",
           "architecture": "arm64",
           "type": "dmg",
-          "url": "https://github.com/zed-industries/zed/releases/download/v1.31.0/Zed-aarch64.dmg",
+          "url": "https://github.com/zed-industries/zed/releases/download/v1.32.0/Zed-aarch64.dmg",
           "host": "github.com",
           "filename": "Zed-aarch64.dmg",
-          "sha256": "bc101faab896a34f4f10f09ccb39edbbccc06aa4ba8b220703b6173d7284abf0",
+          "sha256": "93c3534a5947ad3064ea676ffeb36750e98397b0724c9819c8abb07dbb7ceaae",
           "min_os_version": "12"
         }
       ],
@@ -452,16 +512,16 @@
       "source": "winget-pkgs",
       "platform": "windows",
       "repo": "https://github.com/microsoft/winget-pkgs",
-      "commit": "e669a52312cee9d08f4bd5ae4f18fef3e3121daa",
-      "retrieved_at": "2026-12-04T00:02:39.860Z",
+      "commit": "b10f43c391e4c7068c0bec7d806172076c1d08f1",
+      "retrieved_at": "2026-12-11T03:24:12.648Z",
       "path": "manifests/z/ZedIndustries/Zed"
     },
     {
       "source": "homebrew-cask",
       "platform": "macos",
       "repo": "https://github.com/Homebrew/homebrew-cask",
-      "commit": "f0d6f353de69c9e6781f17ea535c2e1ec3723b4a",
-      "retrieved_at": "2026-12-04T00:02:39.860Z",
+      "commit": "5fe4ba8a407ed14a0d7359d2ed550e6c449d1173",
+      "retrieved_at": "2026-12-11T03:24:12.648Z",
       "path": "Casks/z/zed.rb",
       "api_url": "https://formulae.brew.sh/api/cask/zed.json"
     },
@@ -469,10 +529,10 @@
       "source": "flathub",
       "platform": "linux",
       "repo": "https://github.com/flathub/dev.zed.Zed",
-      "retrieved_at": "2026-12-04T16:13:05.812Z",
+      "retrieved_at": "2026-12-11T03:24:47.590Z",
       "path": "api/v2/appstream/dev.zed.Zed",
       "api_url": "https://flathub.org/api/v2/appstream/dev.zed.Zed",
-      "content_sha256": "5a38e949a6467ad227829b02603190ec7a70b0480b45fa09bf0ed316198c1485"
+      "content_sha256": "e6efe255f6653252e19e6e4698e24e93d05354066f83aae7af3b67cc34835670"
     }
   ],
   "flathub": {
@@ -489,8 +549,8 @@
       "Development",
       "Utility"
     ],
-    "download_size": 99803257,
-    "installed_size": 254491136,
+    "download_size": 99964754,
+    "installed_size": 255076352,
     "arches": [
       "arm64",
       "x64"

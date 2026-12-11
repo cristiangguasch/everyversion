@@ -27,7 +27,7 @@
     "publisher": "https://www.pgadmin.org/",
     "support": "https://www.pgadmin.org/support/",
     "privacy": "https://www.pgadmin.org/privacy_policy/",
-    "release_notes": "https://www.pgadmin.org/docs/pgadmin4/9.19/release_notes_9_19.html",
+    "release_notes": "https://www.pgadmin.org/news/#127",
     "documentation": [
       {
         "label": "Documentation",
@@ -51,15 +51,56 @@
     "source": "derived-from-license"
   },
   "latest_versions": {
-    "windows": "9.19",
-    "macos": "9.19"
+    "windows": "9.20",
+    "macos": "9.20"
   },
-  "last_updated": "2026-10-27",
+  "last_updated": "2026-12-08",
   "versions_total": {
-    "windows": 26,
+    "windows": 27,
     "macos": 1
   },
   "versions": [
+    {
+      "platform": "windows",
+      "version": "9.20",
+      "release_date": "2026-12-08",
+      "release_notes": "The pgAdmin Development Team is pleased to announce the release of pgAdmin 4 version 9.20. This release of pgAdmin 4 includes 129 bug fixes and new features, including fixes for 14 security vulnerabilities (CVE-2026-145782 through CVE-2026-145795). For more details, please see the release notes.\npgAdmin is the leading open-source graphical management tool for PostgreSQL. For more information, please see the website.\nNotable changes in this release include:\nFeatures:\n- Add OAuth and Microsoft Entra ID authentication for database servers.\n- Set the role of OAuth2 users from an identity provider claim.\n- Add a Test Connection button to the server dialog.\n- Add support for the PostgreSQL 18 constraint options: NOT ENFORCED, PERIOD in foreign keys, WITHOUT OVERLAPS, and NOT NULL constraints as NOT VALID or NO INHERIT.\n- Add support for ANALYZE ONLY and VACUUM ONLY in the Maintenance dialog.\n- Add a Copy as Markdown option and an option to show bytea values as hex to the Query Tool results grid.\n- Sign in to pgEdge Starfleet with a pgEdge account in the deployment wizard, and import existing Starfleet databases and branches as servers.\n- Add PostgreSQL and EDB Advanced Server 19 to the binary path settings, and add a Ukrainian translation.\nSecurity Fixes:\n- Fix a username of \".\" or \"..\" being given a storage directory outside the per-user directories in server mode, which exposed every user's files or pgAdmin's data directory (CVE-2026-145782).\n- Fix Kerberos authentication treating an Authorization header of a scheme other than Negotiate as a successful login, without any Kerberos ticket (CVE-2026-145783).\n- Fix a user denied the Query Tool permission still being able to run SQL through the routes that run SQL on a session, the gap left by the fix for CVE-2026-17350 (CVE-2026-145784).\n- Fix the second authentication factor not being required on the PSQL, ERD and Schema Diff Socket.IO handlers and many HTTP routes in server mode, the gap left by the fix for CVE-2024-4215 (CVE-2026-145785).\n- Fix one user's storage directory being moved into another user's in server mode through the old-style directory migration (CVE-2026-145786).\n- Fix the LLM API key file accepting a file in another user's storage directory in server mode (CVE-2026-145787).\n- Fix a bypass of the open redirect check on the multi-factor authentication pages in server mode, the case the fix for CVE-2026-12049 did not cover (CVE-2026-145788).\n- Fix quadratic time in Query Tool autocomplete with unterminated dollar-quote tags, which could keep the server busy for seconds per request (CVE-2026-145789).\n- Fix a shared server's password exec command being run through the SSH tunnel of a user who does not own the server (CVE-2026-145790).\n- Fix a plain-format restore in server mode letting the restored file run shell commands as the pgAdmin service account, with psql releases that expand backquotes in \\unrestrict. The PostgreSQL 13 utilities are removed from the container image (CVE-2026-145791).\n- Fix there being no limit on multi-factor authentication code attempts (CVE-2026-145792).\n- Fix the multi-factor authentication methods being changeable by a session that had passed only the password (CVE-2026-145793).\n- Fix a shared server disclosing its owner's secrets to its other users in server mode (CVE-2026-145794).\n- Fix OS command injection in the Import/Export Data tool when the server sets a multibyte client encoding (CVE-2026-145795).\nBugs/Housekeeping:\n- Stop keeping copied text, including passwords, in the browser's localStorage.\n- Use a random key, created at each login, to encrypt the database passwords pgAdmin keeps for OAuth2 and Kerberos sessions.\n- Fix Restore, Maintenance, Import/Export Data and the materialized view refresh connecting as the owner's role instead of the user's own on a shared server.\n- Enforce the Manage Server permission on workspace ad hoc connections.\n- Verify the server certificate against the host name in utilities run over an SSH tunnel.\n- Fix numerous Schema Diff issues, including false differences for identical tables in differently named schemas, foreign keys that reference a different schema, changes to INITIALLY DEFERRED and dropped constraints, partitioned tables rebuilt on any difference, and the order of tables with foreign key dependencies.\n- Fix the Query Tool sometimes showing no rows when a connection was used by two threads at once.\n- Prompt for the password when a saved password cannot be decrypted, rather than failing to connect.\n- Update the third-party JavaScript and Python dependencies, including paramiko 5 with sshtunnel 0.5.1 or later. SSH tunnels can no longer use a DSA identity file.\nBuilds for Windows and macOS are available now, along with a Python Wheel, Docker Container, RPM, DEB Package, and source code tarball from the download area.",
+      "release_notes_url": "https://www.pgadmin.org/news/#127",
+      "manifest_version": "1.28.0",
+      "manifest_dir": "manifests/p/PostgreSQL/pgAdmin/9.20",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "inno",
+          "scope": "user",
+          "url": "https://ftp.postgresql.org/pub/pgadmin/pgadmin4/v9.20/windows/pgadmin4-9.20-x64.exe",
+          "host": "ftp.postgresql.org",
+          "filename": "pgadmin4-9.20-x64.exe",
+          "sha256": "071db711661425197c3068e946fa51527b02d0868517b2f4bb02d6ef94c32ffe",
+          "product_code": "pgAdmin 4v9_is1",
+          "switches": {
+            "custom": "/CURRENTUSER"
+          },
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "inno",
+          "scope": "machine",
+          "url": "https://ftp.postgresql.org/pub/pgadmin/pgadmin4/v9.20/windows/pgadmin4-9.20-x64.exe",
+          "host": "ftp.postgresql.org",
+          "filename": "pgadmin4-9.20-x64.exe",
+          "sha256": "071db711661425197c3068e946fa51527b02d0868517b2f4bb02d6ef94c32ffe",
+          "product_code": "pgAdmin 4v9_is1",
+          "switches": {
+            "custom": "/ALLUSERS"
+          },
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
     {
       "platform": "windows",
       "version": "9.19",
@@ -1116,25 +1157,25 @@
     },
     {
       "platform": "macos",
-      "version": "9.19",
+      "version": "9.20",
       "installers": [
         {
           "platform": "macos",
           "architecture": "x64",
           "type": "dmg",
-          "url": "https://ftp.postgresql.org/pub/pgadmin/pgadmin4/v9.19/macos/pgadmin4-9.19-x64.dmg",
+          "url": "https://ftp.postgresql.org/pub/pgadmin/pgadmin4/v9.20/macos/pgadmin4-9.20-x64.dmg",
           "host": "ftp.postgresql.org",
-          "filename": "pgadmin4-9.19-x64.dmg",
-          "sha256": "a3ef8cce61a1d00a3de5ea00fa75507832ccfebbaa4f5f5685355de0347a51d8"
+          "filename": "pgadmin4-9.20-x64.dmg",
+          "sha256": "5ad1bbfa180b7217c679d13991fb0747504cc79d5439d4136f4c2bd20a78917e"
         },
         {
           "platform": "macos",
           "architecture": "arm64",
           "type": "dmg",
-          "url": "https://ftp.postgresql.org/pub/pgadmin/pgadmin4/v9.19/macos/pgadmin4-9.19-arm64.dmg",
+          "url": "https://ftp.postgresql.org/pub/pgadmin/pgadmin4/v9.20/macos/pgadmin4-9.20-arm64.dmg",
           "host": "ftp.postgresql.org",
-          "filename": "pgadmin4-9.19-arm64.dmg",
-          "sha256": "8827d9444752497602f15cb01bd4014378510a2fdd118902686da3f36713b8ed"
+          "filename": "pgadmin4-9.20-arm64.dmg",
+          "sha256": "746d4a3b216769baf435b83b8bdc7986a22aa61a7c014aceecd8194f07aef1aa"
         }
       ],
       "cask": {
@@ -1171,16 +1212,16 @@
       "source": "winget-pkgs",
       "platform": "windows",
       "repo": "https://github.com/microsoft/winget-pkgs",
-      "commit": "bda67118653e14507f046cee950c5d782f46e585",
-      "retrieved_at": "2026-11-10T12:24:32.184Z",
+      "commit": "b10f43c391e4c7068c0bec7d806172076c1d08f1",
+      "retrieved_at": "2026-12-11T03:24:12.648Z",
       "path": "manifests/p/PostgreSQL/pgAdmin"
     },
     {
       "source": "homebrew-cask",
       "platform": "macos",
       "repo": "https://github.com/Homebrew/homebrew-cask",
-      "commit": "04018de6306a2214b0ec0c1602df674c751d15e8",
-      "retrieved_at": "2026-11-10T12:24:32.184Z",
+      "commit": "5fe4ba8a407ed14a0d7359d2ed550e6c449d1173",
+      "retrieved_at": "2026-12-11T03:24:12.648Z",
       "path": "Casks/p/pgadmin4.rb",
       "api_url": "https://formulae.brew.sh/api/cask/pgadmin4.json"
     }

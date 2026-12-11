@@ -28,7 +28,7 @@
     "publisher": "https://github.com/hrydgard",
     "support": "https://github.com/hrydgard/ppsspp/issues",
     "bug_tracker": "https://github.com/hrydgard/ppsspp/issues",
-    "release_notes": "https://www.ppsspp.org/news/release-1.20.4/",
+    "release_notes": "https://www.ppsspp.org/news/release-2.0/",
     "documentation": [
       {
         "label": "Documentation & Help",
@@ -50,17 +50,75 @@
     "source": "derived-from-license"
   },
   "latest_versions": {
-    "windows": "1.20.4",
-    "macos": "1.20.4",
-    "linux": "1.20.4"
+    "windows": "2.0",
+    "macos": "2.0",
+    "linux": "2.0"
   },
-  "last_updated": "2026-05-16",
+  "last_updated": "2026-12-09",
   "versions_total": {
-    "windows": 14,
+    "windows": 15,
     "macos": 1,
     "linux": 1
   },
   "versions": [
+    {
+      "platform": "windows",
+      "version": "2.0",
+      "release_date": "2026-12-09",
+      "release_notes": "PPSSPP 2.0 is a major release with firmware installation and PSP XMB support, including UMD videos, music, and PS1 games through the firmware emulator.\n\n- Graphics: Extensive rendering fixes improve compatibility across many games, including Silent Hill flashlight and shadow effects. The software renderer is more accurate and faster.\n- Video and audio: Rebuilt video playback improves compatibility; audio buffering and latency have been improved, with fixes for crackling, glitches, and custom music.\n- Multiplayer: Ad hoc emulation and infrastructure networking have been reworked for better compatibility and smoother play. The relay supports UDP mode.\n- CPU emulation: More accurate timing and bit-exact VFPU behavior improve compatibility across devices. The IR-based JITs are faster; the older x86-64, ARM64, and ARM32 JITs have been removed.\n- Game compatibility: Many games now boot, load, or play correctly, including NFL Street 3, Resistance: Retribution, Metal Gear Solid: Peace Walker, and God Eater 2.\n- User interface: Refreshed layouts, improved settings search, a new default XMB-style game list, custom save-state names, and better keyboard/controller navigation.\n- Platforms: Android audio and lifecycle improvements; Linux moved to SDL3 and removed the Qt frontend; iOS now uses Metal only, with OpenGL and MoltenVK removed. The minimum versions are iOS 15 and macOS 12. Quest VR now uses Vulkan; OpenGL VR has been removed.\n- Other: Added debugger features, security and robustness fixes, and crash reporting from the crash screen.",
+      "release_notes_url": "https://www.ppsspp.org/news/release-2.0/",
+      "manifest_version": "1.28.0",
+      "manifest_dir": "manifests/p/PPSSPPTeam/PPSSPP/2.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "inno",
+          "scope": "machine",
+          "url": "https://www.ppsspp.org/files/2_0/PPSSPPSetup.exe",
+          "host": "www.ppsspp.org",
+          "filename": "PPSSPPSetup.exe",
+          "sha256": "de1e3ca81c7759427276ebf10034468d70f9cae63f2fe0bb91dcbe1571b31fab",
+          "product_code": "PPSSPP_is1",
+          "elevation_requirement": "elevatesSelf",
+          "apps_and_features": [
+            {
+              "product_code": "PPSSPP_is1"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "zip",
+          "nested_type": "portable",
+          "url": "https://www.ppsspp.org/files/2_0/ppsspp_win.zip",
+          "host": "www.ppsspp.org",
+          "filename": "ppsspp_win.zip",
+          "sha256": "e25418b269f38dc6ccc4076bba0e7409c6f4ab97164dd7dc0d6e61ae7b6bf642"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "zip",
+          "nested_type": "portable",
+          "url": "https://github.com/hrydgard/ppsspp/releases/download/v2.0/PPSSPP-v2.0-Windows-x64.zip",
+          "host": "github.com",
+          "filename": "PPSSPP-v2.0-Windows-x64.zip",
+          "sha256": "85f948911ba7533d1fa4dc5aa03cdea137a74bb3311e0794979117181fc2dcf8"
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "zip",
+          "nested_type": "portable",
+          "url": "https://github.com/hrydgard/ppsspp/releases/download/v2.0/PPSSPP-v2.0-Windows-ARM64.zip",
+          "host": "github.com",
+          "filename": "PPSSPP-v2.0-Windows-ARM64.zip",
+          "sha256": "ce69acba39d1615914cfe1103ff3537d59ff2013b81cdc8c5892193cee2297b6"
+        }
+      ]
+    },
     {
       "platform": "windows",
       "version": "1.20.4",
@@ -484,16 +542,17 @@
     },
     {
       "platform": "macos",
-      "version": "1.20.4",
+      "version": "2.0",
       "installers": [
         {
           "platform": "macos",
           "architecture": "universal",
           "type": "dmg",
-          "url": "https://www.ppsspp.org/files/1_20_4/PPSSPP_macOS.dmg",
+          "url": "https://www.ppsspp.org/files/2_0/PPSSPP_macOS.dmg",
           "host": "www.ppsspp.org",
           "filename": "PPSSPP_macOS.dmg",
-          "sha256": "bad86fc544a2c2fc5795d6a5832a8925d6db43e5789fe507f742305aaa357e17"
+          "sha256": "480a0d02acbf41cee200bc7ec8db0c51a8013625140adfc406c5ec9a08ebe286",
+          "min_os_version": "12"
         }
       ],
       "cask": {
@@ -512,8 +571,8 @@
     },
     {
       "platform": "linux",
-      "version": "1.20.4",
-      "release_date": "2026-05-16",
+      "version": "2.0",
+      "release_date": "2026-12-09",
       "installers": [
         {
           "platform": "linux",
@@ -550,16 +609,16 @@
       "source": "winget-pkgs",
       "platform": "windows",
       "repo": "https://github.com/microsoft/winget-pkgs",
-      "commit": "1464d41576767dbac3497f1cf70f79561fd0e7b6",
-      "retrieved_at": "2026-11-08T14:58:14.781Z",
+      "commit": "b10f43c391e4c7068c0bec7d806172076c1d08f1",
+      "retrieved_at": "2026-12-11T03:24:12.648Z",
       "path": "manifests/p/PPSSPPTeam/PPSSPP"
     },
     {
       "source": "homebrew-cask",
       "platform": "macos",
       "repo": "https://github.com/Homebrew/homebrew-cask",
-      "commit": "1aac7c6920d0d8e5026b2892d2bb99f587813241",
-      "retrieved_at": "2026-11-08T14:58:14.781Z",
+      "commit": "5fe4ba8a407ed14a0d7359d2ed550e6c449d1173",
+      "retrieved_at": "2026-12-11T03:24:12.648Z",
       "path": "Casks/p/ppsspp-emulator.rb",
       "api_url": "https://formulae.brew.sh/api/cask/ppsspp-emulator.json"
     },
@@ -567,10 +626,10 @@
       "source": "flathub",
       "platform": "linux",
       "repo": "https://github.com/flathub/org.ppsspp.PPSSPP",
-      "retrieved_at": "2026-11-25T01:10:36.411Z",
+      "retrieved_at": "2026-12-11T03:24:47.590Z",
       "path": "api/v2/appstream/org.ppsspp.PPSSPP",
       "api_url": "https://flathub.org/api/v2/appstream/org.ppsspp.PPSSPP",
-      "content_sha256": "19907fecf25a19d90337289e1d714ce77eeaafcced70e180184bf06d3b7cf21a"
+      "content_sha256": "2a09d28c2cde1c8931c558845670d615d1aee045aca1119ffeb51da2e312f4a7"
     }
   ],
   "flathub": {
@@ -592,8 +651,8 @@
       "Game",
       "Emulator"
     ],
-    "download_size": 36702830,
-    "installed_size": 79501312,
+    "download_size": 26296293,
+    "installed_size": 53359104,
     "arches": [
       "arm64",
       "x64"

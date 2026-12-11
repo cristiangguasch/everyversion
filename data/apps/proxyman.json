@@ -50,15 +50,45 @@
     "source": "curated"
   },
   "latest_versions": {
-    "windows": "26.3.0",
-    "macos": "26.6.1"
+    "windows": "26.4.0",
+    "macos": "26.7.0"
   },
-  "last_updated": "2026-11-15",
+  "last_updated": "2026-12-10",
   "versions_total": {
-    "windows": 49,
+    "windows": 50,
     "macos": 1
   },
   "versions": [
+    {
+      "platform": "windows",
+      "version": "26.4.0",
+      "release_date": "2026-12-10",
+      "release_notes": "✨ Features\n- Network Extension (Windows, Beta): Capture HTTP and HTTPS from apps that ignore the system proxy, such as curl and Node.js. Turn it on in the proxy status popover or Settings > Network Extension. Windows asks for administrator permission once to install it, it works on x64 and ARM64, and the Internet keeps working if Proxyman quits or crashes. Requires Proxyman Pro.\n- DNS Spoofing: Send a host name to another IP address or host from Tools > DNS Spoofing, with * and ? wildcards and optional ports. The Host header and TLS SNI keep the original name, and the Summary tab shows the spoofed address. Import rules from Proxyman for macOS or Charles Proxy.\n- Report a Bug: Send a bug report from Help > Report a Bug... with a description, screenshots or videos, and optional diagnostics that leave out your traffic, URLs and rules.\n- proxyman-cli factory-reset: Reset Proxyman from the command line, like Help > Factory Reset, even when Proxyman is closed or crashes at launch. Your debugging tool rules are kept unless you add --include-rules.\n\n⚡️ Improve\n- MCP: Proxyman Free can now use MCP, with 100 tool calls each time Proxyman runs. Settings > MCP shows how many are left, and MCP follows the same rule limits as the app.\n- MCP: New tools to turn Network Extension on and off and check its status, report a bug, and get your license status. proxyman-cli network-extension start, stop and status do the same from the command line.\n- Network Extension: When installing or starting fails, Settings explains why and offers the fix, such as Repair, Update or Try Again. It also warns when another VPN takes priority and requests aren't captured.\n- Command palette search ranks results by relevance, so searching \"bug\" no longer lists every Debugging Tools item.\n\n🐞 Bugs\n- Fixed: Clicking Install Update again while an update downloads brings the progress window to the front, instead of showing \"Oops! Internal Error\".\n- Fixed: An update download that stalls for 60 seconds is cancelled so you can try again, instead of hanging until Proxyman restarts. A failed download no longer leaves a progress window that can't be closed.\n- Fixed: Factory Reset without \"Include all debugging tools rules\" keeps your Map Local, Scripting and Breakpoint rules and your license, as well as Reverse Proxy, DNS Spoofing and custom Network Conditions.\n- Fixed: Factory Reset and Reset Certificate remove the old root certificate on Windows.\n- Fixed: A keyring error on Linux no longer stops Factory Reset halfway.",
+      "release_notes_url": "https://proxyman.io/changelog",
+      "manifest_version": "1.28.0",
+      "manifest_dir": "manifests/p/Proxyman/Proxyman/26.4.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "url": "https://assets.proxyman.com/windows/26.4.0/build/Proxyman%20Setup%2026.4.0.exe",
+          "host": "assets.proxyman.com",
+          "filename": "Proxyman Setup 26.4.0.exe",
+          "sha256": "c9e3b03dbabb07497f4cdbbc8279a4cc1d430dca7328e1c6c978dda6cd4de09a",
+          "product_code": "1c658a2b-63bd-5737-96bf-d2b01fd7d360",
+          "switches": {
+            "upgrade": "--updated"
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "har",
+            "proxymanlogv2"
+          ]
+        }
+      ]
+    },
     {
       "platform": "windows",
       "version": "26.3.0",
@@ -1531,17 +1561,17 @@
     },
     {
       "platform": "macos",
-      "version": "26.6.1",
-      "source_version": "26.6.1,260601",
+      "version": "26.7.0",
+      "source_version": "26.7.0,260700",
       "installers": [
         {
           "platform": "macos",
           "architecture": "universal",
           "type": "dmg",
-          "url": "https://download.proxyman.com/260601/Proxyman_26.6.1.dmg",
+          "url": "https://download.proxyman.com/260700/Proxyman_26.7.0.dmg",
           "host": "download.proxyman.com",
-          "filename": "Proxyman_26.6.1.dmg",
-          "sha256": "9c1f7b63f8cc7f1dc691fc8918f850c7d920ad6b75fe7b2801f0c41b5d8dc03c",
+          "filename": "Proxyman_26.7.0.dmg",
+          "sha256": "d1b2aa2813db5f204787c37cf563b08ad86bfe670f6993f6659edf341a21154d",
           "min_os_version": "14"
         }
       ],
@@ -1600,16 +1630,16 @@
       "source": "winget-pkgs",
       "platform": "windows",
       "repo": "https://github.com/microsoft/winget-pkgs",
-      "commit": "74ee2a56d725f521e9ec2728fd54e6aec47d1fe4",
-      "retrieved_at": "2026-11-27T23:10:53.803Z",
+      "commit": "b10f43c391e4c7068c0bec7d806172076c1d08f1",
+      "retrieved_at": "2026-12-11T03:24:12.648Z",
       "path": "manifests/p/Proxyman/Proxyman"
     },
     {
       "source": "homebrew-cask",
       "platform": "macos",
       "repo": "https://github.com/Homebrew/homebrew-cask",
-      "commit": "1d373c532f89598520d347d4931a0ac37017410f",
-      "retrieved_at": "2026-11-27T23:10:53.803Z",
+      "commit": "5fe4ba8a407ed14a0d7359d2ed550e6c449d1173",
+      "retrieved_at": "2026-12-11T03:24:12.648Z",
       "path": "Casks/p/proxyman.rb",
       "api_url": "https://formulae.brew.sh/api/cask/proxyman.json"
     }
