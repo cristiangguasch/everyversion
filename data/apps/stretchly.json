@@ -1,0 +1,1210 @@
+{
+  "schema_version": 2,
+  "slug": "stretchly",
+  "name": "Stretchly",
+  "publisher": "Jan Hovancik",
+  "author": "Jan Hovancik",
+  "ids": {
+    "winget": "Stretchly.Stretchly",
+    "homebrew_cask": "stretchly",
+    "flathub": "net.hovancik.Stretchly"
+  },
+  "platforms": [
+    "windows",
+    "macos",
+    "linux"
+  ],
+  "summary": "Stretchly is a cross-platform electron app that reminds you to take breaks when working on your\ncomputer.",
+  "tags": [
+    "breaktime",
+    "cross-platform",
+    "reminder"
+  ],
+  "locale": "en-US",
+  "urls": {
+    "homepage": "https://hovancik.net/stretchly",
+    "publisher": "https://github.com/hovancik/stretchly",
+    "support": "https://github.com/hovancik/stretchly/issues",
+    "bug_tracker": "https://github.com/hovancik/stretchly/issues",
+    "release_notes": "https://github.com/hovancik/stretchly/releases/tag/v1.22.1"
+  },
+  "license": {
+    "name": "BSD-2-Clause",
+    "url": "https://github.com/hovancik/stretchly/blob/HEAD/LICENSE",
+    "spdx": "BSD-2-Clause",
+    "copyright": "Copyright (c) 2016-2020, Jan Hovancik",
+    "copyright_url": "https://github.com/hovancik/stretchly/raw/trunk/LICENSE"
+  },
+  "pricing": {
+    "status": "open-source",
+    "source": "derived-from-license"
+  },
+  "latest_versions": {
+    "windows": "1.22.1",
+    "macos": "1.22.1",
+    "linux": "1.22.1"
+  },
+  "last_updated": "2026-08-13",
+  "versions_total": {
+    "windows": 26,
+    "macos": 1,
+    "linux": 1
+  },
+  "versions": [
+    {
+      "platform": "windows",
+      "version": "1.22.1",
+      "release_date": "2026-08-13",
+      "release_notes": "[1.22.1] - 2026-08-13\n\nFixed\n- tray icon system theme now follows the Windows mode used by the taskbar instead of the default app mode\n- Do Not Disturb no longer stays active when Windows Focus Assist is unsupported\n- improve LXQt DND detection\n- snap build\n\nChanged\n- updated many translations",
+      "release_notes_url": "https://github.com/hovancik/stretchly/releases/tag/v1.22.1",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/s/Stretchly/Stretchly/1.22.1",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "url": "https://github.com/hovancik/stretchly/releases/download/v1.22.1/Stretchly-Setup-1.22.1.exe",
+          "host": "github.com",
+          "filename": "Stretchly-Setup-1.22.1.exe",
+          "sha256": "1aae9d7e65df1e3d46df8ce05018544a43f41f996094a64c201a80d0be621d05",
+          "product_code": "4f357cc2-fcfb-5fb1-89af-67446d29eff0",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "custom": "/CURRENTUSER"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "product_code": "4f357cc2-fcfb-5fb1-89af-67446d29eff0"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://github.com/hovancik/stretchly/releases/download/v1.22.1/Stretchly-Setup-1.22.1.exe",
+          "host": "github.com",
+          "filename": "Stretchly-Setup-1.22.1.exe",
+          "sha256": "1aae9d7e65df1e3d46df8ce05018544a43f41f996094a64c201a80d0be621d05",
+          "product_code": "4f357cc2-fcfb-5fb1-89af-67446d29eff0",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "custom": "/ALLUSERS"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "product_code": "4f357cc2-fcfb-5fb1-89af-67446d29eff0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.22.0",
+      "release_date": "2026-07-17",
+      "release_notes": "[1.22.0] - 2026-07-17\n\nAdded\n- Windows installer now adds stretchly to PATH so CLI commands (e.g. stretchly pause) can be run from any terminal without specifying the full executable path\n- advanced option breakContentScreen to show break countdown/idea only on the primary, cursor, or a specific screen while other screens stay blanked\n- advanced option trayIconThemeSource (system, light, or dark) to set the tray icon's light or dark variant\n- advanced options monitorDndCheckInterval and naturalBreaksCheckInterval to tune how often Do Not Disturb and idle time are checked\n\nChanged\n- tray icon now follows the light/dark theme automatically; the manual \"Inverted Monochrome\" option was removed\n- improved tray icons\n- reduced background polling for Do Not Disturb, natural breaks, and app exclusions to 2 seconds to lower energy usage (appExclusionsCheckInterval default raised from 1000 to 2000)\n- reduced CPU and energy usage during breaks\n- Do Not Disturb, natural breaks, and app exclusion monitoring are stopped while breaks are paused, to lower energy usage\n- disable new end break shortcut registrations on native Wayland, where they could remain active after breaks and block the shortcut in other apps\n\nFixed\n- fix Windows notifications not using Stretchly's name and icon when started via the stretchly command\n- fix crashes on system unlock\n- fix window icon turning monochrome with the monochrome tray icon setting\n- fix custom title for Mini break from command line\n- fix repeated crash windows after an error\n- improve double-click error prevention in breaks\n- fix fullscreen breaks dropping out of their Space after a few seconds on macOS\n- fix app exclusion state not updating in some cases\n- fix text selection on break screens allowing escape via the macOS force-click dictionary",
+      "release_notes_url": "https://github.com/hovancik/stretchly/releases/tag/v1.22.0",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/s/Stretchly/Stretchly/1.22.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "url": "https://github.com/hovancik/stretchly/releases/download/v1.22.0/Stretchly-Setup-1.22.0.exe",
+          "host": "github.com",
+          "filename": "Stretchly-Setup-1.22.0.exe",
+          "sha256": "175a544fe0d32cbf978ead5001361f7b4b64dcf31d4c937d6a64c6fcfbadbb10",
+          "product_code": "4f357cc2-fcfb-5fb1-89af-67446d29eff0",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "custom": "/CURRENTUSER"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "Stretchly 1.22.0",
+              "product_code": "4f357cc2-fcfb-5fb1-89af-67446d29eff0"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://github.com/hovancik/stretchly/releases/download/v1.22.0/Stretchly-Setup-1.22.0.exe",
+          "host": "github.com",
+          "filename": "Stretchly-Setup-1.22.0.exe",
+          "sha256": "175a544fe0d32cbf978ead5001361f7b4b64dcf31d4c937d6a64c6fcfbadbb10",
+          "product_code": "4f357cc2-fcfb-5fb1-89af-67446d29eff0",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "custom": "/ALLUSERS"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "Stretchly 1.22.0",
+              "product_code": "4f357cc2-fcfb-5fb1-89af-67446d29eff0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.21.0",
+      "release_date": "2026-04-25",
+      "release_notes": "## [1.21.0] - 2026-04-25\n\n### Added\n\n- advanced option for Break Health Mode\n\n### Fixed\n\n- fix focus mode detection on macOS Tahoe\n- fix idle time detection on Wayland\n\n### Changed\n\n- increased font size of current time in break window\n- moved macOS Homebrew installation to custom tap\n- improved tray icon styling\n- updated many translations",
+      "release_notes_url": "https://github.com/hovancik/stretchly/releases/tag/v1.21.0",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/s/Stretchly/Stretchly/1.21.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/hovancik/stretchly/releases/download/v1.21.0/Stretchly-Setup-1.21.0.exe",
+          "host": "github.com",
+          "filename": "Stretchly-Setup-1.21.0.exe",
+          "sha256": "fdd4d6d9b48aea7e83d3315f02a640792968ff6b84d04c61a1b0dc061b257c65",
+          "product_code": "4f357cc2-fcfb-5fb1-89af-67446d29eff0",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "custom": "/CURRENTUSER"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "Stretchly 1.21.0",
+              "product_code": "4f357cc2-fcfb-5fb1-89af-67446d29eff0"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/hovancik/stretchly/releases/download/v1.21.0/Stretchly-Setup-1.21.0.exe",
+          "host": "github.com",
+          "filename": "Stretchly-Setup-1.21.0.exe",
+          "sha256": "fdd4d6d9b48aea7e83d3315f02a640792968ff6b84d04c61a1b0dc061b257c65",
+          "product_code": "4f357cc2-fcfb-5fb1-89af-67446d29eff0",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "custom": "/ALLUSERS"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "Stretchly 1.21.0",
+              "product_code": "4f357cc2-fcfb-5fb1-89af-67446d29eff0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.18.1",
+      "release_date": "2025-09-27",
+      "release_notes": "[1.18.1] - 2025-9-27\nFixed\n- fix Linux crashes on app start\n- fix Linux issue with dbus overload\nChanged\n- updated many translations",
+      "release_notes_url": "https://github.com/hovancik/stretchly/releases/tag/v1.18.1",
+      "manifest_version": "1.10.0",
+      "manifest_dir": "manifests/s/Stretchly/Stretchly/1.18.1",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/hovancik/stretchly/releases/download/v1.18.1/Stretchly-Setup-1.18.1.exe",
+          "host": "github.com",
+          "filename": "Stretchly-Setup-1.18.1.exe",
+          "sha256": "b9c8f186a66fd4c3b9790cbad3e003df7fd82d285aa00a7c7d27db06828d4f3a",
+          "product_code": "4f357cc2-fcfb-5fb1-89af-67446d29eff0",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "custom": "/CURRENTUSER"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "Stretchly 1.18.1",
+              "product_code": "4f357cc2-fcfb-5fb1-89af-67446d29eff0"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/hovancik/stretchly/releases/download/v1.18.1/Stretchly-Setup-1.18.1.exe",
+          "host": "github.com",
+          "filename": "Stretchly-Setup-1.18.1.exe",
+          "sha256": "b9c8f186a66fd4c3b9790cbad3e003df7fd82d285aa00a7c7d27db06828d4f3a",
+          "product_code": "4f357cc2-fcfb-5fb1-89af-67446d29eff0",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "custom": "/ALLUSERS"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "Stretchly 1.18.1",
+              "product_code": "4f357cc2-fcfb-5fb1-89af-67446d29eff0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.18.0",
+      "release_date": "2025-09-15",
+      "release_notes": "Added\n- Yiddish and Tamil translations\n- advanced option to show custom message in Preferences\n- advanced option to hide location of Preferences file in Debug info\n- advanced option to disable app update features\n- advanced option to hide Strict Mode preferences section\nChanged\n- remove flags in Welcome window\n- updated many translations\n- do not check for Quiet Hours on Windows (deprecated)\nFixed\n- prevent error with negative time to break in tray icon\n- hide close/minimize actions on Break window on macOS\n- issue when not all strings correctly translate after language change",
+      "release_notes_url": "https://github.com/hovancik/stretchly/releases/tag/v1.18.0",
+      "manifest_version": "1.10.0",
+      "manifest_dir": "manifests/s/Stretchly/Stretchly/1.18.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/hovancik/stretchly/releases/download/v1.18.0/Stretchly-Setup-1.18.0.exe",
+          "host": "github.com",
+          "filename": "Stretchly-Setup-1.18.0.exe",
+          "sha256": "ed2205736fdfc53b9c71a5f8f037710a93dac7494815042c76cf2410a65fab26",
+          "product_code": "4f357cc2-fcfb-5fb1-89af-67446d29eff0",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "custom": "/CURRENTUSER"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "Stretchly 1.18.0",
+              "product_code": "4f357cc2-fcfb-5fb1-89af-67446d29eff0"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/hovancik/stretchly/releases/download/v1.18.0/Stretchly-Setup-1.18.0.exe",
+          "host": "github.com",
+          "filename": "Stretchly-Setup-1.18.0.exe",
+          "sha256": "ed2205736fdfc53b9c71a5f8f037710a93dac7494815042c76cf2410a65fab26",
+          "product_code": "4f357cc2-fcfb-5fb1-89af-67446d29eff0",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "custom": "/ALLUSERS"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "Stretchly 1.18.0",
+              "product_code": "4f357cc2-fcfb-5fb1-89af-67446d29eff0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.17.2",
+      "release_date": "2025-01-19",
+      "release_notes": "## [1.17.2] - 2025-1-19\n\n### Fixed\n\n- Linux DND detection\n- improve macOS DND detection\n- debug info when from Windows Store",
+      "release_notes_url": "https://github.com/hovancik/stretchly/releases/tag/v1.17.2",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/s/Stretchly/Stretchly/1.17.2",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/hovancik/stretchly/releases/download/v1.17.2/Stretchly-Setup-1.17.2.exe",
+          "host": "github.com",
+          "filename": "Stretchly-Setup-1.17.2.exe",
+          "sha256": "2810f3075a980bbb3c3c55ad3cf6063505dbe1ac91451551dd071a3d54924a9c",
+          "product_code": "4f357cc2-fcfb-5fb1-89af-67446d29eff0",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "custom": "/CURRENTUSER"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "Stretchly 1.17.2"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/hovancik/stretchly/releases/download/v1.17.2/Stretchly-Setup-1.17.2.exe",
+          "host": "github.com",
+          "filename": "Stretchly-Setup-1.17.2.exe",
+          "sha256": "2810f3075a980bbb3c3c55ad3cf6063505dbe1ac91451551dd071a3d54924a9c",
+          "product_code": "4f357cc2-fcfb-5fb1-89af-67446d29eff0",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "custom": "/ALLUSERS"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "Stretchly 1.17.2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.17.1",
+      "release_date": "2024-12-25",
+      "release_notes": "[1.17.1] - 2024-12-25\nFixed\n- Ubuntu Unity DND detection\n- macOS app start",
+      "release_notes_url": "https://github.com/hovancik/stretchly/releases/tag/v1.17.1",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/s/Stretchly/Stretchly/1.17.1",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/hovancik/stretchly/releases/download/v1.17.1/Stretchly-Setup-1.17.1.exe",
+          "host": "github.com",
+          "filename": "Stretchly-Setup-1.17.1.exe",
+          "sha256": "e626f9580dbe530741230e8f622c49d7dbb0706493f0a8b116154ad611a773da",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "custom": "/CURRENTUSER"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "Stretchly 1.17.1",
+              "publisher": "Jan Hovancik"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.16",
+      "release_date": "2024-08-11",
+      "release_notes": "Added\n- Estonia and Belarus translations\n- advanced option to show break options (Skip, Pause, Reset) in Strict mode\n- autostart option for Linux\n- keyboard shortcuts for pause breaks for specific durations\nChanged\n- updated many translations\n- disable skipping to next break from tray when in strict mode\nFixed\n- transparency issues on Windows 10\n- Schedule and Menu options not being updated after change of language\n- multiple RTL UI issues\n- RPM installer conflicts with other Electron apps\n- improve break window loading to improve blank window issues",
+      "release_notes_url": "https://github.com/hovancik/stretchly/releases/tag/v1.16.0",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/s/Stretchly/Stretchly/1.16",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "url": "https://github.com/hovancik/stretchly/releases/download/v1.16.0/Stretchly-Setup-1.16.0.exe",
+          "host": "github.com",
+          "filename": "Stretchly-Setup-1.16.0.exe",
+          "sha256": "d3233805e3124f164707d52b9bc9f7d7d7b1aca91ff9fa5440fe5be21062b6e9",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "custom": "/CURRENTUSER"
+          },
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.15.1",
+      "release_date": "2023-11-19",
+      "release_notes": "[1.15.1] - 2023-11-19\nFixed\n- improve DND monitoring memory usage\nChanged\n- hide autostart option for Windows Store build as it doesn't work",
+      "release_notes_url": "https://github.com/hovancik/stretchly/releases/tag/v1.15.1",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/s/Stretchly/Stretchly/1.15.1",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "url": "https://github.com/hovancik/stretchly/releases/download/v1.15.1/Stretchly-Setup-1.15.1.exe",
+          "host": "github.com",
+          "filename": "Stretchly-Setup-1.15.1.exe",
+          "sha256": "417caa2d5ee7aa07aefc15b4c68685d870613564004f422d3e2f6969859d0afe",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "custom": "/CURRENTUSER"
+          },
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.15.0",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/s/Stretchly/Stretchly/1.15.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "url": "https://github.com/hovancik/stretchly/releases/download/v1.15.0/Stretchly-Setup-1.15.0.exe",
+          "host": "github.com",
+          "filename": "Stretchly-Setup-1.15.0.exe",
+          "sha256": "129a880fdcc2c7ee833c78f49d329a1f1a339ae652cbc514f908e203ef2676cf",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "custom": "/CURRENTUSER"
+          },
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.14.1",
+      "release_date": "2023-06-04",
+      "release_notes_url": "https://github.com/hovancik/stretchly/releases/tag/v1.14.1",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/s/Stretchly/Stretchly/1.14.1",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "url": "https://github.com/hovancik/stretchly/releases/download/v1.14.1/Stretchly-Setup-1.14.1.exe",
+          "host": "github.com",
+          "filename": "Stretchly-Setup-1.14.1.exe",
+          "sha256": "359f56ebb7784a562e2bd463c7a29e9b5ab909e601702046e06c3a52b8f728a5",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "custom": "/CURRENTUSER"
+          },
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.14.0",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/s/Stretchly/Stretchly/1.14.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "url": "https://github.com/hovancik/stretchly/releases/download/v1.14.0/Stretchly-Setup-1.14.0.exe",
+          "host": "github.com",
+          "filename": "Stretchly-Setup-1.14.0.exe",
+          "sha256": "190183e7e096566c27a251d888b3bfbbbe37e4e3d559a5f2782870a8b327c9a6",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "custom": "/CURRENTUSER"
+          },
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://github.com/hovancik/stretchly/releases/download/v1.14.0/Stretchly-Setup-1.14.0.exe",
+          "host": "github.com",
+          "filename": "Stretchly-Setup-1.14.0.exe",
+          "sha256": "190183e7e096566c27a251d888b3bfbbbe37e4e3d559a5f2782870a8b327c9a6",
+          "min_os_version": "10.0.0.0",
+          "elevation_requirement": "elevatesSelf",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "custom": "/ALLUSERS"
+          },
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.13.1",
+      "release_date": "2022-12-23",
+      "release_notes_url": "https://github.com/hovancik/stretchly/releases/tag/v1.13.1",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/s/Stretchly/Stretchly/1.13.1",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "url": "https://github.com/hovancik/stretchly/releases/download/v1.13.1/Stretchly-Setup-1.13.1.exe",
+          "host": "github.com",
+          "filename": "Stretchly-Setup-1.13.1.exe",
+          "sha256": "73634cac3f8ab7ef5a2d6dfc2faac17b908b220147fc255a1f491435546034a2",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "custom": "/CURRENTUSER"
+          },
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://github.com/hovancik/stretchly/releases/download/v1.13.1/Stretchly-Setup-1.13.1.exe",
+          "host": "github.com",
+          "filename": "Stretchly-Setup-1.13.1.exe",
+          "sha256": "73634cac3f8ab7ef5a2d6dfc2faac17b908b220147fc255a1f491435546034a2",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "custom": "/ALLUSERS"
+          },
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.12.0",
+      "release_date": "2022-09-24",
+      "release_notes_url": "https://github.com/hovancik/stretchly/releases/tag/v1.12.0",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/s/Stretchly/Stretchly/1.12.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "url": "https://github.com/hovancik/stretchly/releases/download/v1.12.0/Stretchly-Setup-1.12.0.exe",
+          "host": "github.com",
+          "filename": "Stretchly-Setup-1.12.0.exe",
+          "sha256": "0c44d0cc7b99f317d04ab5f1515933d172438460b881a51bb9d8970198d70d09",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "custom": "/CURRENTUSER"
+          },
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://github.com/hovancik/stretchly/releases/download/v1.12.0/Stretchly-Setup-1.12.0.exe",
+          "host": "github.com",
+          "filename": "Stretchly-Setup-1.12.0.exe",
+          "sha256": "0c44d0cc7b99f317d04ab5f1515933d172438460b881a51bb9d8970198d70d09",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "custom": "/ALLUSERS"
+          },
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.11.0",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/s/Stretchly/Stretchly/1.11.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "url": "https://github.com/hovancik/stretchly/releases/download/v1.11.0/Stretchly-Setup-1.11.0.exe",
+          "host": "github.com",
+          "filename": "Stretchly-Setup-1.11.0.exe",
+          "sha256": "c2592e60e28aed1c66736b370bd4a5f934503c24818ad5a1015b0a9251f7542c",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "custom": "/CURRENTUSER"
+          },
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://github.com/hovancik/stretchly/releases/download/v1.11.0/Stretchly-Setup-1.11.0.exe",
+          "host": "github.com",
+          "filename": "Stretchly-Setup-1.11.0.exe",
+          "sha256": "c2592e60e28aed1c66736b370bd4a5f934503c24818ad5a1015b0a9251f7542c",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "custom": "/ALLUSERS"
+          },
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.10.0",
+      "release_date": "2022-02-22",
+      "release_notes_url": "https://github.com/hovancik/stretchly/releases/tag/v1.10.0",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/s/Stretchly/Stretchly/1.10.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "user",
+          "url": "https://github.com/hovancik/stretchly/releases/download/v1.10.0/Stretchly.Setup.1.10.0.exe",
+          "host": "github.com",
+          "filename": "Stretchly.Setup.1.10.0.exe",
+          "sha256": "fa4e9f0532411d21e727b552064a6e4b60160adb0dfe5a7ed04d42ee3bfdc8dd",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "custom": "/CURRENTUSER"
+          },
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://github.com/hovancik/stretchly/releases/download/v1.10.0/Stretchly.Setup.1.10.0.exe",
+          "host": "github.com",
+          "filename": "Stretchly.Setup.1.10.0.exe",
+          "sha256": "fa4e9f0532411d21e727b552064a6e4b60160adb0dfe5a7ed04d42ee3bfdc8dd",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "custom": "/ALLUSERS"
+          },
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.9.0",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/s/Stretchly/Stretchly/1.9.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "user",
+          "url": "https://github.com/hovancik/stretchly/releases/download/v1.9.0/Stretchly.Setup.1.9.0.exe",
+          "host": "github.com",
+          "filename": "Stretchly.Setup.1.9.0.exe",
+          "sha256": "e111e7318cad7cb8aa35384a565f23fcd4c9f6b279b0bce5646d0fa256f52337",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "custom": "/CURRENTUSER"
+          },
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://github.com/hovancik/stretchly/releases/download/v1.9.0/Stretchly.Setup.1.9.0.exe",
+          "host": "github.com",
+          "filename": "Stretchly.Setup.1.9.0.exe",
+          "sha256": "e111e7318cad7cb8aa35384a565f23fcd4c9f6b279b0bce5646d0fa256f52337",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "custom": "/ALLUSERS"
+          },
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.8.1",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/s/Stretchly/Stretchly/1.8.1",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "user",
+          "url": "https://github.com/hovancik/stretchly/releases/download/v1.8.1/Stretchly.Setup.1.8.1.exe",
+          "host": "github.com",
+          "filename": "Stretchly.Setup.1.8.1.exe",
+          "sha256": "047e22547b7efc8f2dbbe14b14d0484f4563f4f1bbc0029b7cc1cf8ed7665954",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "custom": "/CURRENTUSER"
+          },
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://github.com/hovancik/stretchly/releases/download/v1.8.1/Stretchly.Setup.1.8.1.exe",
+          "host": "github.com",
+          "filename": "Stretchly.Setup.1.8.1.exe",
+          "sha256": "047e22547b7efc8f2dbbe14b14d0484f4563f4f1bbc0029b7cc1cf8ed7665954",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "custom": "/ALLUSERS"
+          },
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.8.0",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/s/Stretchly/Stretchly/1.8.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "exe",
+          "url": "https://github.com/hovancik/stretchly/releases/download/v1.8.0/Stretchly.Setup.1.8.0.exe",
+          "host": "github.com",
+          "filename": "Stretchly.Setup.1.8.0.exe",
+          "sha256": "9472123c52f588f603bdd13b9fda637fc3a7c21f0cdc02b1d6d982402f1ce534",
+          "min_os_version": "10.0.0.0",
+          "switches": {
+            "silent": "/S",
+            "silent_with_progress": "/S"
+          }
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.7.0",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/s/Stretchly/Stretchly/1.7.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "exe",
+          "url": "https://github.com/hovancik/stretchly/releases/download/v1.7.0/Stretchly.Setup.1.7.0.exe",
+          "host": "github.com",
+          "filename": "Stretchly.Setup.1.7.0.exe",
+          "sha256": "67719358884fadf1ffebd67f130268088beecbb398e56e784810823c40a04b89",
+          "min_os_version": "10.0.0.0",
+          "switches": {
+            "silent": "/S",
+            "silent_with_progress": "/S"
+          }
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.4.0",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/s/Stretchly/Stretchly/1.4.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "exe",
+          "url": "https://github.com/hovancik/stretchly/releases/download/v1.4.0/Stretchly-Setup-1.4.0.exe",
+          "host": "github.com",
+          "filename": "Stretchly-Setup-1.4.0.exe",
+          "sha256": "b807f0e67f7c3aef1f611025ec73b70915adccf538fda7d28bed8f47dfba64ee",
+          "min_os_version": "10.0.0.0",
+          "switches": {
+            "silent": "/S",
+            "silent_with_progress": "/S"
+          }
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.3.0",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/s/Stretchly/Stretchly/1.3.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "exe",
+          "url": "https://github.com/hovancik/stretchly/releases/download/v1.3.0/Stretchly-Setup-1.3.0.exe",
+          "host": "github.com",
+          "filename": "Stretchly-Setup-1.3.0.exe",
+          "sha256": "385df0dc36647af75451ba46b9fc85e9a551ff7300f1c8d3afb42079fd445c1c",
+          "min_os_version": "10.0.0.0",
+          "switches": {
+            "silent": "/S",
+            "silent_with_progress": "/S"
+          }
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.2.0",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/s/Stretchly/Stretchly/1.2.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "exe",
+          "url": "https://github.com/hovancik/stretchly/releases/download/v1.2.0/Stretchly-Setup-1.2.0.exe",
+          "host": "github.com",
+          "filename": "Stretchly-Setup-1.2.0.exe",
+          "sha256": "41e759dc0e5b32d35abb38a0f45ae2624cc3d1d7f6042a554162daa5bc4693f4",
+          "min_os_version": "10.0.0.0",
+          "switches": {
+            "silent": "/S",
+            "silent_with_progress": "/S"
+          }
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.1.0",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/s/Stretchly/Stretchly/1.1.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "exe",
+          "url": "https://github.com/hovancik/stretchly/releases/download/v1.1.0/Stretchly-Setup-1.1.0.exe",
+          "host": "github.com",
+          "filename": "Stretchly-Setup-1.1.0.exe",
+          "sha256": "0b88da72ae3716e4b73a9b75fb6f558d82ec527f376d0c9ea5ae4ba545467297",
+          "min_os_version": "10.0.0.0",
+          "switches": {
+            "silent": "/S",
+            "silent_with_progress": "/S"
+          }
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.0.0",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/s/Stretchly/Stretchly/1.0.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "exe",
+          "url": "https://github.com/hovancik/stretchly/releases/download/v1.0.0/Stretchly-Setup-1.0.0.exe",
+          "host": "github.com",
+          "filename": "Stretchly-Setup-1.0.0.exe",
+          "sha256": "872c3119add831e1fef7aea1c0cad4bb21c58a8a934815eabbb3393e1836b4d2",
+          "min_os_version": "10.0.0.0",
+          "switches": {
+            "silent": "/S",
+            "silent_with_progress": "/S"
+          }
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "0.21.1.0",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/s/Stretchly/Stretchly/0.21.1.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "exe",
+          "url": "https://github.com/hovancik/stretchly/releases/download/v0.21.1/stretchly-Setup-0.21.1.exe",
+          "host": "github.com",
+          "filename": "stretchly-Setup-0.21.1.exe",
+          "sha256": "e8ac17f5c24cde21d2e60ebbf0f42b5f76ed8bf525f03fa4874301d818512b55",
+          "min_os_version": "10.0.0.0",
+          "switches": {
+            "silent": "/S",
+            "silent_with_progress": "/S"
+          }
+        }
+      ]
+    },
+    {
+      "platform": "macos",
+      "version": "1.22.1",
+      "installers": [
+        {
+          "platform": "macos",
+          "architecture": "x64",
+          "type": "dmg",
+          "url": "https://github.com/hovancik/stretchly/releases/download/v1.22.1/stretchly-1.22.1.dmg",
+          "host": "github.com",
+          "filename": "stretchly-1.22.1.dmg",
+          "sha256": "84e1d3c1d163e849d46a390f8201fef55808eb674da43578d781661f7a4db88a",
+          "min_os_version": "12"
+        },
+        {
+          "platform": "macos",
+          "architecture": "arm64",
+          "type": "dmg",
+          "url": "https://github.com/hovancik/stretchly/releases/download/v1.22.1/stretchly-1.22.1-arm64.dmg",
+          "host": "github.com",
+          "filename": "stretchly-1.22.1-arm64.dmg",
+          "sha256": "ca307fe7f8d42776152bd6da39a3897061ece162cd83a2012923b827ef79f30b",
+          "min_os_version": "12"
+        }
+      ],
+      "cask": {
+        "apps": [
+          "Stretchly.app"
+        ],
+        "cleanup": {
+          "quit": [
+            "net.hovancik.stretchly"
+          ],
+          "zap_paths": [
+            "~/Library/Application Support/Stretchly",
+            "~/Library/Logs/Stretchly",
+            "~/Library/Preferences/net.hovancik.stretchly.plist"
+          ]
+        }
+      }
+    },
+    {
+      "platform": "linux",
+      "version": "1.22.1",
+      "release_date": "2026-08-13",
+      "installers": [
+        {
+          "platform": "linux",
+          "architecture": "arm64",
+          "type": "flatpak",
+          "url": "https://dl.flathub.org/repo/appstream/net.hovancik.Stretchly.flatpakref",
+          "host": "dl.flathub.org",
+          "filename": "net.hovancik.Stretchly.flatpakref",
+          "no_checksum": true
+        },
+        {
+          "platform": "linux",
+          "architecture": "x64",
+          "type": "flatpak",
+          "url": "https://dl.flathub.org/repo/appstream/net.hovancik.Stretchly.flatpakref",
+          "host": "dl.flathub.org",
+          "filename": "net.hovancik.Stretchly.flatpakref",
+          "no_checksum": true
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "level": 0,
+    "label": "Hashes copied from upstream package manifests (winget-pkgs, Homebrew cask). Not independently re-computed; signatures not checked. Linux (Flatpak) installs come from Flathub, whose repository is signed; Flathub publishes no file checksum.",
+    "checks": {
+      "hash_in_manifest": true,
+      "hash_recomputed": false,
+      "signature_checked": false
+    }
+  },
+  "homebrew_cask_disabled": {
+    "reason": "fails_gatekeeper_check",
+    "date": "2026-09-01"
+  },
+  "provenance": [
+    {
+      "source": "winget-pkgs",
+      "platform": "windows",
+      "repo": "https://github.com/microsoft/winget-pkgs",
+      "commit": "0e5fc37d6b614b1c5e73aeba23e40b44be960deb",
+      "retrieved_at": "2026-12-11T16:17:22.872Z",
+      "path": "manifests/s/Stretchly/Stretchly"
+    },
+    {
+      "source": "homebrew-cask",
+      "platform": "macos",
+      "repo": "https://github.com/Homebrew/homebrew-cask",
+      "commit": "268e2fa84dc531f43ef61b28e2bf30dd1820d0b9",
+      "retrieved_at": "2026-12-11T16:17:22.872Z",
+      "path": "Casks/s/stretchly.rb",
+      "api_url": "https://formulae.brew.sh/api/cask/stretchly.json"
+    },
+    {
+      "source": "flathub",
+      "platform": "linux",
+      "repo": "https://github.com/flathub/net.hovancik.Stretchly",
+      "retrieved_at": "2026-12-11T16:17:28.528Z",
+      "path": "api/v2/appstream/net.hovancik.Stretchly",
+      "api_url": "https://flathub.org/api/v2/appstream/net.hovancik.Stretchly",
+      "content_sha256": "1a4fe9e0cc4c899ec43c7344f0860c10271eee29a948827becba64fd8618ebf2"
+    }
+  ],
+  "flathub": {
+    "app_id": "net.hovancik.Stretchly",
+    "page_url": "https://flathub.org/apps/net.hovancik.Stretchly",
+    "repo_url": "https://github.com/flathub/net.hovancik.Stretchly",
+    "install_command": "flatpak install flathub net.hovancik.Stretchly",
+    "run_command": "flatpak run net.hovancik.Stretchly",
+    "verified": true,
+    "verification": {
+      "method": "website",
+      "website": "hovancik.net",
+      "verified_on": "2023-05-08"
+    },
+    "license": "BSD-2-Clause",
+    "free_license": true,
+    "developer_name": "Jan Hovancik",
+    "categories": [
+      "Utility"
+    ],
+    "download_size": 514427077,
+    "installed_size": 758915584,
+    "arches": [
+      "arm64",
+      "x64"
+    ]
+  }
+}

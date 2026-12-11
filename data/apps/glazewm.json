@@ -1,0 +1,762 @@
+{
+  "schema_version": 2,
+  "slug": "glazewm",
+  "name": "GlazeWM",
+  "publisher": "Glzr Software Pte. Ltd.",
+  "author": "glzr.io",
+  "ids": {
+    "winget": "glzr-io.glazewm"
+  },
+  "platforms": [
+    "windows"
+  ],
+  "summary": "GlazeWM is a tiling window manager for Windows inspired by i3wm.",
+  "description": "GlazeWM lets you easily organize windows and adjust their layout on the fly by using keyboard-driven commands.",
+  "tags": [
+    "i3wm",
+    "rust",
+    "tiling-window-manager",
+    "window-manager",
+    "windows"
+  ],
+  "locale": "en-US",
+  "urls": {
+    "homepage": "https://github.com/glzr-io/glazewm",
+    "publisher": "https://github.com/glzr-io",
+    "support": "https://github.com/glzr-io/glazewm/issues",
+    "bug_tracker": "https://github.com/glzr-io/glazewm/issues",
+    "release_notes": "https://github.com/glzr-io/glazewm/releases/tag/v3.10.1"
+  },
+  "license": {
+    "name": "GPL-3.0",
+    "url": "https://github.com/glzr-io/glazewm/blob/HEAD/LICENSE.md",
+    "spdx": "GPL-3.0",
+    "copyright": "Copyright (c) Glzr Software Pte. Ltd.. All rights reserved."
+  },
+  "pricing": {
+    "status": "open-source",
+    "source": "derived-from-license"
+  },
+  "latest_versions": {
+    "windows": "3.10.1"
+  },
+  "last_updated": "2026-03-21",
+  "versions_total": {
+    "windows": 20
+  },
+  "versions": [
+    {
+      "platform": "windows",
+      "version": "3.10.1",
+      "release_date": "2026-03-21",
+      "release_notes": "> Getting started on macOS? Install via Homebrew:\n>\n> # For glazewm + zebar (the top bar):\n> brew install --cask glzr-io/tap/glazewm glzr-io/tap/zebar\n🐛 Bug fixes\n- Fixed regression for lwin/rwin/win keybindings not working. (#1318 by @freddiehaddad)\n- Fixed parse error when using keybindings with ` and ' (#1324)\n- Fixed Display device not found error during sleep/wake on Windows. (#1311 by @durdn)\n- Fixed \"Run on system startup\" tray option not working. (#1333)\n- Fixed \"Show config folder\" tray option not opening the correct path. (#1332)\n- Fixed windows on macOS being unmanaged after sleep/wake. (#1329, #1331)\n- Fixed cleanup on IPC send failure. (#1309 by @durdn)\n- Updated dependencies for macOS 26 compatibility. (#1320 by @lohrm-spf)\nBig thanks to @durdn, @freddiehaddad, @lohrm-spf for contributing to this release 💛\n/ @lars-berger",
+      "release_notes_url": "https://github.com/glzr-io/glazewm/releases/tag/v3.10.1",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/g/glzr-io/glazewm/3.10.1",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "burn",
+          "scope": "machine",
+          "url": "https://github.com/glzr-io/glazewm/releases/download/v3.10.1/glazewm-v3.10.1.exe",
+          "host": "github.com",
+          "filename": "glazewm-v3.10.1.exe",
+          "sha256": "469f8675f5ad1353bda9cede7cbb0e320e1b9a1d5657da709b60a51d86e95020",
+          "product_code": "{0F9E07AA-23F7-4975-9F97-71F0F758D5B7}",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "dependencies": {
+            "packages": [
+              "Microsoft.VCRedist.2015+.x64"
+            ]
+          },
+          "apps_and_features": [
+            {
+              "product_code": "{B52F7B1C-100E-4EB0-9DBB-AF0F2C0EE262}",
+              "upgrade_code": "{F57ADFF3-4521-4A6B-87B1-D34A7D9BAE1E}",
+              "installer_type": "burn"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "3.10.0",
+      "release_date": "2026-03-16",
+      "release_notes": "GlazeWM is now cross-platform! 🥳\nThis release introduces macOS support alongside a bunch of Windows fixes and QOL improvements from the community.\nmacos-demo.mp4\nUsing @mushfikurr's overline widget for zebar.\n🎉 New features\n- macOS support - GlazeWM now runs on macOS. (#1272)\n- Auto-launch on startup - a new tray menu option to launch GlazeWM on system startup. (#1116 by @AntoineGS)\n- update-workspace-config command - rename and update workspace configs at runtime. (#1042 by @mzhu-zx)\n- Added support for henkan and muhenkan keys on JP keyboards. (#1182 by @tanitta)\n- Improved shell-exec error messages. (#1289)\n- Errors in startup commands are no longer fatal. (#1290)\n🐛 Bug fixes\n- Fixed \"ghost\" windows that occupied space after a window had been closed. (#1220 by @HeyItsGilbert)\n- Fixed No displayed workspace after waking from sleep. (#1184 by @vantm)\n- Fixed incorrect monitor-bound workspaces after disconnecting and reconnecting a monitor. (#1185 by @vantm)\n- Fixed window cloaking no longer working restarting Explorer. (#1273 by @Video-Nomad)\n- Fixed cursor jump not working with wm-cycle-focus and window minimize. (#1188 by @Ma-Shell)\n- Fixed manually placed floating windows being recentering e.g. when unplugging USBs. (#1121 by @Ciuriya, #1304 by @babysnakes)\n- Fixed dragged windows not always dropping into the workspace under the cursor. (#1156 by @Miitto)\n- Fixed window misalignment after restoring from maximize. (#1297)\n- Improved handling of fullscreen & maximized windows. (#1298)\n- Added ignore rule for PowerToys Command Palette to the sample config. (#1140 by @Lubieerror)\n- Fixed windows being minimized via toggle commands or when restoring from fullscreen. (#1071 by @imrs776)\n- Regression fixes after macOS changes + extras (#1295 by @Video-Nomad, #1302, #1291, #1301, #1305, #1299, #1292)\n🛠️ Internal changes\n- Added SubEnum and EnumFromInner proc macros. (#1109 by @Miitto)\n- Updated CI workflows to run on macOS + Windows. (#1286, #1306)\n- Clippy fixes. (#1232, #1287)\n📝 Documentation\n- Added Chinese README. (#1108 by @xiaomizhou2)\nBig thanks to all the contributors who made this release possible 💛\n@AntoineGS, @babysnakes, @Ciuriya, @HeyItsGilbert, @imrs776, @Lubieerror, @Ma-Shell, @Miitto, @mzhu-zx, @tanitta, @vantm, @Video-Nomad, @xiaomizhou2\n/ @lars-berger",
+      "release_notes_url": "https://github.com/glzr-io/glazewm/releases/tag/v3.10.0",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/g/glzr-io/glazewm/3.10.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "burn",
+          "scope": "machine",
+          "url": "https://github.com/glzr-io/glazewm/releases/download/v3.10.0/glazewm-v3.10.0.exe",
+          "host": "github.com",
+          "filename": "glazewm-v3.10.0.exe",
+          "sha256": "e3408805e7957bdae93d9b44c6c7e400d4a6e1b334c9c2845f1664aa91b2adbd",
+          "product_code": "{0F9E07AA-23F7-4975-9F97-71F0F758D5B7}",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "dependencies": {
+            "packages": [
+              "Microsoft.VCRedist.2015+.x64"
+            ]
+          },
+          "apps_and_features": [
+            {
+              "product_code": "{5F9F9806-55BA-4CAD-8BD7-CBF014CA1AAF}",
+              "upgrade_code": "{F57ADFF3-4521-4A6B-87B1-D34A7D9BAE1E}",
+              "installer_type": "burn"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "3.9.1",
+      "release_date": "2025-06-18",
+      "release_notes": "🐛 Bug fixes\n- Fixed error with keep_alive workspaces that were bound to a specific monitor (#1102).\n- Reverted rule for initializing WS_POPUP windows as floating (#1101). This was causing common apps like Steam, Telegram, and more to initialize as floating instead of tiling correctly.\n🛠️️ Internal changes\n- Updated winget-releaser in Winget release workflow (#1098).\nBig thanks to @vikingnope for contributing to this release 💛\n/ @lars-berger",
+      "release_notes_url": "https://github.com/glzr-io/glazewm/releases/tag/v3.9.1",
+      "manifest_version": "1.10.0",
+      "manifest_dir": "manifests/g/glzr-io/glazewm/3.9.1",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "burn",
+          "scope": "machine",
+          "url": "https://github.com/glzr-io/glazewm/releases/download/v3.9.1/glazewm-v3.9.1.exe",
+          "host": "github.com",
+          "filename": "glazewm-v3.9.1.exe",
+          "sha256": "6201e8f2a593bae20425f117795e739130777f2e2b82a89187abfb1752f73640",
+          "product_code": "{0F9E07AA-23F7-4975-9F97-71F0F758D5B7}",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "dependencies": {
+            "packages": [
+              "Microsoft.VCRedist.2015+.x64"
+            ]
+          },
+          "apps_and_features": [
+            {
+              "product_code": "{2740CC4A-24D6-4588-9057-14616378AD66}",
+              "upgrade_code": "{F57ADFF3-4521-4A6B-87B1-D34A7D9BAE1E}",
+              "installer_type": "burn"
+            },
+            {
+              "product_code": "{2740CC4A-24D6-4588-9057-14616378AD66}",
+              "upgrade_code": "{EF0F849B-D90D-4647-BB26-730C6FCE5F9E}",
+              "installer_type": "wix"
+            },
+            {
+              "display_name": "Zebar",
+              "display_version": "3.1.1",
+              "product_code": "{2740CC4A-24D6-4588-9057-14616378AD66}",
+              "upgrade_code": "{570D3DD8-FDBD-5B5C-A519-2FF34BA60B33}",
+              "installer_type": "wix"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "3.9.0",
+      "release_date": "2025-06-13",
+      "release_notes": "🎉 New features\n- Customizable outer gap for when a workspace has only one window (#933).\n   gaps:\n     # Standard gap between windows and screen edges\n     outer_gap:\n       top: '60px'\n       right: '20px'\n       bottom: '20px'\n       left: '20px'\n    # Overrides `outer_gap` when there is just one window on a workspace.\n    single_window_outer_gap:\n      top: '80px'\n      right: '15%'\n      bottom: '40px'\n      left: '15%'\n- keep_alive workspaces now activate automatically on their bound monitor (#998).\n- The focus follows cursor feature (enabled via general.focus_follows_cursor) now also automatically changes focus between monitors (#959).\n- New targets added to focus and move commands (#990, #981, #985, #963).\n  - --next-active-workspace-on-monitor - Target the next active workspace on the current monitor.\n  - --prev-active-workspace-on-monitor - Target the previous active workspace on the current monitor.\n  - --workspace-in-direction <direction> - Target the workspace in a given direction.\n  - --container-id <id> - Target a specific container (window/workspace) by its ID (only for focus command).\n- Added new filtering options to the wm-cycle-focus command (#964):\n  - --omit-floating - Skip floating windows during focus cycling.\n  - --omit-tiling - Skip tiled windows during focus cycling.\n🐛 Bug fixes\n- Fixed channel closed error and improved overall error handling (#1087).\n- Fixed invalid window handle error and improved checks for whether a window is manageable (#1083, #1091).\n- Added ignore rules for Microsoft 365 popups to sample config (#1051).\n- Fixed a regression where focus events weren't being broadcast when focus was changed manually (#1047).\n- Float windows by default if they have a WS_POPUP style (#941).\n- Improved reliability of window z-order updates (#1090).\n📘 Docs improvements\n- Added Chocolatey and Scoop installation instructions to README (#961).\n- Updated README with maintained GLA-ALT fork reference (#1024) and current project board link (#1035).\n🛠️️ Internal changes\n- Clippy fixes for latest nightly builds (#1088, #967) and updated cargo dependencies (#1089).\n- Added VSCode settings file for code formatting (#962).\n🌟 Zebar v3 launch\nI'm excited to announce that Zebar v3 is now officially available! Zebar, our companion app for top bars and desktop widgets, has received a massive update with marketplace support, system tray integration, and other big improvements. Full details here\nThe new Zebar version is optionally available via the standard GlazeWM installer below.\n🏠 New homepage\nA new homepage is now live at glzr.io! It's pretty bare bones at the moment, but sometime soon it'll be the home for docs for GlazeWM and Zebar.\nBig thanks to @Miitto, @themegaxandy, @wrapperup, @dillontkh, @HolbyFPV, @jsfr, @dinesh-58, @jackssrt, @Im-shamo, and @ChichiMsdk for contributing to this release 💛\n/ @lars-berger",
+      "release_notes_url": "https://github.com/glzr-io/glazewm/releases/tag/v3.9.0",
+      "manifest_version": "1.10.0",
+      "manifest_dir": "manifests/g/glzr-io/glazewm/3.9.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "burn",
+          "scope": "machine",
+          "url": "https://github.com/glzr-io/glazewm/releases/download/v3.9.0/glazewm-v3.9.0.exe",
+          "host": "github.com",
+          "filename": "glazewm-v3.9.0.exe",
+          "sha256": "d7e41913de0f3c33a7ec7a6f32e1581c587dd2c9687708de6883cd5d8f03a7f2",
+          "product_code": "{0F9E07AA-23F7-4975-9F97-71F0F758D5B7}",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "dependencies": {
+            "packages": [
+              "Microsoft.VCRedist.2015+.x64"
+            ]
+          },
+          "apps_and_features": [
+            {
+              "product_code": "{834DD677-1584-4902-8A65-5E19EE5F23E7}",
+              "upgrade_code": "{F57ADFF3-4521-4A6B-87B1-D34A7D9BAE1E}",
+              "installer_type": "burn"
+            },
+            {
+              "product_code": "{834DD677-1584-4902-8A65-5E19EE5F23E7}",
+              "upgrade_code": "{EF0F849B-D90D-4647-BB26-730C6FCE5F9E}",
+              "installer_type": "wix"
+            },
+            {
+              "display_name": "Zebar",
+              "display_version": "3.1.0",
+              "product_code": "{834DD677-1584-4902-8A65-5E19EE5F23E7}",
+              "upgrade_code": "{570D3DD8-FDBD-5B5C-A519-2FF34BA60B33}",
+              "installer_type": "wix"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "3.8.1",
+      "release_date": "2025-01-28",
+      "release_notes": "🐛 Bug fixes\n- Crash when logging window titles with non-English characters (#947).\n- Ensure COM interfaces are cleaned up on shutdown (#948).\n- Running glazewm CLI command without arguments causes recursive self-launching (#949).\n\nThanks for all the help with diagnosing the issues above - especially @Video-Nomad!/ @lars-berger",
+      "release_notes_url": "https://github.com/glzr-io/glazewm/releases/tag/v3.8.1",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/g/glzr-io/glazewm/3.8.1",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "burn",
+          "scope": "machine",
+          "url": "https://github.com/glzr-io/glazewm/releases/download/v3.8.1/glazewm-v3.8.1.exe",
+          "host": "github.com",
+          "filename": "glazewm-v3.8.1.exe",
+          "sha256": "f680976c7a4f3dcece77643df0ede27ded8ff334b2c270eaf9e98864ac6a83b8",
+          "product_code": "{0F9E07AA-23F7-4975-9F97-71F0F758D5B7}",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "dependencies": {
+            "packages": [
+              "Microsoft.VCRedist.2015+.x64"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "3.8.0",
+      "release_date": "2025-01-28",
+      "release_notes": "🎉 New features\n- Add window transparency effect (#864, #939).\nwindow_effects:\n  focused_window:\n    # Add the following to the config file:\n    transparency:\n      enabled: true\n      opacity: \"90%\"\n\n- Bring windows of the same state to the top of z-order (#923).\n- Fullscreen now consistently overlaps the Windows taskbar (#940 - fixes #881, #732).\n- Improve handling of missing fields in config file (#926 - fixes #900).\n🐛 Bug fixes\n- Fix CLI not working. It's also possible to call glazewm as a shell command now (e.g. via AutoHotKey as shown below) (#908 - fixes #861, #902).\n; Working commands in AHK! e.g. bind alt+h to focus left:\n!h::{\n  Run \"glazewm command focus --direction left\", , \"Hide\"\n}\n\n- Fixes to pause state - prevent commands from still being run while paused (#889, #927 - fixes #882, #913).\n- Several fixes to focus-related issues (#929, #930, #931, #932).\n📘 Docs improvements\n- New contributing guide! (#916, #917)\n🛠️️ Internal changes\n- Add clippy lint check on opened PR's and fix all the current 200+ warnings (#910, #915).\n- Several large changes to the codebase structure, see details here (#908, #928, #924).\n- Updated to newer winget release workflow (#921).\n\nBig thanks to @vikingnope, @jackssrt, and @michidk for contributing to this release 💛/ @lars-berger,",
+      "release_notes_url": "https://github.com/glzr-io/glazewm/releases/tag/v3.8.0",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/g/glzr-io/glazewm/3.8.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "burn",
+          "scope": "machine",
+          "url": "https://github.com/glzr-io/glazewm/releases/download/v3.8.0/glazewm-v3.8.0.exe",
+          "host": "github.com",
+          "filename": "glazewm-v3.8.0.exe",
+          "sha256": "cf2c91868ee4eab9dd4c373bf197881e42c30be4582961563cb8086cd5c7b6cc",
+          "product_code": "{0F9E07AA-23F7-4975-9F97-71F0F758D5B7}",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "dependencies": {
+            "packages": [
+              "Microsoft.VCRedist.2015+.x64"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "3.7.0",
+      "release_date": "2024-12-03",
+      "release_notes": "🎉 New features\n- Add new wm-toggle-pause command for fully pausing the WM (#828, #870).\n    - Replaced the alt+shift+p keybinding in the default config with this new command.\n- Configure whether to show all windows in the native Windows taskbar (#873, resolves #848).\n    - The previous release changed windows to be hidden/shown via a new method called cloaking. Cloaking causes all windows to be shown in the taskbar, which is now configurable with general.show_all_in_taskbar.\n- Improve --centered flag behavior for set-floating and toggle-floating (#842).\n- Revert alt+s and alt+a in the default config to switch focus between prev/next active workspace (#865).\n🐛 Bug fixes\n- Restore to previous tiling size from minimized/fullscreen (#876, fixes #506 #782).\n- move-workspace moves cursor if cursor_jump is enabled (#874, fixes #859).\n- Fix focus_follows_cursor on touchpads (#875, fixes #799).\n- Prevent moving tiling windows with mouse from affecting hidden workspaces (#877, fixes #829).\n- Fix path delimiters to CLI directory in PATH env variable (#872).\n\nBig thanks to @DreamMaoMao and @michidk for contributing to this release 💛/ @lars-berger",
+      "release_notes_url": "https://github.com/glzr-io/glazewm/releases/tag/v3.7.0",
+      "manifest_version": "1.6.0",
+      "manifest_dir": "manifests/g/glzr-io/glazewm/3.7.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "burn",
+          "scope": "machine",
+          "url": "https://github.com/glzr-io/glazewm/releases/download/v3.7.0/glazewm-v3.7.0.exe",
+          "host": "github.com",
+          "filename": "glazewm-v3.7.0.exe",
+          "sha256": "74d3cc7fe68528d43e08e136ef30b2fcafd04879b74abe2546f6b07446dc3d2a",
+          "product_code": "{0F9E07AA-23F7-4975-9F97-71F0F758D5B7}",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "dependencies": {
+            "packages": [
+              "Microsoft.VCRedist.2015+.x64"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "3.6.0",
+      "release_date": "2024-11-14",
+      "release_notes": "Join the Discord server⚡🦀 New method of switching between workspaces  (#792)\nWe've implemented \"cloaking\" as the new default method for hiding/showing windows during workspace switches. This brings a few big improvements:\n- Instant transitions when switching between workspaces.\n- Better stability and compatibility with third-party apps (resolving issues like #250).\n- Consistency in which windows are shown in the taskbar.\nNote: With cloaking enabled, windows from all workspaces appear in the Windows taskbar. The new method should hopefully feel much nicer, but the legacy method remains available via general.hide_method set to hide.🎉 Other new features\n- New --hide-window flag for shell-exec to run commands in background (#819).\n    - Makes it possible to run scripts without any terminal popup windows.\n- Add new position --x-pos <POS> --y-pos <POS> command for repositioning floating windows (#817).\n    - e.g. position --x-pos 0 --y-pos 0.\n- Size and position can now be set with the set-floating command (#817)\n    - e.g. set-floating --x-pos 0 --y-pos 0 --width 500px --height 500px.\n- Smoother restore from maximize into tiling/floating position (#852).\n🐛 Bug fixes\n- Fix regression from v3.4.0 where some taskbar positions cause incorrect working area (#850, fixes #790).\n- Persist window animations setting across restarts (#832, fixes #651).\n- Prevent window flicker when toggling between fullscreen states (#851, fixes #640).\n- Set focus to valid desktop window in an empty workspace (#821).\n🛠️️ Internal changes\n- Change cargo lib and bin path to enable build on WSL (#827).\n- Linting fixes and working doctests (#834, #831).\n\nBig thanks to @rpop0, @DreamMaoMao, @Miitto, @veryard, @Dovias and @michidk for contributing to this release 💛/ @lars-berger",
+      "release_notes_url": "https://github.com/glzr-io/glazewm/releases/tag/v3.6.0",
+      "manifest_version": "1.6.0",
+      "manifest_dir": "manifests/g/glzr-io/glazewm/3.6.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "burn",
+          "scope": "machine",
+          "url": "https://github.com/glzr-io/glazewm/releases/download/v3.6.0/glazewm-v3.6.0.exe",
+          "host": "github.com",
+          "filename": "glazewm-v3.6.0.exe",
+          "sha256": "69a17b15726146b6983fb1906403d18c76f3ddeb195945f2a6088c360b804140",
+          "product_code": "{0F9E07AA-23F7-4975-9F97-71F0F758D5B7}",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "dependencies": {
+            "packages": [
+              "Microsoft.VCRedist.2015+.x64"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "3.5.0",
+      "release_date": "2024-10-27",
+      "release_notes": "In case anyone missed it from the last release:Zebar update & startup change\n- Zebar, which can optionally be installed through the standard installer below, has officially been updated to V2 ⚡For full details, check out the V2 release notes.\n    - This new version is now included in the standard GlazeWM installer.\n    - Existing installs can be updated by leaving \"Install Zebar\" checked.\n    - Zebar start script has been removed - update your existing GlazeWM config (%userprofile%/.glzr/glazewm/config.yaml) as follows:\n-  startup_commands: ['shell-exec %userprofile%/.glzr/zebar/start.bat']\n+  startup_commands: ['shell-exec zebar']\n\n\nJoin the Discord server⚡🎉 New features\n- Add not_equals and not_regex window rule match types (#798).\n- Destroy empty workspaces when a window was killed while its workspace was not displayed (e.g. via task manager) (#801).\n- Change focus --next-workspace and focus --prev-workspace to focus by config order (#783).\n    - Add new focus —next-active-workspace and focus —prev-active-workspace commands with the old behavior of focus --next-workspace and focus --prev-workspace.\n🐛 Bug fixes\n- Prevent focus requests from being lost from windows on inactive workspaces (#797).\n📘 Docs improvements\n- Fix link to \"Config documentation\" heading in readme (#811).\n\nBig thanks to @DreamMaoMao, @RiceaRaul, and @azarmadr for contributing to this release 💛",
+      "release_notes_url": "https://github.com/glzr-io/glazewm/releases/tag/v3.5.0",
+      "manifest_version": "1.6.0",
+      "manifest_dir": "manifests/g/glzr-io/glazewm/3.5.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "burn",
+          "scope": "machine",
+          "url": "https://github.com/glzr-io/glazewm/releases/download/v3.5.0/glazewm-v3.5.0.exe",
+          "host": "github.com",
+          "filename": "glazewm-v3.5.0.exe",
+          "sha256": "232e6b119120342211cf745cbfc2577c7468ca560262d7c585f5392a3ed58a7e",
+          "product_code": "{0F9E07AA-23F7-4975-9F97-71F0F758D5B7}",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "3.4.0",
+      "release_date": "2024-10-04",
+      "release_notes": "In case anyone missed it from the last release:Zebar update & startup change\n- Zebar, which can optionally be installed through the standard installer below, has officially been updated to V2 ⚡For full details, check out the V2 release notes.\n    - This new version is now included in the standard GlazeWM installer.\n    - Existing installs can be updated by leaving \"Install Zebar\" checked.\n    - Zebar start script has been removed - update your existing GlazeWM config (%userprofile%/.glzr/glazewm/config.yaml) as follows:\n-  startup_commands: ['shell-exec %userprofile%/.glzr/zebar/start.bat']\n+  startup_commands: ['shell-exec zebar']\n\n\nJoin the Discord server⚡🎉 New features\n- Scale inner and outer gaps by monitor DPI (#756, #768).\n    - Add new gaps.scale_with_dpi option to toggle whether gaps should be scaled. This is enabled by default - no config changes necessary.\n- Add new scaleFactor property to monitors in IPC responses. Fix dpi property not returning a valid DPI (#769).\n🐛 Bug fixes\n- Fix focus commands not working with focus_follows_cursor: true (#767).\n- Fix not being able to disable cursor jump (#763).\n- Add window rule to sample config for floating PowerToys Peek (#757).\n🛠️️ Internal changes\n- Fix regex for detecting latest version in Winget release workflow (#758).\n\nBig thanks to @JonasWischeropp, @vikingnope, and @lars-berger for contributing to this release 💛",
+      "release_notes_url": "https://github.com/glzr-io/glazewm/releases/tag/v3.4.0",
+      "manifest_version": "1.6.0",
+      "manifest_dir": "manifests/g/glzr-io/glazewm/3.4.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "burn",
+          "scope": "machine",
+          "url": "https://github.com/glzr-io/glazewm/releases/download/v3.4.0/glazewm-v3.4.0.exe",
+          "host": "github.com",
+          "filename": "glazewm-v3.4.0.exe",
+          "sha256": "53faeaef23059cb2e3711043b462f97fe9440381728e6c374c08350c97fc0dfa",
+          "product_code": "{0F9E07AA-23F7-4975-9F97-71F0F758D5B7}",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "3.3.0",
+      "release_date": "2024-10-01",
+      "release_notes": "In case anyone missed it from the last release:Zebar update & startup change\n- Zebar, which can optionally be installed through the standard installer below, has officially been updated to V2 ⚡For full details, check out the V2 release notes.\n    - This new version is now included in the standard GlazeWM installer.\n    - Existing installs can be updated by leaving \"Install Zebar\" checked.\n    - Zebar start script has been removed - update your existing GlazeWM config (%userprofile%/.glzr/glazewm/config.yaml) as follows:\n-  startup_commands: ['shell-exec %userprofile%/.glzr/zebar/start.bat']\n+  startup_commands: ['shell-exec zebar']\n\n\nJoin the Discord server⚡🎉 New features\n- Add window effects for hiding the title bar and changing corner style (#735).\n    - Configurable via window_effects.hide_title_bar and window_effects.corner_style.\n    - Add to sample config.\n🐛 Bug fixes\n- Fix issue where focus was sometimes not being changed (#749, #754).\n    - Remove input simulation to other processes.\n- Fix window border effect flickering (#752).\n- Redraw affected workspaces after move-workspace --direction <DIRECTION> (#755).\n🛠️️ Internal changes\n- Fix Winget release workflow (#748).\n\nBig thanks to @JonasWischeropp, @vikingnope, and @lars-berger for contributing to this release 💛",
+      "release_notes_url": "https://github.com/glzr-io/glazewm/releases/tag/v3.3.0",
+      "manifest_version": "1.6.0",
+      "manifest_dir": "manifests/g/glzr-io/glazewm/3.3.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "burn",
+          "scope": "machine",
+          "url": "https://github.com/glzr-io/glazewm/releases/download/v3.3.0/glazewm-v3.3.0.exe",
+          "host": "github.com",
+          "filename": "glazewm-v3.3.0.exe",
+          "sha256": "66dc9973524b050e7272481f40df8965f2062489ffe85fb2933266c4e0714c38",
+          "product_code": "{0F9E07AA-23F7-4975-9F97-71F0F758D5B7}",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "3.2.0",
+      "release_date": "2024-09-29",
+      "release_notes": "Zebar update & startup change\n- Zebar, which can optionally be installed through the standard installer below, has officially been updated to V2 ⚡For full details, check out the V2 release notes.\n    - This new version is now included in the standard GlazeWM installer.\n    - Existing installs can be updated by leaving \"Install Zebar\" checked.\n    - Zebar start script has been removed - update your existing GlazeWM config (%userprofile%/.glzr/glazewm/config.yaml) as follows:\n-  startup_commands: ['shell-exec %userprofile%/.glzr/zebar/start.bat']\n+  startup_commands: ['shell-exec zebar']\n\n\nJoin the Discord server⚡🎉 New features\n- Winget support is back (thanks @Dragon1573) via winget install glzr-io.glazewm.\n- Add  set-tiling-direction <vertical|horizontal> command (#702).\n- Add focus --monitor <MONITOR_INDEX> command (#683).\n- Add new config options general.shutdown_commands and general.reload_commands(#713).\n    - Also update the sample config to kill Zebar when the WM is shut down.\n- Add support for using env variable GLAZEWM_CONFIG_PATH for config path (#696).\n- Improvements to  when moving window via mouse (#673).\n- Change focus between windows without simulating a keypress (#672).\n    - Prevents Start Menu from popping up when using lwin in keybindings.\n    - Also fixes #674.\n🐛 Bug fixes\n- Jump to correct monitor when cursor jump is configured to trigger: 'monitor_focus' (#744).\n- Ensure windows aren't unmanaged when moved to workspace (#727).\n- Fix regression causing certain windows to not be managed (#726).\n- Ignore display change messages when resuming from sleep (#740).\n    - Sometimes caused workspaces to get swapped between monitors.\n- Ignore focus events from windows that aren't the foreground window (#725).\n- Remove any empty workspaces after move-workspace command (#743).\n- Update ignore rule in sample config for Powertoys Quick Accent (#745).\n\nBig thanks to @JonasWischeropp, @nikitarevenco, @MoaidHathot, @hiszd, @tmsagarofficial, @LucaCoduriV, @AmineDjeghri, @Dragon1573, and @lars-berger for contributing to this release 💛",
+      "release_notes_url": "https://github.com/glzr-io/glazewm/releases/tag/v3.2.0",
+      "manifest_version": "1.6.0",
+      "manifest_dir": "manifests/g/glzr-io/glazewm/3.2.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "burn",
+          "scope": "machine",
+          "url": "https://github.com/glzr-io/glazewm/releases/download/v3.2.0/glazewm-v3.2.0.exe",
+          "host": "github.com",
+          "filename": "glazewm-v3.2.0.exe",
+          "sha256": "d5e2f53b3db5c9a53eb3dcf03662e7800650c6cb5513a1eb2852cbe8f2ea5c30",
+          "product_code": "{0F9E07AA-23F7-4975-9F97-71F0F758D5B7}",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "3.1.1",
+      "release_date": "2024-08-07",
+      "release_notes_url": "https://github.com/glzr-io/glazewm/releases/tag/v3.1.1",
+      "manifest_version": "1.6.0",
+      "manifest_dir": "manifests/g/glzr-io/glazewm/3.1.1",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "burn",
+          "scope": "machine",
+          "url": "https://github.com/glzr-io/glazewm/releases/download/v3.1.1/glazewm-3.1.1.exe",
+          "host": "github.com",
+          "filename": "glazewm-3.1.1.exe",
+          "sha256": "18974cd2f9c8884c23edd3d13137449b233a6c67cd0a210605852302091b2374",
+          "product_code": "{0F9E07AA-23F7-4975-9F97-71F0F758D5B7}",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2.1.1",
+      "manifest_version": "1.5.0",
+      "manifest_dir": "manifests/g/glzr-io/glazewm/2.1.1",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "portable",
+          "url": "https://github.com/glzr-io/glazewm/releases/download/v2.1.1/GlazeWM_x86_2.1.1.exe",
+          "host": "github.com",
+          "filename": "GlazeWM_x86_2.1.1.exe",
+          "sha256": "0cbe283e9890b0b465e24196b8525c6c64feb83b4652f5b8985da71668d85827",
+          "commands": [
+            "glazewm"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "portable",
+          "url": "https://github.com/glzr-io/glazewm/releases/download/v2.1.1/GlazeWM_x64_2.1.1.exe",
+          "host": "github.com",
+          "filename": "GlazeWM_x64_2.1.1.exe",
+          "sha256": "a534b649cf0076ad024688681ad01cbaf44e23caca1fc46f9a208202ff640c2c",
+          "commands": [
+            "glazewm"
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2.0.3",
+      "release_date": "2023-09-18",
+      "release_notes": "Fix focus borders not being set. Use focus_borders in the config to configure the border surrounding active/inactive windows.",
+      "release_notes_url": "https://github.com/glzr-io/glazewm/releases/tag/v2.0.3",
+      "manifest_version": "1.5.0",
+      "manifest_dir": "manifests/g/glzr-io/glazewm/2.0.3",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "portable",
+          "url": "https://github.com/glzr-io/glazewm/releases/download/v2.0.3/GlazeWM_x86_2.0.3.exe",
+          "host": "github.com",
+          "filename": "GlazeWM_x86_2.0.3.exe",
+          "sha256": "5620145171ddcec4e5d06301cdc496dacec01dc308cbbb73b2b194ed0eb73357",
+          "commands": [
+            "glazewm"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "portable",
+          "url": "https://github.com/glzr-io/glazewm/releases/download/v2.0.3/GlazeWM_x64_2.0.3.exe",
+          "host": "github.com",
+          "filename": "GlazeWM_x64_2.0.3.exe",
+          "sha256": "ca27c28b3adf9c41adf8830017469e322402aec3e31b306cb95d34b5d71e74de",
+          "commands": [
+            "glazewm"
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2.0.2",
+      "release_date": "2023-09-18",
+      "release_notes": "Bug fixes\n- Fix crash with window title component.\n- Fix regression where dragging a tiling window doesn't snap it back into place.",
+      "release_notes_url": "https://github.com/glzr-io/glazewm/releases/tag/v2.0.2",
+      "manifest_version": "1.5.0",
+      "manifest_dir": "manifests/g/glzr-io/glazewm/2.0.2",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "portable",
+          "url": "https://github.com/glzr-io/glazewm/releases/download/v2.0.2/GlazeWM_x86_2.0.2.exe",
+          "host": "github.com",
+          "filename": "GlazeWM_x86_2.0.2.exe",
+          "sha256": "e8f1a019aff6e0ea6a3e01818d4da4a945d41e491ee40f6084f896a0e057720e",
+          "commands": [
+            "glazewm"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "portable",
+          "url": "https://github.com/glzr-io/glazewm/releases/download/v2.0.2/GlazeWM_x64_2.0.2.exe",
+          "host": "github.com",
+          "filename": "GlazeWM_x64_2.0.2.exe",
+          "sha256": "6a998812aaaf0f980478e088fb41ddba900ad0deb8551dc3cea9ed8d6ff008ad",
+          "commands": [
+            "glazewm"
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2.0.1",
+      "release_date": "2023-09-18",
+      "release_notes": "Bug fixes\n- Fix crash with window title component.\n- Fix regression where dragging a tiling window doesn't snap it back into place.",
+      "release_notes_url": "https://github.com/glzr-io/glazewm/releases/tag/v2.0.1",
+      "manifest_version": "1.5.0",
+      "manifest_dir": "manifests/g/glzr-io/glazewm/2.0.1",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "portable",
+          "url": "https://github.com/glzr-io/glazewm/releases/download/v2.0.1/GlazeWM_x86_2.0.1.exe",
+          "host": "github.com",
+          "filename": "GlazeWM_x86_2.0.1.exe",
+          "sha256": "5ae0b93c4c98e7a6d66deb753bf210b64cf539099558f5a1b0aa40278f7fc6c9",
+          "commands": [
+            "glazewm"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "portable",
+          "url": "https://github.com/glzr-io/glazewm/releases/download/v2.0.1/GlazeWM_x64_2.0.1.exe",
+          "host": "github.com",
+          "filename": "GlazeWM_x64_2.0.1.exe",
+          "sha256": "0212458d22a9c698493589221706a35a8e72927ff57c3f2475e991aad49a662d",
+          "commands": [
+            "glazewm"
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2.0.0",
+      "release_date": "2023-02-06",
+      "release_notes": "- Fix issue where the WM would occasionally crash with the message Object reference not set to an instance of an object.\n- Improve error logging by including a dump of the last few command invocations.",
+      "release_notes_url": "https://github.com/glzr-io/glazewm/releases/tag/v2.0.0",
+      "manifest_version": "1.5.0",
+      "manifest_dir": "manifests/g/glzr-io/glazewm/2.0.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "portable",
+          "url": "https://github.com/glzr-io/glazewm/releases/download/v2.0.0/GlazeWM_x86_2.0.0.exe",
+          "host": "github.com",
+          "filename": "GlazeWM_x86_2.0.0.exe",
+          "sha256": "ff0c3133077af55b0f745ed8819b22ee7bf358274de5272f3e8b7af63c0ec519",
+          "commands": [
+            "glazewm"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "portable",
+          "url": "https://github.com/glzr-io/glazewm/releases/download/v2.0.0/GlazeWM_x64_2.0.0.exe",
+          "host": "github.com",
+          "filename": "GlazeWM_x64_2.0.0.exe",
+          "sha256": "b6b59c64a86097cf0b19cbe5bf833db13dddc33ae5c0009777edc27096996441",
+          "commands": [
+            "glazewm"
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.11.1",
+      "release_date": "2023-02-06",
+      "release_notes": "- Fix issue where the WM would occasionally crash with the message Object reference not set to an instance of an object.\n- Improve error logging by including a dump of the last few command invocations.",
+      "release_notes_url": "https://github.com/glzr-io/glazewm/releases/tag/v1.11.1",
+      "manifest_version": "1.4.0",
+      "manifest_dir": "manifests/g/glzr-io/glazewm/1.11.1",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "portable",
+          "url": "https://github.com/glzr-io/glazewm/releases/download/v1.11.1/GlazeWM_x86_1.11.1.exe",
+          "host": "github.com",
+          "filename": "GlazeWM_x86_1.11.1.exe",
+          "sha256": "c47d0f53228441b3e010456ae87644eded80daa72a1a2a16b2d96fedc7225246",
+          "commands": [
+            "glazewm"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "portable",
+          "url": "https://github.com/glzr-io/glazewm/releases/download/v1.11.1/GlazeWM_x64_1.11.1.exe",
+          "host": "github.com",
+          "filename": "GlazeWM_x64_1.11.1.exe",
+          "sha256": "ddf137ad32f608b3d400a2d204f958145e15878844d01702e6a10093b503b959",
+          "commands": [
+            "glazewm"
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.10.0",
+      "manifest_version": "1.2.0",
+      "manifest_dir": "manifests/g/glzr-io/glazewm/1.10.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "portable",
+          "url": "https://github.com/glzr-io/glazewm/releases/download/v1.10.0/GlazeWM_x64_1.10.0.exe",
+          "host": "github.com",
+          "filename": "GlazeWM_x64_1.10.0.exe",
+          "sha256": "5c921db4ccde3a1eed10318bf3521d7151e87c6ef6879ae05d74c95de6c8a7b8",
+          "commands": [
+            "glazewm"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "portable",
+          "url": "https://github.com/glzr-io/glazewm/releases/download/v1.10.0/GlazeWM_x86_1.10.0.exe",
+          "host": "github.com",
+          "filename": "GlazeWM_x86_1.10.0.exe",
+          "sha256": "2f907719dd1f416087b530e5193399e606a14b6a0c8876fca3ebd9e565dee7ce",
+          "commands": [
+            "glazewm"
+          ]
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "level": 0,
+    "label": "Hashes copied from upstream package manifests (winget-pkgs, Homebrew cask). Not independently re-computed; signatures not checked.",
+    "checks": {
+      "hash_in_manifest": true,
+      "hash_recomputed": false,
+      "signature_checked": false
+    }
+  },
+  "provenance": [
+    {
+      "source": "winget-pkgs",
+      "platform": "windows",
+      "repo": "https://github.com/microsoft/winget-pkgs",
+      "commit": "0e5fc37d6b614b1c5e73aeba23e40b44be960deb",
+      "retrieved_at": "2026-12-11T16:17:22.872Z",
+      "path": "manifests/g/glzr-io/glazewm"
+    }
+  ]
+}
