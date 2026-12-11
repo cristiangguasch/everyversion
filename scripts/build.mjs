@@ -518,7 +518,7 @@ const versionsOf = (rec, p) => rec.versions.filter((v) => v.platform === p);
 const provOf = (rec, p) => rec.provenance.find((e) => e.platform === p);
 // A supplement feed's entry for this platform (scripts/lib/supplement.mjs): versions the publisher lists that winget or Homebrew lack.
 const feedOf = (rec, p) => rec.provenance.find((e) => e.platform === p && e.source === 'custom' && e.supplement);
-const FEED_NAME = { jetbrains: 'JetBrains’ release feed' };
+const FEED_NAME = { jetbrains: 'JetBrains’ release feed', 'glazewm-macos': 'GlazeWM’s GitHub releases' };
 const feedName = (e) => FEED_NAME[e?.source_id] || 'the publisher’s release feed';
 const mainSourceName = (rec, p) => (provOf(rec, p)?.source === 'winget-pkgs' ? 'winget-pkgs' : 'the Homebrew cask');
 const isCustom = (e) => e?.source === 'custom';
@@ -801,6 +801,7 @@ ${opts.map(([label, cmd, slot]) => `<button type="button" role="menuitem" class=
 <div class="dl-main">
 <div class="dl-title">${esc(PLATFORM[p])} ${i.variant ? `${esc(i.variant)}${i.architecture === 'neutral' ? '' : ` · ${esc(archLabel(i))}`}` : `${esc(archLabel(i))} ${esc(KIND[i.type] || 'installer')}`}</div>
 <div class="dl-sub">${esc(sub.join(' · '))}</div>
+${i.winget_url ? `<div class="dl-sub">Link corrected: the winget manifest points to a release path that does not exist. This is the same file, checked against the manifest’s SHA-256.</div>` : ''}
 ${deadOf(i) ? `<div class="dl-dead">The publisher’s link returns HTTP ${deadOf(i).status} (checked ${esc(deadDay(deadOf(i).checked))}), so the download is switched off.</div>` : ''}
 ${i.sha256 || ownSha(rec.slug, i) ? `<div class="dl-sha"><span class="k">SHA-256${i.sha256 ? '' : ' (computed by us)'}</span><code class="hash">${esc(i.sha256 || ownSha(rec.slug, i))}</code><button type="button" class="copy" data-copy="${esc(i.sha256 || ownSha(rec.slug, i))}" aria-label="Copy SHA-256 of ${esc(i.filename)}">Copy</button></div>` : `<div class="dl-sha"><span class="k">SHA-256</span><span class="host">${rec.flathub && p === 'linux' ? 'No file checksum: Flatpak checks the app against Flathub’s signed repository' : 'Not provided by the publisher'}</span></div>`}
 </div>
@@ -953,7 +954,8 @@ ${olderLine}
 <div class="body">
 ${installerTable(v.installers, p, v.version, rec.slug)}
 ${pin}
-${v.from_feed && feedOf(rec, p) ? `<p class="pin">From ${link(feedOf(rec, p).repo, feedName(feedOf(rec, p)))}: ${esc(mainSourceName(rec, p))} does not list this version. The SHA-256 is the one the publisher posts next to each download${p === 'windows' ? ', and winget cannot pin it' : ''}.</p>` : ''}
+${[...new Set(v.installers.map((i) => i.winget_url).filter(Boolean))].map((u) => `<p class="pin">Link corrected: the winget manifest points to <span class="host">${esc(u)}</span>, which does not exist. The download above is the same file at the corrected address, checked against the manifest’s SHA-256. <code>winget install</code> still uses the broken link until the manifest is fixed.</p>`).join('\n')}
+${v.from_feed && feedOf(rec, p) ? `<p class="pin">From ${link(feedOf(rec, p).repo, feedName(feedOf(rec, p)))}: ${feedOf(rec, p).adds_platform ? `neither winget nor Homebrew lists ${esc(PLATFORM[p])} builds of ${esc(rec.name)}` : `${esc(mainSourceName(rec, p))} does not list this version`}. ${v.installers.some((i) => i.checksum_source === GITHUB_DIGEST) ? 'The SHA-256 is the one GitHub computes for each release file on upload' : 'The SHA-256 is the one the publisher posts next to each download'}${p === 'windows' ? ', and winget cannot pin it' : ''}.</p>` : ''}
 ${notesBlock(v)}
 ${v.manifest_dir ? `<p class="pin">Manifest: ${link(provOf(rec, p)?.commit ? gh(provOf(rec, p).commit, v.manifest_dir) : `${WINGET_REPO}/tree/master/${v.manifest_dir}`, v.manifest_dir)}${provOf(rec, p)?.commit ? ` <span class="host">at commit ${esc(provOf(rec, p).commit.slice(0, 12))}</span>` : ''}</p>` : ''}
 </div>

@@ -350,6 +350,10 @@
               "const": true,
               "description": "For source 'custom': a feed that adds the versions winget-pkgs or Homebrew lack to this platform (scripts/lib/supplement.mjs), listed after the platform's main entry"
             },
+            "adds_platform": {
+              "const": true,
+              "description": "For a supplement entry: the platform comes only from this feed (neither winget-pkgs nor Homebrew has it), so the entry is the platform's only provenance"
+            },
             "added": {
               "type": "integer",
               "minimum": 0,
@@ -911,6 +915,10 @@
         "checksum_source": {
           "type": "string",
           "description": "Where sha256 comes from when it is not the publisher (for custom sources), for example \"Homebrew cask\". Absent means the publisher posts it."
+        },
+        "winget_url": {
+          "type": "string",
+          "description": "The installer URL as the winget manifest gives it, when url_fix= in config/apps.txt corrected a broken link (url is then the corrected one). The sha256 is still the manifest's."
         }
       }
     }

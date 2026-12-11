@@ -195,6 +195,6 @@ for (const [slug, rec] of fresh) {
 }
 const problems = [];
 for (const [slug] of fresh) if (verif[slug]?.skipped) problems.push(`${slug}: left at level 0 (${verif[slug].reason})`);
-for (const [slug] of fresh) if (!current[slug]?.ids?.homebrew_cask && !current[slug]?.ids?.custom) problems.push(`${slug}: no Homebrew cask matched (Windows only). If one exists, add cask=<token> to its line in config/apps.txt and run npm run daily -- --refresh`);
+for (const [slug] of fresh) if (!current[slug]?.ids?.homebrew_cask && !current[slug]?.ids?.custom && !current[slug]?.platforms?.includes('macos')) problems.push(`${slug}: no Homebrew cask matched (Windows only). If one exists, add cask=<token> to its line in config/apps.txt and run npm run daily -- --refresh`);
 if (problems.length) console.log(`\n  needs a look:\n    ${problems.join('\n    ')}`);
 console.log(`\n  ${Object.keys(apps()).length} apps total. Deploy dist/ when you are happy with it.`);

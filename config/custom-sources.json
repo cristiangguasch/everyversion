@@ -1093,6 +1093,36 @@
           ]
         }
       }
+    },
+    {
+      "id": "glazewm-macos",
+      "enabled": true,
+      "adapter": "github",
+      "supplement": true,
+      "_note": "Supplement: GlazeWM's Mac build (since 3.10.0) is published only on GitHub and in the project's own Homebrew tap (glzr-io/tap), not in Homebrew's main casks, so this adds the macOS platform to the winget record. The DMG is built universal (installer-universal.dmg in the project's release workflow); the tap cask requires macOS 13 (Ventura). Hashes are GitHub's release digests.",
+      "feeds": {
+        "releases": "https://github.com/glzr-io/glazewm/releases"
+      },
+      "max_versions": 50,
+      "products": {
+        "glzr-io.glazewm": {
+          "repo": "glzr-io/glazewm",
+          "assets": [
+            {
+              "match": [
+                "^glazewm-v[\\d.]+\\.dmg$"
+              ],
+              "platform": "macos",
+              "architecture": "universal",
+              "type": "dmg",
+              "min_os_version": "13"
+            }
+          ],
+          "new_platforms": [
+            "macos"
+          ]
+        }
+      }
     }
   ]
 }

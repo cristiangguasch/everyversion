@@ -8,7 +8,8 @@
     "winget": "glzr-io.glazewm"
   },
   "platforms": [
-    "windows"
+    "windows",
+    "macos"
   ],
   "summary": "GlazeWM is a tiling window manager for Windows inspired by i3wm.",
   "description": "GlazeWM lets you easily organize windows and adjust their layout on the fly by using keyboard-driven commands.",
@@ -38,11 +39,13 @@
     "source": "derived-from-license"
   },
   "latest_versions": {
-    "windows": "3.10.1"
+    "windows": "3.10.1",
+    "macos": "3.10.1"
   },
   "last_updated": "2026-03-21",
   "versions_total": {
-    "windows": 20
+    "windows": 20,
+    "macos": 2
   },
   "versions": [
     {
@@ -738,6 +741,48 @@
           ]
         }
       ]
+    },
+    {
+      "platform": "macos",
+      "version": "3.10.1",
+      "release_date": "2026-03-21",
+      "release_notes": "> Getting started on macOS? Install via Homebrew:\n> ```sh\n> # For glazewm + zebar (the top bar):\n> brew install --cask glzr-io/tap/glazewm glzr-io/tap/zebar\n> ```\n\n🐛 Bug fixes\n\n- Fixed regression for lwin/rwin/win  keybindings not working. (#1318 by @freddiehaddad)\n- Fixed parse error when using keybindings with `  ` and '` (#1324)\n- Fixed Display device not found error during sleep/wake on Windows. (#1311 by @durdn)\n- Fixed \"Run on system startup\" tray option not working. (#1333)\n- Fixed \"Show config folder\" tray option not opening the correct path. (#1332)\n- Fixed windows on macOS being unmanaged after sleep/wake. (#1329, #1331)\n- Fixed cleanup on IPC send failure. (#1309 by @durdn)\n- Updated dependencies for macOS 26 compatibility. (#1320 by @lohrm-spf)\n\n---\n\nBig thanks to @durdn, @freddiehaddad, @lohrm-spf for contributing to this release 💛\n\n/ @lars-berger",
+      "release_notes_url": "https://github.com/glzr-io/glazewm/releases/tag/v3.10.1",
+      "installers": [
+        {
+          "platform": "macos",
+          "architecture": "universal",
+          "type": "dmg",
+          "url": "https://github.com/glzr-io/glazewm/releases/download/v3.10.1/glazewm-v3.10.1.dmg",
+          "host": "github.com",
+          "filename": "glazewm-v3.10.1.dmg",
+          "sha256": "94842466267d86d9da1d549fa36d8bc39052ceae4d99bffe3b6fb270842af39b",
+          "checksum_source": "GitHub release digest",
+          "min_os_version": "13"
+        }
+      ],
+      "from_feed": "glazewm-macos"
+    },
+    {
+      "platform": "macos",
+      "version": "3.10.0",
+      "release_date": "2026-03-16",
+      "release_notes": "GlazeWM is now cross-platform! 🥳\n\nThis release introduces macOS support alongside a bunch of Windows fixes and QOL improvements from the community.\n\n> Getting started on macOS? Install via Homebrew:\n> ```sh\n> # For glazewm + zebar (the top bar):\n> brew install --cask glzr-io/tap/glazewm glzr-io/tap/zebar\n> ```\n\nhttps://github.com/user-attachments/assets/31500d5c-a4a6-42d2-8209-5e6fbed44229\n\n<p align=\"center\">\n<i>\nUsing @mushfikurr's overline widget for <a href=\"https://github.com/glzr-io/zebar\">zebar</a>.\n</i>\n</p>\n\n🎉 New features\n\n- macOS support - GlazeWM now runs on macOS. (#1272)\n- Auto-launch on startup - a new tray menu option to launch GlazeWM on system startup. (#1116 by @AntoineGS)\n- update-workspace-config command - rename and update workspace configs at runtime. (#1042 by @mzhu-zx)\n- Added support for henkan and muhenkan keys on JP keyboards. (#1182 by @tanitta)\n- Improved shell-exec error messages. (#1289)\n- Errors in startup commands are no longer fatal. (#1290)\n\n🐛 Bug fixes\n\n- Fixed \"ghost\" windows that occupied space after a window had been closed. (#1220 by @HeyItsGilbert)\n- Fixed No displayed workspace after waking from sleep. (#1184 by @vantm)\n- Fixed incorrect monitor-bound workspaces after disconnecting and reconnecting a monitor. (#1185 by @vantm)\n- Fixed window cloaking no longer working restarting Explorer. (#1273 by @Video-Nomad)\n- Fixed cursor jump not working with wm-cycle-focus and window minimize. (#1188 by @Ma-Shell)\n- Fixed manually placed floating windows being recentering e.g. when unplugging USBs. (#1121 by @Ciuriya, #1304 by @babysnakes)\n- Fixed dragged windows not always dropping into the workspace under the cursor. (#1156 by @Miitto)\n- Fixed window misalignment after restoring from maximize. (#1297)\n- Improved handling of fullscreen & maximized windows. (#1298)\n- Added ignore rule for PowerToys Command Palette to the sample config. (#1140 by @Lubieerror)\n- Fixed windows being minimized via toggle commands or when restoring from fullscreen. (#1071 by @imrs776)\n- Regression fixes after macOS changes + extras (#1295 by @Video-Nomad, #1302, #1291, #1301, #1305, #1299, #1292)\n\n🛠️ Internal changes\n\n- Added SubEnum and EnumFromInner proc macros. (#1109 by @Miitto)\n- Updated CI workflows to run on macOS + Windows. (#1286, #1306)\n- Clippy fixes. (#1232, #1287)\n\n📝 Documentation\n\n- Added Chinese README. (#1108 by @xiaomizhou2)\n\n---\n\nBig thanks to all the contributors who made this release possible 💛\n\n@AntoineGS, @babysnakes, @Ciuriya, @HeyItsGilbert, @imrs776, @Lubieerror, @Ma-Shell, @Miitto, @mzhu-zx, @tanitta, @vantm, @Video-Nomad, @xiaomizhou2\n\n/ @lars-berger",
+      "release_notes_url": "https://github.com/glzr-io/glazewm/releases/tag/v3.10.0",
+      "installers": [
+        {
+          "platform": "macos",
+          "architecture": "universal",
+          "type": "dmg",
+          "url": "https://github.com/glzr-io/glazewm/releases/download/v3.10.0/glazewm-v3.10.0.dmg",
+          "host": "github.com",
+          "filename": "glazewm-v3.10.0.dmg",
+          "sha256": "a729b9750f172899d4eff7f552627c3330031867369d0abda83b402b5a0403ec",
+          "checksum_source": "GitHub release digest",
+          "min_os_version": "13"
+        }
+      ],
+      "from_feed": "glazewm-macos"
     }
   ],
   "verification": {
@@ -757,6 +802,18 @@
       "commit": "0e5fc37d6b614b1c5e73aeba23e40b44be960deb",
       "retrieved_at": "2026-12-11T16:17:22.872Z",
       "path": "manifests/g/glzr-io/glazewm"
+    },
+    {
+      "source": "custom",
+      "source_id": "glazewm-macos",
+      "supplement": true,
+      "platform": "macos",
+      "repo": "https://github.com/glzr-io/glazewm/releases",
+      "retrieved_at": "2026-12-11T19:07:01.784Z",
+      "path": "glzr-io/glazewm/releases",
+      "content_sha256": "129cf9daca62827efd15fd2750539a85acc5084d57c544bd7df94d5ed8b52680",
+      "adds_platform": true,
+      "added": 2
     }
   ]
 }

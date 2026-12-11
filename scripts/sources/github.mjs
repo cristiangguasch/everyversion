@@ -75,7 +75,8 @@ export function pickAssets(cfg, assets) {
   return picked;
 }
 
-export async function fetchSource(cfg, ctx) {
+/** Releases that have at least one file matching the asset rules, newest first. */
+async function eligibleReleases(cfg) {
   if (!cfg.repo || !/^[\w.-]+\/[\w.-]+$/.test(cfg.repo)) throw new Error('"repo" must be "owner/name"');
   if (!Array.isArray(cfg.assets) || !cfg.assets.length) throw new Error('"assets" needs at least one rule');
 
@@ -87,50 +88,87 @@ export async function fetchSource(cfg, ctx) {
     if (batch.length < 100) break;
   }
 
-  const eligible = releases
+  return releases
     .filter((r) => !r.draft && (cfg.prerelease || !r.prerelease) && versionOf(cfg, r.tag_name))
     .map((r) => ({ r, version: versionOf(cfg, r.tag_name), picked: pickAssets(cfg, r.assets || []) }))
     .filter((x) => x.picked.length)
     .sort((a, b) => compareVersions(b.version, a.version));
+}
 
+/** One version entry for `plat` from an eligible release; counts files without a GitHub digest in tally.noDigest. */
+function versionEntry({ r, version, picked }, plat, tally) {
+  const installers = picked
+    .filter((p) => p.rule.platform === plat)
+    .map(({ rule, asset }) => {
+      const url = asset.browser_download_url;
+      const sha = /^sha256:([0-9a-f]{64})$/i.exec(asset.digest || '')?.[1]?.toLowerCase();
+      if (!sha) tally.noDigest++;
+      return {
+        platform: plat,
+        architecture: rule.architecture,
+        type: rule.type,
+        url,
+        host: new URL(url).hostname,
+        filename: url.split('/').pop(),
+        ...(sha ? { sha256: sha, checksum_source: GITHUB_DIGEST } : { no_checksum: true }),
+        ...(rule.min_os_version ? { min_os_version: String(rule.min_os_version) } : {}),
+        ...(rule.variant ? { variant: rule.variant } : {}),
+      };
+    })
+    .sort((a, b) => ARCH_ORDER.indexOf(a.architecture) - ARCH_ORDER.indexOf(b.architecture));
+  return {
+    platform: plat,
+    version,
+    release_date: (r.published_at || r.created_at || '').slice(0, 10) || undefined,
+    release_notes: plainNotes(r.body),
+    release_notes_url: r.html_url,
+    installers,
+  };
+}
+
+export async function fetchSource(cfg, ctx) {
+  const eligible = await eligibleReleases(cfg);
   const versions = [];
   const versions_total = {};
-  let failed = 0;
+  const tally = { noDigest: 0 };
   for (const plat of PLATFORM_ORDER) {
     const rels = eligible.filter((x) => x.picked.some((p) => p.rule.platform === plat));
     if (!rels.length) continue;
     versions_total[plat] = rels.length;
-    for (const { r, version, picked } of rels.slice(0, cfg.max_versions || 50)) {
-      const installers = picked
-        .filter((p) => p.rule.platform === plat)
-        .map(({ rule, asset }) => {
-          const url = asset.browser_download_url;
-          const sha = /^sha256:([0-9a-f]{64})$/i.exec(asset.digest || '')?.[1]?.toLowerCase();
-          if (!sha) failed++;
-          return {
-            platform: plat,
-            architecture: rule.architecture,
-            type: rule.type,
-            url,
-            host: new URL(url).hostname,
-            filename: url.split('/').pop(),
-            ...(sha ? { sha256: sha, checksum_source: GITHUB_DIGEST } : { no_checksum: true }),
-            ...(rule.min_os_version ? { min_os_version: String(rule.min_os_version) } : {}),
-            ...(rule.variant ? { variant: rule.variant } : {}),
-          };
-        })
-        .sort((a, b) => ARCH_ORDER.indexOf(a.architecture) - ARCH_ORDER.indexOf(b.architecture));
-      versions.push({
-        platform: plat,
-        version,
-        release_date: (r.published_at || r.created_at || '').slice(0, 10) || undefined,
-        release_notes: plainNotes(r.body),
-        release_notes_url: r.html_url,
-        installers,
-      });
-    }
+    for (const x of rels.slice(0, cfg.max_versions || 50)) versions.push(versionEntry(x, plat, tally));
   }
-  if (failed) ctx.log(`  ${failed} file(s) have no GitHub digest; listed without a hash`);
+  if (tally.noDigest) ctx.log(`  ${tally.noDigest} file(s) have no GitHub digest; listed without a hash`);
 
   return { versions, versions_total, stats: { eligible: eligible.length, fetched: 0, failed: 0 } };
+}
+
+/**
+ * Supplement mode ("supplement": true in config/custom-sources.json): GitHub releases that fill gaps in a winget record.
+ *   "products": { "<winget ID>": { "repo", "assets", "tag_pattern"?, "max_versions"?, "new_platforms"?: ["macos"] } }
+ * Adds the versions the record lacks on the platforms it has, and on any platform listed in new_platforms (a build that
+ * neither winget nor Homebrew carries, such as a Mac build published only on GitHub). See scripts/lib/supplement.mjs.
+ */
+export async function fetchSupplement(src, ctx, rec) {
+  const cfg = src.products[rec.ids.winget];
+  const eligible = await eligibleReleases(cfg);
+  const max = cfg.max_versions || src.max_versions || 50;
+  const tally = { noDigest: 0 };
+  const byPlatform = {};
+  for (const plat of PLATFORM_ORDER) {
+    const isNew = !rec.platforms.includes(plat);
+    if (isNew && !(cfg.new_platforms || []).includes(plat)) continue;
+    const rels = eligible.filter((x) => x.picked.some((p) => p.rule.platform === plat));
+    if (!rels.length) continue;
+    const have = rec.versions.filter((v) => v.platform === plat).map((v) => v.version);
+    const missing = rels.filter((x) => !have.some((h) => compareVersions(h, x.version) === 0));
+    const merged = [...have.map((v) => ({ version: v })), ...missing].sort((a, b) => compareVersions(b.version, a.version));
+    const listable = merged.slice(0, max).filter((x) => x.r);
+    byPlatform[plat] = {
+      versions: listable.map((x) => ({ ...versionEntry(x, plat, tally), from_feed: src.id })),
+      unlisted: missing.length - listable.length,
+      ...(isNew ? { new_platform: true } : {}),
+    };
+  }
+  if (tally.noDigest) ctx.log(`  ${tally.noDigest} file(s) have no GitHub digest; listed without a hash`);
+  return { byPlatform, stats: { fetched: 0, failed: 0 }, feedUrl: `https://github.com/${cfg.repo}/releases` };
 }

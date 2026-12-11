@@ -57,8 +57,11 @@ for (const f of files) {
     }
   }
   if (rec.homebrew_cask_disabled && !rec.ids.homebrew_cask) fail(f, 'homebrew_cask_disabled without ids.homebrew_cask');
-  // Apps from winget get macOS only through a matched Homebrew cask; custom-source apps carry their own macOS builds.
-  if (rec.ids.winget && rec.platforms.includes('macos') !== Boolean(rec.ids.homebrew_cask)) fail(f, 'macos platform and ids.homebrew_cask disagree');
+  // Apps from winget get macOS through a matched Homebrew cask, or from a supplement feed that adds the platform
+  // (adds_platform, scripts/lib/supplement.mjs); custom-source apps carry their own macOS builds.
+  const macFromFeed = rec.provenance.some((e) => e.platform === 'macos' && e.supplement && e.adds_platform);
+  if (macFromFeed && rec.ids.homebrew_cask) fail(f, 'macos comes from both a Homebrew cask and a feed that adds the platform');
+  if (rec.ids.winget && !macFromFeed && rec.platforms.includes('macos') !== Boolean(rec.ids.homebrew_cask)) fail(f, 'macos platform and ids.homebrew_cask disagree');
   // Flathub: the Linux platform, ids.flathub, the flathub block and the flathub provenance entry stand or fall together.
   const flatProv = rec.provenance.filter((p) => p.source === 'flathub');
   if (rec.ids.flathub) {

@@ -52,7 +52,10 @@ function readConfig() {
     const licenseUrlTok = rest.find((t) => t.startsWith('license_url='));
     out.push({
       id,
-      curatedPricing: rest.find((t) => !t.startsWith('slug=') && !t.startsWith('name=') && !t.startsWith('formerly=') && !t.startsWith('previous=') && !t.startsWith('cask=') && !t.startsWith('flathub=') && !t.startsWith('license=') && !t.startsWith('license_url=') && !t.startsWith('logo=') && !t.startsWith('logo_domain=')) || null,
+      curatedPricing: rest.find((t) => !t.startsWith('slug=') && !t.startsWith('name=') && !t.startsWith('formerly=') && !t.startsWith('previous=') && !t.startsWith('cask=') && !t.startsWith('flathub=') && !t.startsWith('license=') && !t.startsWith('license_url=') && !t.startsWith('logo=') && !t.startsWith('logo_domain=') && !t.startsWith('url_fix=')) || null,
+      // url_fix=<old>|<new>: a literal piece of a winget installer URL to replace, for a manifest whose link is wrong (a typo in
+      // the release tag, say) while its SHA-256 is right. The winget URL is kept as winget_url, and verification checks the file.
+      urlFixes: rest.filter((t) => t.startsWith('url_fix=')).map((t) => t.slice(8).split('|')).filter((p) => p.length === 2 && p[0] && p[1]),
       slugOverride: slugTok ? slugTok.slice(5) : null,
       nameOverride: nameTok ? nameTok.slice(5).replace(/_/g, ' ') : null, // name=Threema_Web -> "Threema Web"
       formerly: formerlyTok ? formerlyTok.slice(9).replace(/_/g, ' ') : null, // formerly=SQLiteStudio -> "Letos (formerly SQLiteStudio)" in H1 and title
@@ -209,6 +212,27 @@ function normaliseInstaller(top, inst) {
   });
 }
 
+// url_fix= pairs from config/apps.txt, by winget ID (filled in main()).
+const URL_FIXES = new Map();
+function fixUrl(id, inst) {
+  if (!inst) return inst;
+  let url = inst.url;
+  for (const [from, to] of URL_FIXES.get(id) || []) url = url.split(from).join(to);
+  if (url === inst.url) return inst;
+  const u = new URL(url);
+  return { ...inst, url, host: u.hostname, filename: decodeURIComponent(u.pathname.split('/').filter(Boolean).pop() || '') || u.hostname, winget_url: inst.url };
+}
+
+// The same url_fix= pairs, on the manifest's own link fields (ReleaseNotesUrl, PackageUrl, ...), so a release-notes link with the
+// same typo is corrected too.
+function fixLocaleUrls(id, loc) {
+  const fixes = URL_FIXES.get(id);
+  if (!fixes) return loc;
+  const out = { ...loc };
+  for (const [k, v] of Object.entries(out)) if (/Url$/.test(k) && typeof v === 'string') for (const [from, to] of fixes) out[k] = out[k].split(from).join(to);
+  return out;
+}
+
 /** Read one version folder. Returns { version, locale, installers } or null. */
 function readVersion(id, appDir, dirName) {
   const dir = join(appDir, dirName);
@@ -229,14 +253,14 @@ function readVersion(id, appDir, dirName) {
     docs.map((x) => x.d).find((d) => d.ManifestType === 'locale' && d.PackageLocale === defaultLocale);
 
   const { Installers = [], ...top } = installerDoc;
-  const installers = Installers.map((i) => normaliseInstaller(top, i)).filter(Boolean);
+  const installers = Installers.map((i) => fixUrl(id, normaliseInstaller(top, i))).filter(Boolean);
   if (!installers.length) return null;
 
   const dates = [top.ReleaseDate, ...Installers.map((i) => i.ReleaseDate)].map(asDate).filter(Boolean).sort();
 
   return {
     version: String(installerDoc.PackageVersion ?? dirName),
-    locale: localeDoc || {},
+    locale: fixLocaleUrls(id, localeDoc || {}),
     manifestVersion: str(installerDoc.ManifestVersion),
     releaseDate: dates.at(-1),
     installers,
@@ -356,6 +380,7 @@ function readApp(id, curatedPricing, slugFor, slugOverride, nameOverride, former
 
 async function main() {
   const allConfig = readConfig();
+  for (const c of allConfig) if (c.urlFixes.length) URL_FIXES.set(c.id, c.urlFixes);
   const haveIds = new Set();
   if (existsSync(DATA)) for (const f of readdirSync(DATA).filter((f) => f.endsWith('.json'))) {
     const id = JSON.parse(readFileSync(join(DATA, f), 'utf8')).ids.winget;

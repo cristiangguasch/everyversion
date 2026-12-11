@@ -210,7 +210,7 @@ For apps that ship only as files on a GitHub Releases page, with no winget manif
 
 ### Supplement sources (JetBrains)
 
-winget-pkgs and Homebrew miss releases. winget can trail the publisher by a day or more and rarely carries updates to an older release line (JetBrains ships 2026.2.7 after 2026.3), and a Homebrew cask lists only the current release. A supplement source reads the publisher's own feed and adds the versions a winget/Homebrew record lacks, on the Windows and macOS platforms the record already has. It never makes its own app page.
+winget-pkgs and Homebrew miss releases. winget can trail the publisher by a day or more and rarely carries updates to an older release line (JetBrains ships 2026.2.7 after 2026.3), and a Homebrew cask lists only the current release. A supplement source reads the publisher's own feed and adds the versions a winget/Homebrew record lacks, on the Windows and macOS platforms the record already has (or, when the source says so, on a platform the record lacks). It never makes its own app page.
 
 - **Config:** an entry in `config/custom-sources.json` with `"supplement": true` and `products` (winget ID → the publisher's product code). The adapter exports `fetchSupplement()` (`scripts/sources/jetbrains.mjs`); the merge is in `scripts/lib/supplement.mjs`.
 - **JetBrains:** one request to `data.services.jetbrains.com/products/releases` covers all 13 JetBrains apps. It adds the x64 and Arm64 `.exe` and `.dmg` files of each stable release, with the SHA-256 from the `.sha256` file JetBrains posts next to each download. A release whose checksum cannot be read is left out. Zip, JBR-variant and Linux packages are not added (Linux comes from Flathub).
@@ -219,12 +219,17 @@ winget-pkgs and Homebrew miss releases. winget can trail the publisher by a day 
 - **On the page:** each feed version says it came from the publisher's feed, and has no `winget install --version` line, since winget does not have it. The verification table counts the added versions per platform. Each added version carries `from_feed`, and each platform gets a provenance entry with `supplement: true` and `added`.
 - **Re-runs:** `scripts/custom.mjs` strips what the feed added before merging again, and `scripts/ingest.mjs` carries the feed versions across a winget re-read, so a run without changes leaves the records as they are. Checksums are cached by URL in `data/custom/jetbrains.sha256.json`.
 - `node scripts/custom.mjs --only=jetbrains` re-checks the feed.
+- **GitHub releases (GlazeWM):** the `github` adapter has a supplement mode too. Each entry in `products` maps a winget ID to `{ repo, assets, tag_pattern?, max_versions?, new_platforms? }`, with the same asset rules as a GitHub custom source, and the SHA-256 is GitHub's release digest. `new_platforms` lets the feed add a platform the record does not have: GlazeWM's Mac build is published only on GitHub and in the project's own Homebrew tap, so `glazewm-macos` adds macOS to the winget record. That platform's provenance entry carries `adds_platform: true` and is its only source, and the page says neither winget nor Homebrew lists that platform.
 
 ### Renamed apps
 
 When a publisher renames an app, its page keeps its URL and carries both names. In `config/apps.txt`, keep the old slug (add `slug=<old-slug>` if the new name would make a different one) and set `name=<New_Name> formerly=<Old_Name>`, with underscores for spaces. For a custom source, set `app.name` and `app.formerly` in `config/custom-sources.json`. The H1 and `<title>` of the app page and of its old-versions page then read "New name (formerly Old name)", for example "Cloudflare One Client (formerly WARP)". The rest of the site uses the new name, and search finds the app under both.
 
 If the rename also brought a new winget ID, switch the line to the new ID and add `previous=<OldId>` (for example `PawelSalawa.Letos slug=sqlitestudio name=Letos formerly=SQLiteStudio previous=PawelSalawa.SQLiteStudio`). The ingest then reads both IDs into one page: old versions keep their own `winget_id`, so their `winget install` commands and manifest links stay right, and the facts table lists the earlier ID. `npm run check` fails when a record with `formerly` lacks it in either place.
+
+### Broken winget links (url_fix)
+
+`url_fix=<old>|<new>` in `config/apps.txt` corrects a winget installer link that is wrong while its SHA-256 is right, such as a typo in the release tag: GDevelop's 5.6.289 manifest points to `/releases/download/v.5.6.289/`, which does not exist, so its line carries `url_fix=/releases/download/v.|/releases/download/v`. Every winget installer URL of that app, and the manifest's own link fields such as ReleaseNotesUrl, has the literal `<old>` replaced by `<new>`; the key can be given more than once (GDevelop also has `url_fix=/releases/tag/v.|/releases/tag/v` for its release-notes link). The manifest's URL is kept as `winget_url`, the version on the page says the link was corrected and that `winget install` still uses the broken one, and verification checks the file at the corrected address against the manifest's hash. Remove the key once winget fixes the manifest.
 
 ### Feature notes (editorial)
 

@@ -12,6 +12,9 @@
 //     `added`: how many versions the feed adds to versions_total, listed or not.
 //   - Feed versions are listed when they fall within the newest `max` of winget, cask and feed together; the rest only count
 //     in versions_total. winget and cask versions are always kept.
+//   - A feed adds a platform the record does not have only when the adapter marks it (`new_platform: true`, for a build
+//     neither winget nor Homebrew carries, such as a Mac build kept only on GitHub). Its provenance entry then says
+//     `adds_platform: true`, and stripFeed() takes the whole platform back out.
 //
 // stripFeed() undoes mergeFeed(), so scripts/custom.mjs always starts from the plain winget/Homebrew record, and
 // scripts/ingest.mjs can carry the feed versions across a re-read of winget without the record looking changed.
@@ -38,8 +41,11 @@ export function stripFeed(rec) {
   if (!entries.length && !rec.versions.some((v) => v.from_feed)) return rec;
   const total = { ...rec.versions_total };
   for (const e of entries) if (total[e.platform] != null) total[e.platform] = Math.max(0, total[e.platform] - (e.added || 0));
+  const gone = new Set(entries.filter((e) => e.adds_platform).map((e) => e.platform));
+  for (const p of gone) delete total[p];
   return recompute({
     ...rec,
+    platforms: rec.platforms.filter((p) => !gone.has(p)),
     versions: rec.versions.filter((v) => !v.from_feed),
     versions_total: total,
     provenance: rec.provenance.filter((e) => !isFeedEntry(e)),
@@ -65,9 +71,11 @@ export function mergeFeed(base, feed) {
   const total = { ...base.versions_total };
   const provenance = [...base.provenance];
   const added = {};
+  let platforms = [...base.platforms];
   for (const p of PLATFORM_ORDER) {
     const f = feed?.[p];
-    if (!f || !base.platforms.includes(p)) continue;
+    const newPlatform = !platforms.includes(p) && (f?.new_platform || f?.entry?.adds_platform);
+    if (!f || (!platforms.includes(p) && !newPlatform)) continue;
     const mine = versions.filter((v) => v.platform === p);
     const same = (m, v) => compareVersions(m.version, v.version) === 0 || (v.source_version && compareVersions(m.version, v.source_version) === 0);
     const extra = f.versions.filter((v) => !mine.some((m) => same(m, v)));
@@ -78,8 +86,9 @@ export function mergeFeed(base, feed) {
     versions = versions.filter((v) => v.platform !== p).concat(listed);
     added[p] = extra.length + (f.unlisted || 0);
     total[p] = (total[p] || mine.length) + added[p];
-    provenance.push({ ...f.entry, platform: p, added: added[p] });
+    if (newPlatform) platforms = PLATFORM_ORDER.filter((x) => x === p || platforms.includes(x));
+    provenance.push({ ...f.entry, platform: p, ...(newPlatform ? { adds_platform: true } : {}), added: added[p] });
   }
   versions = PLATFORM_ORDER.flatMap((p) => versions.filter((v) => v.platform === p));
-  return { rec: recompute({ ...base, versions, versions_total: total, provenance }), added };
+  return { rec: recompute({ ...base, platforms, versions, versions_total: total, provenance }), added };
 }
