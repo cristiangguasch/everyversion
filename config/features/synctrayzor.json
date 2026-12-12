@@ -1,0 +1,42 @@
+{
+  "slug": "synctrayzor",
+  "reviewed": "2026-12-12",
+  "best_for": "Windows users who already sync folders with Syncthing and would rather manage it from a tray icon and a normal program window than from a console and a browser tab.",
+  "description": "SyncTrayzor is a Windows tray program that runs Syncthing, the open-source file synchronization tool, for you. This is version 2, maintained on GitHub by GermanCoding; its README calls it a continuation of the original SyncTrayzor by Antony Male (canton7), which it describes as discontinued.\n\nThe window shows Syncthing's own web interface in a built-in browser, so you add folders and devices there as usual. Around it, SyncTrayzor adds desktop alerts when folders finish syncing, fall out of sync or hit conflicts, and when devices connect or disconnect, plus a progress window for file transfers.",
+  "points": [
+    {
+      "title": "A wrapper, not a replacement for Syncthing",
+      "text": "Syncthing still does the syncing; SyncTrayzor starts it and shows it. The project asks you to report connection and sync problems to Syncthing, and only launcher, auto-start and dialog problems to SyncTrayzor. It also takes over Syncthing's GUI listen address and API key, which you can change again in its settings."
+    },
+    {
+      "title": "Help with conflicts and metered networks",
+      "text": "A conflict tool helps you pick between clashing copies of a file. SyncTrayzor can also pause devices while you are on a metered connection, such as a phone hotspot, so Syncthing does not use that data."
+    },
+    {
+      "title": "Windows only, 64-bit only",
+      "text": "The README lists Windows 10 or newer. 32-bit builds are no longer offered, and anyone with an old 32-bit install should remove it first. This listing keeps 5 Windows versions: all have x64 installers, and Arm64 installers appear from 2.2.0 on."
+    },
+    {
+      "title": "Per-user or machine-wide, and silent",
+      "text": "The Inno Setup installer takes `/CURRENTUSER` or `/ALLUSERS` and runs silently. After a `/silent` install the app does not start unless you add `/StartSyncTrayzor`. Admins can also pass `/SyncTrayzorExeConfig=` with a custom config file to set the defaults new users get."
+    },
+    {
+      "title": "Where it keeps your data",
+      "text": "The installed version stores its settings under AppData\\Roaming\\SyncTrayzor and leaves Syncthing's database in AppData\\Local\\Syncthing, so back up both. A portable zip keeps everything in its own data folder instead, and the README has a table for moving between plain Syncthing, portable and installed setups."
+    },
+    {
+      "title": "Update checks contact a server",
+      "text": "The built-in updater periodically asks a version-check script for new releases, which reveals your SyncTrayzor version, package type and IP address. The README says no usage or setup details are sent. You can turn auto-updates off in Settings and check for releases yourself."
+    },
+    {
+      "title": "Free under the MIT license",
+      "text": "SyncTrayzor costs nothing and its source is MIT-licensed, with copyright held by Antony Male for 2015-2021 and by GermanCoding from 2025. Version 2.2.0, the latest here, came out on July 18, 2026 and moved the app to .NET 10."
+    }
+  ],
+  "links": ["syncthing"],
+  "sources": [
+    { "label": "SyncTrayzor README", "url": "https://github.com/GermanCoding/SyncTrayzor" },
+    { "label": "Release notes 2.2.0", "url": "https://github.com/GermanCoding/SyncTrayzor/releases/tag/v2.2.0" },
+    { "label": "License", "url": "https://github.com/GermanCoding/SyncTrayzor/blob/main/LICENSE.txt" }
+  ]
+}

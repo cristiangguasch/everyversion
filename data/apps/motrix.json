@@ -1,0 +1,1535 @@
+{
+  "schema_version": 2,
+  "slug": "motrix",
+  "name": "Motrix",
+  "publisher": "AGALWOOD",
+  "author": "AGALWOOD",
+  "ids": {
+    "winget": "agalwood.Motrix",
+    "moniker": "motrix",
+    "homebrew_cask": "motrix",
+    "flathub": "net.agalwood.Motrix"
+  },
+  "platforms": [
+    "windows",
+    "macos",
+    "linux"
+  ],
+  "summary": "A full-featured download manager that supports downloading HTTP, FTP, BitTorrent, Magnet, and more.",
+  "description": "Motrix is a full-featured download manager that supports downloading HTTP, FTP, BitTorrent, Magnet, etc.",
+  "tags": [
+    "bittorrent",
+    "cross-platform",
+    "download-manager",
+    "foss"
+  ],
+  "locale": "en-US",
+  "urls": {
+    "homepage": "https://motrix.app",
+    "publisher": "https://motrix.app",
+    "support": "https://github.com/agalwood/Motrix/issues",
+    "bug_tracker": "https://github.com/agalwood/Motrix/issues",
+    "release_notes": "https://github.com/agalwood/Motrix/releases/tag/v2.5.2"
+  },
+  "license": {
+    "name": "MIT",
+    "url": "https://github.com/agalwood/Motrix/blob/main/LICENSE",
+    "spdx": "MIT",
+    "copyright": "Copyright 2018-present Dr_rOot",
+    "copyright_url": "https://github.com/agalwood/Motrix/blob/main/LICENSE"
+  },
+  "pricing": {
+    "status": "open-source",
+    "source": "derived-from-license"
+  },
+  "latest_versions": {
+    "windows": "2.5.2",
+    "macos": "2.5.2",
+    "linux": "2.4.5"
+  },
+  "last_updated": "2026-12-02",
+  "versions_total": {
+    "windows": 21,
+    "macos": 1,
+    "linux": 1
+  },
+  "versions": [
+    {
+      "platform": "windows",
+      "version": "2.5.2",
+      "release_date": "2026-12-02",
+      "release_notes": "Motrix 2.5.2\nEnglish | 简体中文\nChanges since 2.5.1\n- Windows engine probes (#2595): Retry transient aria2 launch failures with bounded backoff. Preserve Windows loader status codes in notifications and diagnostic reports so persistent startup failures are easier to identify.\n- DNS refresh after network changes (#2595): Refresh the running aria2 engine’s stale DNS entries before adding, resuming or retrying downloads when interfaces, resolvers or the route change, including TUN interfaces. The heartbeat also checks for changes. The effective resolver choice and certificate verification remain intact.\n- Video tool setup (#2594): Check whether yt-dlp is ready before showing a video preview. New Task offers setup instructions and an Open settings action when the tool is missing or disabled; a failed tool check can be retried from the form.\n- Media preferences (#2594): Open settings scrolls to and focuses Media tools. Quality/subtitle selection, its optional 60-second timeout, and the default format are grouped under yt-dlp Advanced options on Desktop and Server. Existing saved preferences are retained; all 26 locales and both guides are updated.\nThe bundled engine remains aria2 1.37.0-motrix.27. Dependency versions are unchanged from 2.5.1, including vscode-jsonrpc 9.0.3 and the minimatch 11.0.8 security fixes.\nMedia setup\nThe yt-dlp extractor is opt-in and requires a working yt-dlp installation. Server users install it on the server or in its container. The macOS in-app installer requires CPython 3.11 or later; full YouTube support also needs a supported JavaScript runtime such as Deno. FFmpeg is needed to merge separate tracks. See the media download guide for supported installers, setup and privacy boundaries.\nUpgrade compatibility\nBack up your profile and download files before upgrading. The bundled engine\nuses SQLite schema 6. When upgrading an older engine database, retain its\ncomplete pre-upgrade backup; older engines cannot open schema 6. Stop all engines\nbefore restoring a verified backup to a separate path for a downgrade. Do not\nreset or delete the upgraded database as a substitute for recovery.\nUsers migrating from Motrix v1 should follow the\nmigration guide\nand retain the original profile and engine database backups.\nDownloads and updates\nDesktop packages support macOS 13 or later, Windows 10 or later, and Linux, with\nnative x64 and ARM64 builds. No 32-bit desktop packages are provided. Official\nmacOS packages require signing and notarization. Windows NSIS installers and ZIP\narchives are unsigned and may trigger SmartScreen; use official Release downloads.\nStable publication updates both latest*.yml and beta*.yml feeds to 2.5.2.\nFlatpak bundles and Native Host companions remain separate downloads. Snap\navailability requires verified Store publication to edge and promotion of the\nsame amd64/arm64 revisions through candidate to stable.\nServer images use docker.io/motrixapp/motrix-server:2.5.2 and\nghcr.io/agalwood/motrix-server:2.5.2. After public multi-platform runtime\nverification, 2.5, 2, stable, and latest advance to the same verified digest.\nSee the Docker Server guide.\nFull changelog\nWhat's Changed\n- fix(media): check video tools before showing download previews by @agalwood in #2594\n- fix(engine): improve Windows probe recovery and refresh stale aria2 DNS by @agalwood in #2595\n- chore(release): prepare 2.5.2 by @agalwood in #2596\nFull Changelog: v2.5.1...v2.5.2",
+      "release_notes_url": "https://github.com/agalwood/Motrix/releases/tag/v2.5.2",
+      "manifest_version": "1.28.0",
+      "manifest_dir": "manifests/a/agalwood/Motrix/2.5.2",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/agalwood/Motrix/releases/download/v2.5.2/Motrix-Setup-2.5.2.exe",
+          "host": "github.com",
+          "filename": "Motrix-Setup-2.5.2.exe",
+          "sha256": "3c830043de92d1fb2947332c193296cec664cc016eae992c94c634c7f2390d76",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "custom": "/CURRENTUSER"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "magnet",
+            "motrix"
+          ],
+          "file_extensions": [
+            "torrent"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/agalwood/Motrix/releases/download/v2.5.2/Motrix-Setup-2.5.2.exe",
+          "host": "github.com",
+          "filename": "Motrix-Setup-2.5.2.exe",
+          "sha256": "3c830043de92d1fb2947332c193296cec664cc016eae992c94c634c7f2390d76",
+          "min_os_version": "10.0.0.0",
+          "elevation_requirement": "elevationRequired",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "custom": "/ALLUSERS"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "magnet",
+            "motrix"
+          ],
+          "file_extensions": [
+            "torrent"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/agalwood/Motrix/releases/download/v2.5.2/Motrix-Setup-2.5.2-arm64.exe",
+          "host": "github.com",
+          "filename": "Motrix-Setup-2.5.2-arm64.exe",
+          "sha256": "9113a783f360066fbce0182f9d2ad367d46948dbc4e0c2d07e115ac578bb675b",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "custom": "/CURRENTUSER"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "magnet",
+            "motrix"
+          ],
+          "file_extensions": [
+            "torrent"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/agalwood/Motrix/releases/download/v2.5.2/Motrix-Setup-2.5.2-arm64.exe",
+          "host": "github.com",
+          "filename": "Motrix-Setup-2.5.2-arm64.exe",
+          "sha256": "9113a783f360066fbce0182f9d2ad367d46948dbc4e0c2d07e115ac578bb675b",
+          "min_os_version": "10.0.0.0",
+          "elevation_requirement": "elevationRequired",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "custom": "/ALLUSERS"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "magnet",
+            "motrix"
+          ],
+          "file_extensions": [
+            "torrent"
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2.4.8",
+      "release_date": "2026-11-27",
+      "release_notes": "- Bundled aria2 1.37.0-motrix.27 (#2421, #2575): Clear aria2 in-memory DNS cache when async-dns changes via RPC and skip non-UP interfaces and non-routable IPv6 addresses in checkAddrconfig().\n- Auto DNS fallback on unreachable route errors (#2421, #2572): Automatically fall back to system DNS in auto mode on Windows WSAENETUNREACH/WSAEHOSTUNREACH and POSIX unreachable route errors.\n- Direct magnet metadata rebind & finalization (#2569, #2571): Resolve real torrent display names and output paths immediately after followedBy metadata transitions.\n- Synology DSM 7 directory identity (#2557, #2568): Avoid ctime fallback when birthtimeNs is unavailable on DSM 7 filesystems.\n- Symlinked desktop save directories (#2562, #2570): Canonicalize symlinked desktop saveDir paths before finalization.\n- Failed media temp directory cleanup (#2532, #2573): Clean up motrix-media-* temporary directories by default when media downloads fail.",
+      "release_notes_url": "https://github.com/agalwood/Motrix/releases/tag/v2.4.8",
+      "manifest_version": "1.10.0",
+      "manifest_dir": "manifests/a/agalwood/Motrix/2.4.8",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/agalwood/Motrix/releases/download/v2.4.8/Motrix-Setup-2.4.8.exe",
+          "host": "github.com",
+          "filename": "Motrix-Setup-2.4.8.exe",
+          "sha256": "b67db0ba78c17eab14121f1421ca00840dc981ea7770a56137a173ba08a38a4a",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "custom": "/CURRENTUSER"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "magnet",
+            "motrix"
+          ],
+          "file_extensions": [
+            "torrent"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/agalwood/Motrix/releases/download/v2.4.8/Motrix-Setup-2.4.8.exe",
+          "host": "github.com",
+          "filename": "Motrix-Setup-2.4.8.exe",
+          "sha256": "b67db0ba78c17eab14121f1421ca00840dc981ea7770a56137a173ba08a38a4a",
+          "min_os_version": "10.0.0.0",
+          "elevation_requirement": "elevationRequired",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "custom": "/ALLUSERS"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "magnet",
+            "motrix"
+          ],
+          "file_extensions": [
+            "torrent"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/agalwood/Motrix/releases/download/v2.4.8/Motrix-Setup-2.4.8-arm64.exe",
+          "host": "github.com",
+          "filename": "Motrix-Setup-2.4.8-arm64.exe",
+          "sha256": "d0cc5b6515f471ca2dfb89f32eceee08878d4fb4d5936deaeb8f383b4a42f7ec",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "custom": "/CURRENTUSER"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "magnet",
+            "motrix"
+          ],
+          "file_extensions": [
+            "torrent"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/agalwood/Motrix/releases/download/v2.4.8/Motrix-Setup-2.4.8-arm64.exe",
+          "host": "github.com",
+          "filename": "Motrix-Setup-2.4.8-arm64.exe",
+          "sha256": "d0cc5b6515f471ca2dfb89f32eceee08878d4fb4d5936deaeb8f383b4a42f7ec",
+          "min_os_version": "10.0.0.0",
+          "elevation_requirement": "elevationRequired",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "custom": "/ALLUSERS"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "magnet",
+            "motrix"
+          ],
+          "file_extensions": [
+            "torrent"
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2.4.7",
+      "release_date": "2026-11-26",
+      "release_notes": "- Runtime & dependencies (#2566): Upgrade Electron to 45.5.0, pnpm to 12.23.0, and core UI/runtime dependencies.\n- Bundled aria2 1.37.0-motrix.26 (#2551, #2556): Allow dynamic CDN/mirror redirect targets when resuming or splitting HTTP downloads with matching source identity and validators.\n- Reliable HTTP Content-Length & resume (#2540, #2554): Disable http-accept-gzip globally and align metadata probes to identity encoding.\n- Direct magnet save directory (#2552, #2553): Keep direct magnet downloads in the selected save directory without an extra infoHash subfolder.\n- BitTorrent port migration (#2462, #2558): Migrate legacy default BT/DHT listening ports off 6881 to 21301/26701 while preserving custom ports.\n- Resilient aria2 startup probing (#2517, #2559): Retry transient OS file-lock/permission/timeout errors with bounded backoff during Windows antivirus scans.\n- Signed redirect resume verification (#2426, #2488, #2560): Ignore transient signed-URL query parameters across cross-origin redirects.\n- Bounded log & temp disk usage (#2532, #2561): Rotate motrix.log at 5 MiB at runtime and clean stale motrix-media-* temp directories on startup.",
+      "release_notes_url": "https://github.com/agalwood/Motrix/releases/tag/v2.4.7",
+      "manifest_version": "1.10.0",
+      "manifest_dir": "manifests/a/agalwood/Motrix/2.4.7",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/agalwood/Motrix/releases/download/v2.4.7/Motrix-Setup-2.4.7.exe",
+          "host": "github.com",
+          "filename": "Motrix-Setup-2.4.7.exe",
+          "sha256": "7c421d2e1618a508355dff5e199dd2d8127b61af89a932fcab99feeed3635cc5",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "custom": "/CURRENTUSER"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "magnet",
+            "motrix"
+          ],
+          "file_extensions": [
+            "torrent"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/agalwood/Motrix/releases/download/v2.4.7/Motrix-Setup-2.4.7.exe",
+          "host": "github.com",
+          "filename": "Motrix-Setup-2.4.7.exe",
+          "sha256": "7c421d2e1618a508355dff5e199dd2d8127b61af89a932fcab99feeed3635cc5",
+          "min_os_version": "10.0.0.0",
+          "elevation_requirement": "elevationRequired",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "custom": "/ALLUSERS"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "magnet",
+            "motrix"
+          ],
+          "file_extensions": [
+            "torrent"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/agalwood/Motrix/releases/download/v2.4.7/Motrix-Setup-2.4.7-arm64.exe",
+          "host": "github.com",
+          "filename": "Motrix-Setup-2.4.7-arm64.exe",
+          "sha256": "00e10fe024f494d835d75b9af0fb401cbfffd26ac508fb48fa90b943d98a9be9",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "custom": "/CURRENTUSER"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "magnet",
+            "motrix"
+          ],
+          "file_extensions": [
+            "torrent"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/agalwood/Motrix/releases/download/v2.4.7/Motrix-Setup-2.4.7-arm64.exe",
+          "host": "github.com",
+          "filename": "Motrix-Setup-2.4.7-arm64.exe",
+          "sha256": "00e10fe024f494d835d75b9af0fb401cbfffd26ac508fb48fa90b943d98a9be9",
+          "min_os_version": "10.0.0.0",
+          "elevation_requirement": "elevationRequired",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "custom": "/ALLUSERS"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "magnet",
+            "motrix"
+          ],
+          "file_extensions": [
+            "torrent"
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.8.19",
+      "release_date": "2023-05-03",
+      "release_notes": "Release Note\n- feat: App sidebar adds vibrancy effect on macOS @shatyuka\n- feat: Supports hiding tray icon on macOS @agalwood\n- feat: The download and upload speeds in the basic settings of the preferences support custom input speeds @SammCheese\n- feat: The advanced settings of the preferences support the setting of the RPC listening port @agalwood\n- feat: Show built-in aria2.conf path in advanced settings of preferences @agalwood\n- feat: Add log level settings in advanced settings of preferences @agalwood\n- feat: Release Linux version supporting arm32/arm64 architecture @agalwood\n- feat: Improve preferences, there will be a confirmation prompt when leaving the page without saving the settings @shatyuka\n- feat: Added macOS Universal version, Linux armv7l, arm64 version @agalwood\n- feat: Added Norwegian Bokmal translation @rubjo\n- feat: Added Thai translation @nxanywhere\n- feat: Dutch translation added @nickbouwhuis\n- feat: When the URL input box is not empty when creating a new task, the add task dialog will not be closed by mistake when pressing the Esc key or clicking the mask @shatyuka\n- feat: Support selecting directory from history directory when creating new task @agalwood\n- feat: Support cURL commands with Cookie/Referer information when creating new task @CW-B-W\n- feat: Support adding HTTP authorization request header when creating a new task @RaymondSalim\n- feat: The taskbar shows the overall download progress @shatyuka\n- fix: Tray icon display issue in older versions of macOS @shatyuka\n- fix: There are old wrong items in the task details file list, add a switch to download seeds automatically @dicarne\n- fix: The basic settings of the preference settings failed to modify \"Automatically download magnet and torrent content\" @agalwood\n- fix: Application interface rendering issue under Linux @agalwood\n- fix: Remove the tooltip of tray on macOS @shatyuka\n- fix: Restarting the app twice when saving preferences @agalwood\n- fix: Improved German translation @nickbouwhuis, @MagicLike\n- fix: Improved Persian translation @eshagh79\n- fix: Improved Traditional Chinese translation @tso1158687, @5idereal\n- fix: Improve English translation @nesaku\n- fix: Improved Spanish translation @ez-me\n- fix: Improve Vietnamese translation @CDzungx\n- fix: Improve Korean translation @quiple\n- fix: Parsing issues about Cookie/Referer when creating a new task @CW-B-W\n- fix: Showing apps doesn't restore minimized windows @shatyuka\n- fix: Update overall dependencies, Electron upgrade to version 22 @agalwood\n- fix: The border color is not changed after the task item is selected in dark mode @agalwood\n- fix: App window resizing issue @shatyuka\n- fix: The event processing problem of canceling the update during automatic update @agalwood\n- refactor: Optimized aria2.conf default configuration @agalwood\n- refactor: The built-in Aria2 is upgraded to version 1.36, and it is compatible with various system architectures of Windows, macOS, and Linux @agalwood\n- refactor: Improved auto-update progress bar display @agalwood\n更新日志\n- 新特性: macOS 版支持隐藏托盘图标 @agalwood\n- 新特性: macOS 版本应用侧边栏增加 vibrancy 效果 @shatyuka\n- 新特性: 偏好设置的基础设置里下载和上传速度支持自定义输入速度 @SammCheese\n- 新特性: 偏好设置的进阶设置支持 RPC 监听端口的设置 @agalwood\n- 新特性: 偏好设置的进阶设置里显示内置的 aria2.conf 路径 @agalwood\n- 新特性: 偏好设置的进阶设置里添加日志级别设置 @agalwood\n- 新特性: 发布支持 arm32/arm64 架构的 Linux 版本 @agalwood\n- 新特性: 改进偏好设置，设置未保存离开页面时会有确认提示 @shatyuka\n- 新特性: 新增 macOS Universal 版本、Linux armv7l、arm64 版本 @agalwood\n- 新特性: 新增挪威博克马尔语翻译 @rubjo\n- 新特性: 新增泰语翻译 @nxanywhere\n- 新特性: 新增荷兰语翻译 @nickbouwhuis\n- 新特性: 新建任务时URL输入框不为空的情况下，按下esc键或点击遮罩时不会误关闭弹层 @shatyuka\n- 新特性: 新建任务时支持从历史目录选择目录 @agalwood\n- 新特性: 新建任务时支持带有 Cookie/Referer 信息的的 cURL 命令 @CW-B-W\n- 新特性: 新建任务时支持添加 HTTP 授权请求头 @RaymondSalim\n- 新特性: 任务栏显示整体下载进度 @shatyuka\n- 修复: 在旧版本 macOS 托盘图标的显示问题 @shatyuka\n- 修复: 任务详情文件列表有旧的错误项目，增加自动下载种子的开关 @dicarne\n- 修复: 偏好设置的基础设置修改“自动开始下载磁力链接、种子内的文件”失效的问题 @agalwood\n- 修复: 在 Linux 下 应用界面渲染错误问题 @agalwood\n- 修复: 移除了 macOS 版本托盘图标提示 @shatyuka\n- 修复: 在保存偏好设置时重新启动应用程序两次的问题 @agalwood\n- 修复: 改进德语翻译 @nickbouwhuis, @MagicLike\n- 修复: 改进波斯语翻译 @eshagh79\n- 修复: 改进繁体中文翻译 @tso1158687, @5idereal\n- 修复: 改进英文翻译 @nesaku\n- 修复: 改进西班牙语翻译 @ez-me\n- 修复: 改进越南语翻译 @CDzungx\n- 修复: 改进韩语翻译 @quiple\n- 修复: 新建任务时关于 Cookie/Referer 的解析问题 @CW-B-W\n- 修复: 显示应用时不会还原最小化的窗口 @shatyuka\n- 修复: 更新整体依赖，Electron 升级到 22 版本 @agalwood\n- 修复: 深色模式下任务项选定之后边框颜色不显示的问题 @agalwood\n- 修复: 应用窗口大小调整问题 @shatyuka\n- 修复: 自动更新时取消更新的事件处理问题 @agalwood\n- 重构: 优化了 aria2.conf 默认配置 @agalwood\n- 重构: 内置的 Aria2 升级为 1.36 版本，并适配了 Windows、macOS、Linux 多种系统架构 @agalwood\n- 重构: 改善了自动更新进度条显示 @agalwood",
+      "release_notes_url": "https://github.com/agalwood/Motrix/releases/tag/v1.8.19",
+      "manifest_version": "1.5.0",
+      "manifest_dir": "manifests/a/agalwood/Motrix/1.8.19",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/agalwood/Motrix/releases/download/v1.8.19/Motrix-Setup-1.8.19.exe",
+          "host": "github.com",
+          "filename": "Motrix-Setup-1.8.19.exe",
+          "sha256": "eb8afbda006962da47bf99f5ecc2d73ae2d51f293965ae4ad637acbf55108645",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "custom": "/CURRENTUSER"
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "torrent"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/agalwood/Motrix/releases/download/v1.8.19/Motrix-Setup-1.8.19.exe",
+          "host": "github.com",
+          "filename": "Motrix-Setup-1.8.19.exe",
+          "sha256": "eb8afbda006962da47bf99f5ecc2d73ae2d51f293965ae4ad637acbf55108645",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "custom": "/CURRENTUSER"
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "torrent"
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.8.17",
+      "release_date": "2023-05-02",
+      "release_notes": "What's Changed\n- fix: update-downloaded set progress bar value to 1 by @agalwood in https://github.com/agalwood/Motrix/commit/",
+      "release_notes_url": "https://github.com/agalwood/Motrix/releases/tag/v1.8.17",
+      "manifest_version": "1.4.0",
+      "manifest_dir": "manifests/a/agalwood/Motrix/1.8.17",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/agalwood/Motrix/releases/download/v1.8.17/Motrix-Setup-1.8.17.exe",
+          "host": "github.com",
+          "filename": "Motrix-Setup-1.8.17.exe",
+          "sha256": "dddfabfa53bf12a0b4cb64d4d59461d14891dae7e1f97fd9827b6d7ea4fb3b93",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "custom": "/CURRENTUSER"
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "torrent"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/agalwood/Motrix/releases/download/v1.8.17/Motrix-Setup-1.8.17.exe",
+          "host": "github.com",
+          "filename": "Motrix-Setup-1.8.17.exe",
+          "sha256": "dddfabfa53bf12a0b4cb64d4d59461d14891dae7e1f97fd9827b6d7ea4fb3b93",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "custom": "/ALLUSERS"
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "torrent"
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.8.16",
+      "release_date": "2023-05-02",
+      "release_notes": "What's Changed\n- fix: preference save relaunch application twice by @agalwood in https://github.com/agalwood/Motrix/commit/",
+      "release_notes_url": "https://github.com/agalwood/Motrix/releases/tag/v1.8.16",
+      "manifest_version": "1.4.0",
+      "manifest_dir": "manifests/a/agalwood/Motrix/1.8.16",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/agalwood/Motrix/releases/download/v1.8.16/Motrix-Setup-1.8.16.exe",
+          "host": "github.com",
+          "filename": "Motrix-Setup-1.8.16.exe",
+          "sha256": "ccb8389593c7a8e7c4af1cf45c42bac83c7f75541b6ff9a36b7cd40eb5e0d3a3",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "custom": "/CURRENTUSER"
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "torrent"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/agalwood/Motrix/releases/download/v1.8.16/Motrix-Setup-1.8.16.exe",
+          "host": "github.com",
+          "filename": "Motrix-Setup-1.8.16.exe",
+          "sha256": "ccb8389593c7a8e7c4af1cf45c42bac83c7f75541b6ff9a36b7cd40eb5e0d3a3",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "custom": "/ALLUSERS"
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "torrent"
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.8.15",
+      "release_date": "2023-04-28",
+      "release_notes": "What's Changed\n- fix: rebuild darwin arm64 aria2c bin by @agalwood in #1464\n- docs: fix yay install script by @greenhandzdl in #1465\n- fix: rebuild darwin x64 aria2c bin by @agalwood in #1466\nNew Contributors\n- @greenhandzdl made their first contribution in #1465",
+      "release_notes_url": "https://github.com/agalwood/Motrix/releases/tag/v1.8.15",
+      "manifest_version": "1.4.0",
+      "manifest_dir": "manifests/a/agalwood/Motrix/1.8.15",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/agalwood/Motrix/releases/download/v1.8.15/Motrix-Setup-1.8.15.exe",
+          "host": "github.com",
+          "filename": "Motrix-Setup-1.8.15.exe",
+          "sha256": "818d8bf2dac5b58838db150bd0eef02f8ca98d122ca6b4b3810025200e3c792a",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "custom": "/CURRENTUSER"
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "torrent"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/agalwood/Motrix/releases/download/v1.8.15/Motrix-Setup-1.8.15.exe",
+          "host": "github.com",
+          "filename": "Motrix-Setup-1.8.15.exe",
+          "sha256": "818d8bf2dac5b58838db150bd0eef02f8ca98d122ca6b4b3810025200e3c792a",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "custom": "/ALLUSERS"
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "torrent"
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.8.14",
+      "release_date": "2023-04-27",
+      "release_notes": "What's Changed\n- fix: app auto update failed by @agalwood in #1455\n- fix: selected task item border color in dark mode by @agalwood in https://github.com/agalwood/Motrix/commit/",
+      "release_notes_url": "https://github.com/agalwood/Motrix/releases/tag/v1.8.14",
+      "manifest_version": "1.4.0",
+      "manifest_dir": "manifests/a/agalwood/Motrix/1.8.14",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/agalwood/Motrix/releases/download/v1.8.14/Motrix-Setup-1.8.14.exe",
+          "host": "github.com",
+          "filename": "Motrix-Setup-1.8.14.exe",
+          "sha256": "171e7e63310fd0ee786f650d69ce6671912ce3a83ef38ad409db8daf69869996",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "custom": "/CURRENTUSER"
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "torrent"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/agalwood/Motrix/releases/download/v1.8.14/Motrix-Setup-1.8.14.exe",
+          "host": "github.com",
+          "filename": "Motrix-Setup-1.8.14.exe",
+          "sha256": "171e7e63310fd0ee786f650d69ce6671912ce3a83ef38ad409db8daf69869996",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "custom": "/ALLUSERS"
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "torrent"
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.8.12",
+      "release_date": "2023-04-27",
+      "release_notes": "What's Changed\n- fix: stop engine failed when app quit by @agalwood in #1453\n- feat: preference advanced add log level setting by @agalwood in #1453\n- chore: electron build mac target add universal by @agalwood in #1453",
+      "release_notes_url": "https://github.com/agalwood/Motrix/releases/tag/v1.8.12",
+      "manifest_version": "1.4.0",
+      "manifest_dir": "manifests/a/agalwood/Motrix/1.8.12",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/agalwood/Motrix/releases/download/v1.8.12/Motrix-Setup-1.8.12.exe",
+          "host": "github.com",
+          "filename": "Motrix-Setup-1.8.12.exe",
+          "sha256": "9471f093faa0be6229d44c65bdc2879cd751c5a656c18f828251a2d916ebc2ee",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "custom": "/CURRENTUSER"
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "torrent"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/agalwood/Motrix/releases/download/v1.8.12/Motrix-Setup-1.8.12.exe",
+          "host": "github.com",
+          "filename": "Motrix-Setup-1.8.12.exe",
+          "sha256": "9471f093faa0be6229d44c65bdc2879cd751c5a656c18f828251a2d916ebc2ee",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "custom": "/ALLUSERS"
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "torrent"
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.8.11",
+      "release_date": "2023-04-26",
+      "release_notes": "What's Changed\n- feat: Added Norwegian Bokmål by @rubjo in #952\n- feat: add vibrancy sidebar for macos by @shatyuka in #953\n- fix: window resize by @shatyuka in #957\n- refactor: Update Vietnamese translation by @CDzungx in #978\n- fix: tasks list has old wrong items and add switch for auto download torrent by @dicarne in #980\n- refactor: i18n update it by @albanobattistella in #990\n- refactor: app improve by @agalwood in #998\n- fix: showWindow won't restore minimized window by @shatyuka in #1019\n- fix: macos dark menu by @shatyuka in #1022\n- fix: update persian translation by @eshagh79 in #1024\n- fix: do not show tray tooltip for macOS by @shatyuka in #1085\n- refactor: improve preference by @shatyuka in #1092\n- fix: upgrade webpack cli parameters by @shatyuka in #1093\n- fix: add session-reset & session-reset-confirm to de language by @nickbouwhuis in #1103\n- refactor: adjust chinese traditional translation by @tso1158687 in #1097\n- feat: add Dutch language translations by @nickbouwhuis in #1104\n- fix: update Traditional Chinese(Taiwan) translation by @5idereal in #1107\n- feat: translated to Thai Language by @nxanywhere in #1046\n- refactor: Small Vietnamese translation update by @CDzungx in #1162\n- fix: Update Korean translation by @quiple in #1290\n- Fix German translation by @MagicLike in #1302\n- Fix spanish translation by @ez-me in #1361\n- fix: Improve English Translation by @nesaku in #1367\n- Update Windows aria2 executables per architecture by @149segolte in #1056\n- fix: update deps 20230324 by @agalwood in #1404\n- fix: engine aria2 bin path by @agalwood in #1405\n- feat: add http authorization header by @RaymondSalim in #1263\n- fix: some fix by @agalwood in #1408\n- chore: upgrade aria2 version to 1.36 by @agalwood in #1411\n- feat: hide tray application by @agalwood in #1412\n- feat: Allow more customization for transfer speeds by @SammCheese in #1413\n- fix: add nullcheck for legacy speed settings by @SammCheese in #1417\n- feat: lock AddTask dialog by @shatyuka in #1416\n- chore(l10n): Improve zh-tw localization quality by @toto6038 in #1204\n- feat: add taskbar progress by @shatyuka in #1424\n- refactor: update some aria2 default conf by @agalwood in #1425\n- fix: BrowserWindow rendering bug under linux by @agalwood in #1426\n- feat: choose dir from history directory by @agalwood in #1427\n- fix: bug regarding cookie/referer by @CW-B-W in #1428\n- feat: Add cURL support for convenient download with cookie/referer information by @CW-B-W in #1430\n- feat: release support arm arch linux by @agalwood in #1434\n- feat: preference advanced config rpc listen port by @agalwood in #1436\n- feat: build output add windows appx by @agalwood in #1439\n- feat: preference advanced show aria2 conf path by @agalwood in #1440\n- feat: preference basic show progress bar by @agalwood in #1445\nNew Contributors\n- @rubjo made their first contribution in #952\n- @CDzungx made their first contribution in #978\n- @dicarne made their first contribution in #980\n- @albanobattistella made their first contribution in #990\n- @eshagh79 made their first contribution in #1024\n- @nickbouwhuis made their first contribution in #1103\n- @tso1158687 made their first contribution in #1097\n- @5idereal made their first contribution in #1107\n- @nxanywhere made their first contribution in #1046\n- @npmmirror made their first contribution in #1155\n- @quiple made their first contribution in #1290\n- @MagicLike made their first contribution in #1302\n- @ez-me made their first contribution in #1361\n- @nesaku made their first contribution in #1367\n- @149segolte made their first contribution in #1056\n- @RaymondSalim made their first contribution in #1263\n- @SammCheese made their first contribution in #1413\n- @toto6038 made their first contribution in #1204\n- @ImBIOS made their first contribution in #1422\n- @CW-B-W made their first contribution in #1428",
+      "release_notes_url": "https://github.com/agalwood/Motrix/releases/tag/v1.8.11",
+      "manifest_version": "1.4.0",
+      "manifest_dir": "manifests/a/agalwood/Motrix/1.8.11",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/agalwood/Motrix/releases/download/v1.8.11/Motrix-Setup-1.8.11.exe",
+          "host": "github.com",
+          "filename": "Motrix-Setup-1.8.11.exe",
+          "sha256": "89626e31ee66769b7e1aeae11bb4686ad3a7647095213b00df7104e2934aa7b7",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "custom": "/CURRENTUSER"
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "torrent"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/agalwood/Motrix/releases/download/v1.8.11/Motrix-Setup-1.8.11.exe",
+          "host": "github.com",
+          "filename": "Motrix-Setup-1.8.11.exe",
+          "sha256": "89626e31ee66769b7e1aeae11bb4686ad3a7647095213b00df7104e2934aa7b7",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "custom": "/ALLUSERS"
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "torrent"
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.6.11",
+      "release_date": "2021-05-15",
+      "release_notes": "Release Note\n- feat: New app icon\n- feat: New task detail panel #921\n- feat: Menu bar tray speedometer (macOS only) #720\n- feat: Support Apple Silicon M1 #836, thanks to @Shatyuka\n- feat: Redesign Motrix scheme #716\n- feat: Preference add tracker cdn source\n- feat: Preference add more speed options\n- feat: Preference totally reset session\n- feat: Preference BitTorrent keep seeding\n- feat: Preference BitTorrent save magnet link as torrent file\n- feat: Task progress info show seeder number\n- feat: Mock UA add a option (aria2/1.35.0)\n- feat: Added Polish translation #731, thanks to @KanarekLife\n- feat: Added Hungarian translation #754, thanks to @zalnaRs\n- feat: Added Greek translation #774, thanks to @Akis S.\n- feat: Added Italian translation #794, thanks to @blackcat-917\n- feat: Added Romanian translation #844, thanks to @Alin Ion\n- feat: Added Arabic translation #833, #919, thanks to @Hadi Alqattan & @AhmedElTabarani\n- feat: lab page dark theme\n- feat: task detail support save task file selection #933\n- fix: drawer header close icon could not click\n- fix: auto update exception\n- fix: auto theme #937\n- fix: add one task triggered rename rule #845\n- fix: task detail not auto hide when remove task\n- fix: element ui message z-index\n- fix: task detail activity graphic align center\n- fix: New task uri params error\n- fix: Preference Basic panel show run mode only in macOS\n- fix: Stop bt task seeding notification #604\n- fix: Replace TrackersListCollection other.txt with http.txt #809\n- fix: Tray menu crash issue\n- fix: Engine failed to quit issue\n- fix: Preference Lab panel use iframe instead of webview\n- fix: Shadow not complete issue\n- fix: macOS Big Sur tray color\n- fix: Task progress info text font style normal\n- fix: Function overload error, unable to trigger events bound in EngineClient.vue\n- fix: Stop seeding params gid error\n- fix: Update app info icon\n- refactor: Form actions position sticky\n- refactor: Replace forever with child process\n- refactor: replace Electron remote use @electron/remote\n- refactor: Pause task use force pause\n- refactor: Main menu quit\n- refactor: Adjusted task item min-height",
+      "release_notes_url": "https://github.com/agalwood/Motrix/releases/tag/v1.6.11",
+      "manifest_version": "1.4.0",
+      "manifest_dir": "manifests/a/agalwood/Motrix/1.6.11",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/agalwood/Motrix/releases/download/v1.6.11/Motrix-Setup-1.6.11.exe",
+          "host": "github.com",
+          "filename": "Motrix-Setup-1.6.11.exe",
+          "sha256": "d07050cf2bbbcb23f340ab3cbdae33d512299a89bf200f9ae93a8c3a8bad9800",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "custom": "/CURRENTUSER"
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "torrent"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/agalwood/Motrix/releases/download/v1.6.11/Motrix-Setup-1.6.11.exe",
+          "host": "github.com",
+          "filename": "Motrix-Setup-1.6.11.exe",
+          "sha256": "d07050cf2bbbcb23f340ab3cbdae33d512299a89bf200f9ae93a8c3a8bad9800",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "custom": "/ALLUSERS"
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "torrent"
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.6.10",
+      "release_date": "2021-05-07",
+      "release_notes": "Release Note\n- feat: New app icon\n- feat: New task detail panel #921\n- feat: Menu bar tray speedometer (macOS only) #720\n- feat: Support Apple Silicon M1 #836, thanks to @Shatyuka\n- feat: Redesign Motrix scheme #716\n- feat: Preference add tracker cdn source\n- feat: Preference add more speed options\n- feat: Preference totally reset session\n- feat: Preference BitTorrent keep seeding\n- feat: Preference BitTorrent save magnet link as torrent file\n- feat: Task progress info show seeder number\n- feat: Mock UA add a option (aria2/1.35.0)\n- feat: Added Polish translation #731, thanks to @KanarekLife\n- feat: Added Hungarian translation #754, thanks to @zalnaRs\n- feat: Added Greek translation #774, thanks to @Akis S.\n- feat: Added Italian translation #794, thanks to @blackcat-917\n- feat: Added Romanian translation #844, thanks to @Alin Ion\n- feat: Added Arabic translation #833, #919, thanks to @Hadi Alqattan & @AhmedElTabarani\n- fix: New task uri params error\n- fix: Preference Basic panel show run mode only in macOS\n- fix: Stop bt task seeding notification #604\n- fix: Replace TrackersListCollection other.txt with http.txt #809\n- fix: Tray menu crash issue\n- fix: Engine failed to quit issue\n- fix: Preference Lab panel use iframe instead of webview\n- fix: Shadow not complete issue\n- fix: macOS Big Sur tray color\n- fix: Task progress info text font style normal\n- fix: Function overload error, unable to trigger events bound in EngineClient.vue\n- fix: Stop seeding params gid error\n- fix: Update app info icon\n- refactor: Form actions position sticky\n- refactor: Replace forever with child process\n- refactor: replace Electron remote use @electron/remote\n- refactor: Pause task use force pause\n- refactor: Main menu quit\n- refactor: Adjusted task item min-height",
+      "release_notes_url": "https://github.com/agalwood/Motrix/releases/tag/v1.6.10",
+      "manifest_version": "1.4.0",
+      "manifest_dir": "manifests/a/agalwood/Motrix/1.6.10",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/agalwood/Motrix/releases/download/v1.6.10/Motrix-Setup-1.6.10.exe",
+          "host": "github.com",
+          "filename": "Motrix-Setup-1.6.10.exe",
+          "sha256": "54b5b3d5c7798f39c6ef94f84b3c57e33b0d951df59828a130d22dfcc29ca402",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "custom": "/CURRENTUSER"
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "torrent"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/agalwood/Motrix/releases/download/v1.6.10/Motrix-Setup-1.6.10.exe",
+          "host": "github.com",
+          "filename": "Motrix-Setup-1.6.10.exe",
+          "sha256": "54b5b3d5c7798f39c6ef94f84b3c57e33b0d951df59828a130d22dfcc29ca402",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "custom": "/ALLUSERS"
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "torrent"
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.6.9",
+      "release_date": "2021-05-07",
+      "release_notes": "Release Note\n- fix: app reset engine not start\n- fix: app hang caused by child_process spawn (waiting for verification)",
+      "release_notes_url": "https://github.com/agalwood/Motrix/releases/tag/v1.6.9",
+      "manifest_version": "1.4.0",
+      "manifest_dir": "manifests/a/agalwood/Motrix/1.6.9",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/agalwood/Motrix/releases/download/v1.6.9/Motrix-Setup-1.6.9.exe",
+          "host": "github.com",
+          "filename": "Motrix-Setup-1.6.9.exe",
+          "sha256": "3983bba483958a85883c29dae5b951c0ea1e7fa4e6177e5441b7877dca005870",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "custom": "/CURRENTUSER"
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "torrent"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/agalwood/Motrix/releases/download/v1.6.9/Motrix-Setup-1.6.9.exe",
+          "host": "github.com",
+          "filename": "Motrix-Setup-1.6.9.exe",
+          "sha256": "3983bba483958a85883c29dae5b951c0ea1e7fa4e6177e5441b7877dca005870",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "custom": "/ALLUSERS"
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "torrent"
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.6.8",
+      "release_date": "2021-05-06",
+      "release_notes": "Release Note\n- feat: New app icon\n- feat: New task detail panel #921\n- feat: Menu bar tray speedometer (macOS only) #720\n- feat: Support Apple Silicon M1 #836, thanks to @Shatyuka\n- feat: Redesign Motrix scheme #716\n- feat: Preference add tracker cdn source\n- feat: Preference add more speed options\n- feat: Preference totally reset session\n- feat: Preference BitTorrent keep seeding\n- feat: Preference BitTorrent save magnet link as torrent file\n- feat: Task progress info show seeder number\n- feat: Added Polish translation #731, thanks to @KanarekLife\n- feat: Added Hungarian translation #754, thanks to @zalnaRs\n- feat: Added Greek translation #774, thanks to @Akis S.\n- feat: Added Italian translation #794, thanks to @blackcat-917\n- feat: Added Romanian translation #844, thanks to @Alin Ion\n- feat: Added Arabic translation #833, #919, thanks to @Hadi Alqattan & @AhmedElTabarani\n- fix: New task uri params error\n- fix: Preference Basic panel show run mode only in macOS\n- fix: Stop bt task seeding notification #604\n- fix: Replace TrackersListCollection other.txt with http.txt #809\n- fix: Tray menu crash issue\n- fix: Engine failed to quit issue\n- fix: Preference Lab panel use iframe instead of webview\n- fix: Shadow not complete issue\n- fix: macOS Big Sur tray color\n- fix: Task progress info text font style normal\n- fix: Function overload error, unable to trigger events bound in EngineClient.vue\n- fix: Stop seeding params gid error\n- refactor: Form actions position sticky\n- refactor: Replace forever with child process\n- refactor: replace Electron remote use @electron/remote\n- refactor: Pause task use force pause\n- refactor: Main menu quit",
+      "release_notes_url": "https://github.com/agalwood/Motrix/releases/tag/v1.6.8",
+      "manifest_version": "1.4.0",
+      "manifest_dir": "manifests/a/agalwood/Motrix/1.6.8",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/agalwood/Motrix/releases/download/v1.6.8/Motrix-Setup-1.6.8.exe",
+          "host": "github.com",
+          "filename": "Motrix-Setup-1.6.8.exe",
+          "sha256": "85697ac5f851e7d165a111150b2f03c660f4afd880e4717422de55947534ee05",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "custom": "/CURRENTUSER"
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "torrent"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/agalwood/Motrix/releases/download/v1.6.8/Motrix-Setup-1.6.8.exe",
+          "host": "github.com",
+          "filename": "Motrix-Setup-1.6.8.exe",
+          "sha256": "85697ac5f851e7d165a111150b2f03c660f4afd880e4717422de55947534ee05",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "custom": "/ALLUSERS"
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "torrent"
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.5.15",
+      "release_date": "2020-06-05",
+      "release_notes": "Release Note\n- feat: Added Vietnamese translation, thanks to @duythanhvn\n- feat: Added Bulgarian translations, thanks to @null-none\n- feat: Added Indonesia translations, thanks to @aarestu\n- fix: full screen save preference issue #663\n- fix: throw exception when UPnP automatically updates port mapping #668\n- fix: launching the app with URL does not display the New Task dialog #688\n- fix: upnp client is destroyed #662\n- fix: macOS full screen mode no traffic light #663\n- fix: Windows auto launch preference config lose #662\n- fix: keyboard shortcut mapping error for Linux and Windows versions\n- fix: too fast to shut down the engine, reduce error logs\n- fix: too fast to toggle tracker syncing spinner\n- refactor: improve macOS fullscreen mode usability\n- refactor: remove title bar buttons spacer\n- chore: Optimize Russian translation #686",
+      "release_notes_url": "https://github.com/agalwood/Motrix/releases/tag/v1.5.15",
+      "manifest_version": "1.4.0",
+      "manifest_dir": "manifests/a/agalwood/Motrix/1.5.15",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/agalwood/Motrix/releases/download/v1.5.15/Motrix-Setup-1.5.15.exe",
+          "host": "github.com",
+          "filename": "Motrix-Setup-1.5.15.exe",
+          "sha256": "ea28b37ad26a5cff260fc19365b28ebdaac1179f953d795a6a1ae4326c2aa110",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "custom": "/CURRENTUSER"
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "torrent"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/agalwood/Motrix/releases/download/v1.5.15/Motrix-Setup-1.5.15.exe",
+          "host": "github.com",
+          "filename": "Motrix-Setup-1.5.15.exe",
+          "sha256": "ea28b37ad26a5cff260fc19365b28ebdaac1179f953d795a6a1ae4326c2aa110",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "custom": "/ALLUSERS"
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "torrent"
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.5.13",
+      "release_date": "2020-05-25",
+      "release_notes": "Release Note\n- fix: upnp client is destroyed #662\n- fix: macOS full screen mode no traffic light #663\n- fix: Windows auto launch preference config lose #662\n- refactor: improve macOS fullscreen mode usability\n- refactor: remove title bar buttons spacer",
+      "release_notes_url": "https://github.com/agalwood/Motrix/releases/tag/v1.5.13",
+      "manifest_version": "1.4.0",
+      "manifest_dir": "manifests/a/agalwood/Motrix/1.5.13",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/agalwood/Motrix/releases/download/v1.5.13/Motrix-Setup-1.5.13.exe",
+          "host": "github.com",
+          "filename": "Motrix-Setup-1.5.13.exe",
+          "sha256": "58443b3051224f27c6a82e8adf9f526376905b0d2a9dbbab9322244836037cb9",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "custom": "/CURRENTUSER"
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "torrent"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/agalwood/Motrix/releases/download/v1.5.13/Motrix-Setup-1.5.13.exe",
+          "host": "github.com",
+          "filename": "Motrix-Setup-1.5.13.exe",
+          "sha256": "58443b3051224f27c6a82e8adf9f526376905b0d2a9dbbab9322244836037cb9",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "custom": "/ALLUSERS"
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "torrent"
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.5.12",
+      "release_date": "2020-05-20",
+      "release_notes": "Release Note\n- feat: Internationalization add Indonesia, thanks to @aarestu\n- fix: keyboard shortcut mapping error for Linux and Windows versions\n- fix: too fast to shut down the engine, reduce error logs\n- fix: too fast to toggle tracker syncing spinner",
+      "release_notes_url": "https://github.com/agalwood/Motrix/releases/tag/v1.5.12",
+      "manifest_version": "1.4.0",
+      "manifest_dir": "manifests/a/agalwood/Motrix/1.5.12",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/agalwood/Motrix/releases/download/v1.5.12/Motrix-Setup-1.5.12.exe",
+          "host": "github.com",
+          "filename": "Motrix-Setup-1.5.12.exe",
+          "sha256": "31fa9c6a05c8584a23fc2d63a92e4e021fa2af6e9148dd0067fdcf66018ff094",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "custom": "/CURRENTUSER"
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "torrent"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/agalwood/Motrix/releases/download/v1.5.12/Motrix-Setup-1.5.12.exe",
+          "host": "github.com",
+          "filename": "Motrix-Setup-1.5.12.exe",
+          "sha256": "31fa9c6a05c8584a23fc2d63a92e4e021fa2af6e9148dd0067fdcf66018ff094",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "custom": "/ALLUSERS"
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "torrent"
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.5.10",
+      "release_date": "2020-05-15",
+      "release_notes": "- feat: \"Delete related files\" is automatically checked when you hold down the <kbd>Shift</kbd> key and click on delete task\n- feat: Proxy settings support bypass ignore, new jobs can set up proxies separately, and a link to the proxy setup guide has been added\n- feat: Internationalization adds Russian, Ukrainian, thanks to @bladeaweb\n- feat: Internationalization add Spanish, thanks to @Chofito\n- feat: Internationalization add Catalan, thanks to @marcizhu\n- feat: Batch deletion of tasks, keyboard shortcut full selection (<kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>A</kbd>) and mouse drag and drop to select tasks\n- feat: Preferences open BT, DHT listening port modifications\n- feat: Preferences adds a new \"No confirmation is required before deleting task\" setting\n- feat: Task progress info optimization, display of the number of connected processes, BT task upload speed\n- feat: Main UI more responsive, thanks to byoungd\n- feat: \"Rename\" support variable rules for new tasks, see [rule syntax] (#341#issue-293306529)\n- feat: App can run in standard or menu bar mode (macOS)\n- feat: Support to automatically hide the main interface when you lose focus\n- feat: Tracker source added XIU2/TrackersListCollection, and support automatic daily update\n- feat: Tracker source support customizable source url, just copy & paste source url to input and press <kbd>Enter</kbd>\n- feat: UPnP/NAT-PMP port mapping, improved BT download speed\n- fix: Unable to stop system hibernation during task downloads\n- fix: The split parameter has no effect when creating a new task\n- fix: Task with unknown total length does not show download progress\n- chore: Listed snapcraft\n- refactor: Styled the Windows and Linux title bar action buttons and removed the button spacing\n- refactor: Adjusting the built-in Aria2 default configuration to optimize task management\n- refactor: Preferences save logic, now only some configuration changes require restarting the application\n- refactor: Redesigned Lab page, featured browser extension recommendations\n- refactor: Upgrade Aria2 to static compilation version 1.35.0 with system-wide support for 64 concurrent connections\n- refactor: Upgrade Electron to 8.x and Babel to 7.x\n- refactor: Optimize application exit logic",
+      "release_notes_url": "https://github.com/agalwood/Motrix/releases/tag/v1.5.10",
+      "manifest_version": "1.4.0",
+      "manifest_dir": "manifests/a/agalwood/Motrix/1.5.10",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/agalwood/Motrix/releases/download/v1.5.10/Motrix-Setup-1.5.10.exe",
+          "host": "github.com",
+          "filename": "Motrix-Setup-1.5.10.exe",
+          "sha256": "11d8984dc17a8c4e424daa69e84bba397b033eb5267c3dc728ce49da447e2336",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "custom": "/CURRENTUSER"
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "torrent"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/agalwood/Motrix/releases/download/v1.5.10/Motrix-Setup-1.5.10.exe",
+          "host": "github.com",
+          "filename": "Motrix-Setup-1.5.10.exe",
+          "sha256": "11d8984dc17a8c4e424daa69e84bba397b033eb5267c3dc728ce49da447e2336",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "custom": "/ALLUSERS"
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "torrent"
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.4.1",
+      "release_date": "2019-06-23",
+      "release_notes": "- Selective BT download\n- Manually stop BT task seeding\n- Resume download failed task\n- Startup automatically at login\n- Restore size and position of window to the last time it exited\n- Speed limit settings\n- RPC authorization secret token\n- Manage protocol’s default client\n- Don’t need to restart app after configuring preferences\n- When using WeChat screenshots, the white screen is applied and the application window size cannot be automatically recognized (it is normal when using QQ screenshots)\n- The window will be temporarily White during the window restore (Compared with the Electron 4.x version, the white screen is obvious)",
+      "release_notes_url": "https://github.com/agalwood/Motrix/releases/tag/v1.4.1",
+      "manifest_version": "1.4.0",
+      "manifest_dir": "manifests/a/agalwood/Motrix/1.4.1",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/agalwood/Motrix/releases/download/v1.4.1/Motrix-Setup-1.4.1.exe",
+          "host": "github.com",
+          "filename": "Motrix-Setup-1.4.1.exe",
+          "sha256": "fa78a33628485dc760840ef648a948327c67b0595951c41c82b0923710210f90",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "custom": "/CURRENTUSER"
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "torrent"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/agalwood/Motrix/releases/download/v1.4.1/Motrix-Setup-1.4.1.exe",
+          "host": "github.com",
+          "filename": "Motrix-Setup-1.4.1.exe",
+          "sha256": "fa78a33628485dc760840ef648a948327c67b0595951c41c82b0923710210f90",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "custom": "/ALLUSERS"
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "torrent"
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.3.8",
+      "release_date": "2019-04-29",
+      "release_notes": "- Dark Mode\n- Automatically check for updates\n- Internationalization\n- Thanks to HBKRKZK for contributing the Japanese translation #225\n- Thanks to Nima-Ra for contributing the Farsi translation #235\n- Thanks to KOZ39 for contributing the Korean translation #236\nOther updates\n- Fix: Preference basic & lab save config fail #128\n- Fix: Thunder link thunder:// parsing error #209\n- Improve: Automatically trim each url when add task #221\n- Improve: The text inside the app is no longer selected when dragging the app window #186\n- Feat: Preferences edit or sync tracker server from ngosang/trackerslist\n- Improve: Intercept the magnet link and automatically show the new task dialog\n- Improve: After the BT task is downloaded, remind that you are seeding\n- Improve: Some UI adjustments",
+      "release_notes_url": "https://github.com/agalwood/Motrix/releases/tag/v1.3.8",
+      "manifest_version": "1.4.0",
+      "manifest_dir": "manifests/a/agalwood/Motrix/1.3.8",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/agalwood/Motrix/releases/download/v1.3.8/Motrix-Setup-1.3.8.exe",
+          "host": "github.com",
+          "filename": "Motrix-Setup-1.3.8.exe",
+          "sha256": "f8ee3d7d1b22e92f11f02e55feb753715a1ddb6e3b48449d47f08e9425559417",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "custom": "/CURRENTUSER"
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "torrent"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/agalwood/Motrix/releases/download/v1.3.8/Motrix-Setup-1.3.8.exe",
+          "host": "github.com",
+          "filename": "Motrix-Setup-1.3.8.exe",
+          "sha256": "f8ee3d7d1b22e92f11f02e55feb753715a1ddb6e3b48449d47f08e9425559417",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "custom": "/ALLUSERS"
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "torrent"
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.2.2",
+      "release_date": "2019-03-24",
+      "release_notes": "Internationalization\n- German by Schloemicher\n- Français by gpatarin\n- Portuguese (Brazil) by andrenoberto\n- Türkçe by abdullah\n- 繁體中文 by Yukaii\nSome bugfixes\n- Fix Windows and Linux failed to hide the menu bar.\n- Fix a failure to associate deleted files when deleting tasks under Windows.\n- Fix Linux dock might not display the Motrix icon.\n- Fix missing translation of the supplemental interface.\n- Fix clearing the most recently downloaded task failed.\n- Fix the in-app message notification to show an overflow issue.\n- Fix a problem that triggered a large amount of message memory triggering at one time.\n- Feat add Windows 32bit support (Experimental)",
+      "release_notes_url": "https://github.com/agalwood/Motrix/releases/tag/v1.2.2",
+      "manifest_version": "1.4.0",
+      "manifest_dir": "manifests/a/agalwood/Motrix/1.2.2",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/agalwood/Motrix/releases/download/v1.2.2/Motrix-Setup-1.2.2.exe",
+          "host": "github.com",
+          "filename": "Motrix-Setup-1.2.2.exe",
+          "sha256": "28b4778226f896da1331a8669c37489b1abcfd1f1723ea0f953743172b0cbddc",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "custom": "/CURRENTUSER"
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "torrent"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/agalwood/Motrix/releases/download/v1.2.2/Motrix-Setup-1.2.2.exe",
+          "host": "github.com",
+          "filename": "Motrix-Setup-1.2.2.exe",
+          "sha256": "28b4778226f896da1331a8669c37489b1abcfd1f1723ea0f953743172b0cbddc",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "custom": "/ALLUSERS"
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "torrent"
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "macos",
+      "version": "2.5.2",
+      "installers": [
+        {
+          "platform": "macos",
+          "architecture": "x64",
+          "type": "dmg",
+          "url": "https://github.com/agalwood/Motrix/releases/download/v2.5.2/Motrix-2.5.2-x64.dmg",
+          "host": "github.com",
+          "filename": "Motrix-2.5.2-x64.dmg",
+          "sha256": "0141f5115d6e8e02286bca4fd09bae93b8fe68fe80505a302e8bcc791194b7d3",
+          "min_os_version": "13"
+        },
+        {
+          "platform": "macos",
+          "architecture": "arm64",
+          "type": "dmg",
+          "url": "https://github.com/agalwood/Motrix/releases/download/v2.5.2/Motrix-2.5.2-arm64.dmg",
+          "host": "github.com",
+          "filename": "Motrix-2.5.2-arm64.dmg",
+          "sha256": "48ce1359fc5386b0b15887609875eae30c881a8729b7682d18b1a7b30b9055aa",
+          "min_os_version": "13"
+        }
+      ],
+      "cask": {
+        "apps": [
+          "Motrix.app"
+        ],
+        "cleanup": {
+          "zap_paths": [
+            "~/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/app.motrix.native.sfl*",
+            "~/Library/Application Support/Motrix",
+            "~/Library/Caches/app.motrix.native",
+            "~/Library/Logs/Motrix",
+            "~/Library/Preferences/app.motrix.native.plist",
+            "~/Library/Saved Application State/app.motrix.native.savedState"
+          ]
+        }
+      }
+    },
+    {
+      "platform": "linux",
+      "version": "2.4.5",
+      "release_date": "2026-11-20",
+      "installers": [
+        {
+          "platform": "linux",
+          "architecture": "arm64",
+          "type": "flatpak",
+          "url": "https://dl.flathub.org/repo/appstream/net.agalwood.Motrix.flatpakref",
+          "host": "dl.flathub.org",
+          "filename": "net.agalwood.Motrix.flatpakref",
+          "no_checksum": true
+        },
+        {
+          "platform": "linux",
+          "architecture": "x64",
+          "type": "flatpak",
+          "url": "https://dl.flathub.org/repo/appstream/net.agalwood.Motrix.flatpakref",
+          "host": "dl.flathub.org",
+          "filename": "net.agalwood.Motrix.flatpakref",
+          "no_checksum": true
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "level": 0,
+    "label": "Hashes copied from upstream package manifests (winget-pkgs, Homebrew cask). Not independently re-computed; signatures not checked. Linux (Flatpak) installs come from Flathub, whose repository is signed; Flathub publishes no file checksum.",
+    "checks": {
+      "hash_in_manifest": true,
+      "hash_recomputed": false,
+      "signature_checked": false
+    }
+  },
+  "provenance": [
+    {
+      "source": "winget-pkgs",
+      "platform": "windows",
+      "repo": "https://github.com/microsoft/winget-pkgs",
+      "commit": "205aa6a2c3bbc50a10628add9675ed43ec765b72",
+      "retrieved_at": "2026-12-12T17:26:39.782Z",
+      "path": "manifests/a/agalwood/Motrix"
+    },
+    {
+      "source": "homebrew-cask",
+      "platform": "macos",
+      "repo": "https://github.com/Homebrew/homebrew-cask",
+      "commit": "2efb6ac46b5df83917d8d2cec4ed9cb162f1ebb4",
+      "retrieved_at": "2026-12-12T17:26:39.782Z",
+      "path": "Casks/m/motrix.rb",
+      "api_url": "https://formulae.brew.sh/api/cask/motrix.json"
+    },
+    {
+      "source": "flathub",
+      "platform": "linux",
+      "repo": "https://github.com/flathub/net.agalwood.Motrix",
+      "retrieved_at": "2026-12-12T17:26:57.843Z",
+      "path": "api/v2/appstream/net.agalwood.Motrix",
+      "api_url": "https://flathub.org/api/v2/appstream/net.agalwood.Motrix",
+      "content_sha256": "d627ff695845f1018e5db69204c3119eadd62f5d0de1c7ba1ff967ec0503d208"
+    }
+  ],
+  "flathub": {
+    "app_id": "net.agalwood.Motrix",
+    "page_url": "https://flathub.org/apps/net.agalwood.Motrix",
+    "repo_url": "https://github.com/flathub/net.agalwood.Motrix",
+    "install_command": "flatpak install flathub net.agalwood.Motrix",
+    "run_command": "flatpak run net.agalwood.Motrix",
+    "verified": false,
+    "license": "MIT",
+    "free_license": true,
+    "developer_name": "Motrix Project",
+    "categories": [
+      "Network",
+      "FileTransfer"
+    ],
+    "download_size": 146870446,
+    "installed_size": 350804992,
+    "arches": [
+      "arm64",
+      "x64"
+    ]
+  }
+}
