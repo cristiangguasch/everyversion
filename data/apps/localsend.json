@@ -30,7 +30,7 @@
     "homepage": "https://localsend.org/",
     "publisher": "https://tienisto.com/",
     "support": "https://localsend.org/",
-    "release_notes": "https://github.com/localsend/localsend/releases/tag/v1.19.0"
+    "release_notes": "https://github.com/localsend/localsend/releases/tag/v1.19.1"
   },
   "license": {
     "name": "Apache-2.0",
@@ -44,17 +44,72 @@
     "source": "derived-from-license"
   },
   "latest_versions": {
-    "windows": "1.19.0",
+    "windows": "1.19.1",
     "macos": "1.19.0",
     "linux": "1.19.0"
   },
-  "last_updated": "2026-11-23",
+  "last_updated": "2026-12-11",
   "versions_total": {
-    "windows": 20,
+    "windows": 21,
     "macos": 1,
     "linux": 1
   },
   "versions": [
+    {
+      "platform": "windows",
+      "version": "1.19.1",
+      "release_date": "2026-12-11",
+      "release_notes": "- feat: show a banner in the receive tab instead of a popup for what's new after an update (@Tienisto)\n- feat(android): draw a focus ring around the focused control on TV (@Tienisto)\n- security: verify the saved fingerprint when sending to a favorite device (@Tienisto)\n- security: limit the size of JSON request bodies to prevent memory exhaustion (@Tienisto)\n- perf: stop the rotating logo animation when idle, covered or in background (@juanjomurillo12)\n- fix: show loading indicator while importing a large file selection from \"Send to\" or launch arguments (@zhangkom)\n- fix: keep multicast discovery working on old kernels without SO_REUSEPORT (@k6G52m4Dz75W)\n- fix: remove dead Ko-fi donate button (@Bittu-the-coder)\n- fix(cli): remove the file of an upload that did not complete (@imeerkhurram)\n- fix(android): navigation fixes for TV (@Tienisto)\n- fix(linux): drag and drop from Dolphin and other portal-based file managers adds no files (@mehmetbahadirgungor)\nFull Changelog\nWindows binaries are signed according to the Code signing policy.",
+      "release_notes_url": "https://github.com/localsend/localsend/releases/tag/v1.19.1",
+      "manifest_version": "1.28.0",
+      "manifest_dir": "manifests/l/LocalSend/LocalSend/1.19.1",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "inno",
+          "scope": "user",
+          "url": "https://github.com/localsend/localsend/releases/download/v1.19.1/LocalSend-1.19.1-windows-x86-64.exe",
+          "host": "github.com",
+          "filename": "LocalSend-1.19.1-windows-x86-64.exe",
+          "sha256": "3769facc20090100b40b68836d8dee24fb4a7d5321124af6aad2281f483df98a",
+          "product_code": "{00809252-FEC6-448E-83B4-E7F55AE7E47D}_is1",
+          "elevation_requirement": "elevatesSelf",
+          "switches": {
+            "upgrade": "/FORCECLOSEAPPLICATIONS",
+            "custom": "/CURRENTUSER"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "product_code": "{00809252-FEC6-448E-83B4-E7F55AE7E47D}_is1"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "inno",
+          "scope": "machine",
+          "url": "https://github.com/localsend/localsend/releases/download/v1.19.1/LocalSend-1.19.1-windows-x86-64.exe",
+          "host": "github.com",
+          "filename": "LocalSend-1.19.1-windows-x86-64.exe",
+          "sha256": "3769facc20090100b40b68836d8dee24fb4a7d5321124af6aad2281f483df98a",
+          "product_code": "{00809252-FEC6-448E-83B4-E7F55AE7E47D}_is1",
+          "elevation_requirement": "elevatesSelf",
+          "switches": {
+            "upgrade": "/FORCECLOSEAPPLICATIONS",
+            "custom": "/ALLUSERS"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "product_code": "{00809252-FEC6-448E-83B4-E7F55AE7E47D}_is1"
+            }
+          ]
+        }
+      ]
+    },
     {
       "platform": "windows",
       "version": "1.19.0",
@@ -817,8 +872,8 @@
       "source": "winget-pkgs",
       "platform": "windows",
       "repo": "https://github.com/microsoft/winget-pkgs",
-      "commit": "630042ce38c95e471839460c27801fabdc6c97e9",
-      "retrieved_at": "2026-11-25T01:10:19.550Z",
+      "commit": "c1b29e5efbd93fd4a15d0a39bb17b6099abf6d69",
+      "retrieved_at": "2026-12-12T15:45:28.625Z",
       "path": "manifests/l/LocalSend/LocalSend"
     },
     {
@@ -834,10 +889,10 @@
       "source": "flathub",
       "platform": "linux",
       "repo": "https://github.com/flathub/org.localsend.localsend_app",
-      "retrieved_at": "2026-12-11T16:14:25.480Z",
+      "retrieved_at": "2026-12-12T15:45:54.378Z",
       "path": "api/v2/appstream/org.localsend.localsend_app",
       "api_url": "https://flathub.org/api/v2/appstream/org.localsend.localsend_app",
-      "content_sha256": "3dde4c0d3c5f1802fa5d8176c98a037976ee5898493f8e163ccafa7e72cfaf0b"
+      "content_sha256": "7118cfeb44a817dcf52dcdac1e0d426f4bfb156de319859e45348acbbce56e10"
     }
   ],
   "flathub": {
@@ -857,10 +912,11 @@
     "developer_name": "Tien Do Nam",
     "categories": [
       "Network",
-      "FileTransfer"
+      "FileTransfer",
+      "Utility"
     ],
-    "download_size": 23385866,
-    "installed_size": 58031104,
+    "download_size": 23390800,
+    "installed_size": 58038784,
     "arches": [
       "arm64",
       "x64"

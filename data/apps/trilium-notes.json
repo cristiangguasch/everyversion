@@ -40,7 +40,7 @@
     "homepage": "https://github.com/TriliumNext/Notes",
     "publisher": "https://github.com/TriliumNext/Notes",
     "support": "https://github.com/orgs/TriliumNext/discussions",
-    "release_notes": "https://github.com/TriliumNext/Trilium/releases/tag/v0.108.0"
+    "release_notes": "https://github.com/TriliumNext/Trilium/releases/tag/v0.108.1"
   },
   "license": {
     "name": "AGPL-3.0",
@@ -54,17 +54,84 @@
     "source": "derived-from-license"
   },
   "latest_versions": {
-    "windows": "0.108.0",
-    "macos": "0.108.0",
-    "linux": "0.108.0"
+    "windows": "0.108.1",
+    "macos": "0.108.1",
+    "linux": "0.108.1"
   },
-  "last_updated": "2026-11-29",
+  "last_updated": "2026-12-11",
   "versions_total": {
-    "windows": 34,
+    "windows": 35,
     "macos": 1,
     "linux": 1
   },
   "versions": [
+    {
+      "platform": "windows",
+      "version": "0.108.1",
+      "release_date": "2026-12-11",
+      "release_notes": "v0.108.1\nNote\nIf you enjoyed this release, consider showing a token of appreciation by:\n- Pressing the “Star” button on GitHub (top-right).\n- Considering a one-time or recurrent donation to the lead developer via GitHub Sponsors or PayPal.\nThis is a maintenance release of 0.108, mostly for the mobile app that 0.108.0 introduced. The app now sets up sync with a server password that contains accented letters, a note created inside a protected note on a phone is protected as well, and repairing a sync mismatch from a phone can no longer erase large files on the sync server.\nIt also fixes two security issues of limited reach, in shared notes and in safe import. Updating is recommended for an instance that shares notes or imports archives from others.\nThe other fixes cover a server that crashed at startup when unpacked over an older installation, Docker containers that opened an empty document after an upgrade, and freezes in the tree, in revisions and in collections. Devices on 0.108.0 keep syncing with this version, so they can be updated in any order.\n🐞 Bugfixes\n1. Server: The server crashed at startup with addon.initialize is not a function when 0.108.0 was unpacked over an older installation.\n2. Outdated docker image\nShare (1)\n1. API Reference is blank\nSync (2)\n1. Repairing a sync mismatch from a device that had not downloaded every large file could erase the content of those files on the sync server.\n2. The mobile app and the in-browser version rejected a sync server password that contained accented letters such as é or č. (#13031, #13114)\nServer (2)\n1. Docker containers whose volume was mounted at /home/node/.local/share/trilium-data opened a new, empty document after an upgrade instead of the existing notes.\n2. The Docker container piled up defunct processes left behind by the host's health checks until it was restarted.\nTree (2)\n1. Inside a protected note, the <kbd>+</kbd> button of the mobile note navigator, Insert child note in the mobile note menu and Create new note in the breadcrumb created an unprotected note.\n2. After using \"Expand subtree\", reloading Trilium sent hundreds of requests and froze until they finished.\nCode (1)\n1. Opening the revisions of a large code note with many changes froze the application.\nCollections (1)\n1. A calendar, board or geo map collection froze the browser when a saved search somewhere below it found the collection itself.\nText editor (1)\n1. Text list styling is not saved\n🔒️ Security improvements\n1. A note behind share credentials, used as a ~shareHtml snippet or ~shareTemplate, was shown on public shared pages.\n2. Safe import let some dangerous content of an imported archive through.",
+      "release_notes_url": "https://github.com/TriliumNext/Trilium/releases/tag/v0.108.1",
+      "manifest_version": "1.28.0",
+      "manifest_dir": "manifests/t/TriliumNext/Notes/0.108.1",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "exe",
+          "scope": "user",
+          "url": "https://github.com/TriliumNext/Trilium/releases/download/v0.108.1/TriliumNotes-v0.108.1-windows-x64.exe",
+          "host": "github.com",
+          "filename": "TriliumNotes-v0.108.1-windows-x64.exe",
+          "sha256": "e42e2e44f9f38b986c7a9a011c8895e954e3b79bab1ba22b917ff2f0e011bd1b",
+          "product_code": "trilium",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "silent": "--silent",
+            "silent_with_progress": "--silent"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "Trilium Notes",
+              "publisher": "Trilium Notes Team",
+              "display_version": "0.108.1",
+              "product_code": "trilium"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "exe",
+          "scope": "user",
+          "url": "https://github.com/TriliumNext/Trilium/releases/download/v0.108.1/TriliumNotes-v0.108.1-windows-arm64.exe",
+          "host": "github.com",
+          "filename": "TriliumNotes-v0.108.1-windows-arm64.exe",
+          "sha256": "3c7566da911ab6abdf1d900627f673de3ac133a8a5d234cb79defb8891c0abd5",
+          "product_code": "trilium",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "silent": "--silent",
+            "silent_with_progress": "--silent"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "Trilium Notes",
+              "publisher": "Trilium Notes Team",
+              "display_version": "0.108.1",
+              "product_code": "trilium"
+            }
+          ]
+        }
+      ]
+    },
     {
       "platform": "windows",
       "version": "0.108.0",
@@ -1809,26 +1876,26 @@
     },
     {
       "platform": "macos",
-      "version": "0.108.0",
+      "version": "0.108.1",
       "installers": [
         {
           "platform": "macos",
           "architecture": "x64",
           "type": "dmg",
-          "url": "https://github.com/TriliumNext/Trilium/releases/download/v0.108.0/TriliumNotes-v0.108.0-macos-x64.dmg",
+          "url": "https://github.com/TriliumNext/Trilium/releases/download/v0.108.1/TriliumNotes-v0.108.1-macos-x64.dmg",
           "host": "github.com",
-          "filename": "TriliumNotes-v0.108.0-macos-x64.dmg",
-          "sha256": "31ff5e1215049e169eca9eaaab22331cdb28813565ad42d29cf09085eea81c34",
+          "filename": "TriliumNotes-v0.108.1-macos-x64.dmg",
+          "sha256": "1418204349dc2f655e18acc1faf78eebb65a59265f8f90a574be606c9844844c",
           "min_os_version": "13"
         },
         {
           "platform": "macos",
           "architecture": "arm64",
           "type": "dmg",
-          "url": "https://github.com/TriliumNext/Trilium/releases/download/v0.108.0/TriliumNotes-v0.108.0-macos-arm64.dmg",
+          "url": "https://github.com/TriliumNext/Trilium/releases/download/v0.108.1/TriliumNotes-v0.108.1-macos-arm64.dmg",
           "host": "github.com",
-          "filename": "TriliumNotes-v0.108.0-macos-arm64.dmg",
-          "sha256": "407bdd38589d5c1815878f1ff8e05c60fdfc7e4d8e3567dcc320b4578b7fe011",
+          "filename": "TriliumNotes-v0.108.1-macos-arm64.dmg",
+          "sha256": "acd11097066a3ce3944001fbbe9dd8514b1051b11a21fc86c9465f625ee857a6",
           "min_os_version": "13"
         }
       ],
@@ -1850,9 +1917,9 @@
     },
     {
       "platform": "linux",
-      "version": "0.108.0",
-      "release_date": "2026-11-29",
-      "release_notes_url": "https://github.com/TriliumNext/Trilium/releases/tag/v0.108.0",
+      "version": "0.108.1",
+      "release_date": "2026-12-11",
+      "release_notes_url": "https://github.com/TriliumNext/Trilium/releases/tag/v0.108.1",
       "installers": [
         {
           "platform": "linux",
@@ -1889,16 +1956,16 @@
       "source": "winget-pkgs",
       "platform": "windows",
       "repo": "https://github.com/microsoft/winget-pkgs",
-      "commit": "019c237a3b047212c4e414010ddd898a569bf56e",
-      "retrieved_at": "2026-12-02T00:47:15.304Z",
+      "commit": "c1b29e5efbd93fd4a15d0a39bb17b6099abf6d69",
+      "retrieved_at": "2026-12-12T15:45:28.625Z",
       "path": "manifests/t/TriliumNext/Notes"
     },
     {
       "source": "homebrew-cask",
       "platform": "macos",
       "repo": "https://github.com/Homebrew/homebrew-cask",
-      "commit": "83400843380104202a2ff0f7cadbd43562a86a8d",
-      "retrieved_at": "2026-12-02T00:47:15.304Z",
+      "commit": "ce0eb07ef35df3e250383300fddeb5185b5db824",
+      "retrieved_at": "2026-12-12T15:45:28.625Z",
       "path": "Casks/t/trilium-notes.rb",
       "api_url": "https://formulae.brew.sh/api/cask/trilium-notes.json"
     },
@@ -1906,10 +1973,10 @@
       "source": "flathub",
       "platform": "linux",
       "repo": "https://github.com/flathub/org.triliumnotes.Trilium",
-      "retrieved_at": "2026-12-02T00:47:37.760Z",
+      "retrieved_at": "2026-12-12T16:31:02.407Z",
       "path": "api/v2/appstream/org.triliumnotes.Trilium",
       "api_url": "https://flathub.org/api/v2/appstream/org.triliumnotes.Trilium",
-      "content_sha256": "bfd83614f4ae788a4ca82df90fd32de62deeedcae43a256b764e4fada0e1d32f"
+      "content_sha256": "9f803cd5a871f50acd4be701920d7fa986874757f96c8a12440254c50ae1b07c"
     }
   ],
   "flathub": {
@@ -1931,8 +1998,8 @@
       "Office",
       "Utility"
     ],
-    "download_size": 215366964,
-    "installed_size": 484963328,
+    "download_size": 215370075,
+    "installed_size": 484975616,
     "arches": [
       "arm64",
       "x64"

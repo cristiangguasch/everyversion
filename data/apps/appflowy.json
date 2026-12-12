@@ -38,7 +38,7 @@
     "support": "https://github.com/AppFlowy-IO/AppFlowy/issues",
     "bug_tracker": "https://github.com/AppFlowy-IO/AppFlowy/issues",
     "purchase": "https://ko-fi.com/appflowy",
-    "release_notes": "https://github.com/AppFlowy-IO/AppFlowy/releases/tag/0.15.2"
+    "release_notes": "https://github.com/AppFlowy-IO/AppFlowy/releases/tag/0.15.3"
   },
   "license": {
     "name": "AGPL-3.0",
@@ -52,15 +52,53 @@
     "source": "derived-from-license"
   },
   "latest_versions": {
-    "windows": "0.15.2",
-    "macos": "0.15.2"
+    "windows": "0.15.3",
+    "macos": "0.15.3"
   },
-  "last_updated": "2026-12-07",
+  "last_updated": "2026-12-11",
   "versions_total": {
-    "windows": 106,
+    "windows": 107,
     "macos": 1
   },
   "versions": [
+    {
+      "platform": "windows",
+      "version": "0.15.3",
+      "release_date": "2026-12-11",
+      "release_notes": "#### New Features\n\n• **Linked database views** — Added support for anchored views in workspaces where the server enables them. These views follow the source database as rows are added or removed, and remember the row order you set by dragging. All clients using the workspace need to support this format before an administrator enables it.\n• **Support diagnostics** — Added a performance report to diagnostic log uploads. When you send logs to support, the report includes time spent on app operations and cloud requests, sync delays, and connectivity checks.\n\n#### Improvements\n\n• **Document loading** — Saved documents reopened without flashing a spinner on quick loads. The editor also displayed the page while the Trash list loaded in the background.\n• **Meeting reminders** — On macOS and Windows, AppFlowy checked your connected Google Calendar for a matching meeting when it detected a call. On macOS, the reminder showed a 30-second countdown that paused while you hovered over it.\n• **Keyboard navigation** — After hiding a file in the secondary panel, you could reopen it with the keyboard and return to the same file.\n\n#### Bug Fixes\n\n• Pasting a ChatGPT answer kept code blocks, language labels, and inline and block equations. The formatting toolbar stayed visible while you dragged to extend a text selection. HTML exports preserved clickable links for bookmarks and embeds.\n• Fixed grid calculations that rounded away decimals in plain Number fields. For example, the sum of 1, 0.5, and 1 displayed as 2.5.\n• Older linked grids restored their nested tabs when a document reopened. Views that had lost their row list showed the source database’s rows again.\n• Linked dashboard copies kept each widget’s current layout, including Gallery views. Documents showed a loading block while a linked database or dashboard was being inserted.\n• Open cloud pages picked up changes to sharing permissions, and the sidebar stopped repeatedly refreshing when access stayed the same.\n• When the server saved a new page but Desktop could not open it, AppFlowy confirmed that the page was saved. **Start transcribing** from a Google Calendar reminder recovered the saved meeting page when it arrived through sync.",
+      "release_notes_url": "https://github.com/AppFlowy-IO/AppFlowy/releases/tag/0.15.3",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/a/AppFlowy/AppFlowy/0.15.3",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "inno",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/AppFlowy-IO/AppFlowy/releases/download/0.15.3/AppFlowy-0.15.3-windows-x86_64.exe",
+          "host": "github.com",
+          "filename": "AppFlowy-0.15.3-windows-x86_64.exe",
+          "sha256": "f85e4313a6c34f5f58d31e4c4701943378eb69a323eb670261787014da957d63",
+          "product_code": "AppFlowy_is1",
+          "elevation_requirement": "elevatesSelf",
+          "switches": {
+            "silent": "/sp- /verysilent /norestart",
+            "silent_with_progress": "/sp- /silent /norestart"
+          },
+          "dependencies": {
+            "packages": [
+              "Microsoft.VCRedist.2015+.x64"
+            ]
+          },
+          "apps_and_features": [
+            {
+              "product_code": "AppFlowy_is1"
+            }
+          ]
+        }
+      ]
+    },
     {
       "platform": "windows",
       "version": "0.15.2",
@@ -3186,34 +3224,17 @@
       ]
     },
     {
-      "platform": "windows",
-      "version": "0.2.6",
-      "manifest_version": "1.4.0",
-      "manifest_dir": "manifests/a/AppFlowy/AppFlowy/0.2.6",
-      "installers": [
-        {
-          "platform": "windows",
-          "architecture": "x86",
-          "type": "inno",
-          "url": "https://github.com/AppFlowy-IO/AppFlowy/releases/download/0.2.6/AppFlowy_0.2.6_windows-x86_64.exe",
-          "host": "github.com",
-          "filename": "AppFlowy_0.2.6_windows-x86_64.exe",
-          "sha256": "ffc2ab76fb12c4e673fcc3ef42ed0a6b4f70d62ffde1c5e7450712e839a249c9"
-        }
-      ]
-    },
-    {
       "platform": "macos",
-      "version": "0.15.2",
+      "version": "0.15.3",
       "installers": [
         {
           "platform": "macos",
           "architecture": "universal",
           "type": "zip",
-          "url": "https://github.com/AppFlowy-IO/AppFlowy/releases/download/0.15.2/AppFlowy-0.15.2-macos-universal.zip",
+          "url": "https://github.com/AppFlowy-IO/AppFlowy/releases/download/0.15.3/AppFlowy-0.15.3-macos-universal.zip",
           "host": "github.com",
-          "filename": "AppFlowy-0.15.2-macos-universal.zip",
-          "sha256": "50422f7be0a2062ac19cab423a48e1db6ee90117bd4679955e3212ca69e0c617",
+          "filename": "AppFlowy-0.15.3-macos-universal.zip",
+          "sha256": "e32e9feba36996154f5fe257b7b699e32636a0a914d872a95ae5c7f3c8e8a439",
           "min_os_version": "12"
         }
       ],
@@ -3246,16 +3267,16 @@
       "source": "winget-pkgs",
       "platform": "windows",
       "repo": "https://github.com/microsoft/winget-pkgs",
-      "commit": "b96bab8c1cd27cf0af558cbe83f961f9a6846a85",
-      "retrieved_at": "2026-12-09T15:14:24.025Z",
+      "commit": "c1b29e5efbd93fd4a15d0a39bb17b6099abf6d69",
+      "retrieved_at": "2026-12-12T15:45:28.625Z",
       "path": "manifests/a/AppFlowy/AppFlowy"
     },
     {
       "source": "homebrew-cask",
       "platform": "macos",
       "repo": "https://github.com/Homebrew/homebrew-cask",
-      "commit": "d1f5c4a32333bf26b4581a543a84c5f9e8886977",
-      "retrieved_at": "2026-12-09T15:14:24.025Z",
+      "commit": "ce0eb07ef35df3e250383300fddeb5185b5db824",
+      "retrieved_at": "2026-12-12T15:45:28.625Z",
       "path": "Casks/a/appflowy.rb",
       "api_url": "https://formulae.brew.sh/api/cask/appflowy.json"
     }
