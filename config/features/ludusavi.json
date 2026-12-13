@@ -1,0 +1,85 @@
+{
+  "slug": "ludusavi",
+  "reviewed": "2026-12-13",
+  "best_for": "PC gamers on Windows or Linux, Steam Deck included, who want copies of their save files from several stores and launchers in one folder they control.",
+  "description": "Ludusavi is a game save backup tool by Matthew T. Kennerly, written in Rust and open source under the MIT license. It relies on the Ludusavi Manifest, a list of where more than 19,000 games keep their saves, drawn mainly from PCGamingWiki.\n\nIt scans your drives and the libraries of Steam, GOG, Epic, Lutris and other stores, shows the games it found, and copies their saves to a backup folder, including data kept in the Windows registry, Proton saves and Steam screenshots. You restore from the same window, add your own entries for games the manifest misses, and exclude games or files you do not want copied.",
+  "points": [
+    {
+      "title": "Portable, with a GUI and a CLI",
+      "text": "The Windows download is a zip holding one executable you can keep anywhere; Windows may warn on first run that it does not recognize the publisher. This listing keeps 24 Windows versions, 0.15.2 to 0.31.0, for x64 and x86. The command-line version has tab completion for Bash, Fish, Zsh, PowerShell and Elvish."
+    },
+    {
+      "title": "Linux through Flathub, with limited access",
+      "text": "Linux is in this listing through Flathub, which marks the package as verified, for x64 and Arm64; only the current version is listed. By default the Flatpak can see only your home folder and /run/media."
+    },
+    {
+      "title": "Cloud copies go through Rclone",
+      "text": "There is no cloud service of its own. Ludusavi drives Rclone, with setup help for Google Drive, OneDrive, Dropbox, Box, FTP, SMB and WebDAV, or you point the backup folder at a synced folder such as one kept by Syncthing. The Flatpak bundles its own copy of Rclone."
+    },
+    {
+      "title": "Backups run when you ask",
+      "text": "Ludusavi backs up only when you run it. For a schedule, the docs show `ludusavi backup --force` in Task Scheduler, cron or a systemd timer. The `wrap` command restores before a game starts and backs up after it closes, set per game in Steam, Heroic or Playnite, which also has an official plugin; wrapping works better outside the Flatpak."
+    },
+    {
+      "title": "Full and differential backups",
+      "text": "You set how many full and differential backups to keep for each game, and older ones are removed as new ones arrive. A backup you lock on the restore screen is kept indefinitely."
+    },
+    {
+      "title": "No restoring across systems",
+      "text": "A backup made on Windows does not restore on Linux automatically, because games store saves differently on each system. Redirects can map paths in simple cases."
+    },
+    {
+      "title": "No Mac in this listing",
+      "text": "The project publishes Mac builds on GitHub, and macOS may warn that it comes from an unidentified developer, but this listing covers Windows and Linux only."
+    }
+  ],
+  "links": [
+    "steam",
+    "rclone",
+    "syncthing",
+    "heroic",
+    "playnite"
+  ],
+  "sources": [
+    {
+      "label": "Ludusavi repository and README",
+      "url": "https://github.com/mtkennerly/ludusavi"
+    },
+    {
+      "label": "Installation",
+      "url": "https://github.com/mtkennerly/ludusavi/blob/master/docs/help/installation.md"
+    },
+    {
+      "label": "Cloud backup",
+      "url": "https://github.com/mtkennerly/ludusavi/blob/master/docs/help/cloud-backup.md"
+    },
+    {
+      "label": "Backup retention",
+      "url": "https://github.com/mtkennerly/ludusavi/blob/master/docs/help/backup-retention.md"
+    },
+    {
+      "label": "Backup automation",
+      "url": "https://github.com/mtkennerly/ludusavi/blob/master/docs/help/backup-automation.md"
+    },
+    {
+      "label": "Game launch wrapping",
+      "url": "https://github.com/mtkennerly/ludusavi/blob/master/docs/help/game-launch-wrapping.md"
+    },
+    {
+      "label": "Transfer between operating systems",
+      "url": "https://github.com/mtkennerly/ludusavi/blob/master/docs/help/transfer-between-operating-systems.md"
+    },
+    {
+      "label": "Release 0.31.0",
+      "url": "https://github.com/mtkennerly/ludusavi/releases/tag/v0.31.0"
+    },
+    {
+      "label": "License",
+      "url": "https://github.com/mtkennerly/ludusavi/blob/master/LICENSE"
+    },
+    {
+      "label": "Flathub listing",
+      "url": "https://flathub.org/apps/com.github.mtkennerly.ludusavi"
+    }
+  ]
+}

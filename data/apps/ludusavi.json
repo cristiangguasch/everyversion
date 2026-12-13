@@ -1,0 +1,848 @@
+{
+  "schema_version": 2,
+  "slug": "ludusavi",
+  "name": "Ludusavi",
+  "publisher": "mtkennerly",
+  "author": "Matthew T. Kennerly",
+  "ids": {
+    "winget": "mtkennerly.ludusavi",
+    "moniker": "ludusavi",
+    "flathub": "com.github.mtkennerly.ludusavi"
+  },
+  "platforms": [
+    "windows",
+    "linux"
+  ],
+  "summary": "Backup tool for PC game saves",
+  "locale": "en-US",
+  "urls": {
+    "homepage": "https://github.com/mtkennerly/ludusavi",
+    "publisher": "https://github.com/mtkennerly",
+    "support": "https://github.com/mtkennerly/ludusavi/issues",
+    "bug_tracker": "https://github.com/mtkennerly/ludusavi/issues",
+    "release_notes": "https://github.com/mtkennerly/ludusavi/releases/tag/v0.31.0"
+  },
+  "license": {
+    "name": "MIT",
+    "url": "https://github.com/mtkennerly/ludusavi/blob/master/LICENSE",
+    "spdx": "MIT",
+    "copyright": "Copyright (c) 2020 Matthew T. Kennerly (mtkennerly)",
+    "copyright_url": "https://github.com/mtkennerly/ludusavi/blob/master/LICENSE"
+  },
+  "pricing": {
+    "status": "open-source",
+    "source": "derived-from-license"
+  },
+  "latest_versions": {
+    "windows": "0.31.0",
+    "linux": "0.31.0"
+  },
+  "versions_total": {
+    "windows": 24,
+    "linux": 1
+  },
+  "versions": [
+    {
+      "platform": "windows",
+      "version": "0.31.0",
+      "release_notes": "* Added:\n  * Roots may now use the `<game>` placeholder,\n    allowing a single root entry to match game-specific folders during the scan.\n    This is mainly useful in cases where you have separate roots per game,\n    such as with Wine prefixes.\n  * CLI: `wrap` now supports `--no-backup` and `--no-restore`.\n  * For developers, the crates.io release now includes a library crate\n    that you can use to access some of Ludusavi's internals.\n    This is highly experimental and subject to change,\n    but you're welcome to give it a try in its early stages.\n  * For users with network proxy setups that cause issues with certificate/hostname validation,\n    the config file now supports a `runtime.networkSecurity` setting.\n* Fixed:\n  * Native Linux saves were not detected in some Flatpak roots.\n    ([Contributed by madscientist16](https://github.com/mtkennerly/ludusavi/pull/556))\n  * For Lutris roots, some GOG and native Linux install folders were not properly detected.\n  * For Heroic roots that point to a Flatpak installation,\n    if Heroic's game installation directory contained `/home/user/games`,\n    then Ludusavi would expect `/home/user/games` to actually exist,\n    whereas Flatpak rules would cause Heroic to use `/home/user/.var/app/com.heroicgameslauncher.hgl/games` instead.\n  * CLI: The `backup` command would sync games to the cloud\n    if the scan found any new/changed files,\n    even if it didn't create a new backup for the game.\n    This now behaves like the GUI and only syncs games that are newly backed up.\n  * GUI: Text can now be entered using input method editors.\n  * GUI: If the backup comment field was open while selecting a different backup for the same game,\n    then the contents of the field did not reset to match the new backup's comment.\n* Changed:\n  * The Mac release is now compiled on Mac OS 14 (ARM) instead of Mac OS 13 (Intel)\n    because of [a change by GitHub](https://github.com/actions/runner-images/issues/13046).\n  * The Flatpak release's bundled version of Rclone was updated from 1.69.1 to 1.73.2.\n    ([Contributed by Soulsuke](https://github.com/flathub/com.github.mtkennerly.ludusavi/pull/55))\n  * Updated translations.\n    (Thanks to contributors on the [Crowdin project](https://crowdin.com/project/ludusavi))",
+      "release_notes_url": "https://github.com/mtkennerly/ludusavi/releases/tag/v0.31.0",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/m/mtkennerly/ludusavi/0.31.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "zip",
+          "nested_type": "portable",
+          "url": "https://github.com/mtkennerly/ludusavi/releases/download/v0.31.0/ludusavi-v0.31.0-win64.zip",
+          "host": "github.com",
+          "filename": "ludusavi-v0.31.0-win64.zip",
+          "sha256": "f47a8ad8c708f01d2eb124704973beffab205e292f5287a10fc4a101f8d68706"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "zip",
+          "nested_type": "portable",
+          "url": "https://github.com/mtkennerly/ludusavi/releases/download/v0.31.0/ludusavi-v0.31.0-win32.zip",
+          "host": "github.com",
+          "filename": "ludusavi-v0.31.0-win32.zip",
+          "sha256": "2f009245801ff1da0f7bb5d10253e1e4a2677b2a063cfdf3297775955622419c"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "0.30.0",
+      "release_notes": "* Added:\n  * You can now configure game-specific Wine prefixes in a custom entry.\n  * GUI: In the scan results, there is a button to copy registry key paths.\n    On Windows, there is also a button to open the key in Regedit.\n  * GUI: Backup comments may now contain multiple paragraphs.\n  * CLI: `backups edit` command to update a backup's lock state and comment.\n    The `api` command now also supports an `editBackup` request.\n  * CLI: `config path` command to print the path to the active config file.\n  * CLI: The `backup` and `restore` commands now have an `--include-disabled` option\n    when you want to bulk process games that were disabled in the config.\n  * CLI: Global `--debug` option to increase log level and open log folder after running.\n    This is mainly to help users who are submitting bug reports.\n  * CLI: The `backup`/`restore`/`wrap` commands now support an `--ask-downgrade` option.\n    This is intended as a protection for cases such as when you launch games with `wrap` and `--force`,\n    but if the backup didn't happen after your last session (e.g., your computer crashed),\n    then on the next launch, an outdated backup would be restored.\n  * CLI: `gui --custom-game Title` command to open a specific entry on the custom game screen.\n* Fixed:\n  * The cloud \"synchronize automatically\" setting did not work in GUI mode,\n    even though it did work correctly in CLI mode.\n    This issue was introduced in v0.26.0.\n    Please use the upload icon on the \"other\" screen to ensure your existing backups are synchronized.\n* Changed:\n  * If the `WGPU_POWER_PREF` environment variable is not set,\n    then Ludusavi will automatically set it to `high` while running.\n    This has fixed application crashes on several users' systems,\n    but is ultimately dependent on graphics hardware and drivers.\n    If you experience any issues with this, please report it.\n  * Updated translations, including partial support for Norwegian.\n    (Thanks to contributors on the [Crowdin project](https://crowdin.com/project/ludusavi))",
+      "release_notes_url": "https://github.com/mtkennerly/ludusavi/releases/tag/v0.30.0",
+      "manifest_version": "1.10.0",
+      "manifest_dir": "manifests/m/mtkennerly/ludusavi/0.30.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "zip",
+          "nested_type": "portable",
+          "url": "https://github.com/mtkennerly/ludusavi/releases/download/v0.30.0/ludusavi-v0.30.0-win64.zip",
+          "host": "github.com",
+          "filename": "ludusavi-v0.30.0-win64.zip",
+          "sha256": "04d13cf68d3436c3cfe07dd5d8d6b946d5ae08787fcac0a59808b13f55ba754d"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "zip",
+          "nested_type": "portable",
+          "url": "https://github.com/mtkennerly/ludusavi/releases/download/v0.30.0/ludusavi-v0.30.0-win32.zip",
+          "host": "github.com",
+          "filename": "ludusavi-v0.30.0-win32.zip",
+          "sha256": "522d4245e08567762ca2d8a14c981788feb146da2b52064a3664704df31f5fa0"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "0.29.1",
+      "release_notes": "* Fixed:\n  * Glob-based backup exclusions did not work correctly.\n    (This issue was introduced in v0.29.0.)",
+      "release_notes_url": "https://github.com/mtkennerly/ludusavi/releases/tag/v0.29.1",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/m/mtkennerly/ludusavi/0.29.1",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "zip",
+          "nested_type": "portable",
+          "url": "https://github.com/mtkennerly/ludusavi/releases/download/v0.29.1/ludusavi-v0.29.1-win64.zip",
+          "host": "github.com",
+          "filename": "ludusavi-v0.29.1-win64.zip",
+          "sha256": "924a72dff6f363776f56aad61d8f1739e6b0d6587636f1caaff3012b1c475d6f"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "zip",
+          "nested_type": "portable",
+          "url": "https://github.com/mtkennerly/ludusavi/releases/download/v0.29.1/ludusavi-v0.29.1-win32.zip",
+          "host": "github.com",
+          "filename": "ludusavi-v0.29.1-win32.zip",
+          "sha256": "81026a67d2debbb50ab50952780778811655dcfcfb0f0251c1015be5a6b2fddd"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "0.29.0",
+      "release_notes": "* Added:\n  * A custom game's installed name may now be set to a relative path with multiple folders,\n    rather than only supporting a single bare folder name.\n  * CLI: The `wrap` command now supports `--force-backup` and `--force-restore`\n    for more granular control than `--force`.\n  * GUI: During a scan, you can click on the progress bar to see a list\n    of the games currently being scanned and how long each one is taking.\n    This can be useful to identify why a scan might be taking longer than expected.\n  * CLI: When backing up or restoring,\n    if your local and cloud backups are in conflict,\n    Ludusavi will now ask you if you'd like to resolve it by downloading or uploading.\n    You can also choose to ignore the conflict (which is the existing behavior),\n    and `--force` will automatically ignore any conflicts.\n    You can combine `--force` and `--no-force-cloud-conflict`\n    to be prompted only when there is a conflict.\n  * CLI: When using `--gui` in the commands that support it,\n    dialog titles now include the game's name (if you've specified only one)\n    or the total number of games (if you've specified more than one).\n* Fixed:\n  * For home folder roots, Ludusavi skipped any paths containing `<storeUserId>`,\n    on the assumption that it shouldn't be applicable to non-store-specific roots.\n    However, there are some cases where it's worth scanning regardless,\n    so Ludusavi will now use a wildcard match like it does for other root types.\n  * On Windows, a backup would fail if the original file were encrypted\n    and the backup destination could not be encrypted.\n    Now, in this situation, the backup will proceed without encryption.\n    ([Contributed by Summon528](https://github.com/mtkennerly/ludusavi/pull/476))\n  * Ludusavi did not detect some save data for Heroic Epic games that had been uninstalled.\n  * System folders and game installed names were not scanned properly if they contained `[` or `]`,\n    because Ludusavi did not escape them before integrating them into larger glob patterns.\n\n    For roots, there was a similar issue with escaped brackets (`[[]` or `[]]`).\n    Although root paths do support globs,\n    Ludusavi internally expands each configured root into one root per glob match,\n    but it did not then escape each expanded root path before integrating it into a larger pattern.\n  * GUI: In the scan results, some elements could get squished with long file paths.\n  * CLI: In the scan results, if you enabled the option to skip backups when there are only removals,\n    those games would still count towards the change tally.\n  * CLI: In the default scan results output format,\n    registry content would be dumped even without `--dump-registry`.\n  * On Windows, some paths were unnecessarily scanned twice.\n  * On Windows, some network share paths were not scanned properly in certain contexts.\n  * When an Rclone command failed,\n    the error message did not include quotes around arguments with spaces,\n    even though the actual command did account for spaces.\n* Changed:\n  * When a disabled game is new or updated in the scan results,\n    that game's change badge will now be faded,\n    and it will be sorted with games that do not have changes.\n  * GUI: In some cases, Ludusavi would automatically close any open modal\n    in order to show a different one,\n    which could be inconvenient if you were filling out fields in certain modals.\n    Now, Ludusavi will redisplay the older modal when the new one is closed.\n  * When Ludusavi checks your non-Steam games added as shortcuts in Steam,\n    it now normalizes the titles to allow for more lenient matching.\n  * Updated translations.\n    (Thanks to contributors on the [Crowdin project](https://crowdin.com/project/ludusavi))",
+      "release_notes_url": "https://github.com/mtkennerly/ludusavi/releases/tag/v0.29.0",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/m/mtkennerly/ludusavi/0.29.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "zip",
+          "nested_type": "portable",
+          "url": "https://github.com/mtkennerly/ludusavi/releases/download/v0.29.0/ludusavi-v0.29.0-win64.zip",
+          "host": "github.com",
+          "filename": "ludusavi-v0.29.0-win64.zip",
+          "sha256": "b1c4e921720c9966b9bf3fee10ea9ee685ccd574a7da94f207270531ad0d31e3"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "zip",
+          "nested_type": "portable",
+          "url": "https://github.com/mtkennerly/ludusavi/releases/download/v0.29.0/ludusavi-v0.29.0-win32.zip",
+          "host": "github.com",
+          "filename": "ludusavi-v0.29.0-win32.zip",
+          "sha256": "cbe87cacb0857ef5f362b8fc241fe154d10cd656da51e47691846442e870796f"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "0.28.0",
+      "release_notes": "* Added:\n  * On Linux, for Lutris roots that point to a Flatpak installation,\n    Ludusavi now checks `$XDG_DATA_HOME` and `$XDG_CONFIG_HOME`\n    inside of the Flatpak installation of Lutris.\n  * Custom games now let you specify installed folder names.\n    This can be used to satisfy the `<base>` and `<game>` path placeholders\n    in cases where Ludusavi can't automatically detect the right folder.\n  * On the \"other\" screen,\n    there is a new option to skip backups when saves are only removed but not added/updated.\n    This can be useful because uninstalling a game may cause some of its data (but not all) to be removed,\n    but you may not want to exclude that data from your backups yet.\n  * CLI: `config show` command.\n  * CLI: The `backup`, `restore`, `cloud upload`, and `cloud download` commands\n    now support a `--gui` option for graphical dialog prompts.\n  * CLI: The `backup` and `restore` commands now support a `--dump-registry` option,\n    which includes the serialized registry content in the output.\n    This may be useful if you're consuming the `--api` output to back up with another tool,\n    but don't have a good way to check the registry keys directly.\n  * CLI: The `find` command now supports `--fuzzy` and `--multiple` options.\n    This is also available for the `api` command's `findTitle` request.\n  * CLI: The `wrap` command now supports several options from the `backup` command:\n    `--path`,\n    `--format`,\n    `--compression`,\n    `--compression-level`,\n    `--full-limit`,\n    `--differential-limit`,\n    `--cloud-sync`,\n    `--no-cloud-sync`.\n* Changed:\n  * When the game list is filtered,\n    the summary line (e.g., \"1 of 10 games\") now reflects the filtered totals.\n  * The `enable/disable all` buttons are now constrained by the active filter.\n  * GUI: Changed some icons to a softer version.\n  * CLI: When using the `--gui` option of any command that supports it,\n    errors at the end of the process will also be reported via dialogs.\n    This does not apply to CLI parse errors.\n  * Application crash and CLI parse errors are now logged.\n  * Updated translations, including partial support for Vietnamese and Swedish.\n    (Thanks to contributors on the [Crowdin project](https://crowdin.com/project/ludusavi))\n* Fixed:\n  * If a custom game's title begins or ends with a space,\n    that custom game will now be ignored.\n    Previously, Ludusavi would make a backup folder for the game including the space,\n    but the OS (namely Windows) would remove the space from the folder title,\n    causing unpredictable behavior when Ludusavi couldn't find the expected folder name.\n  * GUI: In backup mode, if Ludusavi failed to prepare the backup target folder,\n    it would get stuck where you couldn't cancel/restart the operation.\n  * CLI: `find --normalized` now better prioritizes the closest match\n    when multiple manifest entries have the same normalized title.\n  * Some default paths are now formatted more consistently.\n  * GUI: There was an error when the backup/restore paths were relative to the working directory.\n  * When backing up a read-only file using the simple format,\n    Ludusavi would fail to set the backed up file's modified time.",
+      "release_notes_url": "https://github.com/mtkennerly/ludusavi/releases/tag/v0.28.0",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/m/mtkennerly/ludusavi/0.28.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "zip",
+          "nested_type": "portable",
+          "url": "https://github.com/mtkennerly/ludusavi/releases/download/v0.28.0/ludusavi-v0.28.0-win64.zip",
+          "host": "github.com",
+          "filename": "ludusavi-v0.28.0-win64.zip",
+          "sha256": "7838aa43b5682f7a515d7d75f3b3f915ff886ddb02a31461cb81a2bbce66151e"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "zip",
+          "nested_type": "portable",
+          "url": "https://github.com/mtkennerly/ludusavi/releases/download/v0.28.0/ludusavi-v0.28.0-win32.zip",
+          "host": "github.com",
+          "filename": "ludusavi-v0.28.0-win32.zip",
+          "sha256": "ecebf818da65bb414284bf059c7dfabac779aa6f052594b7a4d04efbfa24cba8"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "0.27.0",
+      "release_notes": "* Added:\n  * Support for installing via [cargo-binstall](https://github.com/cargo-bins/cargo-binstall).\n* Changed:\n  * Windows registry backups are now saved as `*.reg` files instead of `*.yaml`.\n    Existing backups will not be affected.\n  * On Linux, Ludusavi previously reported its application ID as just `ludusavi`,\n    which meant the desktop file should be named `ludusavi.desktop` to show the right icon.\n    However, that name does not follow the Freedesktop.org `desktop-entry` specification.\n\n    To better conform, Ludusavi now reports its ID as `com.mtkennerly.ludusavi`\n    (except for Flatpak, which will use `com.github.mtkennerly.ludusavi` for legacy reasons).\n    If you need to preserve the original behavior,\n    you can set `LUDUSAVI_LINUX_APP_ID=ludusavi` in your environment variables.\n\n    ([Prototyped by OlegAckbar](https://github.com/mtkennerly/ludusavi/pull/417))\n  * Dialogs (folder picker and `wrap --gui` prompts) now use GTK on Linux.\n    The previous system relied on Zenity/KDialog,\n    which could behave poorly depending on the version or in a Flatpak context.\n  * The standalone Mac release is now compiled on Mac OS 13 instead of Mac OS 12\n    because of [a change by GitHub](https://github.com/actions/runner-images/issues/10721).\n  * Updated translations.\n    (Thanks to contributors on the [Crowdin project](https://crowdin.com/project/ludusavi))\n* Fixed:\n  * The registry format change also resolved an issue where very large (over 100 MB)\n    `registry.yaml` files could be slow to read and consume a lot of extra memory,\n    whereas the same data in `.reg` format can be loaded without issue.\n  * When set to only keep 1 full backup and 0 differential backups using the simple format,\n    Ludusavi keeps the existing backup in place and just adds/removes any changed files.\n    However, after removing obsolete files, Ludusavi could leave empty directories behind.\n    Now, Ludusavi will clean these up as well after creating a new backup for a game.\n  * GUI: After a backup, if a file were removed,\n    its change status wouldn't immediately refresh.\n  * GUI: When performing a multi-game scan with a filter active,\n    the visible games would be backed up or restored even if they were disabled.\n  * GUI: When performing a multi-game scan on the restore screen with a filter active,\n    the scan would exclude games that were disabled for backup rather than disabled for restore.\n  * Ludusavi would try to scan games (custom or from secondary manifest) with a blank title.\n    In the GUI, they would be omitted from the results,\n    while on the CLI, they would be reported without a title.\n    Now such games are ignored when scanning.",
+      "release_notes_url": "https://github.com/mtkennerly/ludusavi/releases/tag/v0.27.0",
+      "manifest_version": "1.6.0",
+      "manifest_dir": "manifests/m/mtkennerly/ludusavi/0.27.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "zip",
+          "nested_type": "portable",
+          "url": "https://github.com/mtkennerly/ludusavi/releases/download/v0.27.0/ludusavi-v0.27.0-win64.zip",
+          "host": "github.com",
+          "filename": "ludusavi-v0.27.0-win64.zip",
+          "sha256": "17fe88731bf0e7f901faa0a8d6d6057dbcdd12be91f2c1e791b8fb450b753de2"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "zip",
+          "nested_type": "portable",
+          "url": "https://github.com/mtkennerly/ludusavi/releases/download/v0.27.0/ludusavi-v0.27.0-win32.zip",
+          "host": "github.com",
+          "filename": "ludusavi-v0.27.0-win32.zip",
+          "sha256": "7b2d2a9af01be7019589a69df7d89d72aa319f48de62ab2b6900d84793e0c8d1"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "0.26.0",
+      "release_notes": "* Added:\n  * Paths may now use the `<storeGameId>` placeholder.\n    This is supported in Steam, GOG, and Lutris roots.\n    For Steam roots, this also supports shortcuts to non-Steam games,\n    where the placeholder will map to the shortcut's dynamic app ID.\n  * Paths may now use the `<winLocalAppDataLow>` placeholder.\n  * GUI: On the backup and restore screens,\n    if you activate the filter options,\n    then the backup/restore buttons will only process the currently listed games.\n    This allows you to quickly scan a specific subset of games.\n  * You can now choose whether a custom game will override or extend\n    a manifest entry with the same name.\n    Previously, it would always override the manifest entry completely.\n  * GUI: Custom games can now be expanded/collapsed, sorted, and filtered.\n  * GUI: Custom games now have an icon to indicate when they override/extend a manifest entry.\n  * You can now configure redirects to be processed in reverse sequence when restoring.\n  * GUI: On the custom games screen,\n    when you use the button to preview a custom game,\n    the window will switch to the backup screen and show you the results for that game.\n  * GUI: There is now a button to quickly reset the game list filters,\n    while still leaving the filter options open.\n* Fixed:\n  * Files on Windows network shares were not backed up correctly.\n    For example, a file identified as `\\\\localhost\\share\\test.txt`\n    would be backed up as `<game>/drive-____UNC_localhost_share_test.txt`\n    instead of the intended `<game>/drive-____UNC_localhost_share/test.txt`.\n  * When Steam was not installed, the logs would contain a `warning`-level message.\n    This has been demoted to an `info`-level message.\n  * GUI: Fixed some inconsistent spacing between elements.\n  * CLI: On Linux, the `wrap` command's `--infer steam` option would fail\n    to find the `SteamAppId` environment variable due to a case mismatch.\n  * CLI: In some error conditions, the `wrap` command would show an alert\n    and wait for the user to press a key, even if `--force` was specified.\n    Now, with `--force`, Ludusavi will not wait for any input.\n  * Old log files were not deleted when stored on a Windows network share.\n  * GUI: The title filter was case-sensitive.\n* Changed:\n  * GUI: After successfully backing up or restoring a game,\n    the status icons (new/updated/etc) will be cleared for that game.\n  * GUI: If the GUI fails to load, Ludusavi will try to log the error info.\n  * GUI: When you launch Ludusavi, the window now ensures that it gains focus.\n  * GUI: Modals now display on top of the app with a transparent background.\n  * GUI: On the backup and restore screens,\n    the filter controls now wrap depending on the window size.\n  * GUI: The backup format and retention settings are now on the \"other\" screen,\n    instead of being accessed via the gear icon on the backup screen.\n  * GUI: Some uses of \"select\"/\"deselect\" have been changed to \"enable\"/\"disable\".\n  * GUI: The game list filters now have a different background color.\n  * Updated translations.\n    (Thanks to contributors on the [Crowdin project](https://crowdin.com/project/ludusavi))",
+      "release_notes_url": "https://github.com/mtkennerly/ludusavi/releases/tag/v0.26.0",
+      "manifest_version": "1.6.0",
+      "manifest_dir": "manifests/m/mtkennerly/ludusavi/0.26.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "zip",
+          "nested_type": "portable",
+          "url": "https://github.com/mtkennerly/ludusavi/releases/download/v0.26.0/ludusavi-v0.26.0-win64.zip",
+          "host": "github.com",
+          "filename": "ludusavi-v0.26.0-win64.zip",
+          "sha256": "c52bf4a0b640897d53caa03b52e827299449783c32f304220e1f372f47e4393a"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "zip",
+          "nested_type": "portable",
+          "url": "https://github.com/mtkennerly/ludusavi/releases/download/v0.26.0/ludusavi-v0.26.0-win32.zip",
+          "host": "github.com",
+          "filename": "ludusavi-v0.26.0-win32.zip",
+          "sha256": "bdb5a1827df5724c45d3fd23817946f6c3a2a881a8611843e4e7745d11c53d6f"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "0.25.0",
+      "release_notes": "* Added:\n  * You can now ignore specific manifests during scans.\n    For example, if you only want to back up custom games,\n    you can now disable the primary manifest's entries.\n  * GUI: On startup and once every 24 hours,\n    Ludusavi will check if a new version is available and notify you.\n  * GUI: When left open,\n    Ludusavi will automatically check for manifest updates once every 24 hours.\n    Previously, this check only occurred when the app started.\n  * Manifests may now include a `notes` field.\n    If a game has notes in the manifest,\n    then the backup screen will show an info icon next to the game,\n    and you can click the icon to display the notes.\n    The primary manifest does not (yet) contain any notes,\n    so this mainly applies to secondary manifest authors.\n  * GUI: You can now filter scan results by which secondary manifest defined each game.\n    You can also filter to display custom games only.\n  * CLI: The `api` command now supports a `checkAppUpdate` message.\n  * Linux: Added keywords to the `.desktop` file.\n    ([Contributed by Merrit](https://github.com/mtkennerly/ludusavi/pull/377))\n* Fixed:\n  * CLI: Some commands would fail with relative path arguments.\n* Changed:\n  * In the config file, `manifest.url` is now set to `null` by default\n    to indicate that the default URL should be used,\n    rather than explicitly putting the default URL in the file.\n  * Updated translations.\n    (Thanks to contributors on the [Crowdin project](https://crowdin.com/project/ludusavi))",
+      "release_notes_url": "https://github.com/mtkennerly/ludusavi/releases/tag/v0.25.0",
+      "manifest_version": "1.6.0",
+      "manifest_dir": "manifests/m/mtkennerly/ludusavi/0.25.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "zip",
+          "nested_type": "portable",
+          "url": "https://github.com/mtkennerly/ludusavi/releases/download/v0.25.0/ludusavi-v0.25.0-win64.zip",
+          "host": "github.com",
+          "filename": "ludusavi-v0.25.0-win64.zip",
+          "sha256": "391eefd2462f45849a6174589ee225b3667b1022e090ba39445bed4cbfb7d861"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "zip",
+          "nested_type": "portable",
+          "url": "https://github.com/mtkennerly/ludusavi/releases/download/v0.25.0/ludusavi-v0.25.0-win32.zip",
+          "host": "github.com",
+          "filename": "ludusavi-v0.25.0-win32.zip",
+          "sha256": "a36319804bd2b140aad7ed15c6a6b0806c10da23055692926d869d801640b882"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "0.24.3",
+      "release_notes": "* Fixed:\n  * If two consecutive differential backups both ignored *different* save files\n    *and* none of those files were ignored in the associated full backup,\n    then the second differential backup would fail to redeclare\n    the first differential backup's ignored saves.\n  * If you redirected all of the saves for a game that already had a backup,\n    then the next scan would list the game as new instead of updated.\n  * GUI: On Mac, the file/folder selector would cause the app to crash.",
+      "release_notes_url": "https://github.com/mtkennerly/ludusavi/releases/tag/v0.24.3",
+      "manifest_version": "1.6.0",
+      "manifest_dir": "manifests/m/mtkennerly/ludusavi/0.24.3",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "zip",
+          "nested_type": "portable",
+          "url": "https://github.com/mtkennerly/ludusavi/releases/download/v0.24.3/ludusavi-v0.24.3-win64.zip",
+          "host": "github.com",
+          "filename": "ludusavi-v0.24.3-win64.zip",
+          "sha256": "7b9bd1fc60fc883b25c79bd91dbc8993a62e03475da3fff4bfdd317e618a25f8"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "zip",
+          "nested_type": "portable",
+          "url": "https://github.com/mtkennerly/ludusavi/releases/download/v0.24.3/ludusavi-v0.24.3-win32.zip",
+          "host": "github.com",
+          "filename": "ludusavi-v0.24.3-win32.zip",
+          "sha256": "a1cb8c5b4f262978c6d5e80cd086676939b7e3dee68d36ec59506893bd4ed6de"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "0.24.2",
+      "release_notes": "* Fixed:\n  * When multi-backup was enabled and Ludusavi backed up a game for the first time,\n    it would first insert an empty backup in that game's `mapping.yaml`\n    and then insert the real backup after.\n    This behavior was meant for updating old backups from before multi-backup was added,\n    but it was mistakenly being applied to brand new backups as well.\n\n    Ludusavi will automatically detect and fix this.\n    If the empty backup has a differential backup associated,\n    then the oldest differential backup will replace the empty full backup.\n    Otherwise, Ludusavi will remove the entry for the empty backup.\n\n    **If you use Ludusavi's cloud sync feature,**\n    please run a preview in restore mode,\n    which will automatically fix any of these incorrect initial backups,\n    and then perform a full cloud upload on the \"other\" screen.\n  * For Lutris roots, after reading `pga.db`,\n    Ludusavi did not properly combine that data with the data from the `games/*.yml` files.\n    ([Verified by nihaals](https://github.com/mtkennerly/ludusavi/pull/359))\n  * Ludusavi assumed that a Lutris root would contain both `games/` and `pga.db` together.\n    That's true for new installations of Lutris,\n    but older/existing installations would store them separately\n    (e.g., `~/.config/lutris/games` and `~/.local/share/lutris/pga.db`).\n    To fix this, you can now specify a different `pga.db` path explicitly.\n    In some cases, Ludusavi can prompt you to update the root automatically.\n  * CLI: The `find` command's `--steam-id` and `--gog-id` options\n    only considered primary IDs from the manifest.\n    They will now also consider secondary IDs (e.g., for DLC or different editions).\n* Changed:\n  * Updated translations.\n    (Thanks to contributors on the [Crowdin project](https://crowdin.com/project/ludusavi))",
+      "release_notes_url": "https://github.com/mtkennerly/ludusavi/releases/tag/v0.24.2",
+      "manifest_version": "1.6.0",
+      "manifest_dir": "manifests/m/mtkennerly/ludusavi/0.24.2",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "zip",
+          "nested_type": "portable",
+          "url": "https://github.com/mtkennerly/ludusavi/releases/download/v0.24.2/ludusavi-v0.24.2-win64.zip",
+          "host": "github.com",
+          "filename": "ludusavi-v0.24.2-win64.zip",
+          "sha256": "776eaf113cb530442d0c49aa9e927c3030dc83cbc53075b330c4c7c5da4107af"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "zip",
+          "nested_type": "portable",
+          "url": "https://github.com/mtkennerly/ludusavi/releases/download/v0.24.2/ludusavi-v0.24.2-win32.zip",
+          "host": "github.com",
+          "filename": "ludusavi-v0.24.2-win32.zip",
+          "sha256": "8bb2155606be6cb3d5d99ef122cab8f48c11a24b77f1f7c33b43132b8f1dd2d7"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "0.24.1",
+      "release_notes": "* Fixed:\n  * Symlinks were incorrectly traversed when applying redirects.\n    For example, if you had a backup-type redirect from `/old` to `/new`,\n    but `/new` happened to be a symlink to `/newer` on your system,\n    then the backup would incorrectly contain a reference to `/newer`.\n  * Redirects could match a partial folder/file name.\n    For example, a restore-type redirect from `C:/old` to `C:/new`\n    would *also* redirect `C:/older` to `C:/newer` (`C:/[old -> new]er`).\n  * On Linux, if a file name contained a colon (`:`),\n    it would fail to back up.\n  * GUI: When using a game's context menu to create a custom entry,\n    Ludusavi did not scroll down to the new entry.\n* Changed:\n  * Updated translations, including a new translation for Finnish.\n    (Thanks to contributors on the [Crowdin project](https://crowdin.com/project/ludusavi))",
+      "release_notes_url": "https://github.com/mtkennerly/ludusavi/releases/tag/v0.24.1",
+      "manifest_version": "1.6.0",
+      "manifest_dir": "manifests/m/mtkennerly/ludusavi/0.24.1",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "zip",
+          "nested_type": "portable",
+          "url": "https://github.com/mtkennerly/ludusavi/releases/download/v0.24.1/ludusavi-v0.24.1-win64.zip",
+          "host": "github.com",
+          "filename": "ludusavi-v0.24.1-win64.zip",
+          "sha256": "0effa3adbb930e52d05b3bcc7d95235cb2466b952127a45bf23a6edfac328acf"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "zip",
+          "nested_type": "portable",
+          "url": "https://github.com/mtkennerly/ludusavi/releases/download/v0.24.1/ludusavi-v0.24.1-win32.zip",
+          "host": "github.com",
+          "filename": "ludusavi-v0.24.1-win32.zip",
+          "sha256": "c4bd7c68b849e79bd220f1c2773252dc64537cfe74f1fd7e8c21fd79d034f8cd"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "0.24.0",
+      "release_notes": "* Added:\n  * On the \"other\" screen,\n    you can choose not to back up games with cloud support on certain stores.\n    If a game is customized or already has local backups,\n    then Ludusavi will continue backing it up regardless.\n  * For Heroic roots, Ludusavi now supports Amazon and sideloaded games.\n  * For Lutris roots,\n    Ludusavi now scans `pga.db` in addition to `games/*.yml`\n    in case the YAML files do not contain all of the necessary information.\n  * CLI: There is a new `api` command that can be used for bulk queries.\n    Right now, it only supports looking up titles (analogous to the `find` command).\n  * CLI: There is a new `schema` command to display some of Ludusavi's schemas.\n  * CLI: The `find` command now accepts a `--lutris-id` option.\n  * CLI: The `backups` command output now includes each game's backup directory.\n* Changed:\n  * Title normalization now ignores apostrophes and quotation marks\n    (e.g., `ludusavi find --normalized \"Mirrors Edge\"` will find `Mirror's Edge`).\n  * Some additional fields in the config file have been made optional.\n  * Updated translations.\n    (Thanks to contributors on the [Crowdin project](https://crowdin.com/project/ludusavi))\n* Fixed:\n  * For Heroic and Lutris roots,\n    if you had multiple copies of the same game,\n    Ludusavi would only use the metadata from one of them.\n  * GUI: The game-level duplication badge did not always fade out when the conflicts were resolved.",
+      "release_notes_url": "https://github.com/mtkennerly/ludusavi/releases/tag/v0.24.0",
+      "manifest_version": "1.6.0",
+      "manifest_dir": "manifests/m/mtkennerly/ludusavi/0.24.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "zip",
+          "nested_type": "portable",
+          "url": "https://github.com/mtkennerly/ludusavi/releases/download/v0.24.0/ludusavi-v0.24.0-win64.zip",
+          "host": "github.com",
+          "filename": "ludusavi-v0.24.0-win64.zip",
+          "sha256": "6961ee960e1a6c7711be59f07fea49c3fc988e96d1a5ca9cd9e582be36d6182b"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "zip",
+          "nested_type": "portable",
+          "url": "https://github.com/mtkennerly/ludusavi/releases/download/v0.24.0/ludusavi-v0.24.0-win32.zip",
+          "host": "github.com",
+          "filename": "ludusavi-v0.24.0-win32.zip",
+          "sha256": "070c9cd5b492e213a86d917fe3703f3447b2af477a7f60b9a7cdb04271ea71eb"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "0.23.0",
+      "release_notes": "* Added:\n  * CLI: The `wrap` command now supports some new arguments:\n    `--infer steam`, `--infer lutris`, and `--force` to skip confirmations\n  * GUI: File sizes are now displayed for each file and directory.\n    ([Contributed by JackSpagnoli](https://github.com/mtkennerly/ludusavi/pull/308))\n  * When a save fails to back up or restore, you can now see a specific error message per save.\n    Previously, this was only available in the log file.\n    For the GUI, you can hover over the \"failed\" badge to view the error.\n    Note that these errors are shown as-is for troubleshooting and may not be translated.\n  * You can now set aliases to display instead of the original name.\n    This does not affect the CLI when using `--api`.\n  * On Linux, for Steam roots that point to a Flatpak installation,\n    Ludusavi now checks `$XDG_DATA_HOME` and `$XDG_CONFIG_HOME`\n    inside of the Flatpak installation of Steam.\n  * Updated translations, including new in-progress translations for Traditional Chinese and Turkish.\n    (Thanks to contributors on the [Crowdin project](https://crowdin.com/project/ludusavi))\n* Fixed:\n  * Ludusavi would crash when reading a non-UTF-8 mapping.yaml file.\n    This wouldn't normally happen, but could arise from external modifications.\n  * GUI: On Linux with Wayland, the app ID property was not being set,\n    which caused some issues like not showing the window icon and not grouping the window properly.\n    ([Contributed by ReillyBrogan](https://github.com/mtkennerly/ludusavi/pull/334))\n  * CLI: During slow processing (e.g., cloud upload or a game with huge saves),\n    the progress bar timer wouldn't update.\n  * GUI: After performing a cloud upload preview on the other screen,\n    the very next backup preview wouldn't do anything.\n  * GUI: You can now use undo/redo shortcuts for backup comments.\n  * CLI: The `wrap` command did not fail gracefully when the game launch commands were missing.\n  * CLI: Several commands did not resolve aliases.\n  * CLI: The `cloud` commands did not reject unknown game titles.\n  * If a game had more data that failed to back up than succeeded,\n    then the backup size would be reported incorrectly.\n* Changed:\n  * The way Ludusavi parses file paths internally has been overhauled.\n    The majority of the observable behavior is the same,\n    but it is now more predictable and correct when parsing Linux-style paths on Windows and vice versa.\n\n    Some behavioral changes worth noting:\n\n    * You can now configure redirects that change Windows/Linux-style paths into the other format.\n      For example, if you configure a backup redirect from `C:\\games` to `/opt/games`,\n      then the backup will contain references to `/opt/games`.\n      (Previously, `/opt/games` would turn into `C:/opt/games` when parsed on Windows,\n      and `C:\\games` would turn into `./C_/games` when parsed on Linux.)\n    * On Windows, you can no longer write `/games` as an alias of `C:\\games`.\n      These are now treated as distinct paths.\n      (Previously, on Windows, Linux-style paths were interpreted as `C:` paths.)\n    * If you try to restore Windows-style paths on Linux or vice versa,\n      it will now produce an error,\n      unless you've configured an applicable redirect.\n  * GUI: On Windows, the way Ludusavi hides its console in GUI mode has changed,\n    in order to avoid a new false positive from Windows Defender.\n\n    Instead of relaunching itself, Ludusavi now detaches the console from the current instance.\n    This reverts a change from v0.18.1,\n    but care has been taken to address the problems that originally led to that change.\n    If you do notice any issues related to this, please report them.\n  * GUI: Previously, when you changed settings, Ludusavi would save each change immediately.\n    It now waits for 1 second in case there is another change,\n    so that typing and other fast, successive edits are batched.\n  * CLI: Previously, the `restore` and `backups` (not `backup`) commands would return an error\n    if you specified a game that did not have any backups available to restore.\n    This was inconsistent with the `backup` command,\n    which would simply return empty data if there was nothing to back up.\n    Now, `restore` and `backups` will also return empty data if there are no backups.\n  * CLI: Some deprecated flags have been removed from the `backup` command:\n    `--merge`, `--no-merge`, `--update`, and `--try-update`.\n  * When synchronizing to the cloud after a backup,\n    Ludusavi now instructs Rclone to only check paths for games with updated saves.\n    This improves the cloud sync performance.\n  * The following are now configured as default arguments for Rclone:\n    `--fast-list --ignore-checksum`.\n    These should improve performance in most cases.\n    You can change or remove these on the \"other\" screen.\n  * GUI: During a backup or restore,\n    if the \"synchronize automatically\" cloud setting is enabled,\n    then the progress bar will display \"cloud\" instead of \"scan\" during the cloud operations.\n  * Differential backup names now end with \"-diff\".\n    This does not affect existing backups.",
+      "release_notes_url": "https://github.com/mtkennerly/ludusavi/releases/tag/v0.23.0",
+      "manifest_version": "1.6.0",
+      "manifest_dir": "manifests/m/mtkennerly/ludusavi/0.23.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "zip",
+          "nested_type": "portable",
+          "url": "https://github.com/mtkennerly/ludusavi/releases/download/v0.23.0/ludusavi-v0.23.0-win64.zip",
+          "host": "github.com",
+          "filename": "ludusavi-v0.23.0-win64.zip",
+          "sha256": "60cc1368cfaa9bf281f19d62a84037dab9a16e208e220d40b92a3c8106a27dc2"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "zip",
+          "nested_type": "portable",
+          "url": "https://github.com/mtkennerly/ludusavi/releases/download/v0.23.0/ludusavi-v0.23.0-win32.zip",
+          "host": "github.com",
+          "filename": "ludusavi-v0.23.0-win32.zip",
+          "sha256": "30233a013e8d5fa9cbb2fed5a01eca7bdbe099549d4fee3022be14695c1af878"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "0.22.0",
+      "release_notes": "* Added:\n  * You can now configure additional manifests,\n    which Ludusavi will download and use just like the primary one.\n    This allows the community to create additional save lists for specific purposes\n    that might not be covered by PCGamingWiki.\n  * You can now configure a custom game as an alias for another game,\n    without having to make a copy of the other game's info.\n    On the custom games screen,\n    use the dropdown to toggle between \"game\" (default) and \"alias\".\n  * You can now configure roots for OS installations on other drives.\n    New root types: `Windows drive`, `Linux drive`, `Mac drive`\n  * Ludusavi can now scan Legendary games on their own without Heroic.\n    New root type: `Legendary`\n  * CLI: `wrap` command to do a restore before playing a game and a backup afterwards.\n    ([Contributed by sluedecke](https://github.com/mtkennerly/ludusavi/pull/235))\n  * When a path or URL fails to open, additional information is now logged.\n  * On Windows, Ludusavi can now back up additional types of registry data:\n    `REG_NONE`,\n    `REG_DWORD_BIG_ENDIAN`,\n    `REG_LINK`,\n    `REG_RESOURCE_LIST`,\n    `REG_FULL_RESOURCE_DESCRIPTOR`,\n    `REG_RESOURCE_REQUIREMENTS_LIST`.\n  * On Windows, Ludusavi now recognizes if you've moved the `%USERPROFILE%\\Saved Games` folder.\n* Changed:\n  * GUI: A different icon is now used for the button to hide the backup comment field.\n    The previous icon (a red X) could have been misinterpreted as \"delete\" rather than \"close\".\n  * GUI: When you click the filter icon on the backup/restore screen,\n    the title search field is automatically focused.\n  * CLI: Help text is now styled a bit differently.\n* Fixed:\n  * GUI: On some systems using Wayland, Ludusavi would crash on startup.\n  * When storing file modified times in zip archives,\n    if the year is too old for zip to support (i.e., before 1980),\n    Ludusavi will now round up to the earliest supported date (1980-01-01).\n  * When backing up a malformed `dword`-type value from the registry,\n    Ludusavi would silently convert it to a default 0,\n    which could result in data loss when restored.\n    Now, invalid registry values are backed up and restored as-is.\n  * If Ludusavi encountered an error when restoring a specific file,\n    it would retry up to 99 times in case it was just a temporary error.\n    This was primarily intended to handle cases of duplicate backups that might cause a file to be busy,\n    but it would also cause excessive delays for other, persistent errors.\n    Now, Ludusavi will only try once per file.\n  * GUI: When a custom game was disabled, its refresh button would do nothing.\n    The refresh button will now be disabled for that game.",
+      "release_notes_url": "https://github.com/mtkennerly/ludusavi/releases/tag/v0.22.0",
+      "manifest_version": "1.5.0",
+      "manifest_dir": "manifests/m/mtkennerly/ludusavi/0.22.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "zip",
+          "nested_type": "portable",
+          "url": "https://github.com/mtkennerly/ludusavi/releases/download/v0.22.0/ludusavi-v0.22.0-win64.zip",
+          "host": "github.com",
+          "filename": "ludusavi-v0.22.0-win64.zip",
+          "sha256": "19c990c6cedcadc79c266fcc57c614c49b531b9a56745f1f2e7865ffa03e5a2e"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "zip",
+          "nested_type": "portable",
+          "url": "https://github.com/mtkennerly/ludusavi/releases/download/v0.22.0/ludusavi-v0.22.0-win32.zip",
+          "host": "github.com",
+          "filename": "ludusavi-v0.22.0-win32.zip",
+          "sha256": "8c51722543aae9757eb3c609d2e087db6ae2f775e0e4f2fd3f55111bc79c2ca1"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "0.21.0",
+      "release_notes": "* Added:\n  * GUI: Thanks to updates in [Iced](https://github.com/iced-rs/iced),\n    there is now much better support for non-ASCII characters.\n    This means that several translations are now properly supported:\n    Simplified Chinese, Japanese, Korean, and Thai.\n    Unfortunately, there are still technical limitations with Arabic,\n    so that translation remains experimental via the config file.\n  * GUI: For custom games in scan results,\n    you can click on the \"custom\" badge to jump to the corresponding entry.\n* Changed:\n  * GUI: Rendering now uses DirectX/Vulkan/Metal instead of OpenGL.\n    For systems that don't support those, there is a fallback software renderer as well.\n  * GUI: Ludusavi now bundles and uses the Noto Sans font for consistency,\n    but some languages will still depend on your system fonts.\n* Fixed:\n  * If an invalid manifest file were downloaded, Ludusavi would correctly show an error,\n    but then after relaunching, it would get stuck on an \"updating manifest\" screen.\n  * On Linux, if Ludusavi were installed via Flatpak, then `XDG_CONFIG_HOME` and `XDG_DATA_HOME`\n    would be set inside of the Flatpak environment, preventing it from finding some saves.\n    Now, Ludusavi will also check the default paths (`~/.config` and `~/.local/share` respectively).\n  * For Heroic roots, Ludusavi now also checks the `legendaryConfig` folder used by Heroic 1.9.0.\n  * Saves associated with the Ubisoft Game Launcher folder were not detected\n    on Linux when installed with Steam and Proton.\n  * On non-Windows systems, when recursively finding files in a directory,\n    file/folder names containing a backslash would cause an error.\n    For now, these files will be ignored until they are properly supported.\n  * When using shift+click on a path selector icon to browse the path,\n    it will now handle some manifest `<placeholder>`s.\n  * In paths, `<storeUserId>` next to `*` would trigger an error.\n  * GUI: When switching screens and then expanding a section,\n    the scroll position did not remain visually stable.",
+      "release_notes_url": "https://github.com/mtkennerly/ludusavi/releases/tag/v0.21.0",
+      "manifest_version": "1.5.0",
+      "manifest_dir": "manifests/m/mtkennerly/ludusavi/0.21.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "zip",
+          "nested_type": "portable",
+          "url": "https://github.com/mtkennerly/ludusavi/releases/download/v0.21.0/ludusavi-v0.21.0-win64.zip",
+          "host": "github.com",
+          "filename": "ludusavi-v0.21.0-win64.zip",
+          "sha256": "9abf076bbaa1121e63c369a144a737031436ab45b19a6ff126dd2195d61b63dd"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "zip",
+          "nested_type": "portable",
+          "url": "https://github.com/mtkennerly/ludusavi/releases/download/v0.21.0/ludusavi-v0.21.0-win32.zip",
+          "host": "github.com",
+          "filename": "ludusavi-v0.21.0-win32.zip",
+          "sha256": "1cdaae95e9fbee07b6fcdf4084441a0d4e988decb1aae207fff7614ef2ee5888"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "0.20.0",
+      "release_notes": "* Added:\n  * The restore screen now supports deselecting individual saves\n    (like you already could on the backup screen).\n  * You can now use glob syntax for file paths in the \"backup exclusions\" section.\n  * CLI: Commands that take a list of games now support reading stdin (one game per line).\n    For example, `ludusavi find --steam-id 504230 | ludusavi backup --preview`.\n  * CLI: The `find` command will now report multiple results if you don't specify a name or ID.\n    The command also has new options for filtering these results: `--disabled` and `--partial`.\n    For example, `ludusavi find --restore --disabled` will list all games that can be restored and are disabled.\n  * Support for checking secondary/associated Steam IDs for a game.\n    This is mainly useful for discovering Proton prefix folders of DLC,\n    since DLC saves may be kept separately from base game saves.\n    Specifically, this detection is based on the `steamExtra` field from the manifest.\n  * A \"custom\" badge is shown next to custom games in scan results.\n  * Option to filter scan results by change status (new/updated/unchanged/unscanned).\n    ([Contributed by kekonn](https://github.com/mtkennerly/ludusavi/pull/226))\n  * For buttons that open a path selector dialog,\n    shift+click will open the configured path in your file explorer.\n* Fixed:\n  * When restoring registry saves,\n    multi-string values would be restored as expandable string values,\n    and expandable string values would be restored as multi-string values.\n    This only affected the restore process; backups would still be correct.\n    This issue was introduced in v0.18.0.\n  * For Lutris roots, the `<base>` placeholder was resolved generically\n    instead of using the Lutris-specific logic.\n  * For Lutris roots, when inferring the `<base>` from the `exe` field,\n    Ludusavi assumed that the path would be absolute, but it could also be relative.\n    Now, Ludusavi will combine the `prefix` and `exe` fields if necessary.\n* Changed:\n  * All path selectors now use the same icon.\n  * The button to find missing roots now uses a search icon instead of a refresh icon.\n  * Updated translations.\n    (Thanks to contributors on the [Crowdin project](https://crowdin.com/project/ludusavi))",
+      "release_notes_url": "https://github.com/mtkennerly/ludusavi/releases/tag/v0.20.0",
+      "manifest_version": "1.4.0",
+      "manifest_dir": "manifests/m/mtkennerly/ludusavi/0.20.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "zip",
+          "nested_type": "portable",
+          "url": "https://github.com/mtkennerly/ludusavi/releases/download/v0.20.0/ludusavi-v0.20.0-win64.zip",
+          "host": "github.com",
+          "filename": "ludusavi-v0.20.0-win64.zip",
+          "sha256": "cfe6a6115c8c3447c486f9432a6dcbd9146cefe4a45908dec31a35ab2fbb7a74"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "zip",
+          "nested_type": "portable",
+          "url": "https://github.com/mtkennerly/ludusavi/releases/download/v0.20.0/ludusavi-v0.20.0-win32.zip",
+          "host": "github.com",
+          "filename": "ludusavi-v0.20.0-win32.zip",
+          "sha256": "f7a07a14b92fb3d2866023eadbb26337bd5484a5f399e7ee8bd09be63b85e78b"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "0.19.0",
+      "release_notes": "* Added:\n  * On the restore screen, there is a \"validate\" button to check whether\n    your backups are missing any files declared in their mapping.yaml.\n    This is intended to help rectify a bug identified below.\n  * Automatic detection of non-Flatpak Lutris roots (`~/.config/lutris`).\n  * Updated translations.\n    (Thanks to contributors on the [Crowdin project](https://crowdin.com/project/ludusavi))\n\n    A partial translation for Thai has been added, but it only has experimental support\n    because of a [technical limitation](https://github.com/mtkennerly/ludusavi/issues/9).\n    You can enable it by editing the config file directly with language code `th-TH`,\n* Fixed:\n  * If you had configured a backup-only or bidirectional redirect\n    and you were using simple backups,\n    then the first backup for a game would complete successfully,\n    but a subsequent backup would fail because Ludusavi would mark the redirect target\n    as a removed file.\n  * If you had configured a backup-only or bidirectional redirect\n    and you were using zip-based backups,\n    then the redirected files would not be included in the backup.\n\n    You can check if this affects you by going to the restore screen and clicking the \"validate\" button.\n    If it finds any issues, it will prompt you to make new full backups for the games in question.\n  * Compatibility with Heroic 2.7.0+, which now uses `store_cache/gog_library.json` instead of `gog_store/library.json`.\n  * For Lutris, the `game_slug` field is no longer required,\n    since Ludusavi only uses it for logging when available.\n  * The Spanish and Russian translations were set incorrectly in the config file.\n    If you selected Spanish, it would display normally, but the config file would be set to Russian.\n    If you selected Russian and restarted the app, it would display in Japanese.",
+      "release_notes_url": "https://github.com/mtkennerly/ludusavi/releases/tag/v0.19.0",
+      "manifest_version": "1.4.0",
+      "manifest_dir": "manifests/m/mtkennerly/ludusavi/0.19.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "zip",
+          "nested_type": "portable",
+          "url": "https://github.com/mtkennerly/ludusavi/releases/download/v0.19.0/ludusavi-v0.19.0-win64.zip",
+          "host": "github.com",
+          "filename": "ludusavi-v0.19.0-win64.zip",
+          "sha256": "94dc73c6c631ee4acbb844f7910bde209e39f0b41331cca9ea81092232a8d9c3"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "zip",
+          "nested_type": "portable",
+          "url": "https://github.com/mtkennerly/ludusavi/releases/download/v0.19.0/ludusavi-v0.19.0-win32.zip",
+          "host": "github.com",
+          "filename": "ludusavi-v0.19.0-win32.zip",
+          "sha256": "08f3ec6e0e7b6bd2f41aa6fa94a03c7d89b40e288a1df6bd86ad8184f1c893f2"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "0.18.2",
+      "release_notes": "* Fixed:\n  * When a Lutris game file does not include the `game > working_dir` field,\n    Ludusavi will now try to fall back to the `game > exe` field and cut off the file name.\n    Ludusavi will also log a more specific message when an expected field is missing.",
+      "release_notes_url": "https://github.com/mtkennerly/ludusavi/releases/tag/v0.18.2",
+      "manifest_version": "1.4.0",
+      "manifest_dir": "manifests/m/mtkennerly/ludusavi/0.18.2",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "zip",
+          "nested_type": "portable",
+          "url": "https://github.com/mtkennerly/ludusavi/releases/download/v0.18.2/ludusavi-v0.18.2-win64.zip",
+          "host": "github.com",
+          "filename": "ludusavi-v0.18.2-win64.zip",
+          "sha256": "5fbb9be40a2f624d74dbdf42078ac871b393598f20bfaa098d3f5058872083a2"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "zip",
+          "nested_type": "portable",
+          "url": "https://github.com/mtkennerly/ludusavi/releases/download/v0.18.2/ludusavi-v0.18.2-win32.zip",
+          "host": "github.com",
+          "filename": "ludusavi-v0.18.2-win32.zip",
+          "sha256": "558956171a22b0af9306bb7090bad4f901d0513b3a9274f94247f94290b952a6"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "0.18.1",
+      "release_notes": "* Fixed:\n  * Cloud backups would fail if the cloud path contained a backslash (`\\`).\n  * On Windows, if the default terminal application was the [Windows Terminal](https://aka.ms/terminal)\n    (as opposed to the older Windows Console Host), then a couple of problems would happen\n    when Ludusavi was launched from Windows Explorer:\n\n    * An empty console window would stay open along with the GUI.\n    * Asynchronous Rclone commands would fail.\n\n    This was ultimately related to how Ludusavi hides the console in GUI mode.\n    Now, instead of removing the console from the currently running instance,\n    Ludusavi simply relaunches itself in a detached state.",
+      "release_notes_url": "https://github.com/mtkennerly/ludusavi/releases/tag/v0.18.1",
+      "manifest_version": "1.4.0",
+      "manifest_dir": "manifests/m/mtkennerly/ludusavi/0.18.1",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "zip",
+          "nested_type": "portable",
+          "url": "https://github.com/mtkennerly/ludusavi/releases/download/v0.18.1/ludusavi-v0.18.1-win64.zip",
+          "host": "github.com",
+          "filename": "ludusavi-v0.18.1-win64.zip",
+          "sha256": "25882182df1d0b2e192c3c2d4d189c600b84951882827ffe055f5b3e9acf21a7"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "zip",
+          "nested_type": "portable",
+          "url": "https://github.com/mtkennerly/ludusavi/releases/download/v0.18.1/ludusavi-v0.18.1-win32.zip",
+          "host": "github.com",
+          "filename": "ludusavi-v0.18.1-win32.zip",
+          "sha256": "04332c9decea96dade509ed6e6b7a7a88f04c500dd9ce4856d98925a4da5db1a"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "0.18.0",
+      "release_notes": "* Added:\n  * You can now upload backups to the cloud.\n    This integrates with [Rclone](https://rclone.org), so you can use any cloud system that it supports,\n    and Ludusavi can help you configure some of the more common ones:\n    Google Drive, OneDrive, Dropbox, Box, FTP servers, SMB servers, and WebDAV servers.\n\n    For the GUI, refer to the \"cloud\" section on the \"other\" screen.\n    For the CLI, use the `cloud` command group (e.g., `ludusavi cloud upload`).\n  * The Lutris launcher is now supported as a root type.\n    Ludusavi can find saves from Wine prefixes configured in Lutris.\n  * The EA app is now supported as a root type.\n  * On the restore screen, you can lock a backup\n    so that it is kept indefinitely regardless of your retention settings.\n  * Progress bars now show additional information (operation label, elapsed time, exact progress count).\n  * Backups now record the operating system on which they were created.\n    For the GUI, this is shown as a badge on the restore screen if you select a non-native backup.\n    For the CLI, this is included in the output of the `backups` command.\n  * Ludusavi now supports Flatpak IDs (if present in the manifest)\n    in order to infer the correct `XDG_DATA_HOME` and `XDG_CONFIG_HOME`.\n    At this time, the primary manifest does not specify Flatpak IDs for any games,\n    but any such additions can be supported transparently in the future.\n  * GUI: You can use (shift+)tab to cycle through text fields.\n  * GUI: Input fields show an error icon for paths like `http://` and `ssh://`\n    since these are not supported and will be mangled into a local path.\n  * CLI: A standalone `manifest update` command.\n* Changed:\n  * The \"merge\" option has been removed, and merging is now always enforced.\n    This option made sense before Ludusavi supported differential and cloud backups,\n    but there was not much reason to turn off merging anymore.\n\n    The CLI `backup` command's `--merge`/`--no-merge` flags are now ignored and will be removed in a future release.\n  * CLI: The `backup` command's `--update`/`--try-update` flags are deprecated and will be removed in a future release.\n    It was confusing because Ludusavi could still update the manifest without either flag,\n    and other commands would also update the manifest but without equivalent flags to adjust the behavior.\n\n    To simplify this and for consistency with the GUI, now the CLI will update the manifest automatically by default.\n    To disable this, use the new `--no-manifest-update` global flag, which works across commands.\n    To ignore errors in the update, use the new `--try-manifest-update` global flag.\n  * CLI: The deprecated `--by-steam-id` option has been removed from the `backup`, `backups`, and `restore` commands.\n    You can use the `find` command to replicate this functionality.\n  * CLI: Using `--api` mode would silence some human-readable errors that would otherwise go on stderr.\n    Since the API output itself goes on stdout, there's no harm leaving the other messages on stderr,\n    so they are now allowed to print.\n    In the future, these messages may be integrated into the API output directly.\n  * GUI: If you try to close the program while an operation is ongoing,\n    Ludusavi will cancel the operation cleanly first before closing.\n    To skip the cleanup and force an immediate close (like in previous versions),\n    you can simply try to quit a second time, but this isn't recommended if you can help it.\n  * GUI: Subsections now have a slightly distinct background color to help tell them apart.\n  * GUI: Adjusted some spacing/padding. A few more scanned games can fit on screen now.\n  * Log files now include timestamps.\n  * Some obsolete fields were removed from the config file.\n    This won't have any effect on you unless you were using a version older than v0.14.0.\n    If so, then just update to v0.17.1 first so that Ludusavi can migrate the affected settings.\n    Fields: `manifest.etag`, `backup.recentGames`, `restore.recentGames`, and `restore.redirects`.\n  * Some config fields weren't serialized if they matched the default value.\n    Now they're serialized anyway in case the default value were to ever change.\n    Fields: `backup.filter.excludeStoreScreenshots`, `scan.showDeselectedGames`, `scan.showUnchangedGames`, and `scan.showUnscannedGames`.\n  * Updated translations.\n    (Thanks to contributors on the [Crowdin project](https://crowdin.com/project/ludusavi))\n* Fixed:\n  * Significantly improved performance of zip file extraction.\n    Ludusavi had been unnecessarily reopening the zip for each file inside.\n    In the most extreme case tested (40,864 files and 8.70 GB for a single game),\n    the time was reduced from 12+ hours to 4 minutes.\n  * In secondary manifests, relative paths (beginning with `./` and `../`) were not correctly resolved.\n  * GUI: In some cases, the scroll position would be set incorrectly\n    when changing screens or when closing a modal.\n  * CLI: A bare `manifest` command was allowed, even though it did nothing.\n    You can still use `manifest --help` for subcommand info.\n  * The log message \"ignoring unrecognized Heroic game\" could be recorded incorrectly when doing partial scans.",
+      "release_notes_url": "https://github.com/mtkennerly/ludusavi/releases/tag/v0.18.0",
+      "manifest_version": "1.4.0",
+      "manifest_dir": "manifests/m/mtkennerly/ludusavi/0.18.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "zip",
+          "nested_type": "portable",
+          "url": "https://github.com/mtkennerly/ludusavi/releases/download/v0.18.0/ludusavi-v0.18.0-win64.zip",
+          "host": "github.com",
+          "filename": "ludusavi-v0.18.0-win64.zip",
+          "sha256": "da003ecbcd59e8045e3b814ee9166fe405c0db1659625bca050f283c1f9b0440"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "zip",
+          "nested_type": "portable",
+          "url": "https://github.com/mtkennerly/ludusavi/releases/download/v0.18.0/ludusavi-v0.18.0-win32.zip",
+          "host": "github.com",
+          "filename": "ludusavi-v0.18.0-win32.zip",
+          "sha256": "cfa91ed7d2fb5a3a32f7f77f138dd3641a33b79e926754cb34fbdec6048a34b1"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "0.17.1",
+      "release_notes": "* Fixed:\n  * As part of the thread configuration feature in v0.17.0,\n    Ludusavi started defining a custom Tokio runtime initialization.\n    However, this did not enable Tokio's IO and time features,\n    resulting in a crash when attempting to display timed notifications.\n  * When using the \"customize\" option from the scan list,\n    the new custom game's fields were not filled in properly.\n  * GUI: If a game was disabled,\n    then the \"back up\" option in that game's \"...\" menu would not do anything.\n  * GUI: If you scanned a few specific games in the list,\n    but there were others in an unscanned state (recent games from a previous session),\n    then the next full backup would only process the few games that were scanned.",
+      "release_notes_url": "https://github.com/mtkennerly/ludusavi/releases/tag/v0.17.1",
+      "manifest_version": "1.4.0",
+      "manifest_dir": "manifests/m/mtkennerly/ludusavi/0.17.1",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "zip",
+          "nested_type": "portable",
+          "url": "https://github.com/mtkennerly/ludusavi/releases/download/v0.17.1/ludusavi-v0.17.1-win64.zip",
+          "host": "github.com",
+          "filename": "ludusavi-v0.17.1-win64.zip",
+          "sha256": "78d8bcf25e827c77f95064d61af5377565b5e423224377ad5a05b9bc770973b5"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "zip",
+          "nested_type": "portable",
+          "url": "https://github.com/mtkennerly/ludusavi/releases/download/v0.17.1/ludusavi-v0.17.1-win32.zip",
+          "host": "github.com",
+          "filename": "ludusavi-v0.17.1-win32.zip",
+          "sha256": "a478cd09362bfef9e63792e13e9543b26669326c879ecf6b17017544d569f03d"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "0.17.0",
+      "release_notes": "* Added:\n  * A new \"removed\" status (icon: `x`) is now displayed for saves.\n    This indicates that a save from the latest backup no longer exists on the system.\n    If a game has some removed saves, then that game will be marked as updated and will trigger a new backup.\n    If 100% of a game's saves are removed, then the game won't be listed, and no backup will be performed.\n  * Support for secondary manifests bundled with games.\n    If a game includes a `.ludusavi.yaml` file,\n    then it will be incorporated into the backup scan.\n  * Option to sort games by status: new -> different -> same -> unscanned.\n    This is now the default sort order for new installations of Ludusavi.\n  * Option to override the maximum threads used for scanning games in parallel.\n    You can also override this via the `LUDUSAVI_THREADS` environment variable.\n  * GUI: On the backup/restore screen, you can click on the \"duplicates\" badge next to a game\n    to filter the list down to just the games that conflict with it.\n    You can click the badge again to reset the filter.\n    If the badge is faded out, that means the conflicting saves have been resolved.\n  * GUI: On the backup/restore screen, you can use the filter icon to show games\n    based on whether they are enabled and whether they have duplicate or ignored saves.\n    These filters are reset when you close the program.\n  * GUI: On the other screen, there are new options to hide certain kinds of games.\n    You can now hide games that are deselected, unchanged, and unscanned.\n    These settings are saved between sessions.\n  * CLI: Backup comments are now included in the output of the `backups` command.\n  * CLI: Registry values now have the `duplicatedBy` field, like files and registry keys.\n* Changed:\n  * The standalone Linux release is now compiled on Ubuntu 20.04 instead of Ubuntu 18.04\n    because of [a change by GitHub](https://github.com/actions/runner-images/issues/6002).\n  * When making a new backup for a game,\n    if the backup retention limits are reached for that game,\n    but your full backup limit is only 1 and you have differential backups enabled,\n    Ludusavi will now prune only the oldest differential backup and then make a new differential.\n\n    Previously, Ludusavi would prune the full backup along with its associated differentials\n    and then make a new full backup.\n    That is still the case when your full backup limit is 2 or more,\n    but there is now a special exception when it is only set to 1.\n  * GUI: In the save file hierarchy, if a folder is disabled, it will now be collapsed by default.\n    Also, when you re-scan a single game, its folders remain expanded or collapsed as you had them\n    instead of reverting to the default state.\n  * GUI: On the backup and restore screens, the search icon has been replaced with a filter icon,\n    which reveals the existing title search along with the new filters described above.\n    The sort settings are now always visible, and the \"reversed\" checkbox is replaced with an ascending/descending icon.\n  * GUI: On the backup screen, the gear icon is now on the top row.\n* Fixed:\n  * Ludusavi only pruned old backups that exceeded your retention settings\n    when making a new full backup, but not when making a new differential backup.\n    Now, pruning is also performed as needed after a differential backup.\n  * The `backups` command needlessly performed a full restoration preview when determining the available backups.\n    Now, it only reads the `mapping.yaml` file for each game.\n  * When using Heroic on Linux to run Windows games,\n    save paths in the game install folders are now checked case-insensitively.\n  * When a registry key was toggled off, but one of its values was toggled on,\n    the key and value would not be backed up.\n    Now, the key will be included along with just the selected values.\n    The inverse (key toggled on and values toggled off) was working correctly.\n  * GUI: The window would lock up briefly at the start of a backup/restore.\n    This was more noticeable on slower systems.\n  * GUI: On the backup screen, in the list of saves for each game,\n    you can now toggle the file system root when it is on a line of its own.\n    Previously, it did not have a checkbox in this case.\n  * GUI: On the other screen, backup exclusions could be formatted incorrectly\n    if you tried to undo/redo before making any changes to them.\n  * GUI: On Mac, if a backup included multiple direct children of the root directory,\n    then the first entry in the list would be displayed blank.\n    It now correctly shows \"/\" to indicate the root directory.\n  * GUI: On Mac, undo now uses the standard shortcut cmd+z instead of ctrl+z.",
+      "release_notes_url": "https://github.com/mtkennerly/ludusavi/releases/tag/v0.17.0",
+      "manifest_version": "1.4.0",
+      "manifest_dir": "manifests/m/mtkennerly/ludusavi/0.17.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "zip",
+          "nested_type": "portable",
+          "url": "https://github.com/mtkennerly/ludusavi/releases/download/v0.17.0/ludusavi-v0.17.0-win64.zip",
+          "host": "github.com",
+          "filename": "ludusavi-v0.17.0-win64.zip",
+          "sha256": "80f24052475c34592d076938d17b259e8564f2d1af2594a0896aaae2636c110b"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "zip",
+          "nested_type": "portable",
+          "url": "https://github.com/mtkennerly/ludusavi/releases/download/v0.17.0/ludusavi-v0.17.0-win32.zip",
+          "host": "github.com",
+          "filename": "ludusavi-v0.17.0-win32.zip",
+          "sha256": "02ccc763fb09b3990c5c4c973a16108d80b17d6f52132fbd4fd4dd91a2677cdf"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "0.16.0",
+      "release_notes": "Added:\n  Registry values are now listed individually, not just keys. This also means you can exclude specific values from the backup.\n  Registry backups now include binary values.\n  Registry backups now handle alternatives to HKEY_LOCAL_MACHINE\\SOFTWARE. For example, when Ludusavi tries to find HKEY_LOCAL_MACHINE\\SOFTWARE\\example, it will now also look for:\n    HKEY_LOCAL_MACHINE\\SOFTWARE\\Wow6432Node\\example\n    HKEY_CURRENT_USER\\Software\\Classes\\VirtualStore\\MACHINE\\SOFTWARE\\example\n    HKEY_CURRENT_USER\\Software\\Classes\\VirtualStore\\MACHINE\\SOFTWARE\\Wow6432Node\\example\n  GUI: In restore mode, you can create a comment on each backup. You can use this to keep track of how each backup reflects your game progress.\n  GUI: You can now reorder custom games, roots, redirects, and ignored paths/registry.\n  CLI: manifest show command.\n  CLI: --compression-level option for the backup command.\n  Updated translations, including new/partial translations for Dutch, French, Russian, and Ukrainian. (Thanks to contributors on the Crowdin project)\n  A translation for Japanese has also been added, but it only has experimental support because of a technical limitation. You can enable it by editing the config file directly with language code ja-JP,\nFixed:\n\t  When a save file failed to be backed up, Ludusavi would still record that file in the backup's mapping.yaml. Because of this, when Ludusavi would later check whether a new backup was needed, it would assume that the failed file had been backed up previously. Now, failed files are not recorded in mapping.yaml, so subsequent scans will detect that they still need to be backed up.\n\t  Heroic Wine/Proton prefixes containing a pfx subfolder were not detected.\n\t  Along with any explicit installDir entries in the manifest, Ludusavi tries to find each game's install directory based on that game's title. However, if that title was not valid as a folder name, then Ludusavi would never find it. Now, Ludusavi will ignore characters like : and ? that cannot appear in folder names.\n\t  For native Linux games installed with the Heroic launcher, the <storeUserId> path placeholder is now handled in order to detect more saves. (Contributed by sluedecke)\n\t  Ludusavi currently cannot back up registry keys whose names contain a forward slash. This limitation still exists, but now such keys are no longer listed incorrectly as two separate keys. This was only a display issue, because such keys were not included in the backup regardless.\n\t  GUI: If some saves failed to back up, then the scan buttons would stay deactivated, and you would have to reopen the program in order to do another scan.\n\t  GUI: If a game had a new registry value inside of a key that also contained other keys, then the game would be flagged as changed, but not the key with the new value. Now that values are listed individually, you can tell what changed.\n\t  GUI: Scrollbar position on the other screen overlapped some content.\n\t  GUI: Scroll position is once again preserved when switching between screens.\n\t  GUI: Some inconsistent element sizes and spacing.\nChanged:\n\t  GUI: Moved roots to the other screen.\n\t  GUI: Thanks to updates in Iced:\n\t    Text fields now have a blinking cursor.\n\t    Text fields now support shift+click to select text.\n\t  Thanks to updates in steamlocate, the titles of Steam shortcuts for non-Steam games are now looked up case-insensitively.",
+      "release_notes_url": "https://github.com/mtkennerly/ludusavi/releases/tag/v0.16.0",
+      "manifest_version": "1.4.0",
+      "manifest_dir": "manifests/m/mtkennerly/ludusavi/0.16.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "zip",
+          "nested_type": "portable",
+          "url": "https://github.com/mtkennerly/ludusavi/releases/download/v0.16.0/ludusavi-v0.16.0-win64.zip",
+          "host": "github.com",
+          "filename": "ludusavi-v0.16.0-win64.zip",
+          "sha256": "af9d346ec1a1eeb57a8de5a075420cc017353522c3afc03f9f0742adf52a7e07"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "zip",
+          "nested_type": "portable",
+          "url": "https://github.com/mtkennerly/ludusavi/releases/download/v0.16.0/ludusavi-v0.16.0-win32.zip",
+          "host": "github.com",
+          "filename": "ludusavi-v0.16.0-win32.zip",
+          "sha256": "d8e9ba3aca922a2d7efc657234a53dce9e4fdcf8906bb3b993068c1c7c6993e1"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "0.15.2",
+      "release_notes": "Fixed:\n  Native registry saves on Windows were not restored.\n  When switching between dropdowns, they would briefly flicker with incorrect content.\n  Game titles starting with a lowercase letter were listed after all titles starting with an uppercase letter.\n  When using the folder picker for roots and custom game files, glob special characters were not escaped.",
+      "release_notes_url": "https://github.com/mtkennerly/ludusavi/releases/tag/v0.15.2",
+      "manifest_version": "1.4.0",
+      "manifest_dir": "manifests/m/mtkennerly/ludusavi/0.15.2",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "zip",
+          "nested_type": "portable",
+          "url": "https://github.com/mtkennerly/ludusavi/releases/download/v0.15.2/ludusavi-v0.15.2-win64.zip",
+          "host": "github.com",
+          "filename": "ludusavi-v0.15.2-win64.zip",
+          "sha256": "a3ad32242091be5bb36c953f20f070ce59eaec86b22d2fda7a84ca4d0fee11c6"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "zip",
+          "nested_type": "portable",
+          "url": "https://github.com/mtkennerly/ludusavi/releases/download/v0.15.2/ludusavi-v0.15.2-win32.zip",
+          "host": "github.com",
+          "filename": "ludusavi-v0.15.2-win32.zip",
+          "sha256": "cf07b8d49cfa43c1f51d302d9adc368422792c98cc5483dd5e97fd30a70d1e9b"
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "version": "0.31.0",
+      "release_date": "2026-04-04",
+      "installers": [
+        {
+          "platform": "linux",
+          "architecture": "arm64",
+          "type": "flatpak",
+          "url": "https://dl.flathub.org/repo/appstream/com.github.mtkennerly.ludusavi.flatpakref",
+          "host": "dl.flathub.org",
+          "filename": "com.github.mtkennerly.ludusavi.flatpakref",
+          "no_checksum": true
+        },
+        {
+          "platform": "linux",
+          "architecture": "x64",
+          "type": "flatpak",
+          "url": "https://dl.flathub.org/repo/appstream/com.github.mtkennerly.ludusavi.flatpakref",
+          "host": "dl.flathub.org",
+          "filename": "com.github.mtkennerly.ludusavi.flatpakref",
+          "no_checksum": true
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "level": 0,
+    "label": "Hashes copied from upstream package manifests (winget-pkgs, Homebrew cask). Not independently re-computed; signatures not checked. Linux (Flatpak) installs come from Flathub, whose repository is signed; Flathub publishes no file checksum.",
+    "checks": {
+      "hash_in_manifest": true,
+      "hash_recomputed": false,
+      "signature_checked": false
+    }
+  },
+  "provenance": [
+    {
+      "source": "winget-pkgs",
+      "platform": "windows",
+      "repo": "https://github.com/microsoft/winget-pkgs",
+      "commit": "e2d51af5c074699e896b2718a029a7210ea2fe33",
+      "retrieved_at": "2026-12-13T20:41:54.888Z",
+      "path": "manifests/m/mtkennerly/ludusavi"
+    },
+    {
+      "source": "flathub",
+      "platform": "linux",
+      "repo": "https://github.com/flathub/com.github.mtkennerly.ludusavi",
+      "retrieved_at": "2026-12-13T20:42:01.489Z",
+      "path": "api/v2/appstream/com.github.mtkennerly.ludusavi",
+      "api_url": "https://flathub.org/api/v2/appstream/com.github.mtkennerly.ludusavi",
+      "content_sha256": "eca757a0467c05b9a288da2258c827d8cbe260cf28b6bfd94180beb1202ef500"
+    }
+  ],
+  "flathub": {
+    "app_id": "com.github.mtkennerly.ludusavi",
+    "page_url": "https://flathub.org/apps/com.github.mtkennerly.ludusavi",
+    "repo_url": "https://github.com/flathub/com.github.mtkennerly.ludusavi",
+    "install_command": "flatpak install flathub com.github.mtkennerly.ludusavi",
+    "run_command": "flatpak run com.github.mtkennerly.ludusavi",
+    "verified": true,
+    "verification": {
+      "method": "login_provider",
+      "login_provider": "github",
+      "login_name": "mtkennerly",
+      "login_is_organization": true,
+      "verified_on": "2023-04-22"
+    },
+    "license": "MIT",
+    "free_license": true,
+    "developer_name": "mtkennerly",
+    "categories": [
+      "Utility",
+      "Archiving",
+      "Compression"
+    ],
+    "download_size": 43380819,
+    "installed_size": 121206272,
+    "arches": [
+      "arm64",
+      "x64"
+    ]
+  }
+}
