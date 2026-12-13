@@ -504,6 +504,9 @@ async function main() {
           .map(clean);
         rec.versions = [...merged, ...rec.versions.filter((v) => (v.platform ?? 'windows') !== 'windows')];
         rec.versions_total.windows += merged.length - win.length;
+        // When winget deletes its newest version (Chrome 158 while 159 was on its way), that kept version is still the
+        // newest one listed, so it stays the latest: the page lists versions newest first and marks the first as latest.
+        rec.latest_versions.windows = merged[0].version;
       }
     }
     // Linux (Flathub) data is owned by scripts/flathub.mjs, which runs after this step. Carry it over so a re-read of the
