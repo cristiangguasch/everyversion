@@ -243,6 +243,7 @@ const imageMeta = (image) => image
 
 // Small marks for the verification byline (decorative; the name follows each one).
 const ICON_CLAUDE = '<svg class="ck-ico" viewBox="0 0 24 24" aria-hidden="true"><g stroke="#d97757" stroke-width="2.6" stroke-linecap="round"><path d="M12 3v6M12 15v6M3 12h6M15 12h6M5.6 5.6l4.2 4.2M14.2 14.2l4.2 4.2M18.4 5.6l-4.2 4.2M9.8 14.2l-4.2 4.2"/></g></svg>';
+const ICON_MALWARE = '<svg class="ck-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l8 3v6.2c0 5-3.4 8.4-8 9.8-4.6-1.4-8-4.8-8-9.8V5.5l8-3z" fill="#2f855a"/><path d="M8.5 12.2l2.4 2.4 4.6-4.8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const ICON_VT = '<svg class="ck-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="4" fill="#394eff"/><path d="M8 7l6 5-6 5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
 // AI menu on app pages: small monochrome marks for each item (decorative; each item is named in text).
@@ -396,6 +397,53 @@ try {
   VT = JSON.parse(readFileSync(join(ROOT, 'data', 'virustotal.json'), 'utf8'));
 } catch {}
 const vtUrl = (sha) => `https://www.virustotal.com/gui/file/${sha}`;
+// Malware check (scripts/hashfeeds.mjs): every file of every version looked up by SHA-256 on MalwareBazaar (known malware
+// samples) and CIRCL hashlookup (known files). Keyed by SHA-256. Absent = not looked up yet.
+let SCANS = {};
+try {
+  SCANS = JSON.parse(readFileSync(join(ROOT, 'data', 'scans.json'), 'utf8'));
+} catch {}
+// Listings reviewed by hand (config/scan-overrides.json): a reviewed false positive is still shown, with its note,
+// but no longer lowers the rating.
+let SCAN_OVERRIDES = {};
+try {
+  SCAN_OVERRIDES = JSON.parse(readFileSync(join(ROOT, 'config', 'scan-overrides.json'), 'utf8'));
+} catch {}
+const mbUrl = (sha) => `https://bazaar.abuse.ch/sample/${sha}/`;
+// { listed, checked_at, circl } once MalwareBazaar was asked; null before. Only a MalwareBazaar listing counts:
+// CIRCL's "known file" is shown for reference and never changes a rating.
+const malwareOf = (sha) => {
+  const s = sha ? SCANS[String(sha).toLowerCase()] : null;
+  if (!s?.malwarebazaar) return null;
+  const review = s.malwarebazaar.found ? SCAN_OVERRIDES[String(sha).toLowerCase()] || null : null;
+  // counts: a listing that has not been reviewed as a false positive (only these lower a rating)
+  return { listed: !!s.malwarebazaar.found, counts: !!s.malwarebazaar.found && review?.verdict !== 'false-positive', review, checked_at: s.malwarebazaar.checked_at, mb: s.malwarebazaar, circl: s.circl || null };
+};
+const malwareCell = (sha) => {
+  const m = malwareOf(sha);
+  if (!m) return '<span class="host">Not checked yet</span>';
+  if (m.listed && !m.counts) return `Listed on MalwareBazaar, reviewed: false positive<span class="host">${esc(m.review.note)} Reviewed ${esc(m.review.reviewed_at)} · <a href="${esc(mbUrl(String(sha).toLowerCase()))}" rel="noopener nofollow">MalwareBazaar record</a></span>`;
+  if (m.listed) return `<strong>Listed on MalwareBazaar</strong><span class="host"><a href="${esc(mbUrl(String(sha).toLowerCase()))}" rel="noopener nofollow">Open the record</a> · ${esc(m.checked_at)}</span>`;
+  return `Not listed<span class="host">MalwareBazaar${m.circl?.found ? ' · known file on CIRCL' : ''} · ${esc(m.checked_at)}</span>`;
+};
+// JSON twin: malware check per SHA-256 of every listed file, with the sources and dates as stored.
+const malwareTwin = (rec) => {
+  const out = {};
+  for (const v of rec.versions) for (const i of v.installers) {
+    const sha = (i.sha256 || ownSha(rec.slug, i) || '').toLowerCase();
+    const m = malwareOf(sha);
+    if (m && !out[sha]) out[sha] = { malwarebazaar: { listed: m.listed, checked_at: m.checked_at, ...(m.listed ? { url: mbUrl(sha), tags: m.mb.tags || [], first_seen: m.mb.first_seen || null } : {}), ...(m.review ? { review: { verdict: m.review.verdict, reviewed_at: m.review.reviewed_at, note: m.review.note } } : {}) }, ...(m.circl ? { circl_hashlookup: { known: !!m.circl.found, checked_at: m.circl.checked_at } } : {}) };
+  }
+  return Object.keys(out).length ? { malware_check: { about: `${SITE.url}/about/#malware-check`, files: out } } : {};
+};
+const malwareText = (sha) => {
+  const m = malwareOf(sha);
+  if (!m) return 'not checked yet';
+  if (m.listed && !m.counts) return `listed on MalwareBazaar (${mbUrl(String(sha).toLowerCase())}), REVIEWED ${m.review.reviewed_at} as a false positive: ${m.review.note}`;
+  return m.listed
+    ? `LISTED on MalwareBazaar (${mbUrl(String(sha).toLowerCase())}${m.mb.tags?.length ? `; tags: ${m.mb.tags.join(', ')}` : ''}; first seen ${m.mb.first_seen || 'unknown'}), checked ${m.checked_at}`
+    : `not listed on MalwareBazaar${m.circl?.found ? '; known file on CIRCL hashlookup' : ''}, checked ${m.checked_at}`;
+};
 // Per-installer results of our own checks, by app slug then download URL (filled by mergeVerification).
 const VERIF_FILES = new Map();
 
@@ -489,12 +537,13 @@ ${mac ? '' : `<td>${esc(scopeLabel(i) || '—')}${localeLabel(i) ? `<span class=
 `}${mac ? `<td>${esc(i.min_os_version ? `macOS ${i.min_os_version}+` : '—')}</td>
 <td><span class="fn">${esc(i.filename)}</span>${i.version ? `<span class="host">version ${esc(i.version)}</span>` : ''}<span class="host">${esc(i.host)}</span></td>
 ` : ''}<td>${i.sha256 || ownSha(slug, i) ? `<code class="hash">${esc(i.sha256 || ownSha(slug, i))}</code>${i.sha256 ? '' : '<span class="host">Computed by us</span>'}` : '<span class="host">Not provided</span>'}</td>
+<td>${i.sha256 || ownSha(slug, i) ? malwareCell(i.sha256 || ownSha(slug, i)) : '<span class="host">No checksum to look up</span>'}</td>
 <td>${deadOf(i) ? `${deadBtn(i, 'btn')}<span class="host">Link returns ${deadOf(i).status}</span>` : `<a class="btn" href="${esc(i.url)}" rel="noopener nofollow" data-t="download" data-slot="version" data-pl="${platform}" data-ar="${esc(i.architecture)}" data-ty="${esc(i.type)}" data-h="${esc(i.host)}"${ver ? ` data-v="${esc(ver)}"` : ''} aria-label="Download ${esc(i.filename)} from ${esc(i.host)}">Download</a>`}</td>
 </tr>`,
     )
     .join('\n');
   return `<div class="scroll"><table>
-<thead><tr><th scope="col">Architecture</th><th scope="col">Format</th>${mac ? '<th scope="col">Requires</th><th scope="col">File &amp; source</th>' : '<th scope="col">Scope</th>'}<th scope="col">SHA-256</th><th scope="col"><span class="sr">Download</span></th></tr></thead>
+<thead><tr><th scope="col">Architecture</th><th scope="col">Format</th>${mac ? '<th scope="col">Requires</th><th scope="col">File &amp; source</th>' : '<th scope="col">Scope</th>'}<th scope="col">SHA-256</th><th scope="col"><a href="/about/#malware-check">Malware check</a></th><th scope="col"><span class="sr">Download</span></th></tr></thead>
 <tbody>
 ${rows}
 </tbody></table></div>`;
@@ -623,6 +672,7 @@ function appPage(rec) {
     checker('cristian', '/about/', '<img class="ck-ico ck-face" src="/cristian.jpg" width="16" height="16" alt="">Cristian', 'Former Head of Content at Softonic, in charge of its software catalog. Built Everyversion, runs the checks and answers for the results.', ' rel="author"'),
     checker('claude', '/about/#claude', `${ICON_CLAUDE}Claude`, 'Anthropic’s AI. Runs the download, checksum and signature checks and reports every result.'),
     checker('virustotal', '/about/#virustotal', `${ICON_VT}VirusTotal`, 'Scans files with dozens of security engines. We look up each file by its SHA-256 only.'),
+    checker('malware', '/about/#malware-check', `${ICON_MALWARE}Malware check`, 'Every file of every version is looked up by its SHA-256 on MalwareBazaar and CIRCL hashlookup. Only the hash is sent.'),
   ].join(' ');
   const verified = !!(rec.verification.checks?.hash_recomputed || rec.verification.checks?.signature_checked);
   const partNodes = plats.map((p) => {
@@ -1108,6 +1158,7 @@ ${versionsOf(rec, p).slice(1, 1 + OLD_LISTED).map((v) => `<li>${esc(rec.name)} $
 <td>${hashCell(f)}</td>
 <td>${sigCell(f)}</td>
 <td>${vtCell(f)}</td>
+<td>${f.sha ? malwareCell(f.sha) : '—'}</td>
 </tr>`,
     )
     .join('\n');
@@ -1131,15 +1182,23 @@ ${versionsOf(rec, p).slice(1, 1 + OLD_LISTED).map((v) => `<li>${esc(rec.name)} $
       : ringClass === 'warn'
         ? { cls: 'warn', icon: ICON.medium, label: 'Medium risk', cap: `${flaggedWorst.flagged} of ${flaggedWorst.engines} engines flagged` }
         : { cls: 'bad', icon: ICON.high, label: 'High risk', cap: `${flaggedWorst.flagged} of ${flaggedWorst.engines} engines flagged` };
+  // A latest file listed on MalwareBazaar is likewise never rated better than Medium risk (older versions never change the rating).
+  const mbListed = secFiles.filter((f) => malwareOf(f.sha)?.counts); // reviewed false positives do not count
+  const mbReviewed = secFiles.filter((f) => malwareOf(f.sha)?.listed && !malwareOf(f.sha).counts);
+  const mbChecked = secFiles.filter((f) => malwareOf(f.sha));
   const safety = hashMis.mismatch && safetyScan.cls !== 'bad'
     ? { cls: 'warn', icon: ICON.medium, label: 'Medium risk', cap: `${hashMis.mismatch} of ${hashMis.total} downloads do not match the published checksum` }
-    : safetyScan;
+    : mbListed.length && safetyScan.cls !== 'bad'
+      ? { cls: 'warn', icon: ICON.medium, label: 'Medium risk', cap: `${mbListed.length} of ${secFiles.length} latest files listed on MalwareBazaar` }
+      : safetyScan;
   // What the rating means, shown on hover or keyboard focus (the same words go to screen readers).
   const SAFETY_MEANS = {
     // Said with the real count: "No security engine" (none flagged) or "Only 1 security engine" (one flagged).
     ok: `${maxFlagged ? 'Only 1 security engine' : 'No security engine'} on VirusTotal flagged ${partial ? 'the files scanned so far' : 'the latest files'}, and no checksum failed.${maxFlagged ? ' A single flag among about 70 engines is usually a false alarm.' : ''}${partial ? ' Some files have no VirusTotal report yet.' : ''}`,
     warn: hashMis.mismatch
       ? 'A downloaded file does not match the checksum its package catalog publishes. Read the security details before you install.'
+      : mbListed.length && safetyScan.cls !== 'warn'
+      ? 'A latest file is listed on MalwareBazaar, a public collection of files people submitted as malware. Well-known tools sometimes end up there because attackers misuse them, so read the security details before you install.'
       : 'Two or three security engines on VirusTotal flagged a file. Often a false alarm, but read the security details before you install.',
     bad: 'Four or more security engines on VirusTotal flagged a file. Read the security details before you install.',
     none: 'VirusTotal has no report for these files yet, so there is no rating. The checksums can still be checked.',
@@ -1235,6 +1294,7 @@ ${licCard}
 ${worst ? `<div class="ring ${ringClass}" style="--p:${worst.score}" role="img" aria-label="Score ${worst.score} out of 100"><span><strong>${worst.score}</strong><small>/100</small></span></div>` : ''}
 <div>
 <p class="sec-result">Score result: <strong class="r-${ringClass}">${resultLabel}</strong></p>
+${mbListed.length ? `<p class="sec-warn"><strong>Listed on MalwareBazaar:</strong> ${mbListed.slice(0, 3).map((f) => `<a href="${esc(mbUrl(f.sha))}" rel="noopener nofollow">${esc(f.i.filename)}</a>`).join(', ')}${mbListed.length > 3 ? ' and more' : ''} ${mbListed.length === 1 ? 'is' : 'are'} in MalwareBazaar, a public collection of files people submitted as malware. Well-known tools sometimes end up there because attackers misuse them, and the listing does not say which this is, so we rate ${esc(rec.name)} no better than Medium risk. <a href="/about/#malware-check">How the malware check works</a></p>` : ''}
 ${hashMis.mismatch ? `<p class="sec-warn"><strong>Checksum mismatch:</strong> ${hashMis.mismatch} of ${hashMis.total} downloads we fetched do not match the checksum in the package catalog. The score above covers only VirusTotal’s scan, so we rate ${esc(rec.name)} no better than Medium risk until this is explained.</p>` : ''}
 ${worst
     ? `<p>${maxFlagged === 0
@@ -1251,11 +1311,12 @@ ${partial ? `<p><strong>Covers ${scanned.length} of ${secFiles.length} files.</s
 <div class="card"><dl class="facts">
 <dt>Last scan</dt><dd>${scanDates.length ? `<time datetime="${esc(scanDates.at(-1))}">${esc(scanDates.at(-1))}</time>` : 'Not scanned yet'}</dd>
 <dt>Scan provider</dt><dd>VirusTotal${firstReport ? ` · ${link(vtUrl(firstReport), 'Full report')}` : ''}</dd>
+<dt>Malware check</dt><dd>${mbChecked.length ? `${mbListed.length ? `${mbListed.length} of ${secFiles.length} latest files listed on MalwareBazaar` : mbReviewed.length ? `${mbReviewed.length === 1 ? '1 latest file' : `${mbReviewed.length} latest files`} listed on MalwareBazaar, reviewed as a false positive` : `No latest file listed on MalwareBazaar`} · checked <time datetime="${esc(mbChecked.map((f) => malwareOf(f.sha).checked_at).sort().at(-1))}">${esc(mbChecked.map((f) => malwareOf(f.sha).checked_at).sort().at(-1))}</time> · <a href="/about/#malware-check">How it works</a>` : 'Not checked yet'}</dd>
 </dl></div>
 
 <h3>File integrity</h3>
 <div class="scroll"><table>
-<thead><tr><th scope="col">File</th><th scope="col">SHA-256</th><th scope="col">Hash check</th><th scope="col">Signature</th><th scope="col">VirusTotal</th></tr></thead>
+<thead><tr><th scope="col">File</th><th scope="col">SHA-256</th><th scope="col">Hash check</th><th scope="col">Signature</th><th scope="col">VirusTotal</th><th scope="col"><a href="/about/#malware-check">Malware check</a></th></tr></thead>
 <tbody>
 ${fileRows}
 </tbody></table></div>
@@ -1563,7 +1624,7 @@ ${body.slice(body.indexOf('<script>\ndocument.addEventListener'))}`;
 
   const unavailable = rec.versions.flatMap((v) => v.installers.filter((i) => deadOf(i)).map((i) => ({ platform: v.platform, version: v.version, filename: i.filename, url: i.url, http_status: deadOf(i).status, checked: deadOf(i).checked })));
   const shots = shotsOf(rec).map((it) => ({ url: `${SITE.url}/${rec.slug}/${it.file}`, width: it.width, height: it.height, ...(it.caption ? { caption: it.caption } : {}), ...(shotFrom(rec).platform ? { platform: shotFrom(rec).platform } : {}) }));
-  const twin = { ...rec, derived: { canonical_url: canonical, title, h1, installer_summary: Object.fromEntries(plats.map((p) => [p, Object.fromEntries(summaries[p])])), ...(shots.length ? { screenshots: shots } : {}), ...(unavailable.length ? { unavailable_downloads: unavailable } : {}) } };
+  const twin = { ...rec, derived: { canonical_url: canonical, title, h1, installer_summary: Object.fromEntries(plats.map((p) => [p, Object.fromEntries(summaries[p])])), ...(shots.length ? { screenshots: shots } : {}), ...(unavailable.length ? { unavailable_downloads: unavailable } : {}), ...malwareTwin(rec) } };
 
   const md = [
     `# ${h1}`,
@@ -1608,7 +1669,7 @@ ${body.slice(body.indexOf('<script>\ndocument.addEventListener'))}`;
       ...versionsOf(rec, p).flatMap((v) => [
         `#### ${v.version}${v.release_date ? ` — ${v.release_date}` : ''}`,
         '',
-        ...sortInstallers(mergeSameFile(v.installers)).map((i) => `- ${i.variant ? `${i.variant}, ` : ''}${(i.archs || [i.architecture]).join(', ')} ${i.type}${(i.scopes || (i.scope ? [i.scope] : [])).length ? ` (${(i.scopes || [i.scope]).join(' or ')})` : ''}${localeLabel(i) && i.locales?.length > 1 ? ` [${localeLabel(i)}]` : ''}${i.version ? ` [version ${i.version}]` : ''}: ${i.filename}\n  - url: ${i.url}${deadOf(i) ? ` (UNAVAILABLE: HTTP ${deadOf(i).status} on ${deadOf(i).checked}; the download button is disabled)` : ''}\n  - sha256: ${i.sha256 || (ownSha(rec.slug, i) ? `${ownSha(rec.slug, i)} (computed by us; the source lists none)` : 'not provided by upstream')}`),
+        ...sortInstallers(mergeSameFile(v.installers)).map((i) => `- ${i.variant ? `${i.variant}, ` : ''}${(i.archs || [i.architecture]).join(', ')} ${i.type}${(i.scopes || (i.scope ? [i.scope] : [])).length ? ` (${(i.scopes || [i.scope]).join(' or ')})` : ''}${localeLabel(i) && i.locales?.length > 1 ? ` [${localeLabel(i)}]` : ''}${i.version ? ` [version ${i.version}]` : ''}: ${i.filename}\n  - url: ${i.url}${deadOf(i) ? ` (UNAVAILABLE: HTTP ${deadOf(i).status} on ${deadOf(i).checked}; the download button is disabled)` : ''}\n  - sha256: ${i.sha256 || (ownSha(rec.slug, i) ? `${ownSha(rec.slug, i)} (computed by us; the source lists none)` : 'not provided by upstream')}${i.sha256 || ownSha(rec.slug, i) ? `\n  - malware check: ${malwareText(i.sha256 || ownSha(rec.slug, i))}` : ''}`),
         v.release_notes ? `Release notes: ${v.release_notes.replace(/\s+/g, ' ').trim()}` : v.release_notes_url ? `Release notes: ${v.release_notes_url}` : '',
         '',
         pinCmd(rec, v) && p === 'windows' ? `Pin: \`${pinCmd(rec, v)}\`` : installCmd(rec, p) ? `Install: \`${installCmd(rec, p)}\`` : '',
@@ -2204,7 +2265,7 @@ Sitemap: ${SITE.url}/sitemap.xml
       '',
       `> Everyversion.net is a free index of older and current versions of the software people use, for anyone stuck on an update they never asked for: a release that no longer runs on their hardware, dropped a feature they relied on, or came with adware. It lists ${recs.length} apps and ${recs.reduce((n, r) => n + r.versions.length, 0).toLocaleString('en-US')} versions for Windows, macOS${recs.some((r) => r.platforms.includes('linux')) ? ' and Linux' : ''}, each with a link to the official download, its SHA-256 checksum, the license and a plain summary of what the installer does. It hosts no files.`,
       '',
-      `Everyversion was built by Cristian Gonzalez Guasch, former Head of Content at Softonic, where he was in charge of the software catalog (${SITE.url}/about/). The data comes from winget-pkgs (Windows), Homebrew casks (macOS), Flathub (Linux, with Flathub's publisher-verified status) and, for a few apps, the publisher's own release feeds. Download links point to the locations named in that package data, normally the publisher's own servers. For ${recs.filter((r) => r.verification.checks?.hash_recomputed || r.verification.checks?.signature_checked).length} apps the latest installers were downloaded, their SHA-256 re-computed and their code signatures checked; Cristian runs that process with Claude, Anthropic's AI model, and reviews the results. The latest installers are also looked up on VirusTotal by their SHA-256 (only the hash is sent). Apps with more than ${OLD_SPLIT} old versions have a separate old-versions page. Everyversion is open source: the code and data are at https://github.com/cristiangguasch/everyversion. The code is MIT-licensed and the data is CC BY 4.0 (credit Everyversion when you reuse it); app icons, screenshots and VirusTotal results keep their owners' terms.`,
+      `Everyversion was built by Cristian Gonzalez Guasch, former Head of Content at Softonic, where he was in charge of the software catalog (${SITE.url}/about/). The data comes from winget-pkgs (Windows), Homebrew casks (macOS), Flathub (Linux, with Flathub's publisher-verified status) and, for a few apps, the publisher's own release feeds. Download links point to the locations named in that package data, normally the publisher's own servers. For ${recs.filter((r) => r.verification.checks?.hash_recomputed || r.verification.checks?.signature_checked).length} apps the latest installers were downloaded, their SHA-256 re-computed and their code signatures checked; Cristian runs that process with Claude, Anthropic's AI model, and reviews the results. The latest installers are also looked up on VirusTotal by their SHA-256 (only the hash is sent). Every file of every version is also looked up by its SHA-256 on MalwareBazaar (abuse.ch) and CIRCL hashlookup; a latest file listed on MalwareBazaar caps the app's rating at Medium risk, and each app's Markdown and JSON carry the result per file (${SITE.url}/about/#malware-check). Apps with more than ${OLD_SPLIT} old versions have a separate old-versions page. Everyversion is open source: the code and data are at https://github.com/cristiangguasch/everyversion. The code is MIT-licensed and the data is CC BY 4.0 (credit Everyversion when you reuse it); app icons, screenshots and VirusTotal results keep their owners' terms.`,
       '',
       '## Reading the data',
       '',

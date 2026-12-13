@@ -89,17 +89,25 @@ ${crumbs([null, 'About'])}
 <p>I’ll also tell you what I have and haven’t done. For <strong>${fmt(checked)} of the ${fmt(apps)} apps</strong>, the latest installers were downloaded, their SHA-256 re-computed and their code signatures checked where possible. Each of those pages shows the result and the date. For the rest, the checksums are copied from the upstream package manifests, and the page says so. If it hasn’t been verified, I won’t pretend it was.</p>
 
 <h2 id="checks">Who checks the files</h2>
-<p>Three names appear next to “Verified by” on an app page. Each one does a different job.</p>
+<p>Four names appear next to “Verified by” on an app page. Each one does a different job.</p>
 
 <h3 id="cristian">Cristian</h3>
 <p>That’s me. I pick the apps, set the rules for what counts as checked, read the reports and fix the data when something is wrong. If a page is wrong, it’s on me.</p>
 
 <h3 id="claude">Claude</h3>
-<p><a href="https://www.anthropic.com/claude">Claude</a> is an AI model made by Anthropic. I use it to run the update process from start to finish. It reads the package catalogs (winget, Homebrew and Flathub) for new versions, downloads the latest installers from the publisher’s servers, re-computes each SHA-256 and compares it with the published one, and checks the code signature. It also tests every download link and looks up the latest installers on VirusTotal.</p>
+<p><a href="https://www.anthropic.com/claude">Claude</a> is an AI model made by Anthropic. I use it to run the update process from start to finish. It reads the package catalogs (winget, Homebrew and Flathub) for new versions, downloads the latest installers from the publisher’s servers, re-computes each SHA-256 and compares it with the published one, and checks the code signature. It also tests every download link, looks up the latest installers on VirusTotal, and runs the malware check on every file of every version.</p>
 <p>Claude reports every result to me, including the downloads that failed, and it never rates a file by hand: the scores come from the checks themselves. I review the report before anything goes live.</p>
 
 <h3 id="virustotal">VirusTotal</h3>
 <p><a href="https://www.virustotal.com/">VirusTotal</a> scans files with dozens of antivirus and security engines. We look up each app’s latest installers by their SHA-256 and show the real result from VirusTotal’s last scan. Only the hash is sent, never the file, and if VirusTotal has no report we show no score. We are not affiliated with VirusTotal. The <a href="/security/">Security and Trust Center</a> explains how the score is worked out.</p>
+
+<h3 id="malware-check">Malware check</h3>
+<p>VirusTotal covers the latest installers. The malware check covers every file of every version we list, old versions included. We look up each file’s SHA-256 in two public databases. Only the hash is sent, never the file.</p>
+<ul class="clean">
+<li><strong><a href="https://bazaar.abuse.ch/">MalwareBazaar</a></strong>, run by abuse.ch, is a public collection of files that security researchers and their tools submitted as malware. If a file we list is in it, the download table says “Listed on MalwareBazaar” and links to the record.</li>
+<li><strong><a href="https://hashlookup.circl.lu/">CIRCL hashlookup</a></strong>, run by the Computer Incident Response Center Luxembourg, is a database of known files, mostly from the US National Software Reference Library. When it knows a file, we say so next to the result. Most new installers are not in it, and that means nothing either way, so CIRCL never changes a rating.</li>
+</ul>
+<p>A MalwareBazaar listing is a reason to look closer, not proof of malware. Well-known tools, such as archivers, network scanners and remote-access apps, end up there because attackers bundle or misuse them, and the record does not always say which. So a listing of one of an app’s latest files keeps that app’s rating at “Medium risk” at best, and a listing of an older version is shown on that version only, without changing the rating. When we review a listing by hand (we download the file once without running it, confirm it is byte for byte the publisher’s file through its code signature or the publisher’s own checksum, and read its VirusTotal record) and find a false positive, the page still shows the listing, says what we checked and when, and the listing no longer lowers the rating. Each result shows the date we checked it. We are not affiliated with abuse.ch or CIRCL.</p>
 
 <h2 id="api">Use the data</h2>
 <p>Everything on this site is also plain JSON, free to fetch: no key, no signup, no price. Start with <a href="/api/v1/apps.json">the index of all ${fmt(apps)} apps</a>, then open any app’s full record at <code>/{slug}/{slug}.json</code>, with every version, download URL and SHA-256. If you build tools for older machines, run an AI assistant, or check downloads for a fleet of PCs, the <a href="/api/">API page</a> shows how, with examples you can run in 30 seconds.</p>
@@ -109,7 +117,7 @@ ${crumbs([null, 'About'])}
 <p>The code is under the <a href="https://github.com/cristiangguasch/everyversion/blob/main/LICENSE">MIT License</a> and the data under <a href="https://github.com/cristiangguasch/everyversion/blob/main/LICENSE-DATA.md">CC BY 4.0</a>. Use both however you like. If you reuse the data, credit Everyversion. App icons, screenshots and VirusTotal results belong to their owners and keep their own terms.</p>
 <ul class="clean">
 <li><strong>The scripts</strong> that read winget, Homebrew and Flathub, download installers, re-compute checksums, check signatures and test links.</li>
-<li><strong>The data</strong> behind every page: one JSON file per app, with each version, download URL and SHA-256, plus the verification and VirusTotal results.</li>
+<li><strong>The data</strong> behind every page: one JSON file per app, with each version, download URL and SHA-256, plus the verification, VirusTotal and malware check results.</li>
 <li><strong>The history.</strong> Every update is a commit, so you can see when a version was added or a link was marked dead, and what changed.</li>
 </ul>
 <p>Found a wrong version, a broken link or a mistake in a summary? <a href="https://github.com/cristiangguasch/everyversion/issues">Open an issue</a> on GitHub, or use the <a href="/contact/">contact form</a> if you’d rather not have an account.</p>
@@ -287,6 +295,7 @@ ${crumbs([null, 'Security and Trust Center'])}
 <li><strong>Hash.</strong> We re-compute the SHA-256 and compare it with the catalog’s value. A match means the file is byte for byte the one that was recorded. If it does not match, the page says so in plain words.</li>
 <li><strong>Signature.</strong> For Windows files we verify the Authenticode signature, including its timestamp, against the operating system’s trusted roots plus a small set of Microsoft roots whose fingerprints we checked against Microsoft’s own published list. For macOS files we run Apple’s <code>codesign</code>.</li>
 <li><strong>VirusTotal.</strong> We look up the file’s SHA-256 on <a href="https://www.virustotal.com/">VirusTotal</a>. This sends only the hash, never the file.</li>
+<li><strong>Malware check.</strong> We look up the SHA-256 of every file of every version, old ones included, on <a href="https://bazaar.abuse.ch/">MalwareBazaar</a> and <a href="https://hashlookup.circl.lu/">CIRCL hashlookup</a>. Again, only the hash is sent. <a href="/about/#malware-check">How the malware check works</a>.</li>
 <li><strong>Publish.</strong> The page shows each result and its date. We delete the downloaded files afterwards.</li>
 </ol>
 
@@ -308,6 +317,7 @@ ${crumbs([null, 'Security and Trust Center'])}
 <li><strong>No ring, Not scanned yet.</strong> VirusTotal has no report for that hash, or we have not looked it up yet. We show no score.</li>
 </ul>
 <p><strong>Checksum mismatches.</strong> If a file we downloaded does not hash to the checksum published in the package catalog, the app is rated no better than “Medium risk” whatever its VirusTotal result, and the page says so. This usually means the publisher replaced the file after the catalog entry was written, but we cannot tell that from here.</p>
+<p><strong>MalwareBazaar listings.</strong> If one of an app’s latest files is listed on <a href="https://bazaar.abuse.ch/">MalwareBazaar</a>, the app is rated no better than “Medium risk”, and the page links to the listing. Well-known tools are sometimes listed because attackers misuse them, so a listing is a reason to read the details, not proof of malware. A listing of an older version is shown on that version and does not change the rating. A listing we reviewed by hand and found to be a false positive stays visible, with what we checked, and does not change the rating either.</p>
 <p>The label under the title on an app page follows the same colors: green is “Safe”, orange is “Medium risk”, red is “High risk”, and no scan is “Not scanned”. “Safe so far” means the files we could scan are clean but some files have no report yet.</p>
 <p>When an app has several installers, the ring shows the lowest score and the colour follows the most-flagged file. If VirusTotal has a report for only some of the files, the page says “Covers X of Y files” and the label becomes “No detections so far” instead of “Clean”. A partial result never speaks for the files it did not scan.</p>
 
@@ -319,7 +329,8 @@ ${crumbs([null, 'Security and Trust Center'])}
 <li>“Not signed” on a macOS disk image means the image itself carries no signature. The app inside may still be signed. We have not checked that yet.</li>
 <li>Some formats, such as ZIP archives and <code>.msix</code> packages, are not signature-checked by our tools. The page shows “Not applicable”.</li>
 <li>Older versions can contain security flaws that later versions fixed. That is the trade you make when you choose them. See the <a href="/legal/disclaimer/">disclaimer</a>.</li>
-<li>We are not affiliated with VirusTotal or any publisher.</li>
+<li>A file that is not on MalwareBazaar has simply not been submitted there. It is not a clean result.</li>
+<li>We are not affiliated with VirusTotal, abuse.ch, CIRCL or any publisher.</li>
 </ul>
 
 <h2>What we do not do yet</h2>
