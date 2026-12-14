@@ -1,4 +1,4 @@
-# Everyversion
+# Everyversion.net
 
 **[everyversion.net](https://everyversion.net)** is a free index of older and current versions of the software people use. It's for anyone stuck on an update they never asked for: a release that no longer runs on their computer, dropped a feature they relied on, or came bundled with adware.
 
