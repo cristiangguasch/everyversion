@@ -34,7 +34,7 @@
     "support": "https://github.com/RocketChat/Rocket.Chat.Electron/issues",
     "bug_tracker": "https://github.com/RocketChat/Rocket.Chat.Electron/issues",
     "privacy": "https://docs.rocket.chat/legal/privacy",
-    "release_notes": "https://github.com/RocketChat/Rocket.Chat.Electron/releases/tag/4.19.5",
+    "release_notes": "https://github.com/RocketChat/Rocket.Chat.Electron/releases/tag/4.20.0",
     "documentation": [
       {
         "label": "Wiki",
@@ -54,17 +54,172 @@
     "source": "derived-from-license"
   },
   "latest_versions": {
-    "windows": "4.19.5",
-    "macos": "4.19.5",
-    "linux": "4.19.5"
+    "windows": "4.20.0",
+    "macos": "4.20.0",
+    "linux": "4.20.0"
   },
-  "last_updated": "2026-12-03",
+  "last_updated": "2026-12-13",
   "versions_total": {
-    "windows": 85,
+    "windows": 86,
     "macos": 1,
     "linux": 1
   },
   "versions": [
+    {
+      "platform": "windows",
+      "version": "4.20.0",
+      "release_date": "2026-12-13",
+      "release_notes": "4.20.0\n\n✨ Improvements\n- Electron 43.9.2: the update includes the latest Chromium and V8 security fixes and Node.js 24.23.0 (#3732).\n- Update checks: the app looks for updates every 24 hours while it runs. It stops a stalled check after 45 seconds (#3677).\n- Loading error screen: when a workspace does not load, the screen shows the cause of the failure (#3645).\n- macOS window transparency: transparency is off by default. You can turn it on in the settings, and the app asks before it restarts to apply the change (#3528).\n- New interface components: the app uses version 2.0 of the Fuselage design system (#3710).\n\n🔒 Security hardening\n- Saved server credentials go only to the exact address that you saved, including http or https and the port (#3731).\n- The app asks for screen capture permission for each server. \"Don't ask again\" also works for servers with a port in the address (#3726).\n- The PDF viewer opens only web links in the browser (#3730).\n- The main window stays on the app page, and web links open in the default browser. Camera and microphone requests work only from a workspace or the video call window (#3682).\n\n🐛 Fixes\n- Your status returns to online after the computer wakes up or is unlocked (#3737).\n- Windows update signature checks use the publisher name of the Rocket.Chat certificate (#3679).\n- After an update install fails, the app quits normally when you close it. The app also ends a quit that does not finish (#3678).\n- Screen sharing works again after the video call window closes while the screen picker is open (#3675).\n- Downloads that were still running when the app quit show as interrupted (#3682).\n- The app sends no error reports while error reporting is off (#3682).\n- The client certificate dialog no longer shows stray text (#3709).\n\n🔧 Internal\n- Pull request builds have their own update feed on each platform (#3719, #3738).\n- A release stops when new English text has no translation (#3664).\n- The build uses Ubuntu 24.04 for the Linux release packages (#3654).\n- Contributor documentation, tests and tooling (#3636, #3638, #3659, #3667, #3672, #3681, #3721).\n\nAlso included\nThese changes shipped earlier in the 4.19.1 to 4.19.5 patch releases:\n- The app accepts certificates that you trusted for a workspace, and uses the workspace proxy settings, when it checks supported versions (#3646).\n- Desktop notifications work on workspaces that load their scripts late (#3650).\n- The workspace reloads after a logout even when the page blocks the reload (#3651).\n- The German translation is complete, and includes the server information text (#3663).\n- Click-to-call cleans copied phone numbers (#3662).\n- A View > Right-click menu option turns the app's right-click menu on or off (#3692).\n- The video call page can keep its window open when the user closes it (#3691).\n- The reply button of Windows notifications shows in the app language (#3704).",
+      "release_notes_url": "https://github.com/RocketChat/Rocket.Chat.Electron/releases/tag/4.20.0",
+      "manifest_version": "1.28.0",
+      "manifest_dir": "manifests/r/RocketChat/RocketChat/4.20.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "user",
+          "url": "https://github.com/RocketChat/Rocket.Chat.Electron/releases/download/4.20.0/rocketchat-4.20.0-win-ia32.exe",
+          "host": "github.com",
+          "filename": "rocketchat-4.20.0-win-ia32.exe",
+          "sha256": "0a10d9f508882dac819d053324a6b153b4e2ba21abce488e1a1f3f9f3ac72616",
+          "product_code": "9b73a9fb-f1d5-59ee-b41e-e1dd393a748a",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "custom": "/currentuser"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "product_code": "9b73a9fb-f1d5-59ee-b41e-e1dd393a748a"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://github.com/RocketChat/Rocket.Chat.Electron/releases/download/4.20.0/rocketchat-4.20.0-win-ia32.exe",
+          "host": "github.com",
+          "filename": "rocketchat-4.20.0-win-ia32.exe",
+          "sha256": "0a10d9f508882dac819d053324a6b153b4e2ba21abce488e1a1f3f9f3ac72616",
+          "product_code": "9b73a9fb-f1d5-59ee-b41e-e1dd393a748a",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "custom": "/allusers"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "product_code": "9b73a9fb-f1d5-59ee-b41e-e1dd393a748a"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "url": "https://github.com/RocketChat/Rocket.Chat.Electron/releases/download/4.20.0/rocketchat-4.20.0-win-x64.exe",
+          "host": "github.com",
+          "filename": "rocketchat-4.20.0-win-x64.exe",
+          "sha256": "7b7bf52187ad25a6eb9f682fb2caf704a3024b641acef1d0f66d518513e3ee08",
+          "product_code": "9b73a9fb-f1d5-59ee-b41e-e1dd393a748a",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "custom": "/currentuser"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "product_code": "9b73a9fb-f1d5-59ee-b41e-e1dd393a748a"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://github.com/RocketChat/Rocket.Chat.Electron/releases/download/4.20.0/rocketchat-4.20.0-win-x64.exe",
+          "host": "github.com",
+          "filename": "rocketchat-4.20.0-win-x64.exe",
+          "sha256": "7b7bf52187ad25a6eb9f682fb2caf704a3024b641acef1d0f66d518513e3ee08",
+          "product_code": "9b73a9fb-f1d5-59ee-b41e-e1dd393a748a",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "custom": "/allusers"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "product_code": "9b73a9fb-f1d5-59ee-b41e-e1dd393a748a"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "nullsoft",
+          "scope": "user",
+          "url": "https://github.com/RocketChat/Rocket.Chat.Electron/releases/download/4.20.0/rocketchat-4.20.0-win-arm64.exe",
+          "host": "github.com",
+          "filename": "rocketchat-4.20.0-win-arm64.exe",
+          "sha256": "bbcebf3a9c5072071efd7e8cf017337e733a63bcb2ac7546cf9b8f010240dee8",
+          "product_code": "9b73a9fb-f1d5-59ee-b41e-e1dd393a748a",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "custom": "/currentuser"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "product_code": "9b73a9fb-f1d5-59ee-b41e-e1dd393a748a"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://github.com/RocketChat/Rocket.Chat.Electron/releases/download/4.20.0/rocketchat-4.20.0-win-arm64.exe",
+          "host": "github.com",
+          "filename": "rocketchat-4.20.0-win-arm64.exe",
+          "sha256": "bbcebf3a9c5072071efd7e8cf017337e733a63bcb2ac7546cf9b8f010240dee8",
+          "product_code": "9b73a9fb-f1d5-59ee-b41e-e1dd393a748a",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "custom": "/allusers"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "product_code": "9b73a9fb-f1d5-59ee-b41e-e1dd393a748a"
+            }
+          ]
+        }
+      ]
+    },
     {
       "platform": "windows",
       "version": "4.19.5",
@@ -7703,16 +7858,16 @@
     },
     {
       "platform": "macos",
-      "version": "4.19.5",
+      "version": "4.20.0",
       "installers": [
         {
           "platform": "macos",
           "architecture": "universal",
           "type": "dmg",
-          "url": "https://github.com/RocketChat/Rocket.Chat.Electron/releases/download/4.19.5/rocketchat-4.19.5-mac.dmg",
+          "url": "https://github.com/RocketChat/Rocket.Chat.Electron/releases/download/4.20.0/rocketchat-4.20.0-mac.dmg",
           "host": "github.com",
-          "filename": "rocketchat-4.19.5-mac.dmg",
-          "sha256": "c09ef76d952017a2230c11cdcbbf72acd09025ccf810a6b9155a239e8af4fb6f",
+          "filename": "rocketchat-4.20.0-mac.dmg",
+          "sha256": "6490789c850525c6051b351b0257dee044dab0aa04399e2ddbb17c55eaf34b28",
           "min_os_version": "12"
         }
       ],
@@ -7738,9 +7893,9 @@
     },
     {
       "platform": "linux",
-      "version": "4.19.5",
-      "release_date": "2026-12-03",
-      "release_notes_url": "https://github.com/RocketChat/Rocket.Chat.Electron/releases/tag/4.19.5",
+      "version": "4.20.0",
+      "release_date": "2026-12-13",
+      "release_notes_url": "https://github.com/RocketChat/Rocket.Chat.Electron/releases/tag/4.20.0",
       "installers": [
         {
           "platform": "linux",
@@ -7768,16 +7923,16 @@
       "source": "winget-pkgs",
       "platform": "windows",
       "repo": "https://github.com/microsoft/winget-pkgs",
-      "commit": "02fb6a73cce437c8c5a035d6bd28b2615dae72d3",
-      "retrieved_at": "2026-12-04T20:38:22.976Z",
+      "commit": "47abaab68ad168d79d5ebb9b2124bdfe11e2ca85",
+      "retrieved_at": "2026-12-14T15:03:30.202Z",
       "path": "manifests/r/RocketChat/RocketChat"
     },
     {
       "source": "homebrew-cask",
       "platform": "macos",
       "repo": "https://github.com/Homebrew/homebrew-cask",
-      "commit": "13448844af19a5c016313fad34d3546f31df3531",
-      "retrieved_at": "2026-12-04T20:38:22.976Z",
+      "commit": "28bdace0a961b8348660d03f5ee555567107277c",
+      "retrieved_at": "2026-12-14T15:03:30.202Z",
       "path": "Casks/r/rocket-chat.rb",
       "api_url": "https://formulae.brew.sh/api/cask/rocket-chat.json"
     },
@@ -7785,10 +7940,10 @@
       "source": "flathub",
       "platform": "linux",
       "repo": "https://github.com/flathub/chat.rocket.RocketChat",
-      "retrieved_at": "2026-12-05T15:09:42.438Z",
+      "retrieved_at": "2026-12-14T15:05:10.330Z",
       "path": "api/v2/appstream/chat.rocket.RocketChat",
       "api_url": "https://flathub.org/api/v2/appstream/chat.rocket.RocketChat",
-      "content_sha256": "cc4a8e5506ae35a0ccc36230c9262c4d0b09392714c34bdcde89199964d503af"
+      "content_sha256": "86c70ded8249228ada773b4590dd8da3f73dffb4b0654cae08e584f602ece18b"
     }
   ],
   "flathub": {
@@ -7805,8 +7960,8 @@
       "Network",
       "InstantMessaging"
     ],
-    "download_size": 151945242,
-    "installed_size": 448061440,
+    "download_size": 152292769,
+    "installed_size": 448848384,
     "arches": [
       "x64"
     ]

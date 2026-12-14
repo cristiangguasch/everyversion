@@ -32,7 +32,7 @@
     "publisher": "https://www.stirlingpdf.com/",
     "support": "https://github.com/Stirling-Tools/Stirling-PDF/issues",
     "bug_tracker": "https://github.com/Stirling-Tools/Stirling-PDF/issues",
-    "release_notes": "https://github.com/Stirling-Tools/Stirling-PDF/releases/tag/v3.6.0"
+    "release_notes": "https://github.com/Stirling-Tools/Stirling-PDF/releases/tag/v3.6.1"
   },
   "license": {
     "name": "MIT",
@@ -45,15 +45,50 @@
     "source": "derived-from-license"
   },
   "latest_versions": {
-    "windows": "3.6.0",
-    "macos": "3.6.0"
+    "windows": "3.6.1",
+    "macos": "3.6.1"
   },
-  "last_updated": "2026-12-12",
+  "last_updated": "2026-12-13",
   "versions_total": {
-    "windows": 69,
+    "windows": 70,
     "macos": 1
   },
   "versions": [
+    {
+      "platform": "windows",
+      "version": "3.6.1",
+      "release_date": "2026-12-13",
+      "release_notes": "Quick hotfix for the following bugs:\n- Windows desktop printing bug\n- Server: OAuth/OIDC sign-ins failing with \"no token received\" plus better logs\nIn case you missed the bigger release, 3.6.0 was a good one! It brought:\n- A brand new PDF accessibility tool to check PDFs against PDF/UA and fix and tag them right in the viewer\n- Team plan pricing is now $1 per user per month, so you only pay for the users you need\n- Completely redesigned certificate signing, with auto-placement into signature boxes and a new visible signature stamp\n- Advanced hardware signing with smart cards (PIV/CAC), USB security keys, macOS Keychain and the Windows certificate store\n- Lots of UI improvements, and much smaller Docker images (standard image down from roughly 1,075MB to 693MB compressed)\nCheck out the full 3.6.0 release notes here\nhttps://github.com/Stirling-Tools/Stirling-PDF/releases#release-v3.6.0\nWhat's Changed\nBug Fixes\n- Fix Windows double-click printing PDFs instead of opening them (3.6.1) by @Frooodle in #9306\n- Log what the identity provider sent when an OAuth token exchange fails by @Frooodle in #9222\nFull Changelog: v3.6.0...v3.6.1",
+      "release_notes_url": "https://github.com/Stirling-Tools/Stirling-PDF/releases/tag/v3.6.1",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/s/StirlingTools/StirlingPDF/3.6.1",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/Stirling-Tools/Stirling-PDF/releases/download/v3.6.1/Stirling-PDF-windows-x86_64.msi",
+          "host": "github.com",
+          "filename": "Stirling-PDF-windows-x86_64.msi",
+          "sha256": "3ca37ee5fcb5d5de17ee31de1d91eac3913837298303801109d5041c0e752d52",
+          "product_code": "{C9CAB367-0436-4401-9BD2-B22F5E9117DF}",
+          "switches": {
+            "install_location": "INSTALLDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "Stirling PDF",
+              "publisher": "Stirling PDF Inc.",
+              "product_code": "{C9CAB367-0436-4401-9BD2-B22F5E9117DF}",
+              "upgrade_code": "{3305FBA9-7E5E-5C09-BC71-ECA0A65F4FEE}"
+            }
+          ]
+        }
+      ]
+    },
     {
       "platform": "windows",
       "version": "3.6.0",
@@ -2231,16 +2266,16 @@
     },
     {
       "platform": "macos",
-      "version": "3.6.0",
+      "version": "3.6.1",
       "installers": [
         {
           "platform": "macos",
           "architecture": "universal",
           "type": "dmg",
-          "url": "https://github.com/Stirling-Tools/Stirling-PDF/releases/download/v3.6.0/Stirling-PDF-macos-universal.dmg",
+          "url": "https://github.com/Stirling-Tools/Stirling-PDF/releases/download/v3.6.1/Stirling-PDF-macos-universal.dmg",
           "host": "github.com",
           "filename": "Stirling-PDF-macos-universal.dmg",
-          "sha256": "3cff91d5194099a5224451f213dfbbecec3c94bde215e64de022e67f29d556f6"
+          "sha256": "24c9f2f2212540179b4fb3d819dfc8fa346f8c2212f08b4077e91858469761ef"
         }
       ],
       "cask": {
@@ -2278,16 +2313,16 @@
       "source": "winget-pkgs",
       "platform": "windows",
       "repo": "https://github.com/microsoft/winget-pkgs",
-      "commit": "e343be014159441123d829d3893627dc31cfb05e",
-      "retrieved_at": "2026-12-13T20:05:16.086Z",
+      "commit": "47abaab68ad168d79d5ebb9b2124bdfe11e2ca85",
+      "retrieved_at": "2026-12-14T15:03:30.202Z",
       "path": "manifests/s/StirlingTools/StirlingPDF"
     },
     {
       "source": "homebrew-cask",
       "platform": "macos",
       "repo": "https://github.com/Homebrew/homebrew-cask",
-      "commit": "599c9c7f4888cbb4b092fa4d8eb4c72bd2e590fb",
-      "retrieved_at": "2026-12-13T20:05:16.086Z",
+      "commit": "28bdace0a961b8348660d03f5ee555567107277c",
+      "retrieved_at": "2026-12-14T15:03:30.202Z",
       "path": "Casks/s/stirling-pdf.rb",
       "api_url": "https://formulae.brew.sh/api/cask/stirling-pdf.json"
     }
