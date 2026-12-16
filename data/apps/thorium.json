@@ -29,7 +29,7 @@
     "publisher": "https://thorium.rocks/",
     "support": "https://github.com/Alex313031/Thorium-Win/issues",
     "bug_tracker": "https://github.com/Alex313031/Thorium-Win/issues",
-    "release_notes": "https://github.com/gz83/thorium/releases/tag/M156.0.8078.28"
+    "release_notes": "https://github.com/gz83/thorium/releases/tag/M158.0.8127.41"
   },
   "license": {
     "name": "BSD-3-Clause",
@@ -42,15 +42,125 @@
     "source": "derived-from-license"
   },
   "latest_versions": {
-    "windows": "156.0.8078.28",
+    "windows": "158.0.8127.41",
     "macos": "M138.0.7204.303"
   },
-  "last_updated": "2026-10-11",
+  "last_updated": "2026-11-19",
   "versions_total": {
-    "windows": 14,
+    "windows": 15,
     "macos": 1
   },
   "versions": [
+    {
+      "platform": "windows",
+      "version": "158.0.8127.41",
+      "release_date": "2026-11-19",
+      "release_notes": "Hello everyone, I am gz83, a collaborator on the Thorium browser project. Since Alex is currently unavailable to update Thorium, I have temporarily taken over the task, and this release is a major update to the stable version of M158. The code is available here:\nhttps://github.com/gz83/thorium\nI think the current version is quite stable, and I'm only marking it as BETA because it hasn't been officially released by Alex yet.\nWelcome to use Thorium. Please submit any issues you encounter in the main Thorium repository using the issue template:\nhttps://github.com/Alex313031/thorium/issues\nHere are the release notes for this release:\n(Due to space limitations, not all changes are fully summarized.)\nUpdated Chromium from 156.0.8078.80 to 158.0.8127.41, incorporating upstream fixes and web-platform improvements.\nThorium highlights:\n- Shortcut change: Thorium's custom keyboard-shortcut overrides have been removed for redesign; affected shortcuts follow Chromium defaults.\n- More search choices: Search selected text with other configured engines and active site searches directly from the desktop context menu, without changing your default engine.\n- Multi-column bookmarks: Display long bookmark menus across columns, with scrolling, keyboard navigation, and drag-and-drop support. Enable thorium://flags/#multi-column-bookmarks; disabled by default and unavailable in native macOS menus.\n- WebRTC networking controls: Choose interface and non-proxied UDP policies through thorium://flags/#webrtc-ip-handling-policy. The Default option preserves existing settings.\n- Optional Windows GDI text rendering: Added thorium://flags/#force-gdi for use with tools such as MacType, including browser UI font metrics and HiDPI spacing fixes. Disabled by default; enabling it relaxes some sandbox and process security protections.\n- Windows fixes: Improved browser shutdown during system-level installs and same-version repairs, and corrected extension-menu scrollbars while respecting accessibility settings.\n- Media fixes: Corrected AC3/EAC3 audio sample-format handling and HEVC decoder linking.\n- Arch Linux packaging: Reworked packages with CPU-compatibility checks and guidance on suitable build variants.\nSelected upstream improvements:\n- Predictable tab switching: Ctrl+Tab in most-recently-used mode now stays within the current window, avoiding jumps to other windows or desktops.\n- CSS capabilities: Added support for custom text-overflow markers and text-decoration-inset\n- Networking efficiency: Enabled batched QUIC packet reads on Linux and Android and address-sorting connection caching on Android.\n- Memory safety: Fixed use-after-free issues in XSLT processing and password autofill.",
+      "release_notes_url": "https://github.com/gz83/thorium/releases/tag/M158.0.8127.41",
+      "manifest_version": "1.28.0",
+      "manifest_dir": "manifests/a/Alex313031/Thorium/158.0.8127.41",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "exe",
+          "scope": "user",
+          "url": "https://github.com/gz83/thorium/releases/download/M158.0.8127.41/thorium_SSE3_mini_installer.exe",
+          "host": "github.com",
+          "filename": "thorium_SSE3_mini_installer.exe",
+          "sha256": "acda9d49aa0d9adb2965b300c45ab3c4c986ac04ef2463ff52effd0f4436b3af",
+          "install_modes": [
+            "silent"
+          ],
+          "switches": {
+            "silent": "--silent",
+            "silent_with_progress": "--silent",
+            "log": "--verbose-logging --log-file=\"<LOGPATH>\"",
+            "custom": "--do-not-launch-chrome"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "http",
+            "https",
+            "mailto",
+            "tel"
+          ],
+          "file_extensions": [
+            "htm",
+            "html",
+            "pdf",
+            "shtml",
+            "svg",
+            "webp",
+            "xht",
+            "xhtml"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "exe",
+          "scope": "machine",
+          "url": "https://github.com/gz83/thorium/releases/download/M158.0.8127.41/thorium_SSE3_mini_installer.exe",
+          "host": "github.com",
+          "filename": "thorium_SSE3_mini_installer.exe",
+          "sha256": "acda9d49aa0d9adb2965b300c45ab3c4c986ac04ef2463ff52effd0f4436b3af",
+          "install_modes": [
+            "silent"
+          ],
+          "switches": {
+            "silent": "--silent",
+            "silent_with_progress": "--silent",
+            "log": "--verbose-logging --log-file=\"<LOGPATH>\"",
+            "custom": "--do-not-launch-chrome --system-level"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "http",
+            "https",
+            "mailto",
+            "tel"
+          ],
+          "file_extensions": [
+            "htm",
+            "html",
+            "pdf",
+            "shtml",
+            "svg",
+            "webp",
+            "xht",
+            "xhtml"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "zip",
+          "nested_type": "portable",
+          "url": "https://github.com/gz83/thorium/releases/download/M158.0.8127.41/Thorium_SSE3_158.0.8127.41.zip",
+          "host": "github.com",
+          "filename": "Thorium_SSE3_158.0.8127.41.zip",
+          "sha256": "9cada5e6eddb242ef09e54dfeecd483dedad3c81b8a6a26a24b06fe31a83de2e",
+          "upgrade_behavior": "install",
+          "protocols": [
+            "http",
+            "https",
+            "mailto",
+            "tel"
+          ],
+          "file_extensions": [
+            "htm",
+            "html",
+            "pdf",
+            "shtml",
+            "svg",
+            "webp",
+            "xht",
+            "xhtml"
+          ]
+        }
+      ]
+    },
     {
       "platform": "windows",
       "version": "156.0.8078.28",
@@ -1657,8 +1767,8 @@
       "source": "winget-pkgs",
       "platform": "windows",
       "repo": "https://github.com/microsoft/winget-pkgs",
-      "commit": "28c059d95935eba4ba4190fa642ae66e35d361f7",
-      "retrieved_at": "2026-11-15T14:32:32.999Z",
+      "commit": "c136da56d881b211f687e6ee02d067ee73b699bc",
+      "retrieved_at": "2026-12-15T19:10:38.138Z",
       "path": "manifests/a/Alex313031/Thorium"
     },
     {

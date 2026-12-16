@@ -45,15 +45,52 @@
     "source": "derived-from-license"
   },
   "latest_versions": {
-    "windows": "3.37",
+    "windows": "3.37.1",
     "macos": "1.15.2"
   },
-  "last_updated": "2026-11-06",
+  "last_updated": "2026-12-14",
   "versions_total": {
-    "windows": 1,
+    "windows": 2,
     "macos": 1
   },
   "versions": [
+    {
+      "platform": "windows",
+      "version": "3.37.1",
+      "release_date": "2026-12-14",
+      "release_notes": "FIX: case-only renames under Wine on CIFS network shares are performed through a temporary filename right away instead of trying a direct rename first. (#72199)\nFIX: case-only renames that were sometimes not applied on network shares or under Wine are now renamed through a temporary filename when the file system ignores the change. (#10097, #71609, #72199)\nFIX: File List showed a changed filename after a case-only rename that the file system did not apply (e.g., on network shares or under Wine). (#72199)\nFIX: icon column in the File List was resizable when running under Wine and showed a duplicate filename column. (#71808)\nFIX: check for updates did not offer a stable release to users of its beta (since v3.33).\nCHG: restricted Tag Sources script debug output to the `data\\debug` folder.\nCHG: restricted Tag Sources preview links to HTTP/HTTPS URLs.\nFIX: non-ASCII characters in Tag Sources user settings were not preserved correctly.\nFIX: incorrect formatting of negative numbers with `$fmtNum()`.\nCHG: minor change to Discogs data attribution.\nFIX: possible issue that could corrupt Matroska files when writing tags under certain conditions.\nCHG: various adjustments to Windows 11 context menu sparse package install, upgrade, and uninstall.\nFIX: nested json_foreach loops could lose the enclosing JSON object selection in Web Sources scripts. (#72123)\nFIX: possible crash when sorting the File List while files were loading.\nFIX: empty file list on refresh after renaming current directory via action 'Format value' for `_DIRECTORY`. (#72109)\nNEW: added File List information message for active Filter with no matching files.\nCHG: internal changes to prevent redundant reads of metadata.\nFIX: possible crash when reopening Tag Sources query results while cover previews were still downloading.\nFIX: regression where error dialog at Tag Sources doesn't allow to Retry. (#72076)\nFIX: various bug fixes, stability improvements, and internal changes.\nLNG: updated Brazilian Portuguese, Catalan, Hungarian, Japanese, Polish, Russian, Simplified Chinese, Spanish, Ukrainian, and Vietnamese translations.",
+      "release_notes_url": "https://www.mp3tag.de/en/changelog.html",
+      "manifest_version": "1.28.0",
+      "manifest_dir": "manifests/f/FlorianHeidenreich/Mp3tag/3.37.1",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://download.mp3tag.de/mp3tag-v3.37.1-setup.exe",
+          "host": "download.mp3tag.de",
+          "filename": "mp3tag-v3.37.1-setup.exe",
+          "sha256": "22ecb19c91009396aef78d1d36988ac710243b773f445c6ffde7eb60cc09285c",
+          "product_code": "Mp3tag",
+          "elevation_requirement": "elevationRequired",
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://download.mp3tag.de/mp3tag-v3.37.1-x64-setup.exe",
+          "host": "download.mp3tag.de",
+          "filename": "mp3tag-v3.37.1-x64-setup.exe",
+          "sha256": "161bcf2a84e30e25769686056e00841d3f44ac930c88e875c284d1cd695ed1d8",
+          "product_code": "Mp3tag",
+          "elevation_requirement": "elevationRequired",
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
     {
       "platform": "windows",
       "version": "3.37",
@@ -89,7 +126,8 @@
           "elevation_requirement": "elevationRequired",
           "upgrade_behavior": "install"
         }
-      ]
+      ],
+      "winget_removed": true
     },
     {
       "platform": "macos",
@@ -136,8 +174,8 @@
       "source": "winget-pkgs",
       "platform": "windows",
       "repo": "https://github.com/microsoft/winget-pkgs",
-      "commit": "aeaa6e3f3093b00ce7d7e0091fd2dd4224eeec5f",
-      "retrieved_at": "2026-11-14T22:02:38.419Z",
+      "commit": "c136da56d881b211f687e6ee02d067ee73b699bc",
+      "retrieved_at": "2026-12-15T19:10:38.138Z",
       "path": "manifests/f/FlorianHeidenreich/Mp3tag"
     },
     {

@@ -41,7 +41,7 @@
     "support": "https://element.io/help",
     "privacy": "https://element.io/privacy",
     "purchase": "https://element.io/pricing",
-    "release_notes": "https://github.com/element-hq/element-web/releases/tag/v1.12.36",
+    "release_notes": "https://github.com/element-hq/element-web/releases/tag/v1.12.37",
     "documentation": [
       {
         "label": "User Guide",
@@ -60,17 +60,74 @@
     "source": "derived-from-license"
   },
   "latest_versions": {
-    "windows": "1.12.36",
-    "macos": "1.12.36",
+    "windows": "1.12.37",
+    "macos": "1.12.37",
     "linux": "1.12.36"
   },
-  "last_updated": "2026-11-24",
+  "last_updated": "2026-12-15",
   "versions_total": {
-    "windows": 170,
+    "windows": 171,
     "macos": 1,
     "linux": 1
   },
   "versions": [
+    {
+      "platform": "windows",
+      "version": "1.12.37",
+      "release_date": "2026-12-15",
+      "release_notes": "🦖 Deprecations\n- Remove MSC4362 (encrypted state events) (#35286). Contributed by @Half-Shot.\n✨ Features\n- Redesign composer link preview (#35696). Contributed by @ZacksBot.\n- Bump element call component to version 0.30.0 (#36129). Contributed by @toger5.\n- Add EXIF sanitiser for WEBP & WAV files (#36070). Contributed by @t3chguy.\n- Add guest decoration to restricted guest users (#36069). Contributed by @florianduros.\n- Open by default the chat panel in video room (#36133). Contributed by @florianduros.\n- Include the .ogg extension in the body of voice messages (#36000). Contributed by @lazerg.\n- Add \"knock_restricted\" join rule support (#35722). Contributed by @florianduros.\n- Include logs from Electron & workers in rageshake reports (#36041). Contributed by @t3chguy.\n- Format error message in logErrorAndShowErrorDialog (#36125). Contributed by @richvdh.\n- Use fixed-width numbers for call durations (#36101). Contributed by @robintown.\n- Add previous/next navigation to image Lightbox (#35507). Contributed by @kcfancher.\n- Room list: change room name to primary color (#36078). Contributed by @florianduros.\n- Include human readable strings for most known widget permissions (#36075). Contributed by @Half-Shot.\n- Add EXIF sanitisers for GIF & bitmap files (#36058). Contributed by @t3chguy.\n- Hide backup your chat and notification toast for restricted guest users (#35579). Contributed by @florianduros.\n- Change user status on-a-call- icon to headphones (#36035). Contributed by @dbkr.\n- Move and update the \"Offline device\" section in Settings (dehydrated device) (#35964). Contributed by @andybalaam.\n- Stabilise \"URL Preview Bundle (MSC4095)\" labs feature. (#35942). Contributed by @Half-Shot.\n- Enhance placeholder text for custom status field (#36044). Contributed by @mxandreas.\n- Recovery key and identity reset copy polish (#35957). Contributed by @mxandreas.\n- Honour safeStorage's shouldReEncrypt flag (#35414). Contributed by @hughns.\n- Draw the keys in Settings > Keyboard in the app's font rather than monospace (#35987). Contributed by @VityaSchel.\n- Animate inline custom emoticons (#35871). Contributed by @stefanceriu.\n- Modules - Improvements to the settings API (custom settings, watchable setting values, ability to set settings) (#34943). Contributed by @MidhunSureshR.\n- Add labs flag to sanitise uploaded media (#35639). Contributed by @t3chguy.\n- Show the recovery key completion screen in the encryption settings (#35931). Contributed by @mxandreas.\n- Allow widgets to receive m.rtc.encryption_key to-device messages (#35926). Contributed by @Johennes.\n- Disable DM creation for restricted guest user (#35700). Contributed by @florianduros.\n- Add ban action to the knocking UI and update existing action labels (#35746). Contributed by @florianduros.\n- Allow URL Previews to contain images without bundling them (#35864). Contributed by @Half-Shot.\n- Hide search panel for restricted guest user (#35697). Contributed by @florianduros.\n🐛 Bug Fixes\n- Center the options of the room visibility dropdown (#35849). Contributed by @VityaSchel.\n- Fix the export dialog size limit field being taller than the other fields (#35850). Contributed by @VityaSchel.\n- Draw an edited poll's \"(edited)\" in the secondary text color like an edited message's (#35985). Contributed by @VityaSchel.\n- Space the credits in Help & About like other subsections (#35988). Contributed by @VityaSchel.\n- Fix missing translation for IncompatibleController reason msg (#36164). Contributed by @toger5.\n- Fix editing queued messages (#36168). Contributed by @t3chguy.\n- Fix view source decrypted event source inconsistency (#36157). Contributed by @t3chguy.\n- Fix dialogs overlapping macos titlebar (#36160). Contributed by @t3chguy.\n- Fix jump to bottom after opening a permalink (#36159). Contributed by @t3chguy.\n- Fix sending location pins as replies (#36156). Contributed by @t3chguy.\n- Fix edits sent with a slash command keeping the command in the fallba… (#36152). Contributed by @raymondcarl.\n- Wait for Key storage section to appear before screenshotting Offline device section (#36124). Contributed by @andybalaam.\n- Show muted text in the dark theme's gray instead of the light theme's blue-gray (#35991). Contributed by @VityaSchel.\n- Keep read receipts inside the thread panel in the bubble layout (#35835). Contributed by @VityaSchel.\n- Fix styling in E2eSetup component (#36073). Contributed by @richvdh.\n- Manually scroll the Encryption tab in a test, hopefully addressing a flake (#36055). Contributed by @andybalaam.\n- Fix small layout bugs in the widget card, toast, image viewer, search boxes and emoji picker (#35846). Contributed by @VityaSchel.\n- Fix spacing and alignment of code blocks (#35836). Contributed by @VityaSchel.\n- Fix previews sometimes appearing when \"Enable previews\" is off (#36068). Contributed by @Half-Shot.\n- Fix thread summaries incorrectly left aligned (#36066). Contributed by @langleyd.\n- Put the shield beside undecryptable messages in the bubble layout (#35837). Contributed by @VityaSchel.\n- Show the reactions row once an edit's decrypted replacement is applied (#35933). Contributed by @OolaaPleur.\n- Mount room list tooltips and hover menus only while hovered (#34662). Contributed by @Sancus.\n- Request strict durability for the pickle key database to mitigate corruption on hard shutdown (#36043). Contributed by @kaylendog.\n- Improve rageshake capture (#36042). Contributed by @t3chguy.\n- Fix files sent in a thread reply not being sent as a reply (#36029). Contributed by @lazerg.\n- Fix racy behaviour in spotlight dialog (#36025). Contributed by @t3chguy.\n- Fix unencrypted notifications triggering twice (#35963). Contributed by @t3chguy.\n- Change disabled danger buttons to Compound's disabled style (#35990). Contributed by @VityaSchel.\n- Show an x between digits as an x, not ×, in usernames, IDs and room addresses (#35996). Contributed by @VityaSchel.\n- Show why voice calls are disabled in the voice call button's tooltip (#35984). Contributed by @VityaSchel.\n- Tell screen readers that the composer's emoji button opens a picker, and whether it's open (#35993). Contributed by @VityaSchel.\n- Fix files sent in threads not showing up in Files card (#35967). Contributed by @t3chguy.\n- Fix body being scrolled when dragging item out the bottom of the app (#35969). Contributed by @t3chguy.\n- Re-check device verification state when a 4S operation completes (#35945). Contributed by @kaylendog.\n- Hide the select-all highlight in an empty composer (#35822). Contributed by @OolaaPleur.\n- Fix invalid CSS in media preview icons (#35966). Contributed by @t3chguy.\n- Fix escape keyboard handling in modals (#35961). Contributed by @t3chguy.\n- Show \"Your backup is now fully set up\" after setting up recovery when removing the device (#35928). Contributed by @mxandreas.\n- Stop docker builds resetting the develop linking (#35925). Contributed by @Johennes.\n- Remove \"X\" close button from recovery key dialogs (#35777). Contributed by @kaylendog.\n- Fix via servers in matrix.to and matrix: links (#35876). Contributed by @hughns.\n- Leave query parameters out of user IDs parsed from matrix.to links (#35873). Contributed by @hughns.\n- Fix missing gap before the \"Learn more\" button in the device settings (#35894). Contributed by @ciefa.",
+      "release_notes_url": "https://github.com/element-hq/element-web/releases/tag/v1.12.37",
+      "manifest_version": "1.28.0",
+      "manifest_dir": "manifests/e/Element/Element/1.12.37",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "exe",
+          "scope": "user",
+          "url": "https://packages.element.io/desktop/install/win32/x64/Element%20Setup%201.12.37.exe",
+          "host": "packages.element.io",
+          "filename": "Element Setup 1.12.37.exe",
+          "sha256": "024d87241df07fe2d766154b0a618a96f8269d4d8737ad6335ac291b4ae2190e",
+          "product_code": "element-desktop",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "silent": "--silent",
+            "silent_with_progress": "--silent"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "element"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "exe",
+          "scope": "user",
+          "url": "https://packages.element.io/desktop/install/win32/arm64/Element%20Setup%201.12.37.exe",
+          "host": "packages.element.io",
+          "filename": "Element Setup 1.12.37.exe",
+          "sha256": "83bc614a19d5722ec5c6eac3ba43a24ad668b5fb3186fe29707865828585d65c",
+          "product_code": "element-desktop",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "silent": "--silent",
+            "silent_with_progress": "--silent"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "element"
+          ]
+        }
+      ]
+    },
     {
       "platform": "windows",
       "version": "1.12.36",
@@ -5412,41 +5469,17 @@
       ]
     },
     {
-      "platform": "windows",
-      "version": "1.11.46",
-      "release_date": "2023-10-10",
-      "release_notes_url": "https://github.com/vector-im/element-desktop/releases/tag/v1.11.46",
-      "manifest_version": "1.9.0",
-      "manifest_dir": "manifests/e/Element/Element/1.11.46",
-      "installers": [
-        {
-          "platform": "windows",
-          "architecture": "x64",
-          "type": "nullsoft",
-          "scope": "user",
-          "url": "https://packages.element.io/desktop/install/win32/x64/Element%20Setup%201.11.46.exe",
-          "host": "packages.element.io",
-          "filename": "Element Setup 1.11.46.exe",
-          "sha256": "95a1303cba818b76fbf57265b199911b1109a76c95cd7e3dd5b4ee22494ef71b",
-          "install_modes": [
-            "silent"
-          ],
-          "upgrade_behavior": "install"
-        }
-      ]
-    },
-    {
       "platform": "macos",
-      "version": "1.12.36",
+      "version": "1.12.37",
       "installers": [
         {
           "platform": "macos",
           "architecture": "universal",
           "type": "zip",
-          "url": "https://packages.element.io/desktop/update/macos/Element-1.12.36-universal-mac.zip",
+          "url": "https://packages.element.io/desktop/update/macos/Element-1.12.37-universal-mac.zip",
           "host": "packages.element.io",
-          "filename": "Element-1.12.36-universal-mac.zip",
-          "sha256": "d68e617407a4237c11c9a209a929fc8ba7030bfa46e734e464f2926228e568ad",
+          "filename": "Element-1.12.37-universal-mac.zip",
+          "sha256": "f0b0c9e27635b027dc8376ee0ee492ff7bd8bfb6cdc5b8abf5b41fc403355175",
           "min_os_version": "13"
         }
       ],
@@ -5512,16 +5545,16 @@
       "source": "winget-pkgs",
       "platform": "windows",
       "repo": "https://github.com/microsoft/winget-pkgs",
-      "commit": "6581c2e6d1232e02fedb528e2ac8161089c09d39",
-      "retrieved_at": "2026-11-25T02:29:14.550Z",
+      "commit": "c136da56d881b211f687e6ee02d067ee73b699bc",
+      "retrieved_at": "2026-12-15T19:10:38.138Z",
       "path": "manifests/e/Element/Element"
     },
     {
       "source": "homebrew-cask",
       "platform": "macos",
       "repo": "https://github.com/Homebrew/homebrew-cask",
-      "commit": "05ed6977d588d8c6a2f23e580b9cac1ce3b0f1f0",
-      "retrieved_at": "2026-11-25T01:10:19.550Z",
+      "commit": "3f701fc1f3003ddcbfe9bf1a46bcff0b131afc83",
+      "retrieved_at": "2026-12-15T19:10:38.138Z",
       "path": "Casks/e/element.rb",
       "api_url": "https://formulae.brew.sh/api/cask/element.json"
     },
