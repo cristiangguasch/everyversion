@@ -6,6 +6,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadWhatsNew, currentWhatsNew } from './lib/whatsnew.mjs';
+import { emailOffProblems } from './lib/email-off.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = join(ROOT, 'dist');
@@ -30,6 +31,11 @@ const pricing = new Map(apps.map((a) => [a.slug, a.pricing]));
 for (const f of htmlFiles) {
   const rel = f.replace(DIST + '/', '');
   const html = readFileSync(f, 'utf8');
+
+  // Cloudflare's email protection: versions with an "@" are exempted, real addresses never are (scripts/lib/email-off.mjs)
+  const { garbled, exposed } = emailOffProblems(html);
+  if (garbled.length) bad(rel, `Cloudflare would show ${garbled.length} version(s) as "[email protected]", e.g. ${garbled[0]}`);
+  if (exposed.length) bad(rel, `${exposed.length} email address(es) exempted from Cloudflare's email protection`);
 
   // JSON-LD
   const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];

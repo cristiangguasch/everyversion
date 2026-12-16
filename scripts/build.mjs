@@ -20,6 +20,7 @@ import { loadWhatsNew, currentWhatsNew } from './lib/whatsnew.mjs';
 import { PLATFORM_PATHS } from './lib/platform-icons.mjs';
 import { aboutPage, apiPage, contactPage, legalHub, privacyPage, termsPage, cookiesPage, disclaimerPage, contentPage, securityPage, AUTHOR, AUTHOR_ID, PERSON } from './lib/pages.mjs';
 import { isFullyChecked } from './lib/verification.mjs';
+import { protectVersions } from './lib/email-off.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = join(ROOT, 'dist');
@@ -116,7 +117,7 @@ const jsonLd = (obj) => `<script type="application/ld+json">${JSON.stringify(obj
 const write = (rel, content) => {
   const p = join(DIST, rel);
   mkdirSync(dirname(p), { recursive: true });
-  writeFileSync(p, content);
+  writeFileSync(p, rel.endsWith('.html') ? protectVersions(content) : content); // versions with an "@" are kept out of Cloudflare's email protection
 };
 const link = (url, text, extra = '') => `<a href="${esc(url)}" rel="noopener"${extra}>${esc(text ?? url)}</a>`;
 const safeId = (s) => String(s).replace(/[^A-Za-z0-9._-]+/g, '-');
