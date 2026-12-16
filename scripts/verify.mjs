@@ -15,6 +15,7 @@ import { createReadStream, existsSync, mkdirSync, readFileSync, readdirSync, rmS
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { isCurrentCheck, latestTargets } from './lib/verification.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(ROOT, 'data', 'verification.json');
@@ -103,12 +104,7 @@ async function sizeOf(url) {
 }
 
 async function verifyApp(rec) {
-  const targets = [];
-  const seen = new Set();
-  for (const p of rec.platforms) {
-    const v = rec.versions.find((x) => x.platform === p);
-    for (const i of v.installers) if (i.type !== 'flatpak' && !seen.has(i.url)) (seen.add(i.url), targets.push({ p, v, i }));
-  }
+  const targets = latestTargets(rec);
   // Decide before downloading anything: one oversized installer leaves the whole app unchecked.
   for (const { i } of targets) {
     const size = await sizeOf(i.url);
@@ -119,12 +115,12 @@ async function verifyApp(rec) {
     }
   }
   const items = [];
-  // A download we already checked (same URL, same expected hash, checked in the last 90 days, hash computed) is not downloaded again,
+  // A download we already checked (same URL and same published hash, or same version when none is published; checked in the last 90 days, hash computed) is not downloaded again,
   // so adding one new file to an app does not mean re-downloading the others. `--recheck` forces a full re-download.
   const earlier = results[rec.slug];
   const fresh = earlier?.installers && !('recheck' in OPT) && (Date.parse(today) - Date.parse(earlier.checked_at)) / 86400000 <= 90;
   for (const { p, v, i } of targets) {
-    const old = fresh && earlier.installers.find((x) => x.url === i.url && x.platform === p && x.computed_sha256 && x.hash !== 'MISMATCH' && (x.expected_sha256 || null) === (i.sha256 || null));
+    const old = fresh && earlier.installers.find((x) => x.platform === p && x.computed_sha256 && x.hash !== 'MISMATCH' && isCurrentCheck(x, v.version, i));
     if (old) {
       console.log(`${rec.name} ${p} ${i.filename} ... reused earlier check (${old.hash} / ${old.signature.status})`);
       items.push(old);

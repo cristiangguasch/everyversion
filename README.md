@@ -126,7 +126,7 @@ Good to know:
 
 - **Safe to re-run.** Every step skips what's already done, so after a failure you can simply run the same command again.
 - **Homebrew matches** are made automatically only when the app's name and its website (or download source) both agree. Anything less is listed under "needs a look" in the report. `@beta` and `@insiders` casks are ignored.
-- **Verification belongs to the exact files it checked.** When an app moves to a new version, the old result is ignored and the app is checked again on the next run.
+- **Verification belongs to the exact files it checked.** When an app moves to a new version, the old result is ignored and the app is checked again on the next run. This also covers publishers that replace the file behind a fixed download URL: a result counts only while the URL and the published SHA-256 stay the same (or the version, when no SHA-256 is published). The rule is in `scripts/lib/verification.mjs`.
 - **VirusTotal's free key allows about 4 lookups a minute,** so a big run takes a while. Only the hash is sent, never the file.
 - **Versions per app:** the import keeps up to 100 versions per platform (`--max-versions` in `scripts/ingest.mjs`).
 

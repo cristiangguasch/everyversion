@@ -13,6 +13,7 @@
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { currentChecks } from './lib/verification.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(ROOT, 'data', 'virustotal.json');
@@ -34,16 +35,15 @@ const GAP_MS = Math.ceil(60000 / Number(OPT['per-minute'] || 4)) + 500;
 
 // Prefer the hash we re-computed ourselves; fall back to the upstream manifest value.
 const verification = existsSync(join(ROOT, 'data', 'verification.json')) ? JSON.parse(readFileSync(join(ROOT, 'data', 'verification.json'), 'utf8')) : {};
-const computed = new Map();
-for (const e of Object.values(verification)) for (const i of e.installers || []) if (i.computed_sha256) computed.set(i.url, i.computed_sha256);
 
 const hashes = new Set();
 for (const f of readdirSync(join(ROOT, 'data', 'apps')).filter((n) => n.endsWith('.json'))) {
   const rec = JSON.parse(readFileSync(join(ROOT, 'data', 'apps', f), 'utf8'));
+  const checks = currentChecks(rec, verification[rec.slug]);
   for (const p of rec.platforms) {
     const v = rec.versions.find((x) => x.platform === p);
     for (const i of v.installers) {
-      const h = (computed.get(i.url) || i.sha256 || '').toLowerCase();
+      const h = (checks.get(i.url)?.computed_sha256 || i.sha256 || '').toLowerCase();
       if (/^[0-9a-f]{64}$/.test(h)) hashes.add(h);
     }
   }

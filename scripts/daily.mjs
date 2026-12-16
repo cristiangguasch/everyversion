@@ -13,7 +13,7 @@
 //   3b. icons   winget manifest icon, else Flathub icon, else the app icon from the Homebrew cask download, else the Logo.dev logo of the app's own domain (needs LOGODEV_SECRET), else a generic GitHub mark for GitHub projects, else none
 //   3c. share images (og:image) for apps that have none yet, or whose name or icon changed
 //   3d. screenshots from Flathub (else the Microsoft Store) for apps that have none yet, or whose screenshot list changed
-//   4. verify   download installers, re-compute SHA-256, check signatures (apps with no or stale results)
+//   4. verify   download installers, re-compute SHA-256, check signatures (apps with no results, or whose file changed: new URL, new published hash, or new version behind a fixed URL)
 //   4b. link check: new download URLs, plus every URL that was dead last time (404/410 -> the build disables that button)
 //   5. VirusTotal lookup by hash (hashes not stored yet; needs VT_API_KEY or .env)
 //   6. build the site and run the checks
@@ -25,6 +25,7 @@ import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync, appendFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { currentChecks, isFullyChecked } from './lib/verification.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const argv = process.argv.slice(2);
@@ -135,8 +136,7 @@ if (!flags['no-verify']) {
       const r = results[slug];
       if (!r) return true;
       if (r.skipped) return true; // anything left unchecked is tried again (failed downloads, or an earlier size limit)
-      const checked = new Set(r.installers.map((i) => i.url));
-      return rec.platforms.flatMap((p) => rec.versions.find((v) => v.platform === p).installers.filter((i) => i.type !== 'flatpak').map((i) => i.url)).some((u) => !checked.has(u));
+      return !isFullyChecked(rec, r); // a new URL, or a new file behind the same URL (scripts/lib/verification.mjs)
     })
     .map(([slug]) => slug);
   step(`Verify installers (${needs.length} app${needs.length === 1 ? '' : 's'}: ${needs.slice(0, 12).join(', ')}${needs.length > 12 ? ', …' : ''})`);
@@ -184,7 +184,8 @@ for (const [slug, rec] of fresh) {
   const items = v?.installers || [];
   const hash = v?.skipped ? 'unchecked' : items.length ? `${items.filter((i) => i.hash === 'match').length}/${items.length} match${items.some((i) => i.hash === 'MISMATCH') ? ' !' : ''}` : 'unchecked';
   const sig = items.length ? `${items.filter((i) => i.signature.status === 'valid').length} valid, ${items.filter((i) => i.signature.status === 'invalid').length} bad` : '-';
-  const hashes = [...new Set(rec.platforms.flatMap((p) => rec.versions.find((x) => x.platform === p).installers.map((i) => (items.find((x) => x.url === i.url)?.computed_sha256 || i.sha256 || '').toLowerCase())))];
+  const checks = currentChecks(rec, v);
+  const hashes = [...new Set(rec.platforms.flatMap((p) => rec.versions.find((x) => x.platform === p).installers.map((i) => (checks.get(i.url)?.computed_sha256 || i.sha256 || '').toLowerCase())))];
   const found = hashes.map((h) => vt[h]).filter((x) => x?.found);
   const flagged = found.map((x) => (x.stats.malicious || 0) + (x.stats.suspicious || 0));
   const max = flagged.length ? Math.max(...flagged) : null;

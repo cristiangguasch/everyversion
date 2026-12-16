@@ -18,6 +18,7 @@
 import { existsSync, readFileSync, readdirSync, renameSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { currentChecks } from './lib/verification.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(ROOT, 'data', 'scans.json');
@@ -45,21 +46,20 @@ if (!('no-mb' in OPT) && !MB_KEY) console.log('MalwareBazaar: skipped (no ABUSEC
 // ---- every hash in the catalog, with where it is used (for the report)
 // Prefer the hash we re-computed ourselves (latest installers); fall back to the upstream manifest value.
 const verification = existsSync(join(ROOT, 'data', 'verification.json')) ? JSON.parse(readFileSync(join(ROOT, 'data', 'verification.json'), 'utf8')) : {};
-const computed = new Map();
-for (const e of Object.values(verification)) for (const i of e.installers || []) if (i.computed_sha256) computed.set(i.url, i.computed_sha256);
 
 const uses = new Map(); // sha -> [{ slug, version, platform, filename, latest }]
 for (const f of readdirSync(join(ROOT, 'data', 'apps')).filter((n) => n.endsWith('.json')).sort()) {
   const rec = JSON.parse(readFileSync(join(ROOT, 'data', 'apps', f), 'utf8'));
   if (APPS && !APPS.has(rec.slug)) continue;
   const latest = new Set(rec.platforms.map((p) => rec.versions.find((v) => v.platform === p)));
+  const checks = currentChecks(rec, verification[rec.slug]);
   let taken = 0;
   for (const v of rec.versions) {
     const isLatest = latest.has(v);
     if ('older' in OPT && isLatest) continue;
     for (const i of v.installers) {
       if (i.type === 'flatpak') continue;
-      const h = ((isLatest && computed.get(i.url)) || i.sha256 || '').toLowerCase();
+      const h = ((isLatest && checks.get(i.url)?.computed_sha256) || i.sha256 || '').toLowerCase();
       if (!/^[0-9a-f]{64}$/.test(h)) continue;
       if (!uses.has(h)) {
         if (taken >= SAMPLE) continue;

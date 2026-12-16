@@ -19,6 +19,7 @@ import { loadFeatures, featuresHtml, featuresMd, linkMentions } from './lib/feat
 import { loadWhatsNew, currentWhatsNew } from './lib/whatsnew.mjs';
 import { PLATFORM_PATHS } from './lib/platform-icons.mjs';
 import { aboutPage, apiPage, contactPage, legalHub, privacyPage, termsPage, cookiesPage, disclaimerPage, contentPage, securityPage, AUTHOR, AUTHOR_ID, PERSON } from './lib/pages.mjs';
+import { isFullyChecked } from './lib/verification.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = join(ROOT, 'dist');
@@ -494,10 +495,8 @@ function mergeVerification(recs) {
     const r = results[rec.slug];
     if (!r?.installers?.length) continue;
     const it = r.installers;
-    // Stale guard: results only count while they cover exactly the installers now listed as latest.
-    const latestUrls = rec.platforms.flatMap((p) => rec.versions.find((v) => v.platform === p).installers.filter((i) => i.type !== 'flatpak').map((i) => i.url)); // Flatpaks from Flathub have no file to hash, so they are never part of the check
-    const checkedUrls = new Set(it.map((i) => i.url));
-    if (latestUrls.some((u) => !checkedUrls.has(u))) {
+    // Stale guard: results only count while they cover exactly the files now listed as latest (a fixed URL can serve a new file).
+    if (!isFullyChecked(rec, r)) {
       console.warn(`stale verification ignored for ${rec.slug}: the latest installers changed since they were checked`);
       continue;
     }
