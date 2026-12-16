@@ -214,13 +214,14 @@ function normaliseInstaller(top, inst) {
 
 // url_fix= pairs from config/apps.txt, by winget ID (filled in main()).
 const URL_FIXES = new Map();
-function fixUrl(id, inst) {
+// `keep` names the field that keeps the original link: winget_url for winget installers, cask_url for Homebrew cask ones.
+function fixUrl(id, inst, keep = 'winget_url') {
   if (!inst) return inst;
   let url = inst.url;
   for (const [from, to] of URL_FIXES.get(id) || []) url = url.split(from).join(to);
   if (url === inst.url) return inst;
   const u = new URL(url);
-  return { ...inst, url, host: u.hostname, filename: decodeURIComponent(u.pathname.split('/').filter(Boolean).pop() || '') || u.hostname, winget_url: inst.url };
+  return { ...inst, url, host: u.hostname, filename: decodeURIComponent(u.pathname.split('/').filter(Boolean).pop() || '') || u.hostname, [keep]: inst.url };
 }
 
 // The same url_fix= pairs, on the manifest's own link fields (ReleaseNotesUrl, PackageUrl, ...), so a release-notes link with the
@@ -475,7 +476,8 @@ async function main() {
         if (autoMatched) autoCask.push({ id, token: autoMatched });
         rec.latest_versions.macos = norm.version.version;
         rec.versions_total.macos = 1;
-        rec.versions = [...rec.versions, norm.version];
+        // url_fix= also corrects a cask download link that is wrong while its SHA-256 is right (the cask's link is kept as cask_url).
+        rec.versions = [...rec.versions, { ...norm.version, installers: norm.version.installers.map((i) => fixUrl(id, i, 'cask_url')) }];
         // winget sometimes ships an all-lowercase PackageName; take the cask's capitalisation when it is the same name.
         if (norm.name && rec.name === rec.name.toLowerCase() && norm.name.toLowerCase() === rec.name) rec.name = norm.name;
         rec.summary ??= norm.summary;
