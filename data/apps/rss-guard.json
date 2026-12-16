@@ -1,0 +1,921 @@
+{
+  "schema_version": 2,
+  "slug": "rss-guard",
+  "name": "RSS Guard",
+  "publisher": "martinrotter",
+  "author": "Martin Rotter",
+  "ids": {
+    "winget": "martinrotter.RSSGuard5",
+    "winget_previous": [
+      "martinrotter.RSSGuard"
+    ],
+    "moniker": "rssguard5",
+    "flathub": "io.github.martinrotter.rssguard"
+  },
+  "platforms": [
+    "windows",
+    "linux"
+  ],
+  "summary": "Feed reader (podcast player and also Gemini protocol client) which supports RSS/ATOM/JSON and many web-based feed services.",
+  "tags": [
+    "aggregator",
+    "atom",
+    "bazqux",
+    "c-plus-plus",
+    "feedly",
+    "freshrss",
+    "gmail",
+    "inoreader",
+    "nextcloud",
+    "qt",
+    "rdf",
+    "rss",
+    "rss-guard",
+    "rss-reader",
+    "theoldreader",
+    "tiny-tiny-rss"
+  ],
+  "locale": "en-US",
+  "urls": {
+    "homepage": "https://github.com/martinrotter/rssguard",
+    "publisher": "https://github.com/martinrotter",
+    "support": "https://github.com/martinrotter/rssguard/issues",
+    "bug_tracker": "https://github.com/martinrotter/rssguard/issues",
+    "release_notes": "https://github.com/martinrotter/rssguard/releases/tag/5.3.1"
+  },
+  "license": {
+    "name": "GPL-3.0",
+    "url": "https://github.com/martinrotter/rssguard/blob/HEAD/LICENSE.md",
+    "spdx": "GPL-3.0"
+  },
+  "pricing": {
+    "status": "open-source",
+    "source": "derived-from-license"
+  },
+  "latest_versions": {
+    "windows": "5.3.1",
+    "linux": "5.3.1"
+  },
+  "last_updated": "2026-12-14",
+  "versions_total": {
+    "windows": 29,
+    "linux": 1
+  },
+  "versions": [
+    {
+      "platform": "windows",
+      "version": "5.3.1",
+      "release_date": "2026-12-14",
+      "release_notes": "RSS Guard 5.3.1 brings Google Calendar into your feed list, adds a searchable Command Palette for your favorite actions, and lets you fetch full articles when you open them. It also improves OPML imports, fixes unread-article navigation, and makes file downloads easier in both viewers.\nAdded:\n- Connect Google Calendar to view events alongside your feeds, read cached events offline, create and edit events on writable calendars, and set local reminders. Recurring events can be edited one occurrence at a time or as a series.\n- Open the Command Palette from the Tools menu or with Ctrl+Shift+P to search and run app and account commands. Pin favorites with Shift+Enter or the pin icon to keep them at the top across restarts. The default shortcut for \"Play in media player\" is now Ctrl+K, A, P. (#2548)\n- Choose readable HTML, full page HTML, or plain text for Standard feeds, and download the linked page during refresh or when you open the article. The preview's \"Fetch full contents\" menu can fetch and save any of these formats on demand. The Content kind column and filters identify the version you're reading. (#2118, #2136)\n- The text viewer can download attachments and other file links. Both viewers offer \"Download as…\" and \"Copy file URL\" in download prompts. Choose where to save the file before downloading, and cancel from the progress dialog. (#2520)\n- Notifications can offer multiple actions, including opening the folder for a PDF export, copying its path, or choosing a different save location if the export fails. Error notifications also offer shortcuts to failed feeds, external tool settings, and the downloaded Windows installer when it cannot launch.\n- Set horizontal and vertical margins independently for custom notification balloons in Settings → Notifications. Both margins default to 16 px on upgrade. (#2552)\n- Use \"Clone this\" to copy a Standard feed's settings and article filters into a new feed in the same folder and open it for editing. (#2535)\n- Clear feed and article searches separately from the Feeds and Articles menus or assign each command a shortcut. Press Esc to clear the focused search box. (#2521)\n- Customize the Command Palette's opacity and the background dimming behind dialogs and the palette in Settings under User interface → Window & desktop.\n- Article filters can save custom text and read or update an article's JSON data.\nFixed:\n- OPML imports restore folder paths, reuse existing folders, and show which feeds are already present in the chosen destination. The destination picker shows newly created folders immediately. Unnamed feeds fall back to their URLs, and sitemap feeds keep their type when imported from an export. TXT exports include only the selected feeds. (#2540)\n- \"Next unread article\" advances correctly after you mark the selected article unread again and moves to the next feed when needed. Loading more unread articles keeps the list intact when a just-read article stays visible. (#2522)\n- The article menu always shows \"Delete articles\" and \"Restore articles\" and enables them when they apply. You can restore a just-deleted article from its feed. Standard feed refreshes keep updated articles in the recycle bin, and filters can still restore them explicitly. (#2421, #2545)\n- Moving a feed to another folder keeps neighboring feeds visible and opens the correct articles when you select them. Renaming a feed from the article list updates the Feed column immediately. (#2434)\n- Pinned feeds and folders follow the selected sort order, and \"Reveal feed\" highlights the entire row. The feed tree also handles moving or removing folders while they are opening.\n- Clearing a feed search restores the saved folder layout and respects the other active filters. Feed and article searches fall back to their default options if a saved option is unavailable.\n- Worked around a reported web viewer crash when switching between Slashdot articles. Removing a feed while one of its articles is opening now closes the loading tab safely. (#2529)\n- Preview scrolling works in the active viewer, including Gmail. Backward text search wraps around, and the text viewer waits for images in Markdown pages to finish loading.\n- Articles without a link show their saved content with \"Open articles directly\" enabled. Full URLs in those articles still open, and relative links can use the feed's web address.\n- Fixed passwords becoming unreadable after restarting a newly created profile. Bad sign-in responses show an error and preserve existing credentials. Saved accounts' menu actions also initialize correctly at startup.\n- Stopping a refresh preserves the previous status and last-update time for feeds that were still updating. Refreshes report the original account error, respect a site's request to retry later, and count only feeds with notifications enabled in the notification summary.\n- XMPP discovery reports timeouts and keeps existing subscriptions when it cannot verify them. Sync keeps the latest star or unstar change for newly downloaded articles.\n- Atom feeds use the article's own link and authors when available. JSON feeds use the article text if the HTML is blank and prefer the newer author list. RSS feeds using Dublin Core modification dates work with the \"Updated\" date preference.\n- iCalendar feeds read event details and time zones more reliably and accept files with Unix line endings. Feeds with consecutive unescaped ampersands also load correctly.\n- Feed discovery preserves query parameters when looking for Atom feeds and avoids repeated requests for the same feed.\n- SQLite backups include recent changes while the database is in use, including backups made before an upgrade. Article counts work on MariaDB servers with strict query settings.\n- Article filters compare similar titles correctly and reject invalid filter actions. Filter previews use the same fallback for invalid article dates as saved articles.\n- Improved performance for large feed refreshes and OPML imports, feed discovery and search, duplicate checks in article filters, and opening long or image-heavy articles.\n- Updated interface translations.\nCompatibility:\n- If you enabled full-article fetching in an earlier release, select the desired format again under General → Article content in the feed settings. On Windows, full-article fetching requires Windows 10 or later. The legacy builds still support Windows 7 SP1, 8, and 8.1 with the Universal CRT update.\n- If you call the standalone article extractor in a script, use --format=text for plain text in place of -t.\n- Generated feeds that used the RSS Guard custom-data extension can use an article filter to save that data instead.\n- Third-party service plugins need a build compatible with RSS Guard 5.3.1.",
+      "release_notes_url": "https://github.com/martinrotter/rssguard/releases/tag/5.3.1",
+      "manifest_version": "1.28.0",
+      "manifest_dir": "manifests/m/martinrotter/RSSGuard5/5.3.1",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "locale": "en-US",
+          "url": "https://github.com/martinrotter/rssguard/releases/download/5.3.1/rssguard-5.3.1-web-qt6-win10.exe",
+          "host": "github.com",
+          "filename": "rssguard-5.3.1-web-qt6-win10.exe",
+          "sha256": "e21622b88d9aa09c692c10be5ca92ec8aeb2f3dd8378e718bc9dbc4d3dbcbd6c",
+          "product_code": "RSS Guard 5",
+          "install_modes": [
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "RSS Guard",
+              "product_code": "RSS Guard 5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "5.3.0",
+      "release_date": "2026-11-12",
+      "release_notes": "Article filtering now supports explicit full-article overwrites with msg.overwrite = true. Use this opt-in flag when filter changes must be saved even if an existing article would otherwise be skipped; it also allows replacing stored read and starred states. Regular fetching and \"Process checked feeds\" now share the same saving policy: manual processing no longer implicitly forces updates or bypasses read-state preservation. The new \"Force overwrite of accepted articles\" checkbox lets you preview or apply full overwrites in the filter dialog without editing the script. Test previews the local saving decision and expected stored values, while processing reports actual outcomes. Overwrites save the complete writable article, so scripts must preserve any stored values they need. Permanently deleted records remain protected. See the updated article-filter documentation for examples and the clarified settings. (#2490)\nAdded:\n- Database cleanup can now run automatically on application startup or exit using the remembered cleanup choices, including the age limit and database optimization. Automatic cleanup is disabled by default. (#2464)\n- Added CACHEDIR.TAG files to HTTP and image cache directories so compatible backup tools can exclude cached content. (#2482)\n- Feed and article list filters can now match any selected condition (OR) or all selected conditions (AND). Each dropdown remembers its own mode, with OR remaining the default.\n- Added a \"Show enabled feeds\" option to the feed list filter menu. (#2477)\n- Added \"Show feeds\" and \"Show folders\" options to the feed list filter menu. (#2476)\n- External tools can now use custom icons, with image selection and an option to restore automatic icons beside \"Edit tool path\". Icons are saved in settings and shown in all \"Open with external tool\" menus. (#2492)\n- Article-filter testing now separates the script decision from the expected database outcome, including skipped updates and preserved states. Manual processing retains per-article results, reports completion or partial failure, and displays script logs. Label-only changes and later feed cleanup are reported separately. (#2490)\n- Added the transient msg.overwrite article-filter property, also available in the visual generator, with one saving policy for fetching and manual processing. Reorganized the filtering documentation with overwrite, deletion, settings, and API guidance. (#2490)\n- Documented the StartAllBack incompatibility with Windows taskbar thumbnail buttons, including a settings tooltip and instructions to disable the buttons to avoid crashes. (#2462)\n- Batch feed editing can now fetch a separate icon for each feed in the background, with progress and cancellation. Failed fetches preserve existing icons, and fetched icons are applied only when the dialog is saved.\n- Confirmations for assigning or removing article filters for folders or all feeds can now be disabled separately using \"Do not show again\". (#2457)\n- Read and unread fonts can now be configured separately for the feed and article lists. Resetting the unread font restores the normal font in bold. (#2443)\n- Default keyboard shortcuts now provide modified reading commands, standard tab controls and Ctrl+K command groups. Saved assignments, including cleared shortcuts, continue to override defaults.\n- Feed/article pane and search focus commands now activate the Feeds tab when invoked from a browser or media-player tab.\n- Preview scrolling now moves by 80% of the viewport in the active web/text browser instead of a fixed 50-pixel step, leaving 20% overlap for easier reading. (#2514)\n- Configured keyboard shortcuts now take precedence in the main window and embedded media player. Editable inputs retain typing and standard editing operations; unrelated application commands remain available. Dialogs, popup menus and shortcut recording retain normal handling.\n- Article data can now be copied immediately using the previously selected format.\n- RSS Guard now asks for confirmation before rearranging feeds or subfolders alphabetically. (#2430)\n- Discovered feeds can now be sorted by title or type from the column headers. (#2435)\n- WordPress posts and pages can now be discovered and read through the WordPress REST JSON API. Thanks to @darcosion. (#2433)\n- MediaWiki category and search pages can now be added as feeds, with full article HTML loaded through the MediaWiki API at a paced request rate. Each refresh fetches five newest results plus up to five older entries, with backfill progress saved across restarts after successful article storage.\nFixed:\n- Fixed missing notification translations and incorrect translation contexts in the visual filter generator, feed dialogs, and Windows taskbar tooltips. Translation updates now exclude third-party build files, retain disabled-feature coverage regardless of checkout location, and reject extraction warnings without changing the catalog while supporting Qt 6.5.\n- Fixed article-list sorting losing saved sort columns on startup or when switching column profiles. Profile changes now refresh sorting consistently from both settings and the column menu, preserve multicolumn priority, and keep sorting independent of column visibility.\n- Fixed a crash when deleting multiple selected feeds, including feeds inside folders. (#2507)\n- Fixed Windows installer packaging rejecting MSVC import libraries installed alongside service-plugin DLLs. Import libraries remain in the portable archive and are omitted from the installer.\n- Hardened Windows installation and upgrades: failed uninstallers stop upgrades, unsafe legacy upgrades and unsuitable target folders are rejected, and removal preserves files outside the packaged payload. Local ownership records and early recovery uninstallers allow failed installations, upgrades, and partial removals to be retried, including when another copy owns the Installed Apps entry. Added versioned shared shortcuts, installer metadata, staged-payload checks, reliable template rebuilds, and isolated regression tests using the actual previous installer. Silent installation no longer opens documentation; debug symbols remain in portable archives.\n- Updated the article extractor's Go dependencies and pinned the CI compiler. Added Go regression tests, vulnerability checks, and reliable rebuilds after source, dependency, or compiler changes. Windows packages now consistently use rssguard-article-extractor.exe, and extractor sources use LF endings for consistent CI checks on Windows.\n- Article extraction now resolves links after redirects, shares page cookies with image downloads, honors cookie expiry and deletion, and keeps private headers on their configured origin. Embedded images are cached and no longer overridden by responsive alternatives. Fixed special characters in proxy credentials, malformed-input and empty-result errors, and combined plain-text/image flags. Added download, input, output, and network-time limits, including bounds for compressed and non-UTF-8 pages.\n- Opening articles in background tabs no longer briefly draws their toolbars and loading indicators over the Feeds tab.\n- Database cleanup now checkpoints SQLite after optimization and reports blocked checkpoints. Added help explaining why SQLite database files on Windows can remain larger than the displayed data size. (#2504)\n- Feed refreshes now retry articles after parsing or storage fails, even when the server uses ETags. A 304 response without an ETag keeps the last successful validator.\n- Article inserts now preserve literal text such as :score and use the actual database IDs for notifications and labels. Large refreshes batch database writes and find articles without feed-supplied IDs faster. SQLite reuses reader connections for article lookups and live feed counts. MariaDB 10.6.1 or newer groups inserts within the server's packet limit.\n- Standard RSS feeds release their parsed documents before saving articles. The downloader also releases unread articles after delivering the refresh notification.\n- Article-filter test snapshots now isolate mutable attachments, and tests spanning multiple feeds use each article's actual feed context. (#2490)\n- Permanently deleted article records and their label associations can no longer be modified by article updates, including explicit filter overwrites. Trashed and permanently deleted articles no longer generate normal unread-fetch notifications. (#2490)\n- Clarified the article-update settings as \"Ignore body-only changes from feeds\" and \"Preserve read state on feed updates\", with explanatory tooltips and existing preferences preserved. (#2490)\n- Debug and informational logging is now disabled by default, including early startup. Saved logging preferences and explicit debug or memory diagnostics options still enable it. (#2496)\n- Feed discovery now uses the same icon candidates and fallback as metadata fetching, so feeds hosted by services such as FeedBurner use the publisher's icon. (#2480)\n- Fixed discovery reusing the wrong icon for different feeds hosted on the same domain. Failed or invalid icon downloads are no longer cached. (#2480)\n- Fixed feeds failing to update despite successful metadata retrieval by improving default HTTP Accept headers and making discovery requests consistent.\n- Improved feed discovery by skipping guessed endpoints once the supplied URL is recognized as a feed.\n- Improved URL-based deduplication of discovered feeds and fixed a memory leak when discarding duplicates.\n- Fixed query-string handling in RSS/RDF, WordPress and sitemap discovery probes.\n- Label assignment and removal now work after paging in the article-list \"Labels\" and preview \"Show all labels\" menus, including preview sidebar buttons. Preview label menus reset correctly for accounts without labels, and refreshing them no longer leaks label actions. (#2469)\n- Failed article storage is now reported as a feed update failure instead of appearing successful. (32a0010)",
+      "release_notes_url": "https://github.com/martinrotter/rssguard/releases/tag/5.3.0",
+      "manifest_version": "1.28.0",
+      "manifest_dir": "manifests/m/martinrotter/RSSGuard5/5.3.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "locale": "en-US",
+          "url": "https://github.com/martinrotter/rssguard/releases/download/5.3.0/rssguard-5.3.0-web-qt6-win10.exe",
+          "host": "github.com",
+          "filename": "rssguard-5.3.0-web-qt6-win10.exe",
+          "sha256": "4a004b05b61dcc3353384ef80f042d9787654121d78fdb5262fd5519560230c2",
+          "product_code": "RSS Guard 5",
+          "install_modes": [
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "RSS Guard",
+              "product_code": "RSS Guard 5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "5.2.5",
+      "release_date": "2026-08-20",
+      "release_notes": "Fixed:\n- MariaDB no longer creates duplicate articles when feeds return more than ten items. (#2410)\n- Opening a file in an already running RSS Guard instance no longer crashes after closing feed discovery. (#2407)\n- Added a couple of fixes in relation to issue #2408:\n  - Made UI texts more consistent when talking about \"attachments\", also fixed in documentation.\n  - Changed UI text for \"Open articles URL directly...\" feature and added help spoiler and tooltip explaining its function to it.\n  - \"Play in media player\" feature is now expanded and it offers dropdown submenu where user can \"play\" article attachments. Same behavior was expanded in article list context menu.",
+      "release_notes_url": "https://github.com/martinrotter/rssguard/releases/tag/5.2.5",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/m/martinrotter/RSSGuard5/5.2.5",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "locale": "en-US",
+          "url": "https://github.com/martinrotter/rssguard/releases/download/5.2.5/rssguard-5.2.5-web-qt6-win10.exe",
+          "host": "github.com",
+          "filename": "rssguard-5.2.5-web-qt6-win10.exe",
+          "sha256": "d5bac25b3520077c5266285139e20f59762c38c54be0a973bb6638a58084d7b3",
+          "product_code": "RSS Guard 5",
+          "install_modes": [
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "RSS Guard",
+              "product_code": "RSS Guard 5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "5.2.4",
+      "release_date": "2026-08-17",
+      "release_notes": "There have been some BTC and USD donations in the past several months and years. I very value these things and let me say it is not because of their monetary aspect. It is because that's a proof that you - users - value and cherish RSS Guard and use it regularly.\nhttps://rssguard.readthedocs.io/en/stable/donations.html\nThank you.\nAdded:\n- Feed and article searches can now be set to run only after pressing Enter. (#2277)\n- The Settings window now reopens the section that was selected last. (#2365)\n- Article filters can now be moved five positions at a time with Shift, or directly to the top or bottom with Ctrl. (#2320)\n- Added icons to more commands and context-menu actions.\n- Feed-list deletion confirmations now identify the selected item and show how many feeds and folders it contains. (#2396)\n- Article filter scripts can now retrieve matching stored articles and inspect their custom data.\n- Generated JSON, RSS, Atom and RDF feeds can now attach persistent custom data to their articles.\n- Individual feeds can now be left out of global unread counters. (#1955)\nFixed:\n- Saving an image from an article now writes the complete image and suggests its actual filename instead of always using image.png. (#2399)\n- The visual article-filter generator now uses safer defaults and warns about filters which would discard every newly downloaded article. (#2397)\n- Article limits changed through \"Edit child feeds\" now apply correctly to all selected feeds, including recursive edits. (#2392)\n- Feed list filtering now remains responsive with very large feed trees.\n- Processing existing articles with filters now remains fast when many articles are ignored.\n- Database operations no longer repeatedly reapply connection settings that are already active.\n- Updating large batches of articles now requires far fewer database queries.\n- Windows taskbar feed-fetching errors are now highlighted independently of unread article counts.\n- Cloudflare and similar website anti-DDoS checks now work more reliably. (#2351)\n- Google Reader API accounts now receive read-state changes made in other clients when \"Download unread articles only\" is enabled. (#2385)\n- Article filters now process batches of downloaded articles much faster, especially when several filters are assigned to a feed.\n- Stopping feed fetching no longer blocks the application while active downloads are finishing. (#2375)\n- Opening the first article in the WebEngine viewer on Windows no longer briefly flashes the main window.\n- Paused tray icon now respects the configured monochrome or colored appearance. (#2373)",
+      "release_notes_url": "https://github.com/martinrotter/rssguard/releases/tag/5.2.4",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/m/martinrotter/RSSGuard5/5.2.4",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "locale": "en-US",
+          "url": "https://github.com/martinrotter/rssguard/releases/download/5.2.4/rssguard-5.2.4-web-qt6-win10.exe",
+          "host": "github.com",
+          "filename": "rssguard-5.2.4-web-qt6-win10.exe",
+          "sha256": "2fbfc2f443e5e21acab7854b0a756346f531431355e7a720926833a3082dfd95",
+          "product_code": "RSS Guard 5",
+          "install_modes": [
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "RSS Guard",
+              "product_code": "RSS Guard 5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "5.2.3",
+      "release_date": "2026-07-23",
+      "release_notes": "Added:\n- Highlighting the Windows taskbar after feed-fetching errors can now be disabled in settings.\n- Article and feed list titles now use available horizontal space by default.\n- Feed fetching can now be paused or resumed from the tray icon menu. When paused and there are no unread articles, a pause symbol is shown in the tray icon and Windows taskbar badge.\n- Windows taskbar previews can now show buttons for pausing feed fetching, fetching all feeds, and opening settings.\n- Article filters can now be generated with a visual rule builder for common conditions and actions, without writing JavaScript. (#930)\n- Article-list notifications can now switch pages with the mouse wheel while hovering the article list.\n- Custom skin colors can now be reset all at once to the colors defined by the current skin.\n- Image height optional limit returns. Now you can set image height separately for enclosures and for main article content. (#2339)\n- Show some additional information when hovering author/feed/date header in article previewer. (#2346)\n- Minimal-* skins now have separator drawn between article header and article body. (#2345)\n- RSS Guard now asks for confirmation before assigning or removing an article filter for all feeds in a folder or by using \"Check all\"/\"Uncheck all\". (#2355)\n- Errors in article filters (like bad syntax) now causes the feed marked as failed (instead of failing silently like it was up until now).\nFixed:\n- Importing from RSS Guard 4.x now preserves feeds with the same URL in different folders. (#2155)\n- Article preview URLs with anchors now open the complete original address. (#2367)\n- Article-list column layouts are now saved reliably when switching between feeds and folders.\n- Article viewer now stays visible when configured to do so.\n- Article list order is now stable when articles have identical values in the selected sort columns. (#2361)\n- Article-list notifications now handle paging more reliably.\n- Errors preventing an account's feeds from starting to update are now reported correctly.\n- Failed loading of articles no longer crashes the application when no feed or folder is selected.\n- Weekly article filters now handle local dates and the New Year boundary correctly.\n- Database cleanup errors no longer leave the cleanup dialog unusable.\n- Incompatible external databases no longer cause an unintended fallback to a new local database.\n- Articles with custom metadata containing special characters are now stored correctly.\n- MariaDB databases with special characters in their names are now handled correctly.\n- Invalid article-filter results no longer cause incoming articles to be silently discarded.\n- Article-filter duplicate checks now handle large accounts much faster, particularly when isAlreadyInDatabase* functions are used.\n- Testing an article filter with a folder or account selected no longer crashes when the filter accesses feed details.\n- Article filters now handle malformed XML data correctly.\n- Article-filter testing no longer crashes when no account or feed is available.\n- Failed article-filter saves no longer leave the active filter out of sync with its saved version.\n- Invalid article-filter import files now report an error instead of appearing to import successfully.\n- Failed article-filter removals no longer leave the active filtering state inconsistent.\n- Failed article-filter assignment changes no longer leave feeds in an inconsistent state.\n- Deferred article-state synchronization is now checked safely while accounts are updating.\n- Deleting an account now also removes its pending article-state cache.\n- Repeated MariaDB connection tests no longer leave temporary database connections behind.\n- Database worker cleanup is now handled safely during application shutdown.\n- Manually processing existing articles with a filter now preserves filter changes to their read state.\n- Gmail plugin now correctly fills-in full e-mail address of a recipient when the recipient is selected from drop-down list of recipients.\n- Miniflux sends \"weird\" enclosure information, so tweak was made to account for it. (#2354)\n- Row state is updated more properly when switching article importance. (#2341)\n- Wrong filtering indication when there was no active filter in feed list. (#2352)\n- Fixed some cache-related problems when editing accounts.\n- Vulkan SDK library is deployed now on Windows if needed. (#2350)\n- When opening article with external tool from article list, it will get marked if the behavior is enabled in settings. (#2344)\n- When an article is unread and is \"selected\" via right-mouse click then the column sorting or phrase filtering does not mark the article read anymore. (#2347)",
+      "release_notes_url": "https://github.com/martinrotter/rssguard/releases/tag/5.2.3",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/m/martinrotter/RSSGuard5/5.2.3",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "locale": "en-US",
+          "url": "https://github.com/martinrotter/rssguard/releases/download/5.2.3/rssguard-5.2.3-web-qt6-win10.exe",
+          "host": "github.com",
+          "filename": "rssguard-5.2.3-web-qt6-win10.exe",
+          "sha256": "0e682bbc6ba68683b65e809575e6f1070d6e9a9bcde4f2ffee2b8c8f0894cd0e",
+          "product_code": "RSS Guard 5",
+          "install_modes": [
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "RSS Guard",
+              "product_code": "RSS Guard 5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "5.2.2",
+      "release_date": "2026-07-06",
+      "release_notes": "I used AI to perform static codebase analysis and the analysis discovered many many bugs vast majority of which I was able to subsequently reproduce. Most of them were crashing bugs. I fixed them but it is possible (and likely) that some other bugs got introduced instead.\nI do not plan to add new features for some months now because we need to stabilize the codebase. So only minor feature refinements and bug fixes will be added for some time.\nAdded:\n- Splash screen displayed during application startup can now be enabled in the general settings and is disabled by default. (#2329)\nFixed:\n- Enhanced contrasts for colors in \"minimal-dark\" skin. (#2343)\n- Unselecting highlighter in article list did not properly propagate the change. (#2342)\n- Feed list now correctly applies the restored column and sort order to accounts and feeds loaded during application startup.\n- Custom notifications no longer crash when an article-list notification is removed after exceeding the available screen space.\n- Article filters no longer crash the application when attempting to remove an attachment with an invalid index.\n- Update dialog no longer crashes when the server returns no releases.\n- Localization settings no longer crash when translation contributor metadata is empty or malformed.\n- Preview scrolling actions no longer crash when a media player tab is active.\n- WebEngine callbacks no longer access destroyed browser tabs after asynchronous page operations finish.\n- Fix marking articles read with delay. (#2315)\n- Starting another RSS Guard instance no longer risks freezing the already running application.\n- Closing a tab while a Gemini page is loading no longer risks crashing the application.\n- Invalid folder relationships no longer cause RSS Guard to freeze while loading accounts or imported data.\n- Accounts can no longer be deleted while their feed tree is being synchronized.\n- Fixed a possible crash while synchronizing XMPP chat rooms with missing names.\n- Feed saving and importing errors no longer cause the application to crash.\n- Feed and folder deletion now uses the correct database connection.\n- Article labels are now correctly preserved when importing from QuiteRSS.\n- Feed and folder descriptions are now correctly preserved when importing from RSS Guard 4.x.\n- Fixed discovery of gzip-compressed sitemap feeds.\n- Nextcloud feeds referencing missing folders no longer crash account synchronization.\n- Account saving errors no longer cause the application to crash.\n- Failed Tiny Tiny RSS synchronization no longer replaces the local feed tree with an empty one.\n- Tiny Tiny RSS article attachments now use the correct URL and media type.\n- Failed Gmail account synchronization no longer leaves the account permanently busy.\n- Forwarding a Gmail message no longer crashes when its details cannot be downloaded.\n- GReader-compatible accounts no longer expose sensitive login details in the debug log.\n- Release debug logs no longer expose values stored in the database.\n- Newly downloaded articles now receive correct database identifiers when using MariaDB.\n- Feed updates can now be cancelled more reliably.\n- Authentication details are no longer forwarded to other websites during redirects.",
+      "release_notes_url": "https://github.com/martinrotter/rssguard/releases/tag/5.2.2",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/m/martinrotter/RSSGuard5/5.2.2",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "locale": "en-US",
+          "url": "https://github.com/martinrotter/rssguard/releases/download/5.2.2/rssguard-5.2.2-web-qt6-win10.exe",
+          "host": "github.com",
+          "filename": "rssguard-5.2.2-web-qt6-win10.exe",
+          "sha256": "a32946ad9a6374f6dc09d88b84033ae646c43cbe57847efbb8c013aad2f0ad27",
+          "product_code": "RSS Guard 5",
+          "install_modes": [
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "RSS Guard",
+              "product_code": "RSS Guard 5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "5.2.1",
+      "release_date": "2026-06-30",
+      "release_notes": "Added:\n- Feed and article lists now share common handling for column visibility, order, width and sort state.\n- Feed list column order is now saved and restored together with other column settings.\n- Column header context menu now offers per-column submenus where visibility and resize mode can be changed.\n- Column resize mode can now be switched between interactive sizing, stretching and resizing to contents, and the selected mode is saved with the column state.\n- Column header context menu can now switch whether the last visible column stretches to fill available space, and this setting is saved with the column state.\n- Column header context menu can now switch cascading section resizing, and this setting is saved with the column state.\n- Column header context menu can now autosize a single interactive column or all visible interactive columns.\n- Column header context menu now highlights the column which was right-clicked.\n- Article list can now optionally remember separate column layouts for feeds, folders, accounts, labels, search folders, important articles, unread articles and recycle bin. (#1297)",
+      "release_notes_url": "https://github.com/martinrotter/rssguard/releases/tag/5.2.1",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/m/martinrotter/RSSGuard5/5.2.1",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "locale": "en-US",
+          "url": "https://github.com/martinrotter/rssguard/releases/download/5.2.1/rssguard-5.2.1-web-qt6-win10.exe",
+          "host": "github.com",
+          "filename": "rssguard-5.2.1-web-qt6-win10.exe",
+          "sha256": "7acfa51685f60939cfa19d28c21e10038881aeaae6e59269c7335e7d3cb3cac4",
+          "product_code": "RSS Guard 5",
+          "install_modes": [
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "RSS Guard",
+              "product_code": "RSS Guard 5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "5.2.0",
+      "release_date": "2026-06-23",
+      "release_notes": "Added:\n- Feed auto-fetch can now also be delayed while Feral GameMode is active on Linux and startup auto-fetch is skipped when GameMode is already active. (#2265)\n- WebEngine builds can now use RSS Guard generated proxy auto-config (PAC) rules so article/web browsing follows per-account and per-feed proxy settings more closely. (#2273)\n- Generated PAC rules now also cover related subdomains and use Public Suffix List data, so feeds such as feeds.bbc.co.uk can also proxy resources from images.bbc.co.uk. (#2273)\n- Standard feeds can now define extra proxy domains, useful when article images, stylesheets or other page resources are loaded from a CDN or another domain that should use the same feed proxy. (#2273)\n- RSS Guard now asks for proxy credentials when a WebEngine page needs proxy authentication and can fill credentials from the current feed proxy when available. (#2273)\n- Network settings again include an option to ignore all cookies, which clears stored cookies and prevents new cookies from being accepted.\n- Standard RSS/ATOM feeds can now individually ignore cookies while downloading feed data.\n- Stored cookies can now be deleted from the Tools menu.\n- Custom skin colors can now override the feed list article count color separately from feed titles, including a separate highlighted color. (#2275)\n- Settings dialog can now search across available settings and highlight matching controls. (#1754)\n- Standard RSS/ATOM feeds can now optionally be reported as broken when they are valid but contain no articles. (#2039)\n- Standard RSS/ATOM feeds can now override the application-wide feed connection timeout per feed. (#1023)\n- Tray icon can now use a custom background color and unread-count text color, with an option to reuse the generated icon as the application icon. (#1973)\n- Support for more benevolent parsing of Gemlog entries (#2295).\n- Article list can now show when an article was received by RSS Guard. (#947)\n- Feed deep discovery now actually scrapes all links found in the website and checks if they are feeds or not. This greatly enhances usability of the deep discovery mode and discovers many more feeds than before. (#2306)\n- Search boxes now show a small dot when the feed or article list is hiding some items because of active filtering. (#873)\n- Articles now have a shortcut-assignable action to open the homepage of the feed they belong to. (#2060)\nFixed:\n- Parallel feed updates no longer crash when multiple update results are processed at the same time. (64cf521)\n- Links in WebEngine articles opened from feeds such as Kill the Newsletter now open correctly instead of being swallowed by the embedded page. (#2272)\n- Relative article URLs resolution was kinda broken. (#2282)\n- Clicking article URL did not work when the URL had \"fragment\" set. (#2293)\n- The default proxy setting now uses Qt/system default proxy behavior instead of forcing no proxy. (e0263ad)\n- WebEngine article loading now keeps the current feed context, so feed-specific proxy credentials remain available while the article page loads. (fdd0f00)",
+      "release_notes_url": "https://github.com/martinrotter/rssguard/releases/tag/5.2.0",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/m/martinrotter/RSSGuard5/5.2.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "locale": "en-US",
+          "url": "https://github.com/martinrotter/rssguard/releases/download/5.2.0/rssguard-5.2.0-web-qt6-win10.exe",
+          "host": "github.com",
+          "filename": "rssguard-5.2.0-web-qt6-win10.exe",
+          "sha256": "5fab6628b76df1c4854e45e4eb5d5e12c5b87b35854e8811182d36f9a8bcd637",
+          "product_code": "RSS Guard 5",
+          "install_modes": [
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "RSS Guard",
+              "product_code": "RSS Guard 5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "5.1.2",
+      "release_date": "2026-05-11",
+      "release_notes": "Added:\n- Show URL of loaded website in status bar. (#2097)\n- Article extractor now can be called with existing article HTML and thus can run Readability algorithm directly on the existing article data instead of downloading full source web page. (#2252)\n- Auto-fetching articles can now be limited to times when a network connection is active. (#2211)\n- Feed retrieval can now be skipped while Windows Game Mode is active. (#1230)\n- Text-based article viewer can now load remote article images when external resources are enabled, cache them, and show the same article without images when external resources are disabled. (08a2127, 561f5b4, 7a179c4)\n- Text-based article viewer can now display directly opened image files. (4c78196)\n- Text-based article viewer can now show directly opened JSON files in readable form and render directly opened Markdown files.\n- Updated Japanese translation. (#2262)\nFixed:\n- Initial state of \"web attributes\" is properly set in WebEngine builds. (#2227)\n- Fix some cases where link does not load in internal browser when clicked.\n- Article filter action \"Filter articles like this\" now uses the article that was actually right-clicked after testing a filter. (#2139)\n- Image attachments in articles now respect the configured height limit in both text-based and WebEngine-based viewers. (#2254, 8f4abac, bc247ad)\n- Image context menu actions in the text-based viewer can again detect the image under the cursor, copy its URL, copy the image and save it. (c3902db)\n- Relative links opened from the internal browser are now resolved against the currently loaded page before opening. (4c78196)\n- Directly opened non-HTML text content is now displayed as text instead of being treated as HTML. (4c78196)",
+      "release_notes_url": "https://github.com/martinrotter/rssguard/releases/tag/5.1.2",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/m/martinrotter/RSSGuard5/5.1.2",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "locale": "en-US",
+          "url": "https://github.com/martinrotter/rssguard/releases/download/5.1.2/rssguard-5.1.2-web-qt6-win10.exe",
+          "host": "github.com",
+          "filename": "rssguard-5.1.2-web-qt6-win10.exe",
+          "sha256": "93464c44d032a5560d5f4a7bc95330c0858061115e5da6a8b00cc646772968c7",
+          "product_code": "RSS Guard 5",
+          "install_modes": [
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "RSS Guard",
+              "product_code": "RSS Guard 5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "5.1.1",
+      "release_date": "2026-05-05",
+      "release_notes": "If your RSS Guard crashes on Windows upon article selection, then you might have some DirectX libraries missing. Install them with this command.\ndism /Online /Add-Capability /CapabilityName:Tools.Graphics.DirectX~~~~0.0.1.0\nAdded:\n- Option to keep feed list selection in the middle, switchable in settings. (#2238)\n- Nextcloud News plugin can now add feeds. (#2065)\n- Official Linux builds now include Qt 5 text-viewer and WebEngine-viewer variants again. (211a747, 3795eb7, 8e678c2, 55e4dbd)\n- Updated Japanese, Chinese Simplified and Crowdin-managed translations. (#2235, e6e3e17, 1f2d25a)\n- Feed state propagation in feed list is now switchable. (#2226)\nFixed:\n- RSS Guard no longer asks Windows to connect to an offline printer while starting, so the application should open normally even when the default printer is unavailable. (#2230)\n- RSS Guard now starts correctly from the Windows startup entry instead of closing almost immediately. (#2234)\n- Gemini links now use the correct scheme handler. (d5a02a7)\n- Removed noisy QPalette color-group warnings triggered while loading skins. (d5a02a7)",
+      "release_notes_url": "https://github.com/martinrotter/rssguard/releases/tag/5.1.1",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/m/martinrotter/RSSGuard5/5.1.1",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "locale": "en-US",
+          "url": "https://github.com/martinrotter/rssguard/releases/download/5.1.1/rssguard-5.1.1-web-qt6-win10.exe",
+          "host": "github.com",
+          "filename": "rssguard-5.1.1-web-qt6-win10.exe",
+          "sha256": "837e8f56a9134952d50ecabb1fdeb15048a661126b470d6fbace89d06e571f49",
+          "product_code": "RSS Guard 5",
+          "install_modes": [
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "RSS Guard",
+              "product_code": "RSS Guard 5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "5.1.0",
+      "release_date": "2026-04-30",
+      "release_notes": "This release brings back built-in web browsing in selected packages, adds the new experimental XMPP plugin and improves feed discovery, article browsing and packaging in many places. Downloads are now split into viewer-specific variants, so you can choose either the lighter text-based viewer or the fuller WebEngine-based viewer.\nAdded:\n- Downloads are now split into TextBrowserViewer and WebEngineViewer variants, the active variant is shown more clearly, Linux app IDs differ by variant, and a command-line option can force the text-based viewer. (#2208, 36e3fa6, 088d3f6, fbeeb8e)\n- WebEngineViewer builds again include a built-in browser which can open pages in new tabs, search inside pages, navigate back and forward, and expose only the actions supported by the active viewer. (3997388, 63dbf52, 7f01947, f807239, 8dab10f)\n- WebEngineViewer builds can save complete web pages as MHTML, export page text and print to PDF. (a888477, 8104bfa, c84d44f)\n- New experimental XMPP plugin was added in supported (Qt 6) builds, including PubSub/PEP discovery, feed fetching, direct MUC addresses and more robust reconnect handling. (#2174, 6d3cdf9, 156a957, 3108cd6, 3840149)\n- Gemini pages can now be subscribed to as Gemlogs. (#2158)\n- The article list can now optionally show feed icons in the Feed column. (#2179)\n- Feed discovery can now try multiple candidate feed URLs and properly resolve relative links, which improves detection and fixes sites such as VideoHelp. (#2180, 5344d17, c744488, 705246a)\n- Skins can now color folder backgrounds in the feed list, and generated fallback icons now use more readable letters. (#2199, 77695b4, f638b67)\n- Ability to toggle article read/unread state with separate menu action. (#2221)\n- RSS Guard 4 and 5 can now run side by side on the same system more safely. (161053b)\n- Updated translations, including Japanese and Dutch refreshes plus newer Crowdin syncs. (#2202, #2203, #2205, #2209, #2215, #2218, #2219, c145c39, a047c24, 6ba42bb)\nFixed:\n- Folder and account items now propagate child feed error state, and feed/article list filtering keeps the selected item in view more reliably. (#923, #1741, #2201, c1195f2)\n- Clicking in the article list feels smoother and selected-article counts are shown only when more than one article is selected. (#2197, 5f7b397)\n- Escaped HTML in article titles is no longer rendered as real HTML, and highlighted text in article view now respects system highlight colors. (#2168, #2213)\n- Pages that need accepted cookies or an active website session now work better in WebEngineViewer builds because browser cookies are shared with RSS Guard networking. (8dab10f)\n- Fixed excessive settings IO when moving splitters. (#2175)\n- App crashed when some filters did not have unique titles. (#2220)\n- The text-based article viewer was polished in multiple areas, including better handling of pages without images. (e3c775e, 52e3528)\n- Articles removed by automatic article limiting are no longer reported as newly fetched notifications. (#2212, 3f3ff60)\n- The tray icon now switches to the colored variant correctly when unread articles are present. (#2206)\n- Invalid custom skin colors are now ignored instead of breaking the look of the application. (3adbfb7)\n- Nextcloud no longer fetches oversized icons that could cause large slowdowns. (f204c18)\n- macOS builds were cleaned up and should behave more reliably. (#2052, #2214)\n- Official builds and packaging were updated for the new viewer variants and their dependencies, including QtWebEngine, QtSerialPort, XMPP plugin shipping and related runtime deployment fixes. (c367e90, 326512e, 6dcb474, bc570b5, 9772e67)",
+      "release_notes_url": "https://github.com/martinrotter/rssguard/releases/tag/5.1.0",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/m/martinrotter/RSSGuard5/5.1.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "locale": "en-US",
+          "url": "https://github.com/martinrotter/rssguard/releases/download/5.1.0/rssguard-5.1.0-web-qt6-win10.exe",
+          "host": "github.com",
+          "filename": "rssguard-5.1.0-web-qt6-win10.exe",
+          "sha256": "02c50c6c1b8f219f812d8f9bd52a41906bca8d5a746a7efc4d7c30bb4b49475a",
+          "product_code": "RSS Guard 5",
+          "install_modes": [
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "RSS Guard",
+              "product_code": "RSS Guard 5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "5.0.4",
+      "release_date": "2026-03-13",
+      "release_notes": "If you have 5.0.0 or 5.0.1 installed via official installer (.exe) then MAKE SURE TO BACKUP your data5 and (potentially) data4 folders manually BEFORE you perform the upgrade. These 5.0.0/5.0.1 installers have the bug and they delete your user data folder by mistake! The bug is fixed in 5.0.2+ installers.\nAlso note that newer 5.0.4+ installers properly keep your RSS Guard 5 settings but delete everything else. Make sure to move your RSS Guard 4 data away and backup it when performing upgrades!!\nI even enhanced the installers to now automatically ignore all folders with name data*. So I expect 5.0.4+ installers to be really cautious about user data.\nI am again really sorry for the bug. I can only recommend making manual backups and using zip archive version of RSS Guard to install everything manually, just to be sure.\nAdded:\n- Hiding article counts is now optional for labels and important articles. (#2111)\n- Articles are automatically marked as read when opened in external browser or new internal tab. (#2090)\n- Updated default Accept headers according to feed type and also updated default User-Agent header. (#2122)\n- Official AppImages now should support delta-updates. (#2138)\n- Nextcloud plugin now uses version 1.3 of the API.\nFixed:\n- Custom external browser was sometimes ignored. (#2102)\n- Search icon was low-quality. (#2104)\n- Some article list filtering options were not working. (#2106)\n- Article-extractor now respects custom feed HTTP headers and proxy settings. (#2108)\n- Configurable alignment of article counts in feed list now properly vertically aligns to center.\n- Some QoL updates for the installer.\n- Article previewer now also supports dragging of text. Note that dragging of URLs and text can only be done with middle mouse button/wheel press.\n- Article-extractor was completely missing from installers. Jesus. (#2121)\n- Sort order was not properly remembered for some columns. (#2127)\n- Some images were distorted in internal article browser. (#2128)\n- Expanding of items in feed list was bit fixed, particularly when filtering with some search phrase.\n- Some fixes for QuiteRSS import. (#2119)",
+      "release_notes_url": "https://github.com/martinrotter/rssguard/releases/tag/5.0.4",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/m/martinrotter/RSSGuard5/5.0.4",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "locale": "en-US",
+          "url": "https://github.com/martinrotter/rssguard/releases/download/5.0.4/rssguard-5.0.4-qt6-win10.exe",
+          "host": "github.com",
+          "filename": "rssguard-5.0.4-qt6-win10.exe",
+          "sha256": "09b4de851679852238ea4c34bc7bf76fd74a7ab0cc20f14e2eb268fd7e7583a2",
+          "product_code": "RSS Guard 5",
+          "install_modes": [
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "RSS Guard",
+              "product_code": "RSS Guard 5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "4.8.6",
+      "release_date": "2025-09-07",
+      "release_notes": "Dear users. This is (probably) the last release from 4.x line of RSS Guard.\nI had a looong thinking about current state of RSS Guard. You see, when I was starting the whole project, I wanted it to be reliable, relatively fast, stable, simple-to-use but with advanced features, maintainable. Somehow, we got lost in the process. RSS Guard relies on the number of external libraries, mainly Qt ones like QtWebEngine, QtWidgets, QtNetwork, but also SQLite, MariaDB etc.\nEvery long-standing bug in any of these impacts RSS Guard as well. RSS Guard is obese and too big. It tries to do too many things and arguably does not do some of them too well.\nSo I made some decisions and started working on new main line of RSS Guard. It will have initial version 5.0.0. Main note for all users of RSS Guard is that all your 4.8.x data will be compatible with it, so if you will want to switch to RSS Guard 5.0.0 when it comes out, you can (you will just need to copy your files over).\nNow, let me outline major things that will change (and yes, some of you might be sad, but that is just how it is):\n- complete removal of all web-browsing capabilities\n- complete removal of some major external dependencies like NodeJS\n- removal of AdBlock\n- removal of internal download manager\n- removal of many other smaller things which are not directly related to \"feed reader\" features\nBig chunk of RSS Guard source code is (or will be) removed and that allowed me to make source code base more maintainable. Note that some dropped features will actually be replaced and should be more working than before. I plan to add compiled version of module which would be able to automagically fetch full articles for each feed - this is currently solved by NodeJS-powered addon which is honestly painful to setup.\nAlso, all builtin skins will be removed and new default skin is being implemented. It will be simpler, visually neutral and should just work.\nI already made like 150 commits of work and there are several months at best before the 5.0.0 comes out. You can see that in default \"master\" branch of RSS Guard source code base. Also, note that I will go through entire list of reported issues and will remove all which request something related to remove code and also all issues which request features which I cannot realistically implement and/or are feasible or whatever. Note that if anyone wants to contribute in any way, pull requests are welcomed for sure.\nThere are people who regularly contribute and some of them do actually amazing work. Big thanks to them.\nhttps://github.com/martinrotter/rssguard/commits/master/\nhttps://github.com/martinrotter/rssguard/milestone/39\nAdded:\n- Ability to turn off/on font anti-aliasing for the whole app. (#1691)\nFixed:\n- Random QThread-related crashes. (#1654)\n- Article list/viewer behavior when feeds with very long descriptions are selected. (#1755)",
+      "release_notes_url": "https://github.com/martinrotter/rssguard/releases/tag/4.8.6",
+      "manifest_version": "1.10.0",
+      "manifest_dir": "manifests/m/martinrotter/RSSGuard/4.8.6",
+      "winget_id": "martinrotter.RSSGuard",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "locale": "en-US",
+          "url": "https://github.com/martinrotter/rssguard/releases/download/4.8.6/rssguard-4.8.6-ff032516b-win10.exe",
+          "host": "github.com",
+          "filename": "rssguard-4.8.6-ff032516b-win10.exe",
+          "sha256": "704a40e7bf2ef467f7d6eae22d977a26f0ab400a5847fd50522e9f72bb898372",
+          "product_code": "RSS Guard",
+          "apps_and_features": [
+            {
+              "product_code": "RSS Guard"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "4.8.5",
+      "release_date": "2025-05-27",
+      "release_notes": "Added:\n- All dropdown filters (for both feed and article lists) can now be assigned to keyboard shortcuts.\n- \"Add account\" dialog was bit updated.\nFixed:\n- Fixed unwanted \"feed error\" dialog, now properly configurable.\n- Fixed text-based filtering for feed list (sorry).\n- Dropdown feed list filtering now properly filters out categories and labels too.\n- Selected item behavior when filtering is enabled was refined.",
+      "release_notes_url": "https://github.com/martinrotter/rssguard/releases/tag/4.8.5",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/m/martinrotter/RSSGuard/4.8.5",
+      "winget_id": "martinrotter.RSSGuard",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "locale": "en-US",
+          "url": "https://github.com/martinrotter/rssguard/releases/download/4.8.5/rssguard-4.8.5-df05aad68-win10.exe",
+          "host": "github.com",
+          "filename": "rssguard-4.8.5-df05aad68-win10.exe",
+          "sha256": "b3faa11cc5d902d3c78f863a3bc3566f9f3a7e4d0fd8343799033cf369509ccd",
+          "product_code": "RSS Guard",
+          "apps_and_features": [
+            {
+              "product_code": "RSS Guard"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "4.8.4",
+      "release_date": "2025-05-23",
+      "release_notes": "Users, this is one of the last RSS Guard releases from 4.x line. There might be more releases from 4.x but only bug-fixing ones.\nI will start working on new RSS Guard which will have many differences from current one and will aim to return to original goals of the application:\n- simplicity\n- good features\n- speed\n- stability\nSome features will be removed and while some of you will likely not be that happy, note that all this will help to keep RSS Guard development going in the future, ensuring we have maintainable, solid, expandable application. The development of RSS Guard is hugely understaffed. It is basically one-man project with some help of individual contributors.\nFill this survey, please: https://forms.gle/3CZm95W6vrBLfi5K9\nAdded:\n- Notification when feed fetch fails was added. (#1698)\n- Application can now start in minimized state even without tray icon being enabled. (#1713)\n- Columns in feed list are now resizeable. (2ed50e5)\n- Feed list now also offers filtering dropdown toolbar button. This allows easy filtering of feed list the same way as article list already does. (542ae73)\n- User can now explicitly disable showing of modal dialogs depending on notification type. (83fed6b)\n- Added option to manually reload active skin without restarting the app. (01bc5a7)\n- Unread article dot color is now taken from active skin. (c68e545)\nFixed:\n- HTML formatting was kind of broken for some specific feeds including bracket symbols. (#1692)\n- AdBlock was not sometimes working. (#1702)\n- Fix blank window upstream bug when doing specific stuff with tray icon. (#1672)\n- Export folder for database/configuration files is properly remembered. (#1667)\n- More forgiving OPML parsing. (#1688, #1719)\n- Clear eTag headers when feed is purged. (2e9d26e)\n- OpenSSL Qt plugin is properly copied. (c3911bd)",
+      "release_notes_url": "https://github.com/martinrotter/rssguard/releases/tag/4.8.4",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/m/martinrotter/RSSGuard/4.8.4",
+      "winget_id": "martinrotter.RSSGuard",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "locale": "en-US",
+          "url": "https://github.com/martinrotter/rssguard/releases/download/4.8.4/rssguard-4.8.4-87f0d37cc-win10.exe",
+          "host": "github.com",
+          "filename": "rssguard-4.8.4-87f0d37cc-win10.exe",
+          "sha256": "625cd0f7ddd83675faab25c709180b422691ed278eeefcc8a258b098eae3d9a1",
+          "product_code": "RSS Guard",
+          "apps_and_features": [
+            {
+              "product_code": "RSS Guard"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "4.8.3",
+      "release_date": "2025-04-04",
+      "release_notes": "Added:\n- Application is now \"self-signed\" on Mac OS X. (#1679)\nFixed:\n- Missing icons in some use-cases. (#1683)",
+      "release_notes_url": "https://github.com/martinrotter/rssguard/releases/tag/4.8.3",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/m/martinrotter/RSSGuard/4.8.3",
+      "winget_id": "martinrotter.RSSGuard",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "locale": "en-US",
+          "url": "https://github.com/martinrotter/rssguard/releases/download/4.8.3/rssguard-4.8.3-4d74a6f4f-win10.exe",
+          "host": "github.com",
+          "filename": "rssguard-4.8.3-4d74a6f4f-win10.exe",
+          "sha256": "59dfa9d24ef4c9e9221afe7253e4541ab6428878517452dbe05cd36cc6840ee8",
+          "product_code": "RSS Guard",
+          "apps_and_features": [
+            {
+              "product_code": "RSS Guard"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "4.8.2",
+      "release_date": "2025-04-01",
+      "release_notes": "Added:\n- Added feed fetching throttle control: (#1154, #1322)\n  - Too many requests HTTP codes are now recognized and respected by RSS Guard.\n  - There is new per-account setting Feed fetch spacing which performs intelligent delaying of subsequent feed fetching from identical remote hosts, trying to avoid aforementioned errors/bans for making too many network requests in short time windows. The setting should be set to value low enough to avoid those kind of errors but still having good UX.\n- Custom color option for disabled feeds. (#1652)\n- Strikethrough for disabled feeds is optional. (#1651)\n- Ability to fetch feed icon from user entered URL. (#1645)\n- Application now remembers last used folder from any of its open/save file dialogs. (#1643)\n- HTTP/2 is now switchable on a per feed basis. (#1615)\n- Now duplicate keyboard shortcuts cannot be assigned. (#1605)\n- New option for colored/monochrome icons for tray icon. (#1603)\n- Article list filtering options are now persisting. (#1590)\n- Official binaries now use Qt 6.8.3.\nFixed:\n- Enhanced QSS for tooltips for better readability. (#1637)\n- RSS feed encoding detection was prone to errors. (#1664)\n- Localization page now displays correctly. (#1611)\n- MariaDB backend now uses MEDIUMTEXT column to allow bigger articles.\nRemoved:\n- Built-in Google API OAuth credentials are now REMOVED from official RSS Guard binaries. There are several reasons for this, including the fact that these credentials had low usage quotas, therefore were not suitable for bigger number of users. So now each user has to obtain his own client ID/SECRET from Google Cloud Platform (which is free for personal usage).",
+      "release_notes_url": "https://github.com/martinrotter/rssguard/releases/tag/4.8.2",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/m/martinrotter/RSSGuard/4.8.2",
+      "winget_id": "martinrotter.RSSGuard",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "locale": "en-US",
+          "url": "https://github.com/martinrotter/rssguard/releases/download/4.8.2/rssguard-4.8.2-d4f0fe014-win10.exe",
+          "host": "github.com",
+          "filename": "rssguard-4.8.2-d4f0fe014-win10.exe",
+          "sha256": "3aaef886b500f4014a8bd92917f34edd8984ee4556bcc000cccaf246fcf6f540",
+          "product_code": "RSS Guard",
+          "apps_and_features": [
+            {
+              "product_code": "RSS Guard"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "4.8.1",
+      "release_date": "2024-12-20",
+      "release_notes_url": "https://github.com/martinrotter/rssguard/releases/tag/4.8.1",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/m/martinrotter/RSSGuard/4.8.1",
+      "winget_id": "martinrotter.RSSGuard",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "url": "https://github.com/martinrotter/rssguard/releases/download/4.8.1/rssguard-4.8.1-3dde4064f-win10.exe",
+          "host": "github.com",
+          "filename": "rssguard-4.8.1-3dde4064f-win10.exe",
+          "sha256": "a562092c68eeaf6baab4760f7608405f1e3d71bcf3a6cd43bf3a37611835d234"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "4.7.4",
+      "release_date": "2024-09-26",
+      "release_notes": "Added:\n- Working threads for fetching feeds now have their priority lowered to \"low\". This will likely lead to better GUI responsiveness during feed fetching with minimal to no performance loss. (#1497)\n- User-agent now can be set from settings. (#1471)\nFixed:\n- JavaScript alerts are now shown in a better way.\n- Removed some debugging code. (#1506)\n- Node.js settings section \"Browse\" buttons now work correctly. (#1483)\n- Article filters now should not be assigned twice (or more) via GUI. (#1503)\n- Crash in built-in file downloader should be fixed. (#1495, potentially #1485 and #1487)\n- Fix wrong SQL code. (#1489)\n- Toast notifications are now disabled on Linux/Wayland because Wayland does not support these. (#1494)\n- Fix some monitor-related bugs by updating Qt to newer version. (#1479)\n- Tweaked <img> extraction. (#1477)\n- Added more supported date/time formats. (#1478)\n- Langs updated.",
+      "release_notes_url": "https://github.com/martinrotter/rssguard/releases/tag/4.7.4",
+      "manifest_version": "1.6.0",
+      "manifest_dir": "manifests/m/martinrotter/RSSGuard/4.7.4",
+      "winget_id": "martinrotter.RSSGuard",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "url": "https://github.com/martinrotter/rssguard/releases/download/4.7.4/rssguard-4.7.4-68c322710-win10.exe",
+          "host": "github.com",
+          "filename": "rssguard-4.7.4-68c322710-win10.exe",
+          "sha256": "a4d162a5ed9d217ba1a73e3ddce221141d15460fbea3d3d24a7930f94e5ea51b"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "4.7.3",
+      "release_date": "2024-07-26",
+      "release_notes": "Added:\n- Localizations updated.\n- Mac OS 13 is now used to build Mac RSS Guard version.\n- Added Reddit plugin. At this point, this is WIP (!). The plugin will be eventually greatly enhanced in the future, but no ETA. Currently the plugin can do:\n  - OAuth authentication.\n  - Loads list of subscribed subreddits.\n  - Loads list of newest topics from each subreddit.\nFixed:\n- Plugin libraries are now loaded more properly, specifically they should not be loaded more than once.\n- Time.com feeds were not properly rendered. (#1450)\n- Drag and drop operations were fixed, although there are some cases where you have to adjust the process, for example when dragging an item \"after\" the last item in top level.",
+      "release_notes_url": "https://github.com/martinrotter/rssguard/releases/tag/4.7.3",
+      "manifest_version": "1.6.0",
+      "manifest_dir": "manifests/m/martinrotter/RSSGuard/4.7.3",
+      "winget_id": "martinrotter.RSSGuard",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "url": "https://github.com/martinrotter/rssguard/releases/download/4.7.3/rssguard-4.7.3-a4e20486b-win10.exe",
+          "host": "github.com",
+          "filename": "rssguard-4.7.3-a4e20486b-win10.exe",
+          "sha256": "5c2c4b94c05a43ee08a1205bf6571366ffb014f449984a04c5f29dad4736f6ef"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "4.7.2",
+      "release_date": "2024-05-31",
+      "release_notes": "Fixed:\n- Some non-lite installation packages were wrongly named. (#1426)\n- Plugins were loaded multiple times. (#1427)",
+      "release_notes_url": "https://github.com/martinrotter/rssguard/releases/tag/4.7.2",
+      "manifest_version": "1.6.0",
+      "manifest_dir": "manifests/m/martinrotter/RSSGuard/4.7.2",
+      "winget_id": "martinrotter.RSSGuard",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "url": "https://github.com/martinrotter/rssguard/releases/download/4.7.2/rssguard-4.7.2-5b0453b86-win10.exe",
+          "host": "github.com",
+          "filename": "rssguard-4.7.2-5b0453b86-win10.exe",
+          "sha256": "cc6015897461a394fb687e92fb084e9eb7f490a397d56363ad5b71ebf310bb43"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "4.7.1",
+      "release_date": "2024-05-29",
+      "release_notes": "OK, this is mainly bug-fix release. In the close future (months), expect only bug-fixing releases. Again, we need to make RSS Guard rock stable.\nAdded:\n- Nothing really.\nFixed:\n- Fixed detection of plugins which was broken due to wrong plugin search path. (#1416, #1420)\n- If \"Show unread only\" article list filter is active and you select article (which then gets marked read) and then feed is fetched, currently selected article does not suddenly disappear from the list. (#1415)\n- Selected \"style\" was disappearing from settings dialog even thought it was correctly saved into settings. (#1408)\n- Right-clicking article selects it (and displays its contents) but does not modify read/unread state. This behavior was corrupted in previous release, therefore we just return to old good behavior. (#1410)\n- XML parser now allows leading and trailing blank lines when loading XML of feeds. (#1403)\n- Date/time parsing was further enhanced, although there are some connected issues which will be hunted in the future.\n- Qt5/Windows builds will use only qtmultimedia media player backend because libmpv dropped Windows 7 support.\n- Fixed \"About\" dialog RSS Guard information formatting.",
+      "release_notes_url": "https://github.com/martinrotter/rssguard/releases/tag/4.7.1",
+      "manifest_version": "1.6.0",
+      "manifest_dir": "manifests/m/martinrotter/RSSGuard/4.7.1",
+      "winget_id": "martinrotter.RSSGuard",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "url": "https://github.com/martinrotter/rssguard/releases/download/4.7.1/rssguard-4.7.1-ee0537197-win10.exe",
+          "host": "github.com",
+          "filename": "rssguard-4.7.1-ee0537197-win10.exe",
+          "sha256": "4de87c413ffe6b09b05ed9895b591abe3f08189b4fc144873a9d3cc7ccbedee4"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "4.7.0",
+      "release_date": "2024-05-14",
+      "release_notes": "OK, dear users. Over recent releases, many features were added and as you can see RSS Guard bug tracker is full of (semi) bug reports which need to be addressed. Therefore I must declare feature-freeze for at least three upcoming releases. No new features will be added in forthcoming future, because RSS Guard codebase must be de-bugged and stabilized first. I will keep my word this time and no feature requests will be implemented.\nSole focus will be on fixing bugs and polish existing features and clean codebase. The other reason for this is also that lately my free time had become much much more limited for many reasons - family, other hobbies, work around house etc.\nAdded:\n- Full article content can now be fetched with a single button. Button is placed in article viewer toolbar right next to \"Reader mode\" button. This feature (just as \"reader mode\" feature) requires Node.js installation. The feature works both for articles and for regular websites opened in embedded web browser.\n- Article now can be marked (upon selection) as read with delay or only manually. (#1017)\n- All RSS Guard plugins/services are now placed in their own library (DLL/SO/DYLIB) files and are loaded by main RSS Guard library dynamically. This means that unused services can now be removed from RSS Guard installation if not used by the user. Also it allows for a cleaner and slimmer common codebase. Refactoring of main RSS Guard library was also done and it is now more usable as regular dynamic-link library. I expect some regressions as this was HUGE change. Also, this change allows new potential interested people in writing new plugins easier as they now can just copy one of existing plugins and tweak for new service. Also this change now propagates to RSS Guard installer which allows you to only install plugins/services you want.\n- Application (Qt) style and icon theme now can be properly set to respect system style/icons and this setting is dynamic, meaning if you change system theme and restart RSS Guard, new theme is honored. (#1352)\n- Button to copy system/app information to \"About...\" dialog. (#1318)\n- All modal dialogs now remember their sizes forever. (#1336)\nFixed:\n- Removed debugging forgotten code. (#1354)\n- \"Cleanup\" button in downloader was greyed out when it should not be. (#1350)\n- App crashes when changing notification sound. (#1317)\n- Built-in user-agent was updated. You can also supply your own user-agent, see rssguard.exe --help for more info.",
+      "release_notes_url": "https://github.com/martinrotter/rssguard/releases/tag/4.7.0",
+      "manifest_version": "1.6.0",
+      "manifest_dir": "manifests/m/martinrotter/RSSGuard/4.7.0",
+      "winget_id": "martinrotter.RSSGuard",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "url": "https://github.com/martinrotter/rssguard/releases/download/4.7.0/rssguard-4.7.0-f2d3203df-win10.exe",
+          "host": "github.com",
+          "filename": "rssguard-4.7.0-f2d3203df-win10.exe",
+          "sha256": "d27e43859e2a3998ed953a14d0bb89597f3b2b2ac473a028b45fbe14ca6b8cb8"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "4.6.6",
+      "release_date": "2024-03-15",
+      "release_notes": "Some fixes in this release.",
+      "release_notes_url": "https://github.com/martinrotter/rssguard/releases/tag/4.6.6",
+      "manifest_version": "1.6.0",
+      "manifest_dir": "manifests/m/martinrotter/RSSGuard/4.6.6",
+      "winget_id": "martinrotter.RSSGuard",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "url": "https://github.com/martinrotter/rssguard/releases/download/4.6.6/rssguard-4.6.6-6cf2717ed-win10.exe",
+          "host": "github.com",
+          "filename": "rssguard-4.6.6-6cf2717ed-win10.exe",
+          "sha256": "d49127cf88cc6350c2d2c20ea76f5e2b25f2897972fa4bc63a950ff755e89240"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "4.6.3",
+      "manifest_version": "1.5.0",
+      "manifest_dir": "manifests/m/martinrotter/RSSGuard/4.6.3",
+      "winget_id": "martinrotter.RSSGuard",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "url": "https://github.com/martinrotter/rssguard/releases/download/4.6.3/rssguard-4.6.3-43d164dc4-win10.exe",
+          "host": "github.com",
+          "filename": "rssguard-4.6.3-43d164dc4-win10.exe",
+          "sha256": "f05e64398a0133d095a24b865ea468a553b2a0dad4a75386ade11a0311e6c521"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "4.5.1",
+      "manifest_version": "1.5.0",
+      "manifest_dir": "manifests/m/martinrotter/RSSGuard/4.5.1",
+      "winget_id": "martinrotter.RSSGuard",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "url": "https://github.com/martinrotter/rssguard/releases/download/4.5.1/rssguard-4.5.1-74e9252d9-win10.exe",
+          "host": "github.com",
+          "filename": "rssguard-4.5.1-74e9252d9-win10.exe",
+          "sha256": "8d8931b71fb3438fbeffc370aa0d9fa04937cfb41d95b8352a23d9a62fe84d04"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "4.5.0",
+      "manifest_version": "1.5.0",
+      "manifest_dir": "manifests/m/martinrotter/RSSGuard/4.5.0",
+      "winget_id": "martinrotter.RSSGuard",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "url": "https://github.com/martinrotter/rssguard/releases/download/4.5.0/rssguard-4.5.0-7175578b6-win10.exe",
+          "host": "github.com",
+          "filename": "rssguard-4.5.0-7175578b6-win10.exe",
+          "sha256": "c818ab3e98367faf6f13620dca5a9e76a054987113312ec65c691ebc2756ae21"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "4.4.0",
+      "manifest_version": "1.5.0",
+      "manifest_dir": "manifests/m/martinrotter/RSSGuard/4.4.0",
+      "winget_id": "martinrotter.RSSGuard",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "url": "https://github.com/martinrotter/rssguard/releases/download/4.4.0/rssguard-4.4.0-f1d98bbc8-win10.exe",
+          "host": "github.com",
+          "filename": "rssguard-4.4.0-f1d98bbc8-win10.exe",
+          "sha256": "73f57f07b65a9c569e0978b34ee80b2eb8bca1d5011d64536edd659b4b8765fc"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "4.3.4",
+      "manifest_version": "1.4.0",
+      "manifest_dir": "manifests/m/martinrotter/RSSGuard/4.3.4",
+      "winget_id": "martinrotter.RSSGuard",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "url": "https://github.com/martinrotter/rssguard/releases/download/4.3.4/rssguard-4.3.4-fb2c439b-win10.exe",
+          "host": "github.com",
+          "filename": "rssguard-4.3.4-fb2c439b-win10.exe",
+          "sha256": "775cbff0a2f3f8aa4fc5261c071e9eb2db98485191e22c600583ad7be1509b9f"
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "version": "5.3.1",
+      "release_date": "2026-12-14",
+      "release_notes_url": "https://github.com/martinrotter/rssguard/releases/tag/5.3.1",
+      "installers": [
+        {
+          "platform": "linux",
+          "architecture": "arm64",
+          "type": "flatpak",
+          "url": "https://dl.flathub.org/repo/appstream/io.github.martinrotter.rssguard.flatpakref",
+          "host": "dl.flathub.org",
+          "filename": "io.github.martinrotter.rssguard.flatpakref",
+          "no_checksum": true
+        },
+        {
+          "platform": "linux",
+          "architecture": "x64",
+          "type": "flatpak",
+          "url": "https://dl.flathub.org/repo/appstream/io.github.martinrotter.rssguard.flatpakref",
+          "host": "dl.flathub.org",
+          "filename": "io.github.martinrotter.rssguard.flatpakref",
+          "no_checksum": true
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "level": 0,
+    "label": "Hashes copied from upstream package manifests (winget-pkgs, Homebrew cask). Not independently re-computed; signatures not checked. Linux (Flatpak) installs come from Flathub, whose repository is signed; Flathub publishes no file checksum.",
+    "checks": {
+      "hash_in_manifest": true,
+      "hash_recomputed": false,
+      "signature_checked": false
+    }
+  },
+  "provenance": [
+    {
+      "source": "winget-pkgs",
+      "platform": "windows",
+      "repo": "https://github.com/microsoft/winget-pkgs",
+      "commit": "e86342b03762e8757aa1e80aecbabad188f874fe",
+      "retrieved_at": "2026-12-16T13:01:33.772Z",
+      "path": "manifests/m/martinrotter/RSSGuard5"
+    },
+    {
+      "source": "flathub",
+      "platform": "linux",
+      "repo": "https://github.com/flathub/io.github.martinrotter.rssguard",
+      "retrieved_at": "2026-12-16T12:36:28.447Z",
+      "path": "api/v2/appstream/io.github.martinrotter.rssguard",
+      "api_url": "https://flathub.org/api/v2/appstream/io.github.martinrotter.rssguard",
+      "content_sha256": "fbf42159e47c4f1c82cbdc9fd6d3e1fc946c2b74499c6480c1cd102a1b7132b8"
+    }
+  ],
+  "flathub": {
+    "app_id": "io.github.martinrotter.rssguard",
+    "page_url": "https://flathub.org/apps/io.github.martinrotter.rssguard",
+    "repo_url": "https://github.com/flathub/io.github.martinrotter.rssguard",
+    "install_command": "flatpak install flathub io.github.martinrotter.rssguard",
+    "run_command": "flatpak run io.github.martinrotter.rssguard",
+    "verified": true,
+    "verification": {
+      "method": "login_provider",
+      "login_provider": "github",
+      "login_name": "martinrotter",
+      "login_is_organization": true,
+      "verified_on": "2023-02-09"
+    },
+    "license": "GPL-3.0",
+    "free_license": true,
+    "developer_name": "Martin Rotter",
+    "categories": [
+      "Feed",
+      "News",
+      "Network"
+    ],
+    "download_size": 156594878,
+    "installed_size": 354475008,
+    "arches": [
+      "arm64",
+      "x64"
+    ]
+  }
+}

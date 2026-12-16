@@ -1,0 +1,58 @@
+{
+  "slug": "wasabi-wallet",
+  "reviewed": "2026-12-16",
+  "best_for": "Bitcoin holders on a Windows PC or Mac who keep their own keys and want to break the link between their old and new coins before spending them.",
+  "description": "Wasabi Wallet is an open-source Bitcoin wallet for the desktop, built in the open on GitHub by the WalletWasabi project under the MIT license. Its releases are still signed with the zkSNACKs key, the company that first published it.\n\nYou can create as many wallets as you like, each restored from 12 recovery words plus an optional passphrase, and label your coins with who sent them. Coin control lets you pick exactly which coins pay for a transaction. Coinjoin mixes your coins with other users' in one shared transaction through the WabiSabi protocol, and you can queue payments to go out inside a coinjoin round. You can also send to Silent Payment addresses.",
+  "points": [
+    {
+      "title": "Coinjoin needs a coordinator you pick yourself",
+      "text": "No coordinator is set out of the box: you have to enter one under the Coordinator tab before your first round, then restart. The docs point to Nostr announcements and community statistics sites to find one, and warn that those sites are run by third parties."
+    },
+    {
+      "title": "No coordination fee, but mining fees apply",
+      "text": "Since version 2.2.0.0 the wallet only joins rounds where you pay the mining fee for your own share of the transaction. In rare cases leftover change, up to 10,000 sats, goes to the coordinator. By default it will not pay more than 50 sat/vByte, and it stops mixing on its own below 0.005 BTC."
+    },
+    {
+      "title": "Hardware wallets can't mix",
+      "text": "Trezor, Ledger, ColdCard, Blockstream Jade and BitBox02 work through HWI for receiving and signing. Coinjoin needs the keys on a hot computer, so you have to move coins to a hot Wasabi wallet to mix them. Only a passphrase entered on the device is supported, not one typed on the PC."
+    },
+    {
+      "title": "Tor and block filters, no full node needed",
+      "text": "All traffic goes through Tor by default. Instead of a central server, the wallet uses compact block filters and fetches only the blocks it needs from random peers. You can point it at your own Bitcoin node over RPC, including a pruned one with BIP-158 filters turned on."
+    },
+    {
+      "title": "Keep both the words and the passphrase",
+      "text": "If you set a passphrase when creating a wallet, the 12 words alone will not restore it. The passphrase works as a 13th word and also encrypts the wallet file on disk."
+    },
+    {
+      "title": "Windows and Mac on this site",
+      "text": "Windows has 17 versions as x64 MSI packages; from 2.5.1 on they install for the whole machine. The Mac listing keeps only the latest release, with separate Intel and Apple silicon disk images that need macOS 12 or later. Picking the wrong Mac build can crash or run slowly. Linux builds (.deb, .tar.gz, AppImage) come from the project; the Flathub package is end-of-life, so it isn't listed here."
+    },
+    {
+      "title": "Desktop only",
+      "text": "There is no phone app. The project says Wasabi is not available on mobile, and the installers on Windows and Mac check their own signatures when you install them."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Wasabi Wallet home",
+      "url": "https://wasabiwallet.io/"
+    },
+    {
+      "label": "Coinjoin guide",
+      "url": "https://docs.wasabiwallet.io/using-wasabi/CoinJoin.html"
+    },
+    {
+      "label": "FAQ: using Wasabi",
+      "url": "https://docs.wasabiwallet.io/FAQ/FAQ-UseWasabi.html"
+    },
+    {
+      "label": "FAQ: installation",
+      "url": "https://docs.wasabiwallet.io/FAQ/FAQ-Installation.html"
+    },
+    {
+      "label": "GitHub repository",
+      "url": "https://github.com/WalletWasabi/WalletWasabi"
+    }
+  ]
+}
