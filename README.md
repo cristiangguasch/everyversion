@@ -62,7 +62,7 @@ Everyversion is a static site. There is no framework and no database: Node scrip
 ```
 
 1. **Read the catalogs.** `ingest` reads the winget-pkgs manifests and matches each app to its Homebrew cask. `flathub` adds the Linux version, and `custom` reads a few publishers' own release feeds (Ableton, CockroachDB). The result is one record per app in `data/apps/<slug>.json`, following `schema/app.schema.json`.
-2. **Check the files.** `verify` downloads each app's latest installers, re-computes their SHA-256 and checks their code signatures. `virustotal` looks the hashes up on VirusTotal. `linkcheck` finds download links that no longer work.
+2. **Check the files.** `verify` downloads each app's latest installers, re-computes their SHA-256 and checks their code signatures. `virustotal` looks the latest files' hashes up on VirusTotal. `hashfeeds` looks every file of every version up on MalwareBazaar and CIRCL hashlookup. `linkcheck` finds download links that no longer work.
 3. **Build the site.** `build` writes every page to `dist/`, along with a `.json` and `.md` copy of each app's data, the API files, the sitemaps, `robots.txt` and `llms.txt`.
 4. **Check the site.** `check` fails the build if a page breaks a rule: broken internal links, invalid structured data, a missing sitemap entry, a dead link behind an enabled Download button, and more.
 5. **Deploy.** `dist/` is uploaded to the server with rsync.
@@ -80,6 +80,7 @@ config/features/           hand-written "Best for" notes for some app pages
 data/apps/                 one record per app (the main data)
 data/verification.json     results of our own download and signature checks
 data/virustotal.json       VirusTotal results, by SHA-256
+data/scans.json            malware check results (MalwareBazaar, CIRCL), by SHA-256
 data/links.json            results of the dead-link check
 data/icons/ og/ screenshots/   app icons, share images and Flathub screenshots
 
@@ -90,6 +91,7 @@ scripts/custom.mjs         publisher feeds (scripts/sources/) -> data/apps/
 scripts/validate.mjs       checks every record against the schema
 scripts/verify.mjs         downloads installers, re-computes SHA-256, checks signatures
 scripts/virustotal.mjs     VirusTotal lookups by hash
+scripts/hashfeeds.mjs      malware check by hash, every version (MalwareBazaar, CIRCL)
 scripts/linkcheck.mjs      finds dead download links
 scripts/icons.mjs, macicons.mjs, logodevicons.mjs, og.mjs, screenshots.mjs   icons, share images, screenshots
 scripts/tags.mjs, categories.mjs   tags and categories for the listings
@@ -110,8 +112,9 @@ The data pipeline runs on **macOS**: signature checks use `codesign` and the sys
 - [ImageMagick](https://imagemagick.org/) (`magick`) for screenshots
 - [osslsigncode](https://github.com/mtrojnar/osslsigncode) for Windows signatures (`brew install imagemagick osslsigncode`)
 - a free VirusTotal API key in `.env` (copy `.env.example` to `.env`)
+- a free [abuse.ch](https://auth.abuse.ch/) key in `.env` (`ABUSECH_AUTH_KEY`) for the MalwareBazaar look-ups; without it only CIRCL is asked
 
-**One command does everything:** read the catalogs, validate, fetch icons and screenshots, verify installers, check links, look hashes up on VirusTotal, build, check, and print a report.
+**One command does everything:** read the catalogs, validate, fetch icons and screenshots, verify installers, check links, look hashes up on VirusTotal, MalwareBazaar and CIRCL, build, check, and print a report.
 
 ```bash
 npm run add -- "Joplin.Joplin" "AnyDesk.AnyDesk free-to-download"   # add apps (winget IDs, optional price label), then run everything
@@ -120,7 +123,7 @@ npm run daily -- --only=Joplin.Joplin                               # re-read on
 npm run daily -- --refresh                                          # re-read every app; apps whose installers changed are verified again
 ```
 
-Options: `--max-mb=N` (leave apps with a bigger installer unchecked; no limit by default), `--jobs=3`, `--no-verify`, `--no-vt`, `--no-icons`, `--no-logodev`, `--no-og`, `--no-screenshots`, `--no-links`, `--no-build`.
+Options: `--max-mb=N` (leave apps with a bigger installer unchecked; no limit by default), `--jobs=3`, `--no-verify`, `--no-vt`, `--no-malware`, `--no-icons`, `--no-logodev`, `--no-og`, `--no-screenshots`, `--no-links`, `--no-build`.
 
 Good to know:
 
@@ -128,6 +131,7 @@ Good to know:
 - **Homebrew matches** are made automatically only when the app's name and its website (or download source) both agree. Anything less is listed under "needs a look" in the report. `@beta` and `@insiders` casks are ignored.
 - **Verification belongs to the exact files it checked.** When an app moves to a new version, the old result is ignored and the app is checked again on the next run. This also covers publishers that replace the file behind a fixed download URL: a result counts only while the URL and the published SHA-256 stay the same (or the version, when no SHA-256 is published). The rule is in `scripts/lib/verification.mjs`.
 - **VirusTotal's free key allows about 4 lookups a minute,** so a big run takes a while. Only the hash is sent, never the file.
+- **The malware check covers every version, new and old.** Files without a result are always looked up. Results older than 30 days are refreshed, at most 2,000 per run (newest versions first).
 - **Versions per app:** the import keeps up to 100 versions per platform (`--max-versions` in `scripts/ingest.mjs`).
 
 ## Deploying

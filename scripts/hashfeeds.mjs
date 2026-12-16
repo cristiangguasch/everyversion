@@ -10,6 +10,7 @@
 //   node scripts/hashfeeds.mjs --dry-run           print what would be stored, write nothing
 //   options: --older (only versions that are not the latest)  --apps=slug1,slug2  --limit=N (hashes this run)
 //            --sample=N (at most N hashes per app)  --no-mb  --no-circl  --recheck-days=30 (MalwareBazaar re-check age)
+//            --max-rechecks=N (at most N repeat look-ups of files that already have a result; new files are always looked up)
 //            --jobs=6 (hashes looked up in parallel; MalwareBazaar and CIRCL are asked at the same time for each)
 //
 // Output: data/scans.json  { "<sha256>": { malwarebazaar?: {...}, circl?: {...} } }  (other scanners can add their own keys)
@@ -28,6 +29,7 @@ const LIMIT = Number(OPT.limit || Infinity);
 const SAMPLE = Number(OPT.sample || Infinity);
 const APPS = OPT.apps ? new Set(OPT.apps.split(',')) : null;
 const RECHECK_DAYS = Number(OPT['recheck-days'] || 30);
+const MAX_RECHECKS = Number(OPT['max-rechecks'] ?? Infinity);
 const JOBS = Math.max(1, Number(OPT.jobs || 6));
 const today = new Date().toISOString().slice(0, 10);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -75,7 +77,15 @@ const results = existsSync(OUT) ? JSON.parse(readFileSync(OUT, 'utf8')) : {};
 const age = (d) => (d ? (Date.parse(today) - Date.parse(d)) / 86400000 : Infinity);
 const needMB = (h) => useMB && !(age(results[h]?.malwarebazaar?.checked_at) < RECHECK_DAYS);
 const needCIRCL = (h) => useCIRCL && !(age(results[h]?.circl?.checked_at) < 180); // NSRL changes rarely
-const todo = [...uses.keys()].filter((h) => needMB(h) || needCIRCL(h)).slice(0, LIMIT);
+// Files without a result come first and are never held back. Repeat look-ups follow (newest versions first, then the ones checked
+// longest ago), up to --max-rechecks, so a big batch that falls due on one day is spread over several runs.
+const due = [...uses.keys()].filter((h) => needMB(h) || needCIRCL(h));
+const isNew = (h) => (useMB && !results[h]?.malwarebazaar) || (useCIRCL && !results[h]?.circl);
+const isLatestFile = (h) => uses.get(h).some((u) => u.latest);
+const lastCheck = (h) => results[h]?.malwarebazaar?.checked_at || '';
+const repeats = due.filter((h) => !isNew(h)).sort((a, b) => isLatestFile(b) - isLatestFile(a) || lastCheck(a).localeCompare(lastCheck(b)));
+if (repeats.length > MAX_RECHECKS) console.log(`${repeats.length} repeat look-ups are due; doing ${MAX_RECHECKS} now, the rest on later runs`);
+const todo = [...due.filter(isNew), ...repeats.slice(0, MAX_RECHECKS)].slice(0, LIMIT);
 console.log(`${uses.size} unique hashes${'older' in OPT ? ' (older versions only)' : ''}, ${todo.length} to look up now${DRY ? ' (dry run: nothing is written)' : ''}`);
 
 // ---- lookups

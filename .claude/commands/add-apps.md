@@ -24,8 +24,8 @@ Add $ARGUMENTS new apps to everyversion. If no number was given, add 20.
 
 ## 3. Run the full process
 
-- Run `npm run add -- "<Id> [label] cask=<token> flathub=<id>" ...` with all the apps in one call, in the background, logging to a file in the scratchpad. It ingests, reads custom sources and Flathub, validates, fetches icons, verifies installers (SHA-256 and signatures), checks links, looks hashes up on VirusTotal, builds and checks.
-- Give me a short progress update at each stage (verify, link check, VirusTotal, build).
+- Run `npm run add -- "<Id> [label] cask=<token> flathub=<id>" ...` with all the apps in one call, in the background, logging to a file in the scratchpad. It ingests, reads custom sources and Flathub, validates, fetches icons, verifies installers (SHA-256 and signatures), checks links, looks hashes up on VirusTotal, runs the malware check (MalwareBazaar and CIRCL) on every version, new and old, builds and checks.
+- Give me a short progress update at each stage (verify, link check, VirusTotal, malware check, build).
 - Add every new app to `config/categories.json` (one primary category, the right group when the category has groups, `also` where it fits).
 
 ## 4. Write the feature notes
@@ -65,7 +65,7 @@ Every new app whose latest version has release notes gets `config/whatsnew/<slug
 
 ## 5. Report
 
-- One line per new app: platforms, cask, Flathub ID, hash result, signatures, VirusTotal rating, icon source, and the feature-note count with its `best_for` line.
+- One line per new app: platforms, cask, Flathub ID, hash result, signatures, VirusTotal rating, malware check (files checked out of the total, and any listed on MalwareBazaar, old versions included), icon source, and the feature-note count with its `best_for` line.
 - List the Logo.dev icons you kept and the ones you turned off with `logo=none`, any domains still being indexed, and every license you corrected with `license=` (old value, new value, the file that shows it).
 - Name any app whose notes came out thin (few official pages, only five points) so I can review it.
 - Call out anything MEDIUM or HIGH risk, with the engines and detection names, and do not change a rating by hand.

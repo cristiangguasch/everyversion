@@ -16,10 +16,11 @@
 //   4. verify   download installers, re-compute SHA-256, check signatures (apps with no results, or whose file changed: new URL, new published hash, or new version behind a fixed URL)
 //   4b. link check: new download URLs, plus every URL that was dead last time (404/410 -> the build disables that button)
 //   5. VirusTotal lookup by hash (hashes not stored yet; needs VT_API_KEY or .env)
+//   5b. malware check by hash on MalwareBazaar (needs ABUSECH_AUTH_KEY) and CIRCL: every version, new and old, that has no result yet, plus up to 2,000 results older than 30 days
 //   6. build the site and run the checks
 //   7. print a report of the new apps
 //
-// Options: --refresh  --max-mb=N (optional: leave apps with a bigger installer unchecked; there is no limit by default)  --jobs=3  --no-verify  --no-vt  --no-icons  --no-logodev  --no-og  --no-screenshots  --no-links  --no-build
+// Options: --refresh  --max-mb=N (optional: leave apps with a bigger installer unchecked; there is no limit by default)  --jobs=3  --no-verify  --no-vt  --no-malware  --no-icons  --no-logodev  --no-og  --no-screenshots  --no-links  --no-build
 
 import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync, appendFileSync, writeFileSync } from 'node:fs';
@@ -158,6 +159,13 @@ if (!flags['no-vt']) {
   else console.log('  skipped: no VT_API_KEY (set it in the environment or in .env)');
 }
 
+// ---- 5b. malware check: every file of every version (data/scans.json). Files without a result are always looked up;
+// repeat look-ups are capped per run, so thousands falling due together are spread over several days.
+if (!flags['no-malware']) {
+  step('Malware check (MalwareBazaar, CIRCL)');
+  run('hashfeeds.mjs', ['--max-rechecks=2000'], { allowFail: true });
+}
+
 // ---- 6. build + check
 if (!flags['no-build']) {
   step('Build');
@@ -172,6 +180,8 @@ if (!flags['no-build']) {
 step('Report');
 const verif = read('data/verification.json', {});
 const vt = read('data/virustotal.json', {});
+const scans = read('data/scans.json', {});
+const reviewed = read('config/scan-overrides.json', {});
 const onlyIds = new Set(String(flags.only || '').split(',').filter(Boolean));
 const fresh = Object.entries(apps()).filter(([slug, r]) => !before.has(slug) || onlyIds.has(r.ids.winget));
 if (!fresh.length) console.log('  no new or re-read apps this run');
@@ -191,8 +201,12 @@ for (const [slug, rec] of fresh) {
   const max = flagged.length ? Math.max(...flagged) : null;
   const mis = items.some((i) => i.hash === 'MISMATCH');
   const safety0 = max === null ? 'not scanned' : max <= 1 ? (found.length < hashes.length ? 'safe so far' : 'safe') : max <= 3 ? 'MEDIUM RISK' : 'HIGH RISK';
-  const safety = mis && !/RISK/.test(safety0) ? 'MEDIUM RISK (hash mismatch)' : safety0;
-  console.log(`  ${pad(rec.name, 28)} ${pad(rec.platforms.join('+'), 14)} ${pad(rec.ids.homebrew_cask || '-', 20)} ${pad(hash, 13)} ${pad(sig, 15)} ${found.length}/${hashes.length} scanned${max ? `, max ${max} flagged` : ''} → ${safety}`);
+  // Same rule as the build: a newest file listed on MalwareBazaar, unless reviewed as a false positive, is at best a medium risk.
+  const listed = (h) => scans[h]?.malwarebazaar?.found && reviewed[h]?.verdict !== 'false-positive';
+  const safety = /RISK/.test(safety0) ? safety0 : mis ? 'MEDIUM RISK (hash mismatch)' : hashes.some(listed) ? 'MEDIUM RISK (listed on MalwareBazaar)' : safety0;
+  const all = [...new Set(rec.versions.flatMap((x) => x.installers.map((i) => (i.sha256 || '').toLowerCase())).concat(hashes).filter(Boolean))];
+  const malware = `malware check ${all.filter((h) => scans[h]?.malwarebazaar).length}/${all.length}, ${all.filter(listed).length} listed`;
+  console.log(`  ${pad(rec.name, 28)} ${pad(rec.platforms.join('+'), 14)} ${pad(rec.ids.homebrew_cask || '-', 20)} ${pad(hash, 13)} ${pad(sig, 15)} ${found.length}/${hashes.length} scanned${max ? `, max ${max} flagged` : ''}; ${malware} → ${safety}`);
 }
 const problems = [];
 for (const [slug] of fresh) if (verif[slug]?.skipped) problems.push(`${slug}: left at level 0 (${verif[slug].reason})`);
