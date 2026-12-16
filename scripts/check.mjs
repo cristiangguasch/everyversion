@@ -180,7 +180,7 @@ try {
     const v = verif[a.slug];
     if (!v?.installers?.some((i) => i.hash === 'MISMATCH')) continue;
     const h = readFileSync(join(DIST, a.slug, 'index.html'), 'utf8');
-    const badge = /<span class="pill (\w+)">[^<]*<\/svg>([^<]*)<\/span>/.exec(h.slice(h.indexOf('safe-badge')));
+    const badge = /<span class="pill (\w+)">[\s\S]*?<\/svg>([^<]*)</.exec(h.slice(h.indexOf('class="safe-badge"')));
     if (!badge) continue; // verification was stale and is ignored by the build
     if (badge[1] === 'ok' || /^Safe/.test(badge[2])) bad(a.slug, `hash mismatch but the page rates it "${badge[2]}"`);
   }

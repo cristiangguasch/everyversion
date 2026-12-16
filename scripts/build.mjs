@@ -1205,7 +1205,10 @@ ${versionsOf(rec, p).slice(1, 1 + OLD_LISTED).map((v) => `<li>${esc(rec.name)} $
     bad: 'Four or more security engines on VirusTotal flagged a file. Read the security details before you install.',
     none: 'VirusTotal has no report for these files yet, so there is no rating. The checksums can still be checked.',
   };
-  const safeBadge = `<span class="safe-wrap"><a class="safe-badge" href="#security" aria-describedby="safe-tip" aria-label="Safety: ${esc(safety.label)}. ${esc(safety.cap)}. Jump to the security details"><span class="pill ${safety.cls}">${safety.icon}${esc(safety.label)}</span></a><span class="safe-tip" id="safe-tip" role="tooltip"><strong>${esc(safety.label)}:</strong> ${esc(SAFETY_MEANS[safety.cls])} <span class="st-cap">${esc(safety.cap)}.</span></span></span>`;
+  // The same score as the ring in the Security section (the lowest-scoring file). Left out when a checksum mismatch or a
+  // MalwareBazaar listing lowered the rating: the score only covers VirusTotal, so "Medium risk 100/100" would mislead.
+  const badgeScore = worst && safety === safetyScan ? worst.score : null;
+  const safeBadgeWith = (score) => `<span class="safe-wrap"><a class="safe-badge" href="#security" aria-describedby="safe-tip" aria-label="Safety: ${esc(safety.label)}. ${esc(safety.cap)}.${score === null ? '' : ` Score ${score} out of 100.`} Jump to the security details"><span class="pill ${safety.cls}">${safety.icon}${esc(safety.label)}${score === null ? '' : `<span class="safe-score"><strong>${score}</strong>/100</span>`}</span></a><span class="safe-tip" id="safe-tip" role="tooltip"><strong>${esc(safety.label)}:</strong> ${esc(SAFETY_MEANS[safety.cls])} <span class="st-cap">${esc(safety.cap)}.</span></span></span>`;
 
   // Flagged files: list each engine and its label exactly as VirusTotal reports it. We add no interpretation.
   const flaggedFiles = secFiles.filter((f) => f.flagged > 0 && f.vt?.detections?.length);
@@ -1522,7 +1525,7 @@ ${similarHtml ? '<div class="ov-layout app-layout">\n' : ''}<article data-slug="
 ${iconHtml}
 <div class="app-head-text">
 <h1>${esc(h1)} <span class="h1-ver"${new Set(plats.map((p) => latestOf[p].version)).size > 1 ? ` title="${esc(latestText)}"` : ''}>for ${esc(plats.map((p) => PLATFORM[p]).join(', '))} ${esc(latestOf[plats[0]].version)}</span></h1>
-<div class="title-actions">${safeBadge}${aiMenu(rec)}</div>
+<div class="title-actions">${safeBadgeWith(badgeScore)}${aiMenu(rec)}</div>
 </div>
 </div>
 <div class="app-meta">
@@ -1604,7 +1607,7 @@ ${renderVersions('old')}
 <div class="ov-card">
 <div class="ov-card-head">${gridIcon(rec)}<span class="n">${esc(rec.name)}</span></div>
 <ul class="ov-vers">${cardVersions}</ul>
-${safeBadge.replace('href="#security"', `href="${path}#security"`)}
+${safeBadgeWith(null).replace('href="#security"', `href="${path}#security"`)}
 ${latestBtn}
 </div>
 ${similarHtml}
