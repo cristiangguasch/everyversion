@@ -17,6 +17,7 @@
 //   4b. link check: new download URLs, plus every URL that was dead last time (404/410 -> the build disables that button)
 //   5. VirusTotal lookup by hash (hashes not stored yet; needs VT_API_KEY or .env)
 //   5b. malware check by hash on MalwareBazaar (needs ABUSECH_AUTH_KEY) and CIRCL: every version, new and old, that has no result yet, plus up to 2,000 results older than 30 days
+//   5c. integrity history: replay every committed data/verification.json (and today's) into data/integrity.json
 //   6. build the site and run the checks
 //   7. print a report of the new apps
 //
@@ -165,6 +166,12 @@ if (!flags['no-malware']) {
   step('Malware check (MalwareBazaar, CIRCL)');
   run('hashfeeds.mjs', ['--max-rechecks=2000'], { allowFail: true });
 }
+
+// ---- 5c. integrity history (data/integrity.json): signer and signature changes, files replaced behind the same address.
+// It reads the committed verification.json files, so commit each run's data: a check that is never committed is only seen
+// while it is the working copy.
+step('Integrity history');
+run('integrity.mjs', [], { allowFail: true });
 
 // ---- 6. build + check
 if (!flags['no-build']) {

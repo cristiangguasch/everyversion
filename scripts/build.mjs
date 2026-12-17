@@ -20,6 +20,7 @@ import { loadWhatsNew, currentWhatsNew } from './lib/whatsnew.mjs';
 import { PLATFORM_PATHS } from './lib/platform-icons.mjs';
 import { aboutPage, apiPage, contactPage, legalHub, privacyPage, termsPage, cookiesPage, disclaimerPage, contentPage, securityPage, AUTHOR, AUTHOR_ID, PERSON } from './lib/pages.mjs';
 import { isFullyChecked } from './lib/verification.mjs';
+import { compatibility, packageChanges, noteFlags, hostChanges } from './lib/history.mjs';
 import { protectVersions } from './lib/email-off.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -446,6 +447,9 @@ const malwareText = (sha) => {
     ? `LISTED on MalwareBazaar (${mbUrl(String(sha).toLowerCase())}${m.mb.tags?.length ? `; tags: ${m.mb.tags.join(', ')}` : ''}; first seen ${m.mb.first_seen || 'unknown'}), checked ${m.checked_at}`
     : `not listed on MalwareBazaar${m.circl?.found ? '; known file on CIRCL hashlookup' : ''}, checked ${m.checked_at}`;
 };
+// What changed about each app's files over time, from our own checks (scripts/integrity.mjs): signer and signature changes,
+// files replaced behind the same address, checksum mismatches, plus when we first checked and how often.
+const INTEGRITY = existsSync(join(ROOT, 'data', 'integrity.json')) ? JSON.parse(readFileSync(join(ROOT, 'data', 'integrity.json'), 'utf8')) : {};
 // Per-installer results of our own checks, by app slug then download URL (filled by mergeVerification).
 const VERIF_FILES = new Map();
 
@@ -994,20 +998,71 @@ ${olderLine}
 </section>`;
   })();
 
+
+  // ---- version history: compatibility cut-offs, what each version's package changed, and our integrity history.
+  // Everything here comes from scripts/lib/history.mjs (fixed rules over the package data) and data/integrity.json.
+  const compat = compatibility(rec);
+  const changesOf = Object.fromEntries(plats.map((p) => [p, packageChanges(rec, p)]));
+  const integ = INTEGRITY[rec.slug] || null;
+  const integEvents = integ?.events || [];
+  const short = (h) => `<code>${esc(String(h || '').slice(0, 12))}…</code>`;
+  // Where a version's block is: this page (when it lists every version), the old-versions page, or nowhere (beyond the list).
+  const verHref = (p, v) => {
+    const at = versionsOf(rec, p).indexOf(v);
+    if (at === 0) return '#download';
+    if (oldPath) return `${oldPath}#${p}-${safeId(v.version)}`;
+    return at > -1 && at < PAGE_VERSIONS ? `#${p}-${safeId(v.version)}` : null;
+  };
+  const verLink = (p, v) => { const h = verHref(p, v); return h ? `<a href="${h}">${esc(v.version)}</a>` : esc(v.version); };
+  const prevOf = (p, v) => { const vs = versionsOf(rec, p); return vs[vs.indexOf(v) + 1] || null; };
+  const sigWord = { valid: 'signed', unsigned: 'not signed', invalid: 'signed, but the signature could not be validated' };
+  // One integrity event as a sentence (HTML). plain=true gives text for the Markdown twin.
+  const eventText = (e, plain = false) => {
+    const E = plain ? (x) => String(x) : esc;
+    const code = (h) => (plain ? `${String(h).slice(0, 12)}…` : short(h));
+    const P = OS_NAME[e.platform] || e.platform;
+    const f = plain ? e.filename : `<span class="host">${esc(e.filename)}</span>`;
+    if (e.kind === 'signer') return `The newest ${P} files are signed by ${E(e.to.join(', '))}, no longer by ${E(e.from.join(', '))} (version ${E(e.version)}; ${E(e.prev_version)} was signed by the earlier name).`;
+    if (e.kind === 'signature') {
+      const same = e.version === e.prev_version;
+      return `${f} ${E(e.version)} is ${sigWord[e.to] || e.to}; ${same ? 'the earlier build of the same version' : `version ${E(e.prev_version)}`} was ${sigWord[e.from] || e.from}.`;
+    }
+    if (e.kind === 'replaced') return `The file at the same address changed while the version stayed ${E(e.version)}: ${f}, SHA-256 ${code(e.from)} became ${code(e.to)}${e.sig_from ? `, and it went from ${sigWord[e.sig_from]} to ${sigWord[e.sig_to]}` : ''}. The publisher rebuilt or re-uploaded it.`;
+    if (e.kind === 'mismatch') return `${f} ${E(e.version)} did not match the SHA-256 in the package data when we downloaded it.`;
+    return '';
+  };
+  const eventsFor = (p, v) => integEvents.filter((e) => e.platform === p && e.version === v.version);
+  // Per-version block: what the package lists differently from the version before, lines of the release notes that say
+  // something was removed or dropped, and our integrity events for this version.
+  const changesBlock = (p, v) => {
+    const ch = changesOf[p]?.get(v.version);
+    const flags = noteFlags(v, prevOf(p, v));
+    const ev = eventsFor(p, v);
+    if (!ch && !flags.length && !ev.length) return '';
+    const items = [
+      ...(ch?.items || []).map((x) => `<li${x.drop ? ' class="drop"' : ''}>${esc(x.text)}</li>`),
+      ...flags.map((t) => `<li class="quote">In the release notes: “${esc(t)}”</li>`),
+      ...ev.map((e) => `<li class="integ">${eventText(e)}</li>`),
+    ];
+    return `<h4>Changes from ${esc(ch?.prev || prevOf(p, v)?.version || 'the version before')}</h4>\n<ul class="vchg">${items.join('')}</ul>`;
+  };
+
   const versionBlock = (p, v, idx) => {
+    const chg = changesBlock(p, v);
     const sub = [v.release_date, v.series ? `series ${v.series}` : null, `${filesIn(v)} ${customOf(p) ? 'download' : 'installer'}${filesIn(v) === 1 ? '' : 's'}`].filter(Boolean).join(' · ');
     const pin =
       p === 'windows' && pinCmd(rec, v)
         ? `<p class="pin">Pin this version: <code>${esc(pinCmd(rec, v))}</code></p>`
         : '';
     return `<details id="${p}-${esc(safeId(v.version))}"${idx === 0 && plats.length === 1 ? ' open' : ''}>
-<summary>${esc(v.version)}${idx === 0 ? ' <span class="badge free">latest</span>' : ''}${v.lts ? ' <span class="badge">LTS</span>' : ''} <span class="sub">· ${esc(sub)}</span> ${v.release_notes || v.release_notes_url ? '<span class="badge">notes</span>' : ''}</summary>
+<summary>${esc(v.version)}${idx === 0 ? ' <span class="badge free">latest</span>' : ''}${v.lts ? ' <span class="badge">LTS</span>' : ''} <span class="sub">· ${esc(sub)}</span> ${v.release_notes || v.release_notes_url ? '<span class="badge">notes</span>' : ''}${chg ? ' <span class="badge">changes</span>' : ''}</summary>
 <div class="body">
 ${installerTable(v.installers, p, v.version, rec.slug)}
 ${pin}
 ${[...new Set(v.installers.map((i) => i.winget_url).filter(Boolean))].map((u) => `<p class="pin">Link corrected: the winget manifest points to <span class="host">${esc(u)}</span>, which does not exist. The download above is the same file at the corrected address, checked against the manifest’s SHA-256. <code>winget install</code> still uses the broken link until the manifest is fixed.</p>`).join('\n')}
 ${[...new Set(v.installers.map((i) => i.cask_url).filter(Boolean))].map((u) => `<p class="pin">Link corrected: the Homebrew cask points to <span class="host">${esc(u)}</span>, which no longer serves the file. The download above is the same file at the corrected address, checked against the cask’s SHA-256. <code>brew install</code> still uses the old link until the cask is fixed.</p>`).join('\n')}
 ${v.from_feed && feedOf(rec, p) ? `<p class="pin">From ${link(feedOf(rec, p).repo, feedName(feedOf(rec, p)))}: ${feedOf(rec, p).adds_platform ? `neither winget nor Homebrew lists ${esc(PLATFORM[p])} builds of ${esc(rec.name)}` : `${esc(mainSourceName(rec, p))} does not list this version`}. ${v.installers.some((i) => i.checksum_source === GITHUB_DIGEST) ? 'The SHA-256 is the one GitHub computes for each release file on upload' : 'The SHA-256 is the one the publisher posts next to each download'}${p === 'windows' ? ', and winget cannot pin it' : ''}.</p>` : ''}
+${chg}
 ${notesBlock(v)}
 ${v.manifest_dir ? `<p class="pin">Manifest: ${link(provOf(rec, p)?.commit ? gh(provOf(rec, p).commit, v.manifest_dir) : `${WINGET_REPO}/tree/master/${v.manifest_dir}`, v.manifest_dir)}${provOf(rec, p)?.commit ? ` <span class="host">at commit ${esc(provOf(rec, p).commit.slice(0, 12))}</span>` : ''}</p>` : ''}
 </div>
@@ -1483,6 +1538,68 @@ ${rec.release_series
 </section>`
     : '';
 
+
+  // ---- "Version history" section: which version runs on which system, what changed between versions, integrity history.
+  const compatTable = compat.length
+    ? `<div class="scroll"><table class="compat">
+<thead><tr><th scope="col">If you need</th><th scope="col">Use</th><th scope="col">Released</th><th scope="col">Why</th></tr></thead>
+<tbody>
+${compat
+  .map((r) => {
+    const what = esc(r.label);
+    const why = r.kind === 'os'
+      ? `The newest version whose ${r.platform === 'windows' ? 'winget manifest' : 'package data'} still lists ${esc(r.basis)} as its minimum; later versions need ${esc(r.now)} or later.`
+      : r.kind === 'arch'
+      ? (r.platform === 'windows' ? 'The newest version with a 32-bit (x86) installer. Later versions offer 64-bit and ARM builds only.' : 'The newest version with an Intel or Universal download. Later versions are for Apple silicon only.')
+      : (r.platform === 'windows' ? 'The oldest listed version with a native ARM64 installer. Earlier ones run on ARM PCs only through emulation, if at all.' : 'The oldest listed version with a native Apple silicon or Universal download. Earlier ones need Rosetta 2.');
+    return `<tr><th scope="row">${what}</th><td>${verLink(r.platform, r.v)} ${r.kind === 'first' ? 'or later' : 'or earlier'}</td><td>${esc(fmtDate(r.v.release_date) || '—')}</td><td>${why}</td></tr>`;
+  })
+  .join('\n')}
+</tbody></table></div>
+<p class="pin">Worked out from the ${esc(String(plats.filter((p) => p !== 'linux').reduce((n, p) => n + versionsOf(rec, p).length, 0)))} versions we list, so an earlier cut-off outside that list is not shown.</p>`
+    : '';
+  // Newest versions with something to say, across platforms, newest first by date (or list order).
+  const changeRows = plats
+    .flatMap((p) => versionsOf(rec, p).slice(0, -1).map((v) => ({ p, v, ch: changesOf[p].get(v.version), flags: noteFlags(v, prevOf(p, v), 2) })))
+    .filter((x) => x.ch || x.flags.length);
+  const HIST_SHOWN = 8;
+  const changesList = changeRows.length
+    ? `<ul class="vhist">
+${changeRows
+  .slice(0, HIST_SHOWN)
+  .map((x) => `<li><span class="vh">${esc(PLATFORM[x.p])} ${verLink(x.p, x.v)}${x.v.release_date ? ` <span class="sub">${esc(fmtDate(x.v.release_date))}</span>` : ''}</span><ul>${[
+    ...(x.ch?.items || []).map((c) => `<li${c.drop ? ' class="drop"' : ''}>${esc(c.text)}</li>`),
+    ...x.flags.map((t) => `<li class="quote">In the release notes: “${esc(t)}”</li>`),
+  ].join('')}</ul></li>`)
+  .join('\n')}
+</ul>
+${changeRows.length > HIST_SHOWN ? `<p class="pin">${changeRows.length - HIST_SHOWN} more version${changeRows.length - HIST_SHOWN === 1 ? '' : 's'} with changes${oldPath ? `: <a href="${oldPath}">see them on the old-versions page</a>, under each version` : ', listed under each version below'}.</p>` : ''}`
+    : '';
+  const hostMoves = plats.flatMap((p) => hostChanges(rec, p).map((h) => ({ p, ...h }))).slice(0, 5);
+  const integHtml = (() => {
+    if (!integ && !hostMoves.length) return '';
+    const signerLine = integ?.signers ? Object.entries(integ.signers).map(([p, names]) => `the newest ${esc(OS_NAME[p])} files are signed by ${esc(joinList(names))}`).join('; ') : '';
+    const sumLine = integ
+      ? `<p>We have downloaded and checked the newest files of ${esc(rec.name)} on ${integ.check_days} day${integ.check_days === 1 ? '' : 's'} since ${esc(fmtDate(integ.first_checked))}: ${integ.files_checked} file${integ.files_checked === 1 ? '' : 's'} across ${integ.versions_checked} version${integ.versions_checked === 1 ? '' : 's'}${signerLine ? `, and ${signerLine}` : ''}.</p>`
+      : '';
+    const items = [
+      ...integEvents.map((e) => ({ date: e.date, html: `${eventText(e)} <span class="sub">Seen ${esc(fmtDate(e.date))}.</span>` })),
+      ...hostMoves.map((h) => ({ date: h.v.release_date || '', html: `${esc(OS_NAME[h.p])} downloads moved from <span class="host">${esc(joinList(h.from))}</span> to <span class="host">${esc(joinList(h.to))}</span> in version ${verLink(h.p, h.v)}.` })),
+    ].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+    const list = items.length
+      ? `<ul class="integ-list">${items.map((x) => `<li>${x.html}</li>`).join('')}</ul>`
+      : integ ? '<p>No changes so far: the same signer each time, no file replaced behind the same address, and every checksum matched.</p>' : '';
+    return `${sumLine}\n${list}`;
+  })();
+  const historyHtml = compatTable || changesList || integHtml
+    ? `<section id="history" aria-labelledby="h-history">
+<h2 id="h-history">${esc(rec.name)} version history</h2>
+${compatTable ? `<h3 id="compat">Which version runs on your system</h3>\n${compatTable}` : ''}
+${changesList ? `<h3 id="changes">What changed between versions</h3>\n<p>What each version’s package lists differently from the one before it (processors, package formats, minimum system, install scope, download site), and lines of the publisher’s release notes that say something was removed or dropped.</p>\n${changesList}` : ''}
+${integHtml ? `<h3 id="integrity">Integrity history</h3>\n<p>Changes we saw in the files themselves: who signs them, whether they are signed, and files replaced behind the same download address.</p>\n${integHtml}` : ''}
+</section>`
+    : '';
+
   const installerTitle = allCustom ? 'What the download is' : 'What the installer does';
   // Sections are separated by <hr>. Empty sections (no description, no changelog) are skipped so no double rules appear.
   const sectionsHtml = [
@@ -1509,6 +1626,7 @@ ${glance.map(([k, v, attrs = '']) => `<tr${attrs}><th scope="row">${esc(k)}</th>
 </section>`,
     securityHtml,
     seriesHtml,
+    historyHtml,
     `<section id="versions" aria-labelledby="h-versions">
 <h2 id="h-versions">${oldPath ? 'Older versions' : hasOld ? 'Old versions' : `All ${esc(rec.name)} versions`}</h2>
 ${versionsHtml}
@@ -1547,6 +1665,7 @@ if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).
 const b=e.target.closest('.dl-install');document.querySelectorAll('.dl-menu').forEach((m)=>{if(!b||m!==b.closest('.dl-menu'))shut(m)});
 if(b){const p=b.closest('.dl-menu').querySelector('.dl-pop'),show=p.hidden;p.hidden=!show;b.setAttribute('aria-expanded',String(show))}});
 (()=>{const row=document.getElementById('dl-row'),a=document.querySelector('article[data-slug]');if(!row||!a)return;fetch('/stats-data.php?counts=1').then((r)=>r.ok?r.json():null).then((d)=>{const n=d&&d.apps&&d.apps[a.dataset.slug];if(!n)return;row.querySelector('td').textContent=new Intl.NumberFormat('en').format(n);row.hidden=false}).catch(()=>{})})();
+(()=>{const o=()=>{const d=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(d&&d.tagName==='DETAILS'){d.open=true;d.scrollIntoView()}};addEventListener('hashchange',o);o()})();
 document.addEventListener('keydown',(e)=>{if(e.key==='Escape')document.querySelectorAll('.dl-menu').forEach((m)=>{m.querySelector('.dl-pop').hidden=true;m.querySelector('.dl-install').setAttribute('aria-expanded','false')})});
 ${AI_MENU_JS}
 </script>`;
@@ -1587,6 +1706,11 @@ ${AI_MENU_JS}
 <h1>${esc(nameWithFormer(rec))} old versions</h1>
 <p class="lead">${oldCount} older versions of ${esc(rec.name)} for ${esc(platNames)}, from ${esc(oldest.version)}${when(oldest)} to ${esc(newestOld.version)}${when(newestOld)}. Each one links to the download location named in the package data, with its SHA-256 checksum.</p>
 <p class="ov-cta">${latestBtn} <span class="sub">Latest: ${esc(latestText)}</span></p>
+${compatTable ? `<section id="compat" aria-labelledby="h-compat">
+<h2 id="h-compat">Which version runs on your system</h2>
+${compatTable.replace(/href="\/[^"#]*-old-versions\.html#/g, 'href="#').replace(/href="#download"/g, `href="${path}#download"`)}
+</section>
+<hr>` : ''}
 <section id="versions" aria-labelledby="h-versions">
 <h2 id="h-versions">Pick a version</h2>
 ${jump}
@@ -1629,7 +1753,7 @@ ${body.slice(body.indexOf('<script>\ndocument.addEventListener'))}`;
 
   const unavailable = rec.versions.flatMap((v) => v.installers.filter((i) => deadOf(i)).map((i) => ({ platform: v.platform, version: v.version, filename: i.filename, url: i.url, http_status: deadOf(i).status, checked: deadOf(i).checked })));
   const shots = shotsOf(rec).map((it) => ({ url: `${SITE.url}/${rec.slug}/${it.file}`, width: it.width, height: it.height, ...(it.caption ? { caption: it.caption } : {}), ...(shotFrom(rec).platform ? { platform: shotFrom(rec).platform } : {}) }));
-  const twin = { ...rec, derived: { canonical_url: canonical, title, h1, installer_summary: Object.fromEntries(plats.map((p) => [p, Object.fromEntries(summaries[p])])), ...(shots.length ? { screenshots: shots } : {}), ...(unavailable.length ? { unavailable_downloads: unavailable } : {}), ...malwareTwin(rec) } };
+  const twin = { ...rec, derived: { canonical_url: canonical, title, h1, installer_summary: Object.fromEntries(plats.map((p) => [p, Object.fromEntries(summaries[p])])), ...(shots.length ? { screenshots: shots } : {}), ...(unavailable.length ? { unavailable_downloads: unavailable } : {}), ...malwareTwin(rec), ...(compat.length ? { compatibility: compat.map((r) => ({ platform: r.platform, kind: r.kind, label: r.label, version: r.v.version, release_date: r.v.release_date || null, ...(r.kind === 'os' ? { minimum_listed: r.basis, later_minimum: r.now } : {}) })) } : {}), ...(integ ? { integrity: integ } : {}) } };
 
   const md = [
     `# ${h1}`,
@@ -1666,6 +1790,8 @@ ${body.slice(body.indexOf('<script>\ndocument.addEventListener'))}`;
     ...installerTableRows.map(([k, vals]) => `| **${k}** |${vals.map((v) => ` ${v == null ? '—' : v.replace(/\|/g, '\\|')} |`).join('')}`),
     ...caveats.map((p) => `\nHomebrew note shown after install: ${trunc(latestOf[p].cask.caveats, 300)}`),
     '',
+    compat.length ? ['## Which version runs on your system', '', ...compat.map((r) => `- ${r.label}: ${r.v.version} or ${r.kind === 'first' ? 'later' : 'earlier'}${r.v.release_date ? ` (${r.v.release_date})` : ''}${r.kind === 'os' ? ` — newest version whose package data lists ${r.basis} as its minimum; later versions need ${r.now} or later` : ''}`), ''].join('\n') : '',
+    integ ? ['## Integrity history', '', `Checked the newest files on ${integ.check_days} day(s) from ${integ.first_checked} to ${integ.last_checked}: ${integ.files_checked} file(s) across ${integ.versions_checked} version(s).${integ.signers ? ` Signers now: ${Object.entries(integ.signers).map(([p, n]) => `${OS_NAME[p]} ${n.join(', ')}`).join('; ')}.` : ''}`, '', ...(integEvents.length ? integEvents.map((e) => `- ${e.date} (${OS_NAME[e.platform]}): ${eventText(e, true)}`) : ['- No signer change, signature change, replaced file or checksum mismatch seen.']), ''].join('\n') : '',
     ...plats.flatMap((p) => [
       `## ${OS_NAME[p]}`,
       '',
@@ -1675,6 +1801,8 @@ ${body.slice(body.indexOf('<script>\ndocument.addEventListener'))}`;
         `#### ${v.version}${v.release_date ? ` — ${v.release_date}` : ''}`,
         '',
         ...sortInstallers(mergeSameFile(v.installers)).map((i) => `- ${i.variant ? `${i.variant}, ` : ''}${(i.archs || [i.architecture]).join(', ')} ${i.type}${(i.scopes || (i.scope ? [i.scope] : [])).length ? ` (${(i.scopes || [i.scope]).join(' or ')})` : ''}${localeLabel(i) && i.locales?.length > 1 ? ` [${localeLabel(i)}]` : ''}${i.version ? ` [version ${i.version}]` : ''}: ${i.filename}\n  - url: ${i.url}${deadOf(i) ? ` (UNAVAILABLE: HTTP ${deadOf(i).status} on ${deadOf(i).checked}; the download button is disabled)` : ''}\n  - sha256: ${i.sha256 || (ownSha(rec.slug, i) ? `${ownSha(rec.slug, i)} (computed by us; the source lists none)` : 'not provided by upstream')}${i.sha256 || ownSha(rec.slug, i) ? `\n  - malware check: ${malwareText(i.sha256 || ownSha(rec.slug, i))}` : ''}`),
+        ...((ch) => (ch ? [`Changes from ${ch.prev}: ${ch.items.map((x) => x.text).join(' ')}`] : []))(changesOf[p].get(v.version)),
+        ...eventsFor(p, v).map((e) => `Integrity: ${eventText(e, true)}`),
         v.release_notes ? `Release notes: ${v.release_notes.replace(/\s+/g, ' ').trim()}` : v.release_notes_url ? `Release notes: ${v.release_notes_url}` : '',
         '',
         pinCmd(rec, v) && p === 'windows' ? `Pin: \`${pinCmd(rec, v)}\`` : installCmd(rec, p) ? `Install: \`${installCmd(rec, p)}\`` : '',

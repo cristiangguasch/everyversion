@@ -297,6 +297,7 @@ ${crumbs([null, 'Security and Trust Center'])}
 <li><strong>VirusTotal.</strong> We look up the file’s SHA-256 on <a href="https://www.virustotal.com/">VirusTotal</a>. This sends only the hash, never the file.</li>
 <li><strong>Malware check.</strong> We look up the SHA-256 of every file of every version, old ones included, on <a href="https://bazaar.abuse.ch/">MalwareBazaar</a> and <a href="https://hashlookup.circl.lu/">CIRCL hashlookup</a>. Again, only the hash is sent. <a href="/about/#malware-check">How the malware check works</a>.</li>
 <li><strong>Publish.</strong> The page shows each result and its date. We delete the downloaded files afterwards.</li>
+<li><strong>Compare with earlier checks.</strong> We keep every past result and compare each new check with them. An app page’s “Integrity history” lists what changed: a different signer, a download that is no longer signed (or is signed again), a file replaced at the same address while its version stayed the same, and a checksum that did not match. Changes in our own tools are never reported as changes in the file: only a file with a different SHA-256 counts.</li>
 </ol>
 
 <h2>Verification levels</h2>

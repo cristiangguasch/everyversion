@@ -62,7 +62,7 @@ Everyversion is a static site. There is no framework and no database: Node scrip
 ```
 
 1. **Read the catalogs.** `ingest` reads the winget-pkgs manifests and matches each app to its Homebrew cask. `flathub` adds the Linux version, and `custom` reads a few publishers' own release feeds (Ableton, CockroachDB). The result is one record per app in `data/apps/<slug>.json`, following `schema/app.schema.json`.
-2. **Check the files.** `verify` downloads each app's latest installers, re-computes their SHA-256 and checks their code signatures. `virustotal` looks the latest files' hashes up on VirusTotal. `hashfeeds` looks every file of every version up on MalwareBazaar and CIRCL hashlookup. `linkcheck` finds download links that no longer work.
+2. **Check the files.** `verify` downloads each app's latest installers, re-computes their SHA-256 and checks their code signatures. `virustotal` looks the latest files' hashes up on VirusTotal. `hashfeeds` looks every file of every version up on MalwareBazaar and CIRCL hashlookup. `linkcheck` finds download links that no longer work. `integrity` replays every committed copy of `data/verification.json` to record what changed in the files over time: a new signer, a download that lost or regained its signature, a file replaced at the same address while its version stayed the same.
 3. **Build the site.** `build` writes every page to `dist/`, along with a `.json` and `.md` copy of each app's data, the API files, the sitemaps, `robots.txt` and `llms.txt`.
 4. **Check the site.** `check` fails the build if a page breaks a rule: broken internal links, invalid structured data, a missing sitemap entry, a dead link behind an enabled Download button, and more.
 5. **Deploy.** `dist/` is uploaded to the server with rsync.
@@ -79,6 +79,7 @@ config/features/           hand-written "Best for" notes for some app pages
 
 data/apps/                 one record per app (the main data)
 data/verification.json     results of our own download and signature checks
+data/integrity.json        integrity history per app, rebuilt from every committed verification.json (scripts/integrity.mjs)
 data/virustotal.json       VirusTotal results, by SHA-256
 data/scans.json            malware check results (MalwareBazaar, CIRCL), by SHA-256
 data/links.json            results of the dead-link check

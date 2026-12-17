@@ -67,25 +67,33 @@ function kindOf(file, name) {
   return ext;
 }
 
+function macSigner(file) {
+  const r = spawnSync('codesign', ['-dv', '--verbose=2', file], { encoding: 'utf8' });
+  const out = r.stderr + r.stdout;
+  const authority = /^Authority=(?:Developer ID (?:Application|Installer): )?(.+?)(?: \(([A-Z0-9]{10})\))?$/m.exec(out);
+  const team = /^TeamIdentifier=([A-Z0-9]{10})$/m.exec(out)?.[1] || authority?.[2];
+  return authority ? { signer: authority[1].trim(), ...(team ? { team_id: team } : {}) } : {};
+}
+
 function signature(file, name) {
   const ext = kindOf(file, name);
-  if (ext === 'macho') {
+  if (ext === 'macho' || ext === 'dmg' || ext === 'pkg') {
     const r = spawnSync('codesign', ['--verify', '--strict', '-vv', file], { encoding: 'utf8' });
     const out = (r.stderr + r.stdout).trim().split('\n').slice(0, 2).join(' | ');
-    return { tool: 'codesign', status: r.status === 0 ? 'valid' : /not signed/i.test(out) ? 'unsigned' : 'invalid', detail: out };
-  }
-  if (ext === 'dmg' || ext === 'pkg') {
-    const r = spawnSync('codesign', ['--verify', '--strict', '-vv', file], { encoding: 'utf8' });
-    const out = (r.stderr + r.stdout).trim().split('\n').slice(0, 2).join(' | ');
-    return { tool: 'codesign', status: r.status === 0 ? 'valid' : /not signed/i.test(out) ? 'unsigned' : 'invalid', detail: out };
+    const status = r.status === 0 ? 'valid' : /not signed/i.test(out) ? 'unsigned' : 'invalid';
+    // Who signed it: the first Authority line ("Developer ID Application: Name (TEAMID)") and the team ID, so
+    // scripts/integrity.mjs can tell when a Mac download changes hands.
+    const who = status === 'valid' ? macSigner(file) : {};
+    return { tool: 'codesign', status, detail: out, ...who };
   }
   if (ext === 'exe' || ext === 'msi') {
     const r = spawnSync('osslsigncode', ['verify', '-in', file, '-CAfile', ROOTS, '-TSA-CAfile', ROOTS], { encoding: 'utf8' });
     const out = r.stdout + r.stderr;
     const ok = /Signature verification: ok/i.test(out);
     const none = /No signature found|no signature/i.test(out);
-    const signer = /Subject: .*?CN=([^,\n]+)/.exec(out)?.[1];
-    return { tool: 'osslsigncode', status: ok ? 'valid' : none ? 'unsigned' : 'invalid', detail: ok ? `signed by ${signer || 'unknown signer'}` : out.trim().split('\n').slice(-2).join(' | ') };
+    // CN=Automattic\, Inc.: an escaped comma belongs to the name.
+    const signer = /Subject: .*?CN=((?:\\,|[^,\n])+)/.exec(out)?.[1]?.replace(/\\,/g, ',').trim();
+    return { tool: 'osslsigncode', status: ok ? 'valid' : none ? 'unsigned' : 'invalid', detail: ok ? `signed by ${signer || 'unknown signer'}` : out.trim().split('\n').slice(-2).join(' | '), ...(ok && signer ? { signer } : {}) };
   }
   return { tool: null, status: 'not-applicable', detail: `${ext} files carry no embedded signature` };
 }
