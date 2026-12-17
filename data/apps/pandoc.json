@@ -25,7 +25,7 @@
     "publisher": "https://github.com/jgm/pandoc",
     "support": "https://github.com/jgm/pandoc/issues",
     "bug_tracker": "https://github.com/jgm/pandoc/issues",
-    "release_notes": "https://github.com/jgm/pandoc/releases/tag/3.14",
+    "release_notes": "https://github.com/jgm/pandoc/releases/tag/3.15",
     "documentation": [
       {
         "label": "Wiki",
@@ -45,13 +45,88 @@
     "source": "derived-from-license"
   },
   "latest_versions": {
-    "windows": "3.14"
+    "windows": "3.15"
   },
-  "last_updated": "2026-11-12",
+  "last_updated": "2026-12-17",
   "versions_total": {
-    "windows": 71
+    "windows": 72
   },
   "versions": [
+    {
+      "platform": "windows",
+      "version": "3.15",
+      "release_date": "2026-12-17",
+      "release_notes": "This is a big release, with many bug fixes, significant performance optimizations, and two new features:\n- Metadata fields now preserve their order instead of being alphabetized (a longstanding request).\n- A new PANDOC_USER_DATA_DIR environment variable allows overriding of the default user data directory.\n\nAPI changes:\n- Text.Pandoc.Parsing exports peekChar.\n- Text.Pandoc.Logging: New NotRendered constructor for LogMessage.\n\nWe have made many of pandoc's readers and writers significantly faster, thanks especially to contributions from José Lorenzo Rodríguez.\n\n- Use latest pandoc-types, which uses an ordered map for metadata (#7891). This allows metadata fields to retain the order specified by the user. Previously, pandoc would put fields in alphabetical order rather than preserving the order of metadata fields in the source document.\n  The JSON reader and JSON filters use pandoc-types’ new decodePandoc, which preserves the order of metadata fields.\n  YAML metadata (metadata blocks, --metadata-file, references) is also read into a type whose mappings keep the order of the input; scalars are converted as before.\n  Lua filters preserve the order (via pandoc-lua-marshal).\n  Defaults files (both yaml and JSON) also now preserve the order of metadata fields. Some small and good side-effects of this change: duplicate keys in a JSON defaults file are now errors, trailing comma is accepted, and errors are reported in yamlet’s format.\n  Template contexts now keep metadata fields in order, so the YAML metadata block and MMD title block in Markdown output, and meta-json, follow the order of the source document rather than sorting fields alphabetically.\n  Lua: in order to preserve the order of template context fields, we now use pushOrderedMap and peekOrderedMap from pandoc-lua-marshal for Context values.\n- Support PANDOC_USER_DATA_DIR to set the default user data directory (#12046, Kolen Cheung). If PANDOC_USER_DATA_DIR is set, its value is used as the default user data directory instead of the XDG or legacy one. If it is set to the empty string, no user data directory is used. --data-dir still takes precedence.\n- Empty data directories are no longer searched for defaults files, so that -d foo does not pick up ./defaults/foo.yaml (#12046, Kolen Cheung).\n- Fix --epub-cover-image with --sandbox (#12088). The command line option handler was setting the variable directly instead of setting optEpubCoverImage.\n- Use optCitationAbbreviations in handling --citation-abbreviations… instead of setting the metadata field directly.\n- Use optTitlePrefix in handling --title-prefix… instead of setting the variable directly.\n- Sandbox: use the outer clock (Jeff Lockhart). Get the current time (honoring SOURCE_DATE_EPOCH) and time zone and put them in pure state, where the sandboxed readers can access them.\n- HTML reader:\n  - Support zero rowspans (Lu Jing).\n  - Evaluate tags as they are parsed (José Lorenzo Rodríguez).\n  - Don’t copy the rest of the input for each raw HTML tag (#12218, José Lorenzo Rodríguez).\n- RTF reader:\n  - Avoid infinite loop on cyclic \\sbasedon chains (#12121).\n- Markdown reader:\n  - Specialize the Markdown reader to PandocIO (José Lorenzo Rodríguez).\n  - Skip block parsers that cannot match (José Lorenzo Rodríguez).\n  - Fix quadratic parsing of void HTML elements in strict markdown. htmlInBalanced now fails immediately on void elements.\n  - Use HTML’s implicit closing rules for HTML blocks. This avoids quadratic behavior on some malformed HTML. This changes the output for some invalid HTML: for example, <p><div>x</div></p> is no longer treated as a single raw block.\n  - Parse link labels and URLs in runs (José Lorenzo Rodríguez).\n  - Check the next character before trying parsers (José Lorenzo Rodríguez).\n  - Don’t rescan for elements known to be unclosed (#12216, José Lorenzo Rodríguez).\n- CommonMark reader:\n  - Specialize commonmark-hs to the reader’s types (José Lorenzo Rodríguez).\n- LaTeX reader:\n  - Accept cleveref’s optional argument to \\label (Jeff Lockhart).\n  - Skip plain TeX font declarations (Jeff Lockhart).\n  - Accept a control sequence as the stream of \\write (Jeff Lockhart).\n  - Allow empty values and entries in key-value options (Jeff Lockhart).\n  - Skip \\newcolumntype and tcolorbox definitions in the body (Jeff Lockhart).\n  - Accept extra braces around a \\newcommand name (Jeff Lockhart).\n  - Ignore definitions of active characters (Jeff Lockhart).\n  - Accept signs and spaces before a dimension (Jeff Lockhart).\n  - Allow \\and in \\address (Jeff Lockhart).\n  - Support apacite’s \\cite<prefix>[suffix]{key} (Jeff Lockhart).\n  - Allow a newline before command arguments.\n  - Allow \\markboth and \\markright in inline contexts (Jeff Lockhart).\n  - Allow & and % in URLs in table cells (Jeff Lockhart).\n  - Support \\path fromthe url package (Jeff Lockhart).\n  - Support xltabular (Jeff Lockhart).\n  - Allow @{}, !{}, >{} and <{} in \\multicolumn specs (Jeff Lockhart).\n  - Read longtable head and foot sections (Jeff Lockhart).\n  - Don’t fail on \\global before a non-definition (Jeff Lockhart).\n  - Handle nested raw environments of the same name (Jeff Lockhart).\n  - Keep braces that enclose only part of a key’s value (Jeff Lockhart).\n  - Drop \\end{name} of an environment defined as a macro (Jeff Lockhart).\n  - Allow a line break before the name in \\def (Jeff Lockhart).\n  - Accept a length register as the amount of a skip (Jeff Lockhart).\n  - Skip \\titleformat* and \\titleformat’s last argument (Jeff Lockhart).\n  - Parse \\strut as an inline command (Jeff Lockhart).\n  - Read \\algnewcommand and \\algrenewcommand as definitions (Jeff Lockhart).\n  - Support \\csname … \\endcsname (Jeff Lockhart).\n  - Read tokens after a macro name in braces as LaTeX does (Jeff Lockhart).\n  - Allow block content in \\address, \\hbox and \\mbox (Jeff Lockhart).\n  - Support spaces and control sequences in \\def delimiters (Jeff Lockhart).\n  - Allow block content in \\caption (Jeff Lockhart).\n  - Don’t read a group after \\noindent as an argument (Jeff Lockhart).\n  - Close groups left open at \\end{document} (Jeff Lockhart).\n  - Accept true before the unit of a dimension (Jeff Lockhart).\n  - Allow block content in \\centerline (Jeff Lockhart).\n  - Accept any character but a comma, space or brace in a cite key (Jeff Lockhart).\n  - Allow rules and block content in \\vbox (Jeff Lockhart).\n  - Don’t expand the result of after \\expandafter (Jeff Lockhart).\n  - Match delimited macro arguments as TeX does (Jeff Lockhart).\n  - Allow block content in \\date (Jeff Lockhart).\n  - Allow block content in text font commands (Jeff Lockhart).\n  - Allow \\and between author blocks (Jeff Lockhart).\n  - Expand a macro right after $ in math mode (Jeff Lockhart).\n  - End an environment that is not a macro when \\endname is defined (Jeff Lockhart). \\endname now replaces \\end{name} only when \\name is a macro too, that is, when the environment is defined by macros, and \\end{name} is otherwise kept.\n  - Parse \\rule and \\centerline in inline contexts (Jeff Lockhart).\n  - Keep \\begingroup and \\endgroup paired (Jeff Lockhart).\n  - Read \\institute as metadata (Jeff Lockhart).\n  - Keep the contents of graphicx and adjustbox boxes (Jeff Lockhart).\n  - Keep \\bgroup and \\egroup paired (#12146). \\bgroup and \\egroup are now treated like \\begingroup and \\endgroup: they are not skipped as unknown commands, and a \\bgroup is only parsed as a block-level group if a matching \\egroup or \\endgroup follows.\n  - Specialize to PandocIO and avoid ReaderT (José Lorenzo Rodríguez).\n  - Fix \\newtheorem* numbering (#12212, Xingyu Zhong).\n- RST reader:\n  - Resolve nested includes relative to the included file (#12087).\n- Org reader:\n  - Resolve nested includes relative to the included file (#12087).\n- Docx reader:\n  - Fix regression on tables with fewer columns in first row (#12166). A regression in 3.13 caused table columns not represented in the first row to be dropped entirely.\n  - Parse document.xml only once (José Lorenzo Rodríguez). archiveToTextWidth parsed the entire main document part just to read the page size and margins from the final w:sectPr, and archiveToDocument then parsed the same part again to build the body. We now parse the main document part once in archiveToDocxWithWarnings and derive both the body and the text width from that element. A side effect: the text width is now read from the main document part as given in _rels/.rels rather than always from word/document.xml. Previously, a document whose main part had a different name would silently fall back to the default width.\n  - Don’t drop contents of w:dir, w:bdo, w:ruby (#12157). w:dir and w:bdo are now parsed as a Span with a dir attribute. w:ruby is rendered as base text followed by the annotation in parentheses, as the HTML reader does.\n  - Report SkippedContent for dropped elements with text (#12157).\n  - Make style fields strict (José Lorenzo Rodríguez).\n  - Keep track of used anchor identifiers (José Lorenzo Rodríguez). Checking whether an identifier was already used searched all the values of the anchor map, and each header rebuilt a set from them, which is quadratic in the number of bookmarks and headers.\n- ODT reader:\n  - Preserve spaces in inline code and code blocks (#12225).\n- MediaWiki reader:\n  - Don’t fail on = in table cell content (#12191).\n  - Don’t crash on HTML comment after table start (#12189).\n  - Allow blank line after table caption (#12194).\n  - Handle template at start of table row (#12193).",
+      "release_notes_url": "https://github.com/jgm/pandoc/releases/tag/3.15",
+      "manifest_version": "1.28.0",
+      "manifest_dir": "manifests/j/JohnMacFarlane/Pandoc/3.15",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "user",
+          "url": "https://github.com/jgm/pandoc/releases/download/3.15/pandoc-3.15-windows-x86_64.msi",
+          "host": "github.com",
+          "filename": "pandoc-3.15-windows-x86_64.msi",
+          "sha256": "ee057ff19edd83e57af263ec9cc3bfe4a788571f0d90640ce7069ec14ab051a1",
+          "product_code": "{21B36914-A2F3-4062-9D9A-999B58368C5B}",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "install_location": "APPLICATIONFOLDER=\"<INSTALLPATH>\"",
+            "custom": "ALLUSERS=2"
+          },
+          "upgrade_behavior": "uninstallPrevious",
+          "apps_and_features": [
+            {
+              "product_code": "{21B36914-A2F3-4062-9D9A-999B58368C5B}",
+              "upgrade_code": "{A68E8EF6-ABB1-4F22-A3C5-68DFDF0AB562}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://github.com/jgm/pandoc/releases/download/3.15/pandoc-3.15-windows-x86_64.msi",
+          "host": "github.com",
+          "filename": "pandoc-3.15-windows-x86_64.msi",
+          "sha256": "ee057ff19edd83e57af263ec9cc3bfe4a788571f0d90640ce7069ec14ab051a1",
+          "product_code": "{21B36914-A2F3-4062-9D9A-999B58368C5B}",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "install_location": "APPLICATIONFOLDER=\"<INSTALLPATH>\"",
+            "custom": "ALLUSERS=1"
+          },
+          "upgrade_behavior": "uninstallPrevious",
+          "apps_and_features": [
+            {
+              "product_code": "{21B36914-A2F3-4062-9D9A-999B58368C5B}",
+              "upgrade_code": "{A68E8EF6-ABB1-4F22-A3C5-68DFDF0AB562}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "zip",
+          "nested_type": "portable",
+          "url": "https://github.com/jgm/pandoc/releases/download/3.15/pandoc-3.15-windows-x86_64.zip",
+          "host": "github.com",
+          "filename": "pandoc-3.15-windows-x86_64.zip",
+          "sha256": "e2a4ef90759932b574f4e4afcf624b7f8b9b14cbba8744e86266a9096d351247"
+        }
+      ]
+    },
     {
       "platform": "windows",
       "version": "3.14",
@@ -3971,8 +4046,8 @@
       "source": "winget-pkgs",
       "platform": "windows",
       "repo": "https://github.com/microsoft/winget-pkgs",
-      "commit": "6581c2e6d1232e02fedb528e2ac8161089c09d39",
-      "retrieved_at": "2026-11-25T02:29:14.550Z",
+      "commit": "d5197ad778864e80d4c8d5c3cbf990a05f9b72e7",
+      "retrieved_at": "2026-12-17T15:44:54.917Z",
       "path": "manifests/j/JohnMacFarlane/Pandoc"
     }
   ]

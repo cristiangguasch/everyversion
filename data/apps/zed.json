@@ -30,7 +30,7 @@
     "support": "https://zed.dev/support",
     "privacy": "https://zed.dev/privacy-policy",
     "purchase": "https://zed.dev/pricing",
-    "release_notes": "https://github.com/zed-industries/zed/releases/tag/v1.32.0",
+    "release_notes": "https://github.com/zed-industries/zed/releases/tag/v1.33.0",
     "documentation": [
       {
         "label": "Community Links",
@@ -53,17 +53,76 @@
     "source": "derived-from-license"
   },
   "latest_versions": {
-    "windows": "1.32.0",
-    "macos": "1.32.0",
-    "linux": "v1.32.0"
+    "windows": "1.33.0",
+    "macos": "1.33.0",
+    "linux": "v1.33.0"
   },
-  "last_updated": "2026-12-09",
+  "last_updated": "2026-12-16",
   "versions_total": {
-    "windows": 6,
+    "windows": 7,
     "macos": 1,
     "linux": 1
   },
   "versions": [
+    {
+      "platform": "windows",
+      "version": "1.33.0",
+      "release_date": "2026-12-16",
+      "release_notes": "This week's release adds experimental controls for when Zed can automatically download npm packages and run npm commands. It also includes macOS Quick Look in the Project Panel, a way to open terminal output in an editor tab, support for more Mermaid diagrams in Markdown preview, and faster editing in multibuffers.\nFeatures\nAI\n- Added the agent.terminal_output_limit_bytes setting to control how much output the agent's terminal tool returns. (#62956; thanks lepalepa)\n- Added the agents sidebar: import threads command to open the agent thread import dialog. (#67781; thanks seongheum-choi)\n- Improved safeguards for prompts imported via zed://agent. Zed now collapses consecutive blank lines and requires you to scroll to the end of long prompts before sending them. (#68235)\n- Improved performance while inline assists stream changes that replace existing lines. (#67832; thanks ptweezy)\nGit\n- Improved redraw performance in the Git Panel for large, fully expanded flat lists. (#67822; thanks Yugveer06)\n- Improved redraw performance in the Uncommitted Changes view with many changed files. (#67791)\nLanguages\n- Added support for C4 and other previously unsupported Mermaid diagrams in Markdown preview. (#67920; thanks maruschin)\n- Added support for language servers choosing which completion is selected when suggestions appear. (#67801)\n- Improved performance in Python and other files after Jupyter kernels load. (#67825; thanks ptweezy)\n- Improved rendering and refresh performance for run indicators in files with many runnable items, such as large test files. (#67826, #67877; thanks ptweezy)\n- Improved run indicator performance in large Rust files. (#67882; thanks ptweezy)\n- Improved syntax highlighting speed when opening the first file of a language. (#67844)\nTerminal\n- Added “Open Output in Editor” and “Open Selection in Editor” to the terminal context menu to open terminal output or selected text in a new editor tab. (#67744; thanks joeledwardson)\n- Improved terminal performance while a large selection is active. (#67896; thanks ptweezy)\nmacOS\n- Added Quick Look previews for local files in the Project Panel, available from the context menu or with cmd-y. (#67202; thanks nik-makarov)\n- Improved text layout speed. (#67600; thanks mingo023)\nWindows\n- Improved sandboxed Zed Agent terminal commands to use Git Bash when Git for Windows 2.98 or later is installed. (#67922)\nOther\n- Added experimental controls for automatic npm downloads and command execution. Configure npm rules in experimental.permissions.resources with resource set to npm. (#66991)\n- Improved editing performance in multibuffers with many excerpts from the same file. (#67776, #67876, #67908; thanks ptweezy)\n- Improved performance and memory use when joining lines, holding Backspace, or making other edits that move backward through a file. (#67907; thanks ptweezy)\n- Improved text rendering performance. (#67917)\n- Improved editor rendering performance. (#67796, #67805; thanks ptweezy)\n- Improved rendering performance in panes with many tabs. (#67804; thanks ptweezy)\n- Improved rendering performance while the buffer search bar is open. (#67810; thanks ptweezy)\nBug Fixes\n- Fixed a memory leak after accepting inline assists. (#67812; thanks ptweezy)\n- Fixed a memory leak from images in agent threads. (#67824; thanks ptweezy)\n- Fixed ChatGPT Subscription model discovery getting stuck after a startup network error. (#67666; thanks 0x12th)\n- Fixed high memory usage in project search when one file has many matches. A file with more than 10,001 matches now shows only the first 10,001. (#67720; thanks VectorPointer)\n- Fixed inline Git blame marking unchanged lines as uncommitted in encodings such as Shift_JIS and Windows-1252, and on the first line of UTF-8 files committed with a byte order mark. (#66953; thanks dmytrodanilenkov)\n- Fixed pressing Enter between parentheses in C# stripping the new line's indentation and moving the cursor to the line with the closing parenthesis. (#67754)\n- Fixed removed projects and their language servers remaining in memory when the sidebar kept their workspace open. (#67775; thanks vitaliytv)\n- Fixed reversed right-to-left text on Windows, including when styling splits the text into multiple runs. (#67281; thanks zvikara)\n- Fixed Rust doc test run indicators running another item's test. (#67882; thanks ptweezy)\n- Fixed SSH remotes failing with “Client exited with exit_code 0” when the SSH server reports exit status 0 for failed commands, as Tailscale SSH can on macOS. (#67751; thanks MarvinJWendt)\n- Fixed the active input method conversion segment not being highlighted and the cursor not following it on Wayland. (#67417; thanks metintlhclk)\n- Fixed the diff hunk Stage/Restore toolbar covering the line being edited. (#67752)\n- Fixed the Git Panel and its project staying in memory after closing their window. (#67817; thanks ptweezy)\n- Fixed VS Code launch configurations being ignored when fields such as compounds contain trailing commas. (#66816; thanks IbrahimKhan12)\n- Fixed windows on macOS sometimes no longer updating after an external display woke from sleep or reconnected. (#67878)\n- Fixed a crash when Tailwind language server settings were set to a non-object value. (#68028; thanks yashwanth1208)\n- Fixed a crash when inserting and removing a quotation mark before consecutive escape sequences in JSON files. (#68294)\n- Fixed a memory leak from status notifications. (#67818; thanks ptweezy)\n- Fixed a memory leak when closing a window with the git: view commit picker open. (#67813; thanks ptweezy)\n- Fixed agent thread search matching hidden Markdown link destinations. (#67354; thanks lazerg)\n- Fixed extra indentation when pasting lines whose first line is blank. (#61894; thanks IbrahimKhan12)\n- Fixed Git Graph references remaining collapsed when the Refs column has room for more labels. (#66932; thanks manavkdubey)\n- Fixed Git Panel list shortcuts interfering with typing in the commit message model picker and embedded branch search. (#67695; thanks Yugveer06)\n- Fixed invalid window handle errors when closing windows on Windows. (#67847)\n- Fixed long number field values overflowing and hiding their trailing digits. (#60933; thanks saberoueslati)\n- Fixed Markdown preview tables, alert quotes, and code-block controls using colors from the editor theme instead of the selected preview theme. (#67779; thanks Yugveer06)\n- Fixed MCP tool calls not notifying the server when they time out. (#67919; thanks zaidrain06)\n- Fixed Mermaid diagram code not being selectable in Markdown preview and an invisible character being copied with selections that span a diagram. (#67816; thanks Tahinli)\n- Fixed multi-word snippet completion ranking so exact matches appear first. (#67774; thanks weirane)\n- Fixed project search not using selected text from the left side of a split Git diff. (#67732; thanks yumosx)\n- Fixed Pyrefly starting for Python files when ... is used in the language_servers setting. (#67748; thanks lingyaochu)\n- Fixed tab not returning focus to the editor from buffer search. (#67767; thanks IbrahimKhan12)\n- Fixed tab switcher: open in active pane filtering out results when the same file was open in a multibuffer and the cursor was on one of its excerpts. (#67464)\n- Fixed text from macOS dead keys and input methods being inserted at the previous cursor position after clicking elsewhere. (#67975; thanks smitbarmase for earlier work)\n- Fixed the editor: cut command leaving the final line behind when cutting the whole line. (#67248; thanks lucytang1)\n- Fixed the editor scrollbar staying visible in auto mode when a cursor was off-screen and cursor markers were turned off. (#67795)\n- Fixed the outline modal previewing items on hover. (#67784)\n- Fixed the toolbar code actions menu jumping to the top-left of the window when it didn't fit beside its button. (#67866, #67870; thanks Yugveer06)\n- Fixed Windows mouse wheel scroll settings not applying until Zed was restarted. (#67871; thanks Yugveer06)\n- Fixed Zed.exe <path> on Windows saving cli_default_open_behavior without asking. (#67827; thanks Karthik-beta)\nBreaking Changes and Notices\n- Added loading limits for images referenced by file path or URL: 128 MiB for local files and 32 MiB for remote images. Remote downloads time out after 60 seconds. (#68008, #68029)\n- Removed the retired GPT-4, GPT-5, GPT-5 Mini, GPT-5 Nano, and o3 models from the OpenAI provider's built-in model list. (#68107)",
+      "release_notes_url": "https://github.com/zed-industries/zed/releases/tag/v1.33.0",
+      "manifest_version": "1.28.0",
+      "manifest_dir": "manifests/z/ZedIndustries/Zed/1.33.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "inno",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/zed-industries/zed/releases/download/v1.33.0/Zed-x86_64.exe",
+          "host": "github.com",
+          "filename": "Zed-x86_64.exe",
+          "sha256": "24dc5959b4b39de3e547176bd09c0fb8a2705e0cc66625f56eff54d775f395d5",
+          "product_code": "{2DB0DA96-CA55-49BB-AF4F-64AF36A86712}_is1",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_version": "1.33.0",
+              "product_code": "{2DB0DA96-CA55-49BB-AF4F-64AF36A86712}_is1"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "inno",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/zed-industries/zed/releases/download/v1.33.0/Zed-aarch64.exe",
+          "host": "github.com",
+          "filename": "Zed-aarch64.exe",
+          "sha256": "915776739206037ecffbf46d1c4c12dc570a8543dabb4392381035897e7578bc",
+          "product_code": "{2DB0DA96-CA55-49BB-AF4F-64AF36A86712}_is1",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_version": "1.33.0",
+              "product_code": "{2DB0DA96-CA55-49BB-AF4F-64AF36A86712}_is1"
+            }
+          ]
+        }
+      ]
+    },
     {
       "platform": "windows",
       "version": "1.32.0",
@@ -357,7 +416,8 @@
             }
           ]
         }
-      ]
+      ],
+      "winget_removed": true
     },
     {
       "platform": "windows",
@@ -421,26 +481,26 @@
     },
     {
       "platform": "macos",
-      "version": "1.32.0",
+      "version": "1.33.0",
       "installers": [
         {
           "platform": "macos",
           "architecture": "x64",
           "type": "dmg",
-          "url": "https://github.com/zed-industries/zed/releases/download/v1.32.0/Zed-x86_64.dmg",
+          "url": "https://github.com/zed-industries/zed/releases/download/v1.33.0/Zed-x86_64.dmg",
           "host": "github.com",
           "filename": "Zed-x86_64.dmg",
-          "sha256": "5cd5b054c87d5610102c1a2c62e509c6314a590feb9a3c4b660dd33c132d3f8a",
+          "sha256": "41f993a702f64ade9d17f717faa7ea9888b9586d5d35f493834937c889017695",
           "min_os_version": "12"
         },
         {
           "platform": "macos",
           "architecture": "arm64",
           "type": "dmg",
-          "url": "https://github.com/zed-industries/zed/releases/download/v1.32.0/Zed-aarch64.dmg",
+          "url": "https://github.com/zed-industries/zed/releases/download/v1.33.0/Zed-aarch64.dmg",
           "host": "github.com",
           "filename": "Zed-aarch64.dmg",
-          "sha256": "93c3534a5947ad3064ea676ffeb36750e98397b0724c9819c8abb07dbb7ceaae",
+          "sha256": "5d80497d046a802b9b9f418a35a3ff6ff31ccb691bcbba4328a8f0168e626938",
           "min_os_version": "12"
         }
       ],
@@ -473,9 +533,9 @@
     },
     {
       "platform": "linux",
-      "version": "v1.32.0",
-      "release_date": "2026-12-09",
-      "release_notes_url": "https://github.com/zed-industries/zed/releases/tag/v1.32.0",
+      "version": "v1.33.0",
+      "release_date": "2026-12-16",
+      "release_notes_url": "https://github.com/zed-industries/zed/releases/tag/v1.33.0",
       "installers": [
         {
           "platform": "linux",
@@ -512,16 +572,16 @@
       "source": "winget-pkgs",
       "platform": "windows",
       "repo": "https://github.com/microsoft/winget-pkgs",
-      "commit": "b10f43c391e4c7068c0bec7d806172076c1d08f1",
-      "retrieved_at": "2026-12-11T03:24:12.648Z",
+      "commit": "d5197ad778864e80d4c8d5c3cbf990a05f9b72e7",
+      "retrieved_at": "2026-12-17T15:44:54.917Z",
       "path": "manifests/z/ZedIndustries/Zed"
     },
     {
       "source": "homebrew-cask",
       "platform": "macos",
       "repo": "https://github.com/Homebrew/homebrew-cask",
-      "commit": "5fe4ba8a407ed14a0d7359d2ed550e6c449d1173",
-      "retrieved_at": "2026-12-11T03:24:12.648Z",
+      "commit": "6160b347e611ca457a53ab1d68c5fa3e36de00a5",
+      "retrieved_at": "2026-12-17T15:44:54.917Z",
       "path": "Casks/z/zed.rb",
       "api_url": "https://formulae.brew.sh/api/cask/zed.json"
     },
@@ -529,10 +589,10 @@
       "source": "flathub",
       "platform": "linux",
       "repo": "https://github.com/flathub/dev.zed.Zed",
-      "retrieved_at": "2026-12-11T16:14:25.480Z",
+      "retrieved_at": "2026-12-17T15:45:23.035Z",
       "path": "api/v2/appstream/dev.zed.Zed",
       "api_url": "https://flathub.org/api/v2/appstream/dev.zed.Zed",
-      "content_sha256": "98d87a80b73f459a12830456cb4f40c1598f03ad493a7d17808bf3d61c9bb91f"
+      "content_sha256": "6ead192f8dfa18e904e5aeabe2e3c53cf8df1b1f64f62447bb6af93406b7eae7"
     }
   ],
   "flathub": {
@@ -549,8 +609,8 @@
       "Development",
       "Utility"
     ],
-    "download_size": 99964754,
-    "installed_size": 255076352,
+    "download_size": 105586678,
+    "installed_size": 267078656,
     "arches": [
       "arm64",
       "x64"

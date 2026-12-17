@@ -28,7 +28,7 @@
     "publisher": "https://github.com/hrydgard",
     "support": "https://github.com/hrydgard/ppsspp/issues",
     "bug_tracker": "https://github.com/hrydgard/ppsspp/issues",
-    "release_notes": "https://www.ppsspp.org/news/release-2.0/",
+    "release_notes": "https://www.ppsspp.org/news/release-2.0.1/",
     "documentation": [
       {
         "label": "Documentation & Help",
@@ -50,17 +50,75 @@
     "source": "derived-from-license"
   },
   "latest_versions": {
-    "windows": "2.0",
-    "macos": "2.0",
-    "linux": "2.0"
+    "windows": "2.0.1",
+    "macos": "2.0.1",
+    "linux": "2.0.1"
   },
-  "last_updated": "2026-12-09",
+  "last_updated": "2026-12-16",
   "versions_total": {
-    "windows": 15,
+    "windows": 16,
     "macos": 1,
     "linux": 1
   },
   "versions": [
+    {
+      "platform": "windows",
+      "version": "2.0.1",
+      "release_date": "2026-12-16",
+      "release_notes": "PPSSPP 2.0.1 is out! It fixes the problems listed in the known 2.0 issues post, plus a lot of other bugs and crashes that showed up after the release.\n\nAs usual, if you installed from Google Play, the update will arrive over the next week or so (to catch crashes early). On iOS, it arrives when Apple has finished reviewing it.\n\nChanges in 2.0.1\n\nFixes for known issues\nAll the issues from the known issues post are fixed:\n- Performance on phones. Vulkan was using centroid sampling even without MSAA, which slowed down mid- and high-end GPUs. That's gone, along with other slowdowns from 2.0 in Wipeout Pure, God of War and Burnout Dominator. Some games are also much faster than they were in 2.0, like MotorStorm: Arctic Edge and MX vs. ATV Untamed at higher resolutions, and God of War: Chains of Olympus with OpenGL on Mali.\n- Fast memory. It's now turned back on for everyone, and the setting has moved to the developer settings. Turning it off only helps when debugging.\n- AYN Thor and Odin. The game no longer goes to a second display (that may or may not be there). If the game is on a TV, a new \"Play on this screen\" button brings it back.\n- UWP. Games no longer crash on start on x64, and B on Xbox no longer exits the app.\n- iOS. The startup crash on the iPad Air 2 and other older devices is fixed, and so are overlay images.\n- PS1 EBOOTs can be launched from the XMB, converted ones included.\n\nCheats and RetroAchievements\nIn 2.0, games that ship their own copy of the PSP's font library ran it instead of PPSSPP's built-in one. That library uses a different amount of memory, which moved everything else in the game, and broke cheats and RetroAchievements made with earlier versions (Gran Turismo was one). The built-in version is back as the default. It's been checked against a real PSP and now picks the same fonts, and draws Korean text and text shadows correctly. The few games that need the real library still use it. Games that load the firmware's video library got the same fix.\n\nGame fixes\nUNO (the minis game) deals its cards again. In ad hoc play, the host in Star Wars: The Force Unleashed no longer freezes at the end of a match, and Monster Hunter Portable 2nd G no longer drops the connection when you fast-forward while searching for a Gathering Hall. Silent Hill: Shattered Memories got two more lighting fixes, UFC Undisputed 2010 and SmackDown vs. Raw 2008 lost the dark lines across their character models, and the SBK Superbike games can save. In Gran Turismo, the picture no longer shakes: the game moved its camera by half a pixel every other frame, which the PSP's slow LCD blended into antialiasing, and every other screen shows as jitter.\n\nNew: 3D camera hacks\nSome people used the VR camera settings without a headset, to get a wider field of view or to move the camera. They only worked on Vulkan (and in previous versions, only in OpenGL). Now most of them are available in the graphics settings for all backends as \"3D camera hacks\": field of view, aspect ratio, and the camera offsets.\n\nXMB\nWith firmware installed, the disc images in your games folder now show up in the XMB's game list, like with custom firmware on a real PSP.\n\nDetailed changelog\n- Game fixes\n  - UNO: the cards are dealt again (#23346)\n  - Star Wars: The Force Unleashed: the ad hoc host no longer freezes on \"Game Abandoned\" at the end of a match (#23433)\n  - Monster Hunter Portable 2nd G: no longer loses the connection when fast-forwarding while searching for a Gathering Hall (#23435)\n  - Colin McRae Rally 2005 Plus: no longer stuck at normal speed (no fast-forward, no savestates) with networking on and no ad hoc server to connect to (#23478)\n  - Silent Hill: Shattered Memories: the left part of the screen is no longer unlit during door animations, and the flashlight no longer lights up the wall behind trees (#23361, #23419)\n  - UFC Undisputed 2010 and SmackDown vs. Raw 2008: no more dark lines across the fighters' models (#23466)\n  - Infected: videos show properly again, and videos in Judie no Atelier are no longer stretched (#23380)\n  - The SBK Superbike games no longer complain about memory stick space, and can save (#23409)\n  - Dream Club: character outlines are no longer too wide (#23391)\n  - Gran Turismo: the picture no longer shakes. The game moved the camera by half a pixel every other frame, to blend into antialiasing on the PSP's slow LCD (#23486)\n  - Cars Race-O-Rama: no more white patches on the ground on Mali phones (#23494)\n  - Fixed crashes in PMP video playback (#23367, #23479). Reverb is more accurate, and the same on all platforms (#23445)\n- Fonts, cheats and RetroAchievements\n  - Game fonts are drawn by PPSSPP's own sceFont again instead of the game's copy of the real one, which moved the game's memory around. Cheats and RetroAchievements made with earlier versions (like in Gran Turismo) work again (#23408). The few games that need the real one still use it, and ours now picks the same fonts, and draws Korean text and text shadows like a PSP (#23434)\n  - The same fix for games that load the firmware's video library (#23446)\n  - RetroAchievements fixes: homebrew PBP hashing, and hardcore mode now also blocks the WebSocket debugger (#23335)\n- PSP firmware and XMB\n  - Disc images in the current games folder show up in the XMB's game list, like with custom firmware (#23461)\n  - PS1 EBOOTs, including converted ones, can be launched from the XMB, and converted ones no longer hang with firmware 3.95 to 5.05 (#23396)\n  - Firmware 1.00 can boot the XMB (#23341). Firmware updaters are no longer started as games, and the install screen shows the installed firmware and can launch the XMB (#23316)\n- Performance\n  - Fixed slowdowns in 2.0 on phones, in Wipeout Pure, God of War, Burnout Dominator and others (#23384, #23413). Vulkan no longer uses centroid sampling, which slowed down many mid- and high-end phones (#23379)\n  - Fast memory is turned back on for everyone who had turned it off, since the CPU emulation is much slower without it. The setting moved to the developer settings (#23441)\n  - MotorStorm: Arctic Edge and MX vs. ATV Untamed are much faster at higher rendering resolutions (#23395, #23399), and so is the blur in Dragon Ball Z: Tenkaichi Tag Team (#23400)\n  - OpenGL on Mali is much faster in games that copy the screen a lot, like God of War: Chains of Olympus and Jak and Daxter (#23464, #23465). Curved surfaces are faster on Mali (#23449)\n  - Audio is mixed on the emulation thread by default, which is faster on phones (#23416, #23440)\n- Graphics\n  - New \"3D camera hacks\" settings, turned on per game: field of view scale and aspect ratio, for a wider view or a widescreen picture, and the camera offsets from VR (distance, up/down, left/right and tilt), which now work on all backends without a headset (#23436, #23448, #23477, #23493)\n  - OpenGL fixes for GL 3.0-3.2 drivers (Panfrost), S3TC textures, and a hang creating framebuffers (#23403, #23406)\n  - GPU driver workarounds: shader compile crashes and wrong colors on PowerVR in Vulkan (#23417, #23423), MSAA speckles on Adreno 6xx (#23373). Mali-G1-Ultra is recognized for hardware texture scaling, by Gong-Mi (#23393)\n  - Texture packs and texture dumping no longer pick up PPSSPP's own dialog font (#23330)\n- Multiplayer\n  - Ad hoc matching fixes, by dogo (#23347, #23348). New ad hoc server: driftys aemu (India), by driftywinds (#23332). The ad hoc relay no longer crashes when it can't listen, or hangs on connection failures (#23469)\n- User interface\n  - \"Take screenshot\" in the pause menu (#23341). Slider values can be typed with the system keyboard on Android (#23382, #23338). Popups stay centered when the window is resized (#23448). Context menus scroll when they don't fit, and sit right below their button (#23480)\n  - A leftover assets folder from an older version no longer slows everything down (#23371)\n- Platform support\n  - Android\n    - On AYN devices, the game no longer goes to a second display that isn't there. A new \"Play on this screen\" button brings the game back from a TV (#23314)\n    - Choosing \"Use App Private Data\" on the first start no longer makes saving settings fail (#23394)\n    - Many crash and ANR fixes from Google Play reports (#23368, #23438, #23456, #23457, #23459, #23468, #23491)\n  - iOS and Mac\n    - Fixed the startup crash on the iPad Air 2, and other problems on older GPUs (#23337, #23366, #23455, #23463)\n    - Games in iCloud Drive are downloaded in the background before they start, and the iPad app can run in a window (#23321). Overlay image fixes on iOS (#23350). New macOS app icons (#23429)\n  - Windows: stays in fullscreen when minimized and restored (#23370). UWP: fixed crashes starting games on x64 (#23339, #23490), and B on Xbox no longer exits the app (#23450)\n  - VR: fixed swapped eyes in Colin McRae Rally 2005, and a new setting to swap them (#23372)\n  - Nintendo Switch: fixed \"Memory init failed\" on some launches, by Davidkostanyan (#23344)\n  - libretro: shader caches are kept, by Baistus (#23442)\n- Other\n  - Fixed memory corruption from damaged or crafted savedata, PARAM.SFO, PMF, PGF, ELF and CSO files. PS1 CHD images that store the track 1 pregap load correctly. A disc only installs its firmware updater automatically if the updater is encrypted and newer than the installed firmware (#23475)",
+      "release_notes_url": "https://www.ppsspp.org/news/release-2.0.1/",
+      "manifest_version": "1.28.0",
+      "manifest_dir": "manifests/p/PPSSPPTeam/PPSSPP/2.0.1",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "inno",
+          "scope": "machine",
+          "url": "https://www.ppsspp.org/files/2_0_1/PPSSPPSetup.exe",
+          "host": "www.ppsspp.org",
+          "filename": "PPSSPPSetup.exe",
+          "sha256": "5ad5c745b2a31a323d2d8713ed62ed1fbbe6ff697952fb8942c594098ba2bb63",
+          "product_code": "PPSSPP_is1",
+          "elevation_requirement": "elevatesSelf",
+          "apps_and_features": [
+            {
+              "product_code": "PPSSPP_is1"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "zip",
+          "nested_type": "portable",
+          "url": "https://www.ppsspp.org/files/2_0_1/ppsspp_win.zip",
+          "host": "www.ppsspp.org",
+          "filename": "ppsspp_win.zip",
+          "sha256": "da20dba05d5e354674c6e5275d5c9d5c5bc3a6db24dc91ff091e43fef05a3372"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "zip",
+          "nested_type": "portable",
+          "url": "https://github.com/hrydgard/ppsspp/releases/download/v2.0.1/PPSSPP-v2.0.1-Windows-x64.zip",
+          "host": "github.com",
+          "filename": "PPSSPP-v2.0.1-Windows-x64.zip",
+          "sha256": "99cf39eb734f3815cbaa777478f4f72b1c3c689a28dd37af11f77b6b4b010157"
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "zip",
+          "nested_type": "portable",
+          "url": "https://github.com/hrydgard/ppsspp/releases/download/v2.0.1/PPSSPP-v2.0.1-Windows-ARM64.zip",
+          "host": "github.com",
+          "filename": "PPSSPP-v2.0.1-Windows-ARM64.zip",
+          "sha256": "8c50f8f2fc80fa14d467ffa86db4276596d6330f9fc3ce6155f75cd6f51bd496"
+        }
+      ]
+    },
     {
       "platform": "windows",
       "version": "2.0",
@@ -542,16 +600,16 @@
     },
     {
       "platform": "macos",
-      "version": "2.0",
+      "version": "2.0.1",
       "installers": [
         {
           "platform": "macos",
           "architecture": "universal",
           "type": "dmg",
-          "url": "https://www.ppsspp.org/files/2_0/PPSSPP_macOS.dmg",
+          "url": "https://www.ppsspp.org/files/2_0_1/PPSSPP_macOS.dmg",
           "host": "www.ppsspp.org",
           "filename": "PPSSPP_macOS.dmg",
-          "sha256": "480a0d02acbf41cee200bc7ec8db0c51a8013625140adfc406c5ec9a08ebe286",
+          "sha256": "122a31d71b52f4a8930214072cf2720a512dc5a18bec052d637206920d8885cb",
           "min_os_version": "12"
         }
       ],
@@ -571,8 +629,9 @@
     },
     {
       "platform": "linux",
-      "version": "2.0",
-      "release_date": "2026-12-09",
+      "version": "2.0.1",
+      "release_date": "2026-12-16",
+      "release_notes_url": "https://github.com/hrydgard/ppsspp/releases/tag/v2.0.1",
       "installers": [
         {
           "platform": "linux",
@@ -609,16 +668,16 @@
       "source": "winget-pkgs",
       "platform": "windows",
       "repo": "https://github.com/microsoft/winget-pkgs",
-      "commit": "b10f43c391e4c7068c0bec7d806172076c1d08f1",
-      "retrieved_at": "2026-12-11T03:24:12.648Z",
+      "commit": "d5197ad778864e80d4c8d5c3cbf990a05f9b72e7",
+      "retrieved_at": "2026-12-17T15:44:54.917Z",
       "path": "manifests/p/PPSSPPTeam/PPSSPP"
     },
     {
       "source": "homebrew-cask",
       "platform": "macos",
       "repo": "https://github.com/Homebrew/homebrew-cask",
-      "commit": "5fe4ba8a407ed14a0d7359d2ed550e6c449d1173",
-      "retrieved_at": "2026-12-11T03:24:12.648Z",
+      "commit": "6160b347e611ca457a53ab1d68c5fa3e36de00a5",
+      "retrieved_at": "2026-12-17T15:44:54.917Z",
       "path": "Casks/p/ppsspp-emulator.rb",
       "api_url": "https://formulae.brew.sh/api/cask/ppsspp-emulator.json"
     },
@@ -626,10 +685,10 @@
       "source": "flathub",
       "platform": "linux",
       "repo": "https://github.com/flathub/org.ppsspp.PPSSPP",
-      "retrieved_at": "2026-12-11T03:24:47.590Z",
+      "retrieved_at": "2026-12-17T15:45:23.035Z",
       "path": "api/v2/appstream/org.ppsspp.PPSSPP",
       "api_url": "https://flathub.org/api/v2/appstream/org.ppsspp.PPSSPP",
-      "content_sha256": "2a09d28c2cde1c8931c558845670d615d1aee045aca1119ffeb51da2e312f4a7"
+      "content_sha256": "4acefb3bae5dd958518ecab11d884d042e4ccb071cd852f16b1a8a55a2f7feb0"
     }
   ],
   "flathub": {
@@ -651,8 +710,8 @@
       "Game",
       "Emulator"
     ],
-    "download_size": 26296293,
-    "installed_size": 53359104,
+    "download_size": 26433311,
+    "installed_size": 53651968,
     "arches": [
       "arm64",
       "x64"

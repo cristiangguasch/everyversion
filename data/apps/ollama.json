@@ -28,7 +28,7 @@
     "publisher": "https://ollama.com/",
     "support": "https://github.com/ollama/ollama/issues",
     "bug_tracker": "https://github.com/ollama/ollama/issues",
-    "release_notes": "https://github.com/ollama/ollama/releases/tag/v0.40.22",
+    "release_notes": "https://github.com/ollama/ollama/releases/tag/v0.40.23",
     "documentation": [
       {
         "label": "Documentation",
@@ -47,15 +47,56 @@
     "source": "derived-from-license"
   },
   "latest_versions": {
-    "windows": "0.40.22",
-    "macos": "0.40.22"
+    "windows": "0.40.23",
+    "macos": "0.40.23"
   },
-  "last_updated": "2026-12-05",
+  "last_updated": "2026-12-14",
   "versions_total": {
-    "windows": 218,
+    "windows": 219,
     "macos": 1
   },
   "versions": [
+    {
+      "platform": "windows",
+      "version": "0.40.23",
+      "release_date": "2026-12-14",
+      "release_notes": "Nemotron 3.5 Decision 8B\nNVIDIA's nemotron-3.5-decision is now supported locally in Ollama. It is NVIDIA's first open decision model. It takes text and returns choices, yes/no probabilities and scores for the questions you supply. It is a 7.2 GB download.\nollama run nemotron-3.5-decision \"Our checkout is down.\" --ask \"Is this urgent?\"\nClef 2\nCloudflare's clef-2 is now supported locally in Ollama. It is a multimodal decision model built on Qwen4-35B-A3B. It reads text, JSON and images, and returns probabilities for the answers you allow. The default tag is a 35 GB download.\nollama run clef-2 \"Invoice from Acme: total 1,250 USD, status overdue.\" \\\n  --ask \"Is the total above 1000 USD?\"\nNote: clef-2 is supported on Apple silicon in this release.\nD3.1 Nano\nThe vLLM Semantic Router team's d3.1-nano is now supported locally in Ollama. It is a 2.2B decision model that answers multiple-choice, yes-or-no and rating questions about text and images. It is a 2.6 GB download.\nollama run d3.1-nano 'The order arrived yesterday, but the screen is cracked. Please refund the purchase.' \\\n  --ask 'Which team should handle this ticket?' \\\n  --choice returns='Damaged items and returns' \\\n  --choice billing='Incorrect charges and invoices' \\\n  --choice technical='Software troubleshooting' \\\n  --format json\nWhat's Changed\n- Faster Qwen4, Qwen3.8 Flash Next, Qwen 3.6 and Qwen 3.5 on Apple silicon by @dhiltgen in #20340, #20342 and #20343\n- GGUF models now report an error when a reply is cut off, instead of showing it as complete by @milennalim in #20107\n- Better tool calling with Nemotron Bolt models by @pdevine in #20464\n- SDKs generated from the OpenAPI spec now include timing and token counts for chat streams by @ltianyi992 in #16218\n- New docs for audio transcription, Teams and API error codes by @anra8571 in #20369, #20395 and #20368\n- Updated MLX and llama.cpp by @dhiltgen in #20488 and #20489\nNew Contributors\n- @ltianyi992 made their first contribution in https://github.com/ollama/ollama/pull/16218\nFull Changelog: https://github.com/ollama/ollama/compare/v0.40.22...v0.40.23-rc0",
+      "release_notes_url": "https://github.com/ollama/ollama/releases/tag/v0.40.23",
+      "manifest_version": "1.28.0",
+      "manifest_dir": "manifests/o/Ollama/Ollama/0.40.23",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "inno",
+          "scope": "user",
+          "url": "https://github.com/ollama/ollama/releases/download/v0.40.23/OllamaSetup.exe",
+          "host": "github.com",
+          "filename": "OllamaSetup.exe",
+          "sha256": "ab11abbbec528719564035320b059156dce1b5b7812c36c0c5ca7c581ca35e99",
+          "product_code": "{44E83376-CE68-45EB-8FC1-393500EB558C}_is1",
+          "upgrade_behavior": "install",
+          "commands": [
+            "ollama"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "inno",
+          "scope": "user",
+          "url": "https://github.com/ollama/ollama/releases/download/v0.40.23/OllamaSetup.exe",
+          "host": "github.com",
+          "filename": "OllamaSetup.exe",
+          "sha256": "ab11abbbec528719564035320b059156dce1b5b7812c36c0c5ca7c581ca35e99",
+          "product_code": "{44E83376-CE68-45EB-8FC1-393500EB558C}_is1",
+          "upgrade_behavior": "install",
+          "commands": [
+            "ollama"
+          ]
+        }
+      ]
+    },
     {
       "platform": "windows",
       "version": "0.40.22",
@@ -3029,43 +3070,17 @@
       ]
     },
     {
-      "platform": "windows",
-      "version": "0.14.3",
-      "release_date": "2026-01-16",
-      "release_notes": "New models\n- GLM-4.7-Flash: As the strongest model in the 30B class, GLM-4.7-Flash offers a new option for lightweight deployment that balances performance and efficiency.\n- LFM2.5-1.2B-Thinking: LFM2.5 is a new family of hybrid models designed for on-device deployment.\nWhat's Changed\n- Fixed issue where Ollama's macOS app would interrupt system shutdown\n- Fixed ollama create and ollama show commands for experimental models\n- The /api/generate API can now be used for image generation\n- Fixed minor issues in Nemotron-3-Nano tool parsing\n- Fixed issue where removing an image generation model would cause it to first load\n- Fixed issue where ollama rm would only stop the first model in the list if it were running\nFull Changelog: https://github.com/ollama/ollama/compare/v0.14.2...v0.14.3-rc2",
-      "release_notes_url": "https://github.com/ollama/ollama/releases/tag/v0.14.3",
-      "manifest_version": "1.12.0",
-      "manifest_dir": "manifests/o/Ollama/Ollama/0.14.3",
-      "installers": [
-        {
-          "platform": "windows",
-          "architecture": "x64",
-          "type": "inno",
-          "scope": "user",
-          "url": "https://github.com/ollama/ollama/releases/download/v0.14.3/OllamaSetup.exe",
-          "host": "github.com",
-          "filename": "OllamaSetup.exe",
-          "sha256": "f5ff0b6cd7a4612f0ff9f4057592362e39e2d05d2c232197062f71c119646e9f",
-          "product_code": "{44E83376-CE68-45EB-8FC1-393500EB558C}_is1",
-          "upgrade_behavior": "install",
-          "commands": [
-            "ollama"
-          ]
-        }
-      ]
-    },
-    {
       "platform": "macos",
-      "version": "0.40.22",
+      "version": "0.40.23",
       "installers": [
         {
           "platform": "macos",
           "architecture": "universal",
           "type": "zip",
-          "url": "https://github.com/ollama/ollama/releases/download/v0.40.22/Ollama-darwin.zip",
+          "url": "https://github.com/ollama/ollama/releases/download/v0.40.23/Ollama-darwin.zip",
           "host": "github.com",
           "filename": "Ollama-darwin.zip",
-          "sha256": "5e6a73767627f0acf6df31e3b53382507d334ef070b7ddce8a21ab1c8508f14f",
+          "sha256": "71f42a24f409284e9ed0e5c6820e61177e63249884bb15a53abacb701a5b4338",
           "min_os_version": "14"
         }
       ],
@@ -3110,16 +3125,16 @@
       "source": "winget-pkgs",
       "platform": "windows",
       "repo": "https://github.com/microsoft/winget-pkgs",
-      "commit": "c1b29e5efbd93fd4a15d0a39bb17b6099abf6d69",
-      "retrieved_at": "2026-12-12T15:45:28.625Z",
+      "commit": "d5197ad778864e80d4c8d5c3cbf990a05f9b72e7",
+      "retrieved_at": "2026-12-17T15:44:54.917Z",
       "path": "manifests/o/Ollama/Ollama"
     },
     {
       "source": "homebrew-cask",
       "platform": "macos",
       "repo": "https://github.com/Homebrew/homebrew-cask",
-      "commit": "ce0eb07ef35df3e250383300fddeb5185b5db824",
-      "retrieved_at": "2026-12-12T15:45:28.625Z",
+      "commit": "6160b347e611ca457a53ab1d68c5fa3e36de00a5",
+      "retrieved_at": "2026-12-17T15:44:54.917Z",
       "path": "Casks/o/ollama-app.rb",
       "api_url": "https://formulae.brew.sh/api/cask/ollama-app.json"
     }

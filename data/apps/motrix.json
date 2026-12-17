@@ -25,11 +25,11 @@
   ],
   "locale": "en-US",
   "urls": {
-    "homepage": "https://motrix.app",
-    "publisher": "https://motrix.app",
+    "homepage": "https://motrix.app/",
+    "publisher": "https://motrix.app/",
     "support": "https://github.com/agalwood/Motrix/issues",
     "bug_tracker": "https://github.com/agalwood/Motrix/issues",
-    "release_notes": "https://github.com/agalwood/Motrix/releases/tag/v2.5.2"
+    "release_notes": "https://github.com/agalwood/Motrix/releases/tag/v2.6.1"
   },
   "license": {
     "name": "MIT",
@@ -43,17 +43,138 @@
     "source": "derived-from-license"
   },
   "latest_versions": {
-    "windows": "2.5.2",
+    "windows": "2.6.1",
     "macos": "2.6.1",
     "linux": "2.5.2"
   },
-  "last_updated": "2026-12-02",
+  "last_updated": "2026-12-15",
   "versions_total": {
-    "windows": 21,
+    "windows": 22,
     "macos": 1,
     "linux": 1
   },
   "versions": [
+    {
+      "platform": "windows",
+      "version": "2.6.1",
+      "release_date": "2026-12-15",
+      "release_notes": "Motrix 2.6.1\nEnglish | 简体中文\nSecurity update\nUpgrade the Desktop app or Server that receives downloads from paired tools. Updating the CLI alone does not install this fix.\nIf you use a paired CLI or agent, check the directory your automation passes to --save-dir.\n- On Desktop, use the existing default download folder. You can find it in Settings → Downloads. A local CLI using the machine owner's credential can still choose a different folder.\n- On Server, use a directory under one of the configured download roots. Without configured roots, paired clients can use only the existing default folder.\n- Provide a single filename when naming a download. Motrix checks the name and destination before it starts the transfer.\nIf you cannot upgrade right away, revoke untrusted pairings or turn off external client connections.\nUpgrade and installation\nBack up your profile and downloads before upgrading. The engine still uses SQLite schema 6. Keep any pre-upgrade database backup if you may need to return to an older engine. For Motrix v1, follow the migration guide.\nDesktop builds support macOS 13 or later, Windows 10 or later, and Linux on x64 and ARM64. Official macOS packages require signing and notarization. Windows NSIS installers and ZIP archives are unsigned and may trigger SmartScreen. Download them from the official release.\nBoth the stable and beta update feeds receive 2.6.1. Snap availability depends on Store promotion. Flatpak bundles and Native Host companions are separate downloads.\nServer images are docker.io/motrixapp/motrix-server:2.6.1 and ghcr.io/agalwood/motrix-server:2.6.1. The 2.6, 2, stable and latest aliases advance after runtime verification. See the Docker Server guide.\nFull changelog\nWhat's Changed\n- chore(release): prepare 2.6.1 by @agalwood in #2634\nFull Changelog: v2.6.0...v2.6.1",
+      "release_notes_url": "https://github.com/agalwood/Motrix/releases/tag/v2.6.1",
+      "manifest_version": "1.28.0",
+      "manifest_dir": "manifests/a/agalwood/Motrix/2.6.1",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/agalwood/Motrix/releases/download/v2.6.1/Motrix-Setup-2.6.1.exe",
+          "host": "github.com",
+          "filename": "Motrix-Setup-2.6.1.exe",
+          "sha256": "cf40149b2bedf603be9898d57de4fe1473eaf2ac2996562de18608694e3ceaee",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "custom": "/CURRENTUSER"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "magnet",
+            "motrix"
+          ],
+          "file_extensions": [
+            "torrent"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/agalwood/Motrix/releases/download/v2.6.1/Motrix-Setup-2.6.1.exe",
+          "host": "github.com",
+          "filename": "Motrix-Setup-2.6.1.exe",
+          "sha256": "cf40149b2bedf603be9898d57de4fe1473eaf2ac2996562de18608694e3ceaee",
+          "min_os_version": "10.0.0.0",
+          "elevation_requirement": "elevationRequired",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "custom": "/ALLUSERS"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "magnet",
+            "motrix"
+          ],
+          "file_extensions": [
+            "torrent"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/agalwood/Motrix/releases/download/v2.6.1/Motrix-Setup-2.6.1-arm64.exe",
+          "host": "github.com",
+          "filename": "Motrix-Setup-2.6.1-arm64.exe",
+          "sha256": "b6b7be89b9cfa17a3d8511dfee563db7e1ca6857f33eb7ddc49b7940df86e236",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "custom": "/CURRENTUSER"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "magnet",
+            "motrix"
+          ],
+          "file_extensions": [
+            "torrent"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/agalwood/Motrix/releases/download/v2.6.1/Motrix-Setup-2.6.1-arm64.exe",
+          "host": "github.com",
+          "filename": "Motrix-Setup-2.6.1-arm64.exe",
+          "sha256": "b6b7be89b9cfa17a3d8511dfee563db7e1ca6857f33eb7ddc49b7940df86e236",
+          "min_os_version": "10.0.0.0",
+          "elevation_requirement": "elevationRequired",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "custom": "/ALLUSERS"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "magnet",
+            "motrix"
+          ],
+          "file_extensions": [
+            "torrent"
+          ]
+        }
+      ]
+    },
     {
       "platform": "windows",
       "version": "2.5.2",
@@ -1488,8 +1609,8 @@
       "source": "winget-pkgs",
       "platform": "windows",
       "repo": "https://github.com/microsoft/winget-pkgs",
-      "commit": "205aa6a2c3bbc50a10628add9675ed43ec765b72",
-      "retrieved_at": "2026-12-12T17:26:39.782Z",
+      "commit": "d5197ad778864e80d4c8d5c3cbf990a05f9b72e7",
+      "retrieved_at": "2026-12-17T15:44:54.917Z",
       "path": "manifests/a/agalwood/Motrix"
     },
     {

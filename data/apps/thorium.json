@@ -29,7 +29,7 @@
     "publisher": "https://thorium.rocks/",
     "support": "https://github.com/Alex313031/Thorium-Win/issues",
     "bug_tracker": "https://github.com/Alex313031/Thorium-Win/issues",
-    "release_notes": "https://github.com/gz83/thorium/releases/tag/M158.0.8127.41"
+    "release_notes": "https://github.com/gz83/thorium/releases/tag/M159.0.8154.74"
   },
   "license": {
     "name": "BSD-3-Clause",
@@ -42,15 +42,125 @@
     "source": "derived-from-license"
   },
   "latest_versions": {
-    "windows": "158.0.8127.41",
+    "windows": "159.0.8154.74",
     "macos": "M138.0.7204.303"
   },
-  "last_updated": "2026-11-19",
+  "last_updated": "2026-12-13",
   "versions_total": {
-    "windows": 15,
+    "windows": 16,
     "macos": 1
   },
   "versions": [
+    {
+      "platform": "windows",
+      "version": "159.0.8154.74",
+      "release_date": "2026-12-13",
+      "release_notes": "Hello everyone, I am gz83, a collaborator on the Thorium browser project. Since Alex is currently unavailable to update Thorium, I have temporarily taken over the task, and this release is a major update to the stable version of M159. The code is available here:\nhttps://github.com/gz83/thorium\nI think the current version is quite stable, and I'm only marking it as BETA because it hasn't been officially released by Alex yet.\nWelcome to use Thorium. Please submit any issues you encounter in the main Thorium repository using the issue template:\nhttps://github.com/Alex313031/thorium/issues\nHere are the release notes for this release:\n(Due to space limitations, not all changes are fully summarized.)\nUpdated Chromium from 158.0.8127.41 to 159.0.8154.74, incorporating upstream fixes and web-platform improvements.\nThorium highlights:\n- Legacy Windows: Added optional x86/x64 REWORK build support for Windows XP through 8.1, with startup, sandbox compatibility, localization, rendering, and uninstall fixes. Fixed flickering menus and hover cards on XP with VMware SVGA II.\n- Older GPUs: Restored ANGLE D3D9 fallback on Windows and OpenGL 2.x / OpenGL ES 2.0 fallback on Linux, improving compatibility with older graphics hardware and virtual machines.\n- Keyboard shortcuts: Restored Thorium shortcuts for duplicating tabs, moving tabs to new windows, and opening adjacent tabs. Enabled by default; disable thorium://flags/#thorium-keyboard-shortcuts to restore Chromium shortcuts.\n- Bookmarks: Restored the always-visible bookmarks bar default, fixed empty-bar visibility on the New Tab Page, and prevented automatic visibility changes after bookmark interactions.\n- Interface: Fixed Th24 window dragging, icon styling, colors, and corner consistency, plus classic omnibox rounding and version-page link sizing.\n- Windows installer: Improved interactive upgrades, CPU/OS compatibility checks, and debug logging. Added a Launch/Exit choice after installation when browser launch is available.\n- uBlock Origin: Updated the bundled extension to 1.77.4 and removed the misleading off-store Safety Check warning for the bundled copy.\n- Fewer distractions: Disabled more AI integrations by default, including Gemini, Compose, and DevTools AI assistance, and suppressed additional startup infobars.\n- Build workflow: Added shallow-download workflows, automated REWORK patch-state checks, and stronger translation validation; fixed Android and desktop build issues.\nChromium highlights:\n- Lower text-rendering memory use: Enabled compact glyph storage for eligible monospace text, benefiting large plain-text and code-heavy pages.\n- Faster web apps: Improved IME typing performance in large editable documents and eliminated redundant database reads in IndexedDB key-range lookups.\n- Web compatibility: Enabled independent CSS background-property layer counts and speech-recognition result timestamps on Windows, macOS, and Linux.\n- Security and stability: Fixed a use-after-free in input handling and crashes involving extension site permissions, WebTransport handshakes, and Wayland window dragging.",
+      "release_notes_url": "https://github.com/gz83/thorium/releases/tag/M159.0.8154.74",
+      "manifest_version": "1.28.0",
+      "manifest_dir": "manifests/a/Alex313031/Thorium/159.0.8154.74",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "exe",
+          "scope": "user",
+          "url": "https://github.com/gz83/thorium/releases/download/M159.0.8154.74/thorium_SSE3_mini_installer.exe",
+          "host": "github.com",
+          "filename": "thorium_SSE3_mini_installer.exe",
+          "sha256": "4dcf24773a4bb55b2eaedef0369275d3c0d383f0b9d38a6c1a92225dea75fbee",
+          "install_modes": [
+            "silent"
+          ],
+          "switches": {
+            "silent": "--silent",
+            "silent_with_progress": "--silent",
+            "log": "--verbose-logging --log-file=\"<LOGPATH>\"",
+            "custom": "--do-not-launch-chrome"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "http",
+            "https",
+            "mailto",
+            "tel"
+          ],
+          "file_extensions": [
+            "htm",
+            "html",
+            "pdf",
+            "shtml",
+            "svg",
+            "webp",
+            "xht",
+            "xhtml"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "exe",
+          "scope": "machine",
+          "url": "https://github.com/gz83/thorium/releases/download/M159.0.8154.74/thorium_SSE3_mini_installer.exe",
+          "host": "github.com",
+          "filename": "thorium_SSE3_mini_installer.exe",
+          "sha256": "4dcf24773a4bb55b2eaedef0369275d3c0d383f0b9d38a6c1a92225dea75fbee",
+          "install_modes": [
+            "silent"
+          ],
+          "switches": {
+            "silent": "--silent",
+            "silent_with_progress": "--silent",
+            "log": "--verbose-logging --log-file=\"<LOGPATH>\"",
+            "custom": "--do-not-launch-chrome --system-level"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "http",
+            "https",
+            "mailto",
+            "tel"
+          ],
+          "file_extensions": [
+            "htm",
+            "html",
+            "pdf",
+            "shtml",
+            "svg",
+            "webp",
+            "xht",
+            "xhtml"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "zip",
+          "nested_type": "portable",
+          "url": "https://github.com/gz83/thorium/releases/download/M159.0.8154.74/Thorium_SSE3_159.0.8154.74.zip",
+          "host": "github.com",
+          "filename": "Thorium_SSE3_159.0.8154.74.zip",
+          "sha256": "e0a7bf30a7ad1df78e8f612e9a7f0d32763b6ab28cc993c6a9f737fbb4390b0b",
+          "upgrade_behavior": "install",
+          "protocols": [
+            "http",
+            "https",
+            "mailto",
+            "tel"
+          ],
+          "file_extensions": [
+            "htm",
+            "html",
+            "pdf",
+            "shtml",
+            "svg",
+            "webp",
+            "xht",
+            "xhtml"
+          ]
+        }
+      ]
+    },
     {
       "platform": "windows",
       "version": "158.0.8127.41",
@@ -1767,8 +1877,8 @@
       "source": "winget-pkgs",
       "platform": "windows",
       "repo": "https://github.com/microsoft/winget-pkgs",
-      "commit": "c136da56d881b211f687e6ee02d067ee73b699bc",
-      "retrieved_at": "2026-12-15T19:10:38.138Z",
+      "commit": "ea42f466e42ff8654e2eec4feec39c21e04282f8",
+      "retrieved_at": "2026-12-16T17:28:31.515Z",
       "path": "manifests/a/Alex313031/Thorium"
     },
     {

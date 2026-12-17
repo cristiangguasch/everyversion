@@ -43,15 +43,46 @@
     "source": "none"
   },
   "latest_versions": {
-    "windows": "7.53.0.0",
-    "macos": "7.53.2"
+    "windows": "7.54.0.0",
+    "macos": "7.54"
   },
-  "last_updated": "2026-12-04",
+  "last_updated": "2026-12-16",
   "versions_total": {
-    "windows": 30,
+    "windows": 31,
     "macos": 1
   },
   "versions": [
+    {
+      "platform": "windows",
+      "version": "7.54.0.0",
+      "release_date": "2026-12-16",
+      "release_notes": "Improvements\n- Continuous backups now scan only the folders that changed since the previous backup, instead of scanning every folder each time.\n- Arq now waits longer between retries of Backblaze B2 requests, so a brief network drop during a backup no longer causes errors.\n- \"Failed to open\" errors in the backup activity no longer repeat the file's path, which is already shown in its own column. The full message is still in the error log.\n- Arq now tells Dropbox accounts apart by account ID rather than by email address, because Dropbox lets several accounts share one email address.\nBug Fixes\n- Fixed an issue where Arq kept a removable drive open, so ejecting it in File Explorer failed with \"device is in use\".\n- Fixed an issue where cache cleanup could delete cached data that was still in use, and didn't delete cached data that was no longer needed.",
+      "release_notes_url": "https://arqbackup.com/download/arqbackup/arq7windows_release_notes.html",
+      "manifest_version": "1.28.0",
+      "manifest_dir": "manifests/h/HaystackSoftware/Arq/7.54.0.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://www.arqbackup.com/download/arqbackup/Arq7.54.0.0.msi",
+          "host": "www.arqbackup.com",
+          "filename": "Arq7.54.0.0.msi",
+          "sha256": "adfcc4b771238b3863a43012a33c1b062596e108e074cc62180585e316957201",
+          "product_code": "{264D5C9F-6C1A-40F2-9C53-9A2EF4868069}",
+          "switches": {
+            "install_location": "INSTALLDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "upgrade_code": "{A51C8077-BCEF-4206-BC6B-B85B22A9D4B3}"
+            }
+          ]
+        }
+      ]
+    },
     {
       "platform": "windows",
       "version": "7.53.0.0",
@@ -1004,21 +1035,21 @@
     },
     {
       "platform": "macos",
-      "version": "7.53.2",
+      "version": "7.54",
       "installers": [
         {
           "platform": "macos",
           "architecture": "universal",
           "type": "pkg",
-          "url": "https://www.arqbackup.com/download/arqbackup/Arq7.53.2.pkg",
+          "url": "https://www.arqbackup.com/download/arqbackup/Arq7.54.pkg",
           "host": "www.arqbackup.com",
-          "filename": "Arq7.53.2.pkg",
-          "sha256": "f29c0d284a05093f8e910b495ebe5e7e40e7b3daef49ac11bfecff1283a1534a"
+          "filename": "Arq7.54.pkg",
+          "sha256": "991498b893f51e2f0af8da8307b66553fd013d5b49ff2223f1de27bba65e4ffc"
         }
       ],
       "cask": {
         "pkgs": [
-          "Arq7.53.2.pkg"
+          "Arq7.54.pkg"
         ],
         "binaries": [
           "arqc"
@@ -1069,16 +1100,16 @@
       "source": "winget-pkgs",
       "platform": "windows",
       "repo": "https://github.com/microsoft/winget-pkgs",
-      "commit": "f8c7bfe712cba037429225300522163787c4bed8",
-      "retrieved_at": "2026-12-09T19:18:05.170Z",
+      "commit": "d5197ad778864e80d4c8d5c3cbf990a05f9b72e7",
+      "retrieved_at": "2026-12-17T15:44:54.917Z",
       "path": "manifests/h/HaystackSoftware/Arq"
     },
     {
       "source": "homebrew-cask",
       "platform": "macos",
       "repo": "https://github.com/Homebrew/homebrew-cask",
-      "commit": "5fe4ba8a407ed14a0d7359d2ed550e6c449d1173",
-      "retrieved_at": "2026-12-11T03:24:12.648Z",
+      "commit": "6160b347e611ca457a53ab1d68c5fa3e36de00a5",
+      "retrieved_at": "2026-12-17T15:44:54.917Z",
       "path": "Casks/a/arq.rb",
       "api_url": "https://formulae.brew.sh/api/cask/arq.json"
     }
