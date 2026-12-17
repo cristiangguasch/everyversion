@@ -1,0 +1,1806 @@
+{
+  "schema_version": 2,
+  "slug": "renderdoc",
+  "name": "RenderDoc",
+  "publisher": "Baldur Karlsson",
+  "author": "Baldur Karlsson",
+  "ids": {
+    "winget": "BaldurKarlsson.RenderDoc",
+    "moniker": "renderdoc"
+  },
+  "platforms": [
+    "windows"
+  ],
+  "summary": "A stand-alone graphics debugging tool",
+  "description": "RenderDoc is a free MIT licensed stand-alone graphics debugger that allows quick and easy single-frame capture and detailed introspection of any application using Vulkan, D3D11, OpenGL & OpenGL ES or D3D12 across Windows, Linux, Android, or Nintendo Switch™.",
+  "tags": [
+    "debug",
+    "debugger",
+    "debugging",
+    "debugging-tool",
+    "graphics",
+    "rendering"
+  ],
+  "locale": "en-US",
+  "urls": {
+    "homepage": "https://renderdoc.org/",
+    "publisher": "https://renderdoc.org/",
+    "support": "https://github.com/baldurk/renderdoc/issues",
+    "bug_tracker": "https://github.com/baldurk/renderdoc/issues",
+    "release_notes": "https://github.com/baldurk/renderdoc/releases/tag/v1.47",
+    "documentation": [
+      {
+        "label": "Docs",
+        "url": "https://renderdoc.org/docs/index.html"
+      },
+      {
+        "label": "Wiki",
+        "url": "https://github.com/baldurk/renderdoc/wiki"
+      }
+    ]
+  },
+  "license": {
+    "name": "MIT",
+    "url": "https://github.com/baldurk/renderdoc/blob/HEAD/LICENSE.md",
+    "spdx": "MIT",
+    "copyright": "Copyright © Baldur Karlsson 2026",
+    "copyright_url": "https://raw.githubusercontent.com/baldurk/renderdoc/v1.x/LICENSE.md"
+  },
+  "pricing": {
+    "status": "open-source",
+    "source": "derived-from-license"
+  },
+  "latest_versions": {
+    "windows": "1.47.0"
+  },
+  "last_updated": "2026-10-31",
+  "versions_total": {
+    "windows": 29
+  },
+  "versions": [
+    {
+      "platform": "windows",
+      "version": "1.47.0",
+      "release_date": "2026-10-31",
+      "release_notes": "This release has a number of bugfixes and smaller improvements since v1.46.\nNOTE: AMD's official windows drivers have known bugs that have been reported but are currently not known to be fixed, see previous release notes for more information.\nBinary builds with installers, zips and tarballs are available on renderdoc.org.\nPython Breaking API changes\n- None. Note some return values/members are more accurately type-annotated with Optional[] to indicate that they may be None, but this did not change the actual behaviour.\nFeatures/Improvements\n- UI: Reduce number of disk searches enumerating UI python extensions.\n- UI: Fix a case where the entire contents of a buffer would be fetched from the GPU when only a small region was being viewed.\n- UI: Explicitly note that 64-bit integer textures are not displayed.\n- UI: Improve the behaviour of the previous/next action buttons in the event browser when a marker region is selected.\n- D3D12/Vulkan: Add support for debugging true unbounded arrays of constant buffers.\n- Python: Ensure python stubs generation is compatible with python 3.14.\n- Windows: Add a note when capturing a program fails because it is 64-bit but built with /LARGEADDRESSAWARE:NO.\n- Vulkan: Improve reporting of pixel history information when e.g. shader discards mean primitive IDs can't be obtained.\n- Vulkan: Add support for VK_KHR_device_address_commands - note that NV's driver has a known bug currently with handling of barriers in this extension.\nBugfixes\n- All: Ensure the currently selected visible range is passed through correctly to custom display shaders.\n- UI: Fix a crash if the python debugger loads but fails to initialise.\n- UI: Fix a crash that could happen loading captures in sequence.\n- UI: Fix a crash if a python callback is closed during program shutdown.\n- UI: Fix recompressing a capture not working if it is open on a remote server.\n- UI: Fix a case where closing the RenderDoc UI with a remotely-unsaved capture would not correctly wait for the capture to be saved if the user selected to do so and would be lost.\n- UI: Fix a potential race condition crash when closing a capture with buffer viewers open.\n- Linux: Turn a crash into a leak due to limitations of linux GL library when switching between normal and android platform access.\n- Linux: Workaround linux behaviour to kill processes by default on some socket errors.\n- D3D: Fix a case where embedding dependent files into a capture after having reloaded for updated shader search paths wouldn't embed all files.\n- D3D: Improve robustness against out-of-bounds groupshared access in SM5 shaders.\n- D3D12: Fix a crash processing ExecuteIndirect() calls with large counts.\n- D3D12: Fix incorrect state being used when resources are discarded on a compute command buffer.\n- D3D12: Allow IB and VB bindings in ExecuteIndirect to be NULL, and handle these more consistently.\n- D3D12: Speculative fix a potential crash parsing DXIL debug information.\n- D3D12/Vulkan: Fix some cases where debugging unbounded arrays of resources didn't behave correctly.\n- Vulkan: Fix a crash if the sampler field of a push descriptor is left as garbage when an immutable sampler is used so the field should be ignored.\n- Vulkan: Fix some invalid behaviours that could cause crashes or misbehaviour on KosmicKrisp.\n- Vulkan: Fix incorrect replay of separate back/front stencil state.\n- Vulkan: Fix errors with checking functionality allowed by core versions if multiple vulkan instances are created within an application.\n- Vulkan: Fix ballot subgroup operations returning incorrect results when some threads in a subgroup are inactive.\n- Vulkan: Fix OpPtrAccessChain using incorrect strides when accessing non-zero elements through BDA pointer.\n- Vulkan: Add workaround for Qualcomm BDA bug with vulkan pNext structure order.\n- Vulkan: Sort bindless cbuffer accesses by array index.\n- Vulkan: Fix a crash if a descriptor is declared in a shader but not statically used and not present in a descriptor set.\n- Vulkan: Fix an issue causing specialisation constant values to not be displayed in UI.\n- Vulkan: Add missing handling for bindless access when using VK_EXT_shader_object.\n- Vulkan: Fix incorrect thread associations being used when debugging shaders using clustered subgroup ops.\n- Vulkan: Fix builtin subgroup mask values not being properly filled in.\n- Vulkan: Fix a crash accessing colour blend structure array in pipeline create if all colour blend state is dynamic.\n- OpenGL: Fix a potential crash if disassembling a shader where the generated debug info includes executable code marked at global scope.\n- OpenGL: Fix some problems causing incorrect debugging of GL shaders on some drivers.",
+      "release_notes_url": "https://github.com/baldurk/renderdoc/releases/tag/v1.47",
+      "manifest_version": "1.28.0",
+      "manifest_dir": "manifests/b/BaldurKarlsson/RenderDoc/1.47.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://renderdoc.org/stable/1.47/RenderDoc_1.47_32.msi",
+          "host": "renderdoc.org",
+          "filename": "RenderDoc_1.47_32.msi",
+          "sha256": "6cfbb2c82c186b818cce007b30bff7a8255d7d3b9cedad5bf0c7fc76ec2f2773",
+          "product_code": "{9714B684-D960-48F4-864A-401CB479D4B1}",
+          "switches": {
+            "install_location": "INSTALLDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "dds",
+            "exr",
+            "hdr",
+            "psd",
+            "rdc",
+            "tga"
+          ],
+          "apps_and_features": [
+            {
+              "upgrade_code": "{D320753C-4B18-4905-A752-E68959943E7D}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://renderdoc.org/stable/1.47/RenderDoc_1.47_64.msi",
+          "host": "renderdoc.org",
+          "filename": "RenderDoc_1.47_64.msi",
+          "sha256": "240e12535dd52c44e05bc134526bbb7e06390ae8e1fba8104e881c9998397725",
+          "product_code": "{EA5D57CF-77E6-4B7A-BCE7-1A2EA4B6F064}",
+          "switches": {
+            "install_location": "INSTALLDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "dds",
+            "exr",
+            "hdr",
+            "psd",
+            "rdc",
+            "tga"
+          ],
+          "apps_and_features": [
+            {
+              "upgrade_code": "{D320753C-4B18-4905-A752-E68959943E7D}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.46.0",
+      "release_date": "2026-08-31",
+      "release_notes": "This release contains a significantly revamped tutorial for getting started with python scripting - if you have not already tried it, python scripts in RenderDoc are a good way to automate workflows or tailor your personal use of RenderDoc. It also includes improvements for python development including automatic generation of python stubs for IDEs like VS Code, and integration with an external python debugger.\nGet started at the Python docs if you are interested and follow along with the tutorial there.\nNOTE: currently AMD's official drivers contain a reported bug that may cause any shader debugging that depends on multiple threads to fail to debug correctly. You may also encounter problems with using VK_EXT_descriptor_buffer as noted in the v1.40 release notes as well as other instabilities that have been reported.\nBinary builds with installers, zips and tarballs are available on renderdoc.org.\nMain highlights\nImproved python script editor\nThe python script editor now supports having multiple scripts open as well as editing UI extensions and pre-provided example scripts within the editor itself. The autocomplete has been significantly improved and while it is not IDE quality for simple scripts it will be easier to navigate the API and understand what functionality is available directly from the editor.\nPython debugging support\nRenderDoc now supports integrating with an external IDE like VS Code to debug the python code while it executes within RenderDoc.\nThis workflow is explained in the documentation and if VS Code is already installed with python support it is very easy to get up and running.\nRewritten python documentation\nThe Python docs has been rewritten to be easier to get started with and step you through how to write simple scripts in RenderDoc. There are a number of new examples demonstrating different ways that the RenderDoc python API can be used to solve bespoke problems and perhaps give you some ideas of what you could use it for.\nNo functionality has been removed and it is still possible to use RenderDoc as a standalone python module, but the documentation covers the common case of users wanting to script the RenderDoc UI itself.\nPython Breaking API changes\n- GetDefaultCaptureOptions has been removed, CaptureOptions is now initialised to the defaults when created.\n- ActionDescription's members next and previous have been renamed to nextAction and previousAction to avoid a clash with internal swig members.\n- PythonShell has removed the SetScriptText method as now multiple scripts can be opened. CreateNewScriptEditor can be used to create a new script editor with given text.\n- CaptureDialog method TriggerCapture has been renamed to Launch to better describe what is happening, which now also returns a handle to the connection window.\n- ReplayManager method AsyncInvoke has changed the order of parameters for tagged calls, so the callback is always first and the tag optionally comes second.\nFeatures/Improvements\n- UI: In mesh viewer, truncate column names from the middle rather than the end and add a tooltip with the full element name.\n- UI: Add tooltips for all docking tabs with the full panel title.\n- UI: Bundled python version updated to 3.8.\n- D3D12: Add support for SDK 1.619.4 with byte-offset views and TryCreate* descriptor functions\n- D3D12: Add support for capturing programs using up to SM6.9.\n- Vulkan: Improve startup time of shader debugging for cases with extremely high number of variables in debug info.\n- Vulkan: Allow debugging shaders that use variable rate shading.\n- Vulkan: Add support for extensions:\n  - VK_KHR_extended_flags\n  - VK_KHR_shader_abort\n  - VK_KHR_shader_constant_data\n  - VK_KHR_shader_fma\n  - VK_EXT_depth_bias_control\n  - VK_EXT_image_sliced_view_of_3d\n  - VK_EXT_layer_settings\n  - VK_EXT_physical_device_drm\n  - VK_EXT_present_timing\n  - VK_EXT_ray_tracing_invocation_reorder\n  - VK_EXT_shader_64bit_indexing\n  - VK_EXT_shader_split_barrier\n  - VK_EXT_shader_subgroup_partitioned\n  - VK_EXT_shader_tile_image\n  - VK_EXT_zero_initialize_device_memory\n  - VK_NV_device_diagnostic_checkpoints\n  - VK_NV_device_diagnostics_config\n  - VK_NV_ray_tracing_invocation_reorder\nBugfixes\n- UI: If a single capture is made in a program but it fails to automatically open when the application is closed, do not close the connection window so the capture is inaccessible. The connection window will only automatically close if the capture opens successfully.\n- UI: Fix matrix sizes not being properly flipped for non-float GLSL style matrix declarations in the buffer formatter.\n- UI: Improve display of sampler variables in shader debugger.\n- All: Fix a potential crash when a device lost is detected in a capture that uses annotations.\n- Android: Fix display of shader reflection & debugging data after a shader edit, which would incorrectly display the unedited information.\n- Linux: Improve terminal emulator handling to run elevated commands for vulkan layer registration, to work in more cases.\n- Linux: Fix corrupted icon being shown for close button on floating windows.\n- Linux: Fix a case where loading A8 texture files would display wrong data.\n- D3D12: Fix a problem with shader debugging where resources with the same binding in different namespaces (SRV vs UAV) could alias and cause incorrect results for resource info queries.\n- D3D12: Correctly handle some legacy dxil instructions.\n- D3D12: Fix a crash if a debug variable name contains path-like characters including . without being a member of a struct.\n- OpenGL: Fix potentially incorrect data returned for integer texture pixel history.\n- OpenGL: Fix some cases where pixel history on textures bound with particular layer/properties would fail.\n- OpenGL: Hack around absolutely terrible spec language that mesa implements for querying stencil ref values.\n- OpenGL: Fix some cases where depth-equal pixel history events would wrongly show as failed.\n- Vulkan: Improve fix in v1.45 for pipeline caches larger than 4GB to serialise them correctly instead of ignoring them.\n- Vulkan: Fix a bug with empty vkQueueSubmit that submits nothing.\n- Vulkan: Improve SPIR-V disassembly in some cases with unusual loop and switch constructs.\n- Vulkan: Depth resolve attachments were not visible in pipeline state view when using dynamic rendering.\n- Vulkan: Fix a problem reading indirect parameter arguments from submitted command buffers on queues other than the primary queue.\n- Vulkan: Prevent image state information from leaking when images are destroyed during capture.\n- Vulkan: Fix image contents for pre-initialized images from not being saved properly if otherwise unmodified.\n- Vulkan: Fix a crash if all 32 bits are set in a multiview view mask.\n- Vulkan: Fix downstream layers not being reported via VK_EXT_tooling_info.\n- Vulkan: Fix calculation of SPIR-V array sizes when determining structure packing.\n- Vulkan: Handle mutually recursive pointer types in buffer formatter.\n- Vulkan: Fix incorrect debugging of 64-bit inputs (doubles, longs) in pixel shaders.\n- Vulkan: Detect strides from pointer declarations properly to determine correct packing for buffer declarations.\n- Vulkan: Add partial workaround for buffers written by both CPU and GPU during capture at different times potentially causing raced updates.\n- Vulkan: Fix a crash fetching task shader outputs if VK_EXT_shader_object is in use.\n- Vulkan: Fix a crash when using fake-MSAA render passes with non-default resolve modes.\n- Vulkan: Fix a potential internal corruption where image lookups (particularly buffer lookups) would fail wrongly in shader debugging.\n- Vulkan: Fix a potential error displaying \"clear before X\" overlays on depth-only targets.",
+      "release_notes_url": "https://github.com/baldurk/renderdoc/releases/tag/v1.46",
+      "manifest_version": "1.28.0",
+      "manifest_dir": "manifests/b/BaldurKarlsson/RenderDoc/1.46.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://renderdoc.org/stable/1.46/RenderDoc_1.46_32.msi",
+          "host": "renderdoc.org",
+          "filename": "RenderDoc_1.46_32.msi",
+          "sha256": "96b25e50d4c66b96bdf0686f886480d5b788f9f072cd3a34d75b5099c8ee9905",
+          "product_code": "{4564FF05-B654-422C-98D4-04123003D8FF}",
+          "switches": {
+            "install_location": "INSTALLDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "dds",
+            "exr",
+            "hdr",
+            "psd",
+            "rdc",
+            "tga"
+          ],
+          "apps_and_features": [
+            {
+              "upgrade_code": "{D320753C-4B18-4905-A752-E68959943E7D}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://renderdoc.org/stable/1.46/RenderDoc_1.46_64.msi",
+          "host": "renderdoc.org",
+          "filename": "RenderDoc_1.46_64.msi",
+          "sha256": "135dc762f9108b46e81839d816e51800010baa053a5ccdbe523b5d5dc906d383",
+          "product_code": "{D66E687D-0AE7-44BE-967B-8DA7283D4169}",
+          "switches": {
+            "install_location": "INSTALLDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "dds",
+            "exr",
+            "hdr",
+            "psd",
+            "rdc",
+            "tga"
+          ],
+          "apps_and_features": [
+            {
+              "upgrade_code": "{D320753C-4B18-4905-A752-E68959943E7D}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.45.0",
+      "release_date": "2026-07-02",
+      "release_notes": "This version has a number of bugfixes that have been found since v1.44.\nNOTE: currently AMD's official drivers contain a reported bug that may cause any shader debugging that depends on multiple threads to fail to debug correctly. You may also encounter problems with using VK_EXT_descriptor_buffer as noted in the v1.40 release notes.\nBinary builds with installers, zips and tarballs are available on renderdoc.org.\nPython Breaking API changes\n- None\nFeatures/Improvements\n- All: Update and improve sphinx theme in documentation.\n- UI: Sort the entries in the Window menu alphabetically to be easier to find.\n- D3D12: Work around broken IsHelperLane on SM6.5 and below.\nBugfixes\n- All: Fix a startup crash on Windows 7 accessing experimental D3D12 function.\n- All: Check for shaders with unbounded cbuffer arrays and mark them as unsupported for debugging currently.\n- All: Fix potential crash from corrupted or future version configuration files.\n- All: Fix a race condition when hooking modules that could be hit if many DLLs were loaded on many threads.\n- D3D11: Fix serialisation of padding bytes in D3D11_RENDER_TARGET_BLEND_DESC.\n- D3D11: Fix a potential crash in shader viewer if hovering over a disassembled resource access with a non-trivial swizzle pattern.\n- D3D11 & D3D12: Explicitly handle independent blend display in pipeline state view.\n- D3D12: Fix resource names not being populated for unused resources in shader debugger.\n- D3D12: Fix problems patching D3D12 AS builds after ExecuteIndirect calls in the same command buffer.\n- D3D12: Fix a potential crash if a driver advertises SM6.7 support but doesn't support optional features from it.\n- D3D12: Fix a crash if new barrier functions are used to create buffer resources.\n- D3D12 & Vulkan: Fix a number of edge cases with resource usage, overlays, and event selection around indirect commands.\n- D3D12 & Vulkan: Fix problems when using RenderDoc's queue annotations.\n- Vulkan: Fix problems on calls of vkQueueSubmit with no command buffers.\n- Vulkan: Fix crash or corruption that could happen when using descriptor buffers.\n- Vulkan: Fix a case where dynamic buffer descriptors would not have their offsets properly applied in PipeState API calls.\n- Vulkan: Fix incorrect handling of dynamic line stipple entry point.\n- Vulkan: Fix triangle size overlay if the viewport changes mid-pass.\n- Vulkan: Fix a problem where shader objects with specialisation data would fail to debug properly.\n- Vulkan: Fix declaration of pointer structs when the pointer inner type is a pure scalar and not a structure.\n- Vulkan: Fix corruption of capture files when creating pipeline caches larger than 4GB, they will be ignored instead.\n- OpenGL: Fix incorrect wireframe overlay for non-indexed draws with a vertex offset on GLES.\n- OpenGL: Fix shader debugging failing with inconsistent reflection when using bool builtins.\n- OpenGL: Fix incorrect behaviour that could delete user buffers if a context is deleted while a different context is active.",
+      "release_notes_url": "https://github.com/baldurk/renderdoc/releases/tag/v1.45",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/b/BaldurKarlsson/RenderDoc/1.45.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://renderdoc.org/stable/1.45/RenderDoc_1.45_32.msi",
+          "host": "renderdoc.org",
+          "filename": "RenderDoc_1.45_32.msi",
+          "sha256": "b9823aa79b9a5961735d9f9bf17291c9e7a0940bf01d8cf05e9b1bdd73bb1dd2",
+          "product_code": "{7426A42A-5932-4C82-9CCA-B56E0DA11FF1}",
+          "switches": {
+            "install_location": "INSTALLDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "dds",
+            "exr",
+            "hdr",
+            "psd",
+            "rdc",
+            "tga"
+          ],
+          "apps_and_features": [
+            {
+              "upgrade_code": "{D320753C-4B18-4905-A752-E68959943E7D}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://renderdoc.org/stable/1.45/RenderDoc_1.45_64.msi",
+          "host": "renderdoc.org",
+          "filename": "RenderDoc_1.45_64.msi",
+          "sha256": "228c03e3eba017a80bb22e75c8f00ec7c04b6d7f31472c6396a878f701022605",
+          "product_code": "{410CB8E3-291F-4AA5-80CA-D69317DB4229}",
+          "switches": {
+            "install_location": "INSTALLDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "dds",
+            "exr",
+            "hdr",
+            "psd",
+            "rdc",
+            "tga"
+          ],
+          "apps_and_features": [
+            {
+              "upgrade_code": "{D320753C-4B18-4905-A752-E68959943E7D}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.44.0",
+      "release_date": "2026-05-01",
+      "release_notes": "This version has a number of bugfixes and consistency improvements in some features.\nNOTE: currently AMD's official drivers contain a reported bug that may cause any shader debugging that depends on multiple threads to fail to debug correctly. You may also encounter problems with using VK_EXT_descriptor_buffer as noted in the v1.40 release notes.\nBinary builds with installers, zips and tarballs are available on renderdoc.org.\n[!WARNING]\nAs mentioned in the v1.42 release notes the code signing key used to sign the windows builds in this version has changed. Windows security is unreliable and may throw errors even though everything has been set up correctly with this build. It is safe to run and if you are unsure you can use something like virustotal.com to check the file, as well as manually verifying the digital signature in the file properties. Unfortunately there is nothing else that can be done.\nPython Breaking API changes\n- The view member in EventUsage has been removed. Replacing this usage will require changing to the event and inspecting the bound and used resources and their views directly from the pipeline state.\n- The multiSampleCount and multiSampleQuality members have been removed from D3D12OM, which were previously unused and never written to and do not correspond to any valid pipeline state.\nFeatures/Improvements\n- UI: Annotation vector automatic members are renamed to 1, 2, 3, 4 so that their order is preserved instead of xyzw.\n- Vulkan: Add support for the VK_EXT_custom_resolve extension.\n- Vulkan: Pixel history will be more clear that almost no information is available when using secondary command buffers.\n- Vulkan: Improve reporting of resource usage in multiple-nested command buffers.\n- D3D12: Apply workaround for runtime bug with tight alignment to textures as well as buffers.\nBugfixes\n- UI: Fix an extra unused checkbox in some re-orderable lists in settings windows.\n- UI: Fix incorrect replay when command annotations are used.\n- Linux: Fix an issue where wrong RenderDoc library may be used if multiple different versions are installed on the system.\n- Windows: Fix problems with hooking when a program uses unnamed ordinal exports in a DLL.\n- Image: Fix a crash when using the image file viewer, if saving a texture while a custom visualisation shader is active.\n- All: Use 64-bit dimensions internally for sparse page table tracking. Mostly untested as APIs generally do not support >4GB resources.\n- D3D: Fix rare cases where arrays of interpolators may get misidentified and try to merge elements that weren't merged.\n- D3D: Fix issues that could appear from runtime deduplicating objects like D3D12 root signatures and D3D11 state objects against internal versions.\n- D3D12: If a bindless root signature is created for the first time during a capture, ensure all possible resources will still be included.\n- D3D12: Fix a crash if copy queue timestamp queries are used.\n- D3D12: Fix a deadlock that could happen when calling DiscardFrameCapture.\n- D3D12: Fix case where debugging xor operations could return the wrong result.\n- D3D12: Fix a crash when patching raytracing dispatches if an uninitialised sampler heap is bound.\n- D3D12: Fix a potential crash shader debugging when accessing NULL created descriptors.\n- D3D12: Fix incorrect data returned when debugging SM6.6 bindlessly accessed constant buffers.\n- D3D12: Fix incorrect data returned when debugging a root parameter byte address SRV.\n- D3D12: Fix a potential crash when selecting individual arguments within an ExecuteIndirect.\n- D3D12: Fix inconsistencies in exported D3D12 html state.\n- OpenGL: Fix incorrect derivatives generated on old GL implementations without fine derivatives.\n- OpenGL: Fix a crash when loading a capture with a shader that is larger than 256kB of source.\n- Vulkan: Fix a potential problem if internal shaders fail to compile for triangle size overlay.\n- Vulkan: Fix wireframe overlay not properly running fallback if line fillmodes are not supported.\n- Vulkan: Fix a problem where user specialisation constants could be corrupted and get incorrect values when debugging shaders.\n- Vulkan: Fix a rare race with a missing vkDeviceWaitIdle before window presentation.\n- Vulkan: Fix a potential crash reading a sampler that could be garbage in some cases.\n- Vulkan: Fix a crash if an application submits the same command buffer multiple times in a single frame.\n- Vulkan: Fix incorrect result returned for shader debugging of a degenerate bitfieldExtract call with count == numbits.\n- Vulkan: Fix a crash reading potentially uninitialised fields when getting a descriptor buffer descriptor.\n- Vulkan: Fix EID inconsistency when vkQueueSubmit has multiple top-level submissions.\n- Vulkan: Fix incorrect generated internal shader when fetching mesh output of mesh shader that outputs points.\n- Vulkan: Fix handling of mesh shader output that outputs an array of structs.\n- Vulkan: Fix resource usage not showing up properly for pipeline barriers at the end of command buffers.\n- Vulkan: Don't add resource usage for marker actions in secondary command buffers.\n- Vulkan: Handle case on some drivers where descriptor buffer memory would not properly have contents from prior to captured frame.\n- Vulkan: Fix inconsistencies in exported Vulkan html state.\n- Vulkan: Don't compile multiview shaders if device doesn't support or hasn't enabled multiview.",
+      "release_notes_url": "https://github.com/baldurk/renderdoc/releases/tag/v1.44",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/b/BaldurKarlsson/RenderDoc/1.44.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://renderdoc.org/stable/1.44/RenderDoc_1.44_32.msi",
+          "host": "renderdoc.org",
+          "filename": "RenderDoc_1.44_32.msi",
+          "sha256": "cfb1fc421d1c7d3ff6ef2a9463e3b48cc667c2b6bd598006c47b667b19c656b6",
+          "product_code": "{243687E9-CD30-4C59-89F6-48D935959B09}",
+          "switches": {
+            "install_location": "INSTALLDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "dds",
+            "exr",
+            "hdr",
+            "psd",
+            "rdc",
+            "tga"
+          ],
+          "apps_and_features": [
+            {
+              "upgrade_code": "{D320753C-4B18-4905-A752-E68959943E7D}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://renderdoc.org/stable/1.44/RenderDoc_1.44_64.msi",
+          "host": "renderdoc.org",
+          "filename": "RenderDoc_1.44_64.msi",
+          "sha256": "d449cfaf4b78d93e0f074e5545fe26585f77d56480d3d9efdb34c70c77eced19",
+          "product_code": "{6614CF18-EAB8-4EAB-8ECE-425DD9C880FE}",
+          "switches": {
+            "install_location": "INSTALLDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "dds",
+            "exr",
+            "hdr",
+            "psd",
+            "rdc",
+            "tga"
+          ],
+          "apps_and_features": [
+            {
+              "upgrade_code": "{D320753C-4B18-4905-A752-E68959943E7D}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.43.0",
+      "release_date": "2026-02-27",
+      "release_notes": "This release includes a new custom annotation system, as well as a number of other improvements and bugfixes.\nNOTE: currently AMD's official drivers contain a reported bug that may cause any shader debugging that depends on multiple threads to fail to debug correctly. You may also encounter problems with using VK_EXT_descriptor_buffer as noted in the v1.40 release notes.\nBinary builds with installers, zips and tarballs are available on renderdoc.org.\n[!WARNING]\nAs mentioned in the v1.42 release notes the code signing key used to sign the windows builds in this version has changed. Windows security is unreliable and may throw errors even though everything has been set up correctly with this build. It is safe to run and if you are unsure you can use something like virustotal.com to check the file, as well as manually verifying the digital signature in the file properties. Unfortunately there is nothing else that can be done.\nMain highlights\nAnnotations system\nIn this release RenderDoc now includes a new custom API for providing rich annotations for additional context and information especially for cases where a lot of context is lost in the graphics API work itself.\nThese can be thought of as significantly more advanced versions of the normal marker regions and object naming that graphics APIs provide. Complex structures can be built up with typed data, which is then visible on a per-event or per-object basis and can be visualised and filtered.\nCounter-Strike 2 © Valve Corporation. Used with permission.\nMore extensive information is available in the RenderDoc documentation, when using the RenderDoc in-application API two new calls are available to manage annotations both as additional stateful information on commands and as permanent data on graphics API objects.\nThis is the initial release of this system, and more can and will be added to its functionality as it is used.\nInformation about shader debug symbols\nIn the shader viewer a new tab can be shown which details any information about shader debug symbols referenced and where they were found from, as well as the paths searched along the way.\nThis can be combined with the ability to embed these symbols within a capture to make it more easily portable to share with others.\nPython Breaking API changes\n- None.\nFeatures/Improvements\n- UI: Improve sorting for array members in watch and source variable displays when shader debugging, to follow natural sort rules.\n- UI: Add correct handling of #pragma once in shader editing.\n- UI: Add a panel to the shader viewer showing where (and if) debug info was loaded for a given shader.\n- OpenGL: Add support for debugging shaders that use arrays of resources.\n- D3D12: Implement querying ID3D12SharingContract from a ID3D12CommandQueue.\n- D3D12: Edits to shaders can now be reliably saved with capture files and will work when reloaded. Previously this would fail in many cases. This fix also applies to Vulkan if using inline shader creates without shader modules.\n- D3D12: Implement correct support for predication.\n- Vulkan: When debugging shaders with debug info that maps some values to OpUndef display explicitly <undefined value> instead of actual undefined values.\n- Vulkan: Add support for debugging shaders that use SPV_KHR_integer_dot_product.\n- Vulkan: Add handling of multiview to several overlays including viewport, quad overdraw, triangle size. Also special-case handling of multiple viewports when the number of views matches the multiview count.\n- Vulkan: Add support for extensions:\n  - VK_QCOM_multiview_per_view_render_areas\n  - VK_EXT_image_drm_format_modifier\nBugfixes\n- UI: Fix some cases where marker labels in resource usage would be incorrect.\n- UI: Fix viewing mesh preview for vertex in data not working correctly on first launch.\n- UI: Fix a crash when adding a watch entry for cbuffer variables.\n- UI: Fix off-by-one when displaying number of replacements in 'replace all' in shader editor.\n- UI: Process shader source correctly as UTF-8.\n- UI: Fix a race condition when opening the tools menu while a remote capture (e.g. on android) is open.\n- UI: Fix a memory leak if selecting between different events quicker than mesh output can be generated.\n- OpenGL: Fix incorrect pixel history results obtained when pipelines are used with multiple different uniform values.\n- OpenGL: Fix some broken cases with shader debugging when using bool-typed uniforms or interpolation qualifiers on inputs.\n- OpenGL: Fix a memory leak when picking vertices in the mesh viewer.\n- D3D12: Fix a crash if using resolves on depth targets in the render pass API.\n- D3D12: Fix a crash when nvidia counters plugin is installed if timing durations in the event browser without having used the perf counter viewer.\n- D3D12: Fix missing IID checks when creating ID3D12CommandQueue1.\n- D3D12: Fix a hang when processing debug info that includes an enum inside a struct.\n- D3D12: Add more supported IIDs when querying via GetDevice.\n- D3D12: Detect and avoid invalid indirect dispatches when fetching mesh shader output.\n- D3D12: If a fatal error is hit due to out of memory or device lost during capture, do not create broken/crashing captures.\n- D3D12: Check for and display an error when too much is generated from a mesh shader to display in mesh output.\n- Vulkan: Fix a potential crash reading the sampler part of descriptors queried via descriptor buffer for all image descriptor types.\n- Vulkan: Fix an issue with incorrect lifetime tracking of bufferDeviceAddress buffers that could lead to misbehaviour or problems recreating RT acceleration structures.\n- Vulkan: Ensure image layouts are correctly tracked when application is using CPU-based image layout transitions.\n- Vulkan: When faking backbuffers during capture for acceleration structure or descriptor buffer capture, ensure deletion of swapchains during capture doesn't cause invalid address re-use.\n- Vulkan: Fix potential problems when descriptor buffers and normal descriptors are mixed, and make sure that partially-invalidated state between them is properly tracked.\n- Vulkan: Fix fetching of task and mesh output when the payload structure contains arrays-of-structs.\n- Vulkan: Fix handling of multiple entry points in the same module where only one declares needed builtins like LocalInvocationIndex.\n- Vulkan: Fix incorrect generation of shader for fetching vertex output, with invalid contents of BaseVertex builtin.\n- Vulkan: Fix shader debugging when loading from an MSAA subpass input.\n- Vulkan: Fix a potential race condition if a capture is loaded and closed very quickly.\n- Vulkan: Fix a potential crash analysing captures with multiple queues.",
+      "release_notes_url": "https://github.com/baldurk/renderdoc/releases/tag/v1.43",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/b/BaldurKarlsson/RenderDoc/1.43.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://renderdoc.org/stable/1.43/RenderDoc_1.43_32.msi",
+          "host": "renderdoc.org",
+          "filename": "RenderDoc_1.43_32.msi",
+          "sha256": "dcc70471838c657b1216f753ccac7e2400d380d4f8e76ecd08f4b1a2ff2365c2",
+          "product_code": "{3B668A2E-FC39-490D-9C57-30E518906BCE}",
+          "switches": {
+            "install_location": "INSTALLDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "dds",
+            "exr",
+            "hdr",
+            "psd",
+            "rdc",
+            "tga"
+          ],
+          "apps_and_features": [
+            {
+              "upgrade_code": "{D320753C-4B18-4905-A752-E68959943E7D}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://renderdoc.org/stable/1.43/RenderDoc_1.43_64.msi",
+          "host": "renderdoc.org",
+          "filename": "RenderDoc_1.43_64.msi",
+          "sha256": "6010390ec8c5fcc1e1b4f173c3a9cc1dc9095b533062dfe1ab1a0ce800d16571",
+          "product_code": "{D0D3DE41-95C6-479F-8AA6-A780C59C29AE}",
+          "switches": {
+            "install_location": "INSTALLDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "dds",
+            "exr",
+            "hdr",
+            "psd",
+            "rdc",
+            "tga"
+          ],
+          "apps_and_features": [
+            {
+              "upgrade_code": "{D320753C-4B18-4905-A752-E68959943E7D}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.42.0",
+      "release_date": "2025-12-19",
+      "release_notes": "This release includes limited support for shader debugging on OpenGL. More details are found below, and bear in mind that likely a minority of shaders and not all drivers will be supported as it requires a relatively modern shader code and modern drivers.\nNOTE: currently AMD's official drivers contain a reported bug that may cause any shader debugging that depends on multiple threads to fail to debug correctly. You may also encounter problems with using VK_EXT_descriptor_buffer as noted in the v1.40 release notes.\nBinary builds with installers, zips and tarballs are available on renderdoc.org.\nNOTE: After this release, the code signing key used to sign windows nightly and stable builds will change. As Windows security is mostly fake this may trigger warnings about an unrecognised publisher or you may have to disable smartscreen or similar functionality to install or run new builds for an unknown period of time. The new code signing key is authentic from a real authority and can be checked manually in the file properties, so there is nothing that can be done about this unfortunately.\nMain highlights\nLimited OpenGL shader debugging\nA limited form of shader debugging is now supported on OpenGL. Only shaders that aren't so outdated and legacy that they are incompatible with SPIR-V compilation can be debugged. There may be issues with shaders that are not fully compatible with SPIR-V compilation so the most reliable results will come from shaders that compile as-is to SPIR-V without modification. Otherwise undefined behaviour from differences in bindings may occur.\nThe feature has high minimum requirements - both GL_ARB_compute_shader and ARB_shader_storage_buffer_object (or equivalent core version functionality) - so it's expected that not all GL drivers will be supported. Shader debugging will be disabled entirely for any OpenGL capture if the minimum requirements are not met. It also requires SSBO support for the stage being debugged, meaning that commonly on Android vertex shaders will not be debuggable.\nPython Breaking API changes\n- None.\nFeatures/Improvements\n- UI: The resource usage display in the resource inspector now displays the marker where each usage entry sits, and allows splitting the list by parent marker.\n- UI: Add the ability to customise the keyboard and mouse controls used for the flycam in the mesh viewer, as well as customising the near/far plane of the display (separate from any near/far plane used for unprojection of vertex data).\n- UI: Added a feature to embed all external dependencies into a capture, such as separate shader debug info to make the capture more easily portable. This can be done via the Tools menu which also includes the option to remove any embedded files.\n- D3D12: Add support for GPU_UPLOAD heaps.\n- D3D12: Display compute shader referenced builtin inputs in the UI when debugging a compute shader (SV_DispatchThreadID, SV_GroupID, SV_GroupIndex, SV_GroupThreadID).\n- D3D12: Add compute shader debugger support for quad and derivative operations (SM6.6+).\n- D3D12: Add DXIL shader debugging support for shaders using UAV Counters.\n- Vulkan: Add support for compute shader debugging shaders using VK_KHR_compute_shader_derivatives and quad operations.\nBugfixes\n- UI: Fix the display of bounding box calculated data for mesh shaders.\n- D3D11/D3D12: Fix incorrect DXBC shader debug of CalculateLevelOfDetailUnclamped.\n- D3D11: Fix a crash if running on extremely low-end drivers such as WARP when reporting video functionality to the application that is unsupported.\n- D3D11: Fix an issue with the NV counters where results may not be returned if gathering over a lot of events.\n- D3D12: Fix some resource references while debugging a shader having the incorrect type.\n- D3D12: Fix a potential crash when capturing a TIGHT_ALIGNMENT resource due to the D3D12 runtime returning invalid data.\n- D3D12: Fix a rare race condition when capturing if the capture ends as a queue submission is happening with mapped memory on another thread.\n- D3D12: Fix a crash when a UPLOAD heap is created mid-capture.\n- D3D12: Fix a problem where pixel history could crash or return the wrong results if logic ops are used.\n- D3D12: Fix handling of matrix inputs to a shader stage.\n- D3D12: Fix a potential issue where shader interfaces using float3 arrays would not properly be fetched when shader debugging.\n- D3D12: Fix wireframe overlay not displaying if conservative rasterization is enabled.\n- D3D12: Fix a problem with pixel history being run on 3D textures.\n- D3D12: Fix an error when replaying an execute indirect that does not need a root signature attached.\n- D3D12: Fix a crash in WriteToSubresource reading the wrong amount of data.\n- Vulkan: Fix a potential crash after a fatal error (e.g. device lost or android device disconnection) depending on the current selected event.\n- Vulkan: Add DESCRIPTOR_BUFFER usage internally to some buffers which is required to map to certain memory types.\n- Vulkan: Fix a crash binding a NULL index buffer.\n- Vulkan: Fix an issue where vkCmdDrawIndexedIndirectCount would fail in some circumstances if an individual draw was selected.\n- Vulkan: Fix a potential race condition if multiple threads are submitting work using the same mapped memory.\n- Vulkan: Fix a case where matrix source variables were not properly displayed depending on how they mapped to SSA IDs.\n- Vulkan: Fix a potential crash when running pixel history on a renderpass with multiple subpasses and secondary command buffers.\n- Vulkan: Fix invalid API use by never replaying suspend/resume and always using load/store instead.\n- Vulkan: Fix an issue using primitive ID input when debugging a pixel shader that is linked to a mesh shader.\n- Vulkan: Fix incorrect shader debug of GLSL textureProj with a shadow sampler (SPIR-V OpImageSampleProjDrefExplicitLod, OpImageSampleProjDrefImplicitLod.",
+      "release_notes_url": "https://github.com/baldurk/renderdoc/releases/tag/v1.42",
+      "manifest_version": "1.10.0",
+      "manifest_dir": "manifests/b/BaldurKarlsson/RenderDoc/1.42.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://renderdoc.org/stable/1.42/RenderDoc_1.42_32.msi",
+          "host": "renderdoc.org",
+          "filename": "RenderDoc_1.42_32.msi",
+          "sha256": "0da483bf47c086f8e87aedb6c17be9704be01d3052717049341a6765bfc866c6",
+          "product_code": "{C773FB40-4C82-480E-B720-9516D6676BBF}",
+          "switches": {
+            "install_location": "INSTALLDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "dds",
+            "exr",
+            "hdr",
+            "psd",
+            "rdc",
+            "tga"
+          ],
+          "apps_and_features": [
+            {
+              "upgrade_code": "{D320753C-4B18-4905-A752-E68959943E7D}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://renderdoc.org/stable/1.42/RenderDoc_1.42_64.msi",
+          "host": "renderdoc.org",
+          "filename": "RenderDoc_1.42_64.msi",
+          "sha256": "c08d38b2dffffe4acfb3f527377b0a89a3cc52f184c4c028734e624a9191fae6",
+          "product_code": "{65FC9996-D80B-48A6-A87B-AE2EE75012CE}",
+          "switches": {
+            "install_location": "INSTALLDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "dds",
+            "exr",
+            "hdr",
+            "psd",
+            "rdc",
+            "tga"
+          ],
+          "apps_and_features": [
+            {
+              "upgrade_code": "{D320753C-4B18-4905-A752-E68959943E7D}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.41.0",
+      "release_date": "2025-11-05",
+      "release_notes": "This release includes new threaded support for the shader debugger on all supported APIs (D3D11, D3D12, Vulkan). More details are found below, and please report any problems encountered with any shader debugging whether crashing or inaccurate simulation.\nNOTE: currently AMD's official drivers contain a reported bug that may cause any shader debugging that depends on multiple threads to fail to debug correctly. You may also encounter problems with using VK_EXT_descriptor_buffer as noted in the v1.40 release notes.\nAs always binary builds with installers, zips and tarballs are available on renderdoc.org.\nMain highlights\nShader debugger threaded support\nOn all APIs that support shader debugging (D3D11, D3D12, Vulkan) the debugger will now correctly simulate as many threads as needed to accurately debug a shader. This means wave/subgroup ops, workgroup interactions and groupshared memory can all now be debugged and will display accurate reflections of the results based on all threads running.\nThe number of threads simulated will depend on the shader itself - if only wave/subgroup ops are used then one wave/subgroup will be simulated. If groupshared or other whole-workgroup work is used in a compute shader then the whole workgroup will be simulated up to the typical maximum of 1024 threads.\nWhen debugging groupshared memory specifically the UI displays one thread's view of groupshared and it will reflect barrier visibility - except for atomics, writes from other threads will not be displayed until the appropriate barrier has been passed.\nNote that for DXIL and SPIR-V the shader debuggers themselves are multi-threaded on the CPU to simulate across a number of CPU threads, while DXBC is currently single threaded and so may be slower to debug such shaders.\nPython Breaking API changes\n- None.\nFeatures/Improvements\n- All: In pixel history view do not offer the option to debug actions which do not use shaders (clears, copies, etc).\n- All: When fit-to-window is enabled in the texture viewer, editing the zoom level will disable it instead of reverting any edits.\n- All: Shader debugger now supports simulating many threads, as needed for correct simulation of the threads. See highlights above.\n- All: If a pixel debug fails and the pixel history pops up, explain this with a message.\n- Python: All structure members have explicit type annotations to improve code-completion/intellisense ability in IDEs.\n- Python: Improve generated stubs to not redeclare __new__ which confuses some IDEs about constructors for structs.\n- D3D12: Display bindless constant buffer access in pipeline state view correctly.\n- D3D12: Show cbuffer element offset in RenderDoc DXIL disassembly view.\n- D3D12: Improve memory overhead during capture&replay for applications e.g. UE5 that do a significant amount of aliasing or have very-sparse sparse buffers. The reduction will scale depending how much re-use there is between buffers and/or how sparse buffers are bound.\n- Vulkan: Sorting of descriptors in the pipeline state view is more natural when using descriptor buffers (sorted logically not physically).\n- Vulkan: Allow replay with KHR_*_maintenance and EXT_external_memory_dma_buf extensions even if not supported on the replay device.\n- Vulkan: Don't fill undefined discard pattern in external image transitions which are defined not to discard.\n- Vulkan: Improve detection of vkconfig due to changed configuration file, and attempt to detect and warn vkconfig being started after RenderDoc.\n- Vulkan: Implement some extensions:\n  - VK_EXT_fragment_density_offset\n  - VK_VALVE_fragment_density_map_layered\n  - VK_EXT_vertex_attribute_robustness\nBugfixes\n- All: Fix interpretation of packed 10:10:10:2 data in buffer viewer consuming 16 bytes instead of 4.\n- All: Fix a potential crash when viewing task/mesh shader data in the mesh viewer.\n- All: Add line-wrapping to improve display of pipeline/shader names which are very long in the pipeline state view and reduce horizontal size needed.\n- All: Adjust pixel context highlight box to better position itself for NPOT (non-power of two) texture mips.\n- All: In the texture viewer improve behaviour for NPOT textures when using arrow keys to nudge one texel left or right.\n- All: Many fixes to pixel history edge cases or consistency problems.\n- Linux: When loading a 3D DDS for image viewing, fix display of mips.\n- GL/Vulkan: Fix display of NPOT texture mips.\n- GL: Fix double clicking on framebuffer attachments not opening the corresponding texture.\n- GLES: Fix readback of depth textures if reading directly from depth is not supported.\n- Vulkan: Fix incorrect extension implementation of KHR_present_wait2 function.\n- Vulkan: Fix misbehaviour when descriptor buffers are bound multiple times per command buffer.\n- Vulkan: Fix interaction between descriptor buffer and EXT_shader_object.\n- Vulkan: Fix a crash if descriptor buffers change between graphics and compute pipeline bindings and become temporarily invalid.\n- Vulkan: Fix a crash processing a mesh shader that writes to clip/cull distance (or any multi-arrayed output)\n- Vulkan: Fix a potential crash replaying captures using dynamic rendering and attachment feedback loops with unified image layouts.\n- Vulkan: Fix a problem when images or image views are destroyed and recreated mid-capture when using descriptor buffers.\n- Vulkan: Fix unconditional use of acceleration structure extension when descriptor buffers is enabled.\n- Vulkan: Replay memory created mid-capture as if it had cleared contents to begin with, instead of allowing replay data to leak backwards from later events.\n- Vulkan: Reflect depth bounds passes and failures correctly in depth test overlay.\n- Vulkan: Fix processing of fake OpModuleProcessed comments in glslang shaders targetting SPIR-V 1.0 when using NonSemantic debug info.\n- Vulkan: Handle arrays of AS descriptors where not all of them are valid.\n- Vulkan: Fix a potential crash if an image view is deleted after the image it references.\n- Vulkan: Fix maintenance9 implementation of vertex attributes which are entirely undeclared in the pipeline but used in the vertex shader.\n- Vulkan: Fix a crash when viewport count is dynamic in a pipeline but scissor count isn't.\n- Vulkan: Fix wrong input variable names being shown in vertex inputs in some cases.\n- Vulkan: Fix a crash if an undefined pointer is declared in SPIR-V.\n- Vulkan: Fix discard patterns not using the correct layers for 2D-view-of-3D images.\n- Vulkan: Ensure barriers are forward-compatible to breaking maintenance9 change.\n- Vulkan: Fix a crash if SPIR-V debug info declares member functions or template instantiations in structures.\n- Vulkan: Fix failures to replay with incorrect version snapshotting of descriptor buffers.\n- Vulkan: Fix a potential incompatibility replaying a descriptor buffer capture when images are declared as external during capture.\n- Vulkan: Debugging a shader that accesses bufferviews via descriptor buffer would return incorrect data.\n- Vulkan: Fix a potential crash when writing out of bounds to a texture during shader debugging.\n- D3D: Fix shader debugging when constant buffer elements have a padded offsetted location that doesn't start at a float4 boundary.\n- D3D11: Fix a potential crash if binding resources or constant buffers with a NULL array to bind many NULLs.\n- D3D12: Fix pixel history crashing when being run on a UAV-only texture.\n- D3D12: Fix an incorrect reference to nvapi instead of AGS in error message when extensions are unsupported.\n- D3D12: Fix a crash if an ExecuteIndirect sets constant parameters to a root signature element which had not been set prior on the command buffer.\n- D3D12: Fix a crash when running pixel history if some draws have no scissor regions bound.\n- D3D12: Generate proper dxc command line from new SRCI debug info with -X Y instead of -X=Y.\n- D3D12: Work around backwards- and forwards-incompatible DXC command line change to survive bad validation.\n- D3D12: Improve handling of buffers created implicitly in new states. Although not spec-defined, LAYOUT_UNDEFINED resources can be implicitly transitioned to old states.\n- D3D12: Fix a rare device lost crash encountered when discarding small buffers, most commonly encountered in UE5 captures.\n- D3D12: Fix a potential crash on AMD when processing marker text.\n- D3D12: Fix a crash when replaying any EmitRaytracingAccelerationStructurePostbuildInfo call.\n- D3D12: Fix helper lanes modifying UAVs during shader debugging on DXIL.\n- D3D12: Fix a case where access to bindless/arrayed samplers would return wrong result in DXIL shader debugging.\n- D3D12: Improve handling of half and double arguments in a number of instructions.\n- D3D12: Fix incorrect display of high level source variables for output structures and matrices.\n- D3D12: Fix a potential rare crash when debugging vertex/pixel shaders.\n- D3D12: Fix pixel history error if bound target is not declared in PSO.",
+      "release_notes_url": "https://github.com/baldurk/renderdoc/releases/tag/v1.41",
+      "manifest_version": "1.10.0",
+      "manifest_dir": "manifests/b/BaldurKarlsson/RenderDoc/1.41.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://renderdoc.org/stable/1.41/RenderDoc_1.41_32.msi",
+          "host": "renderdoc.org",
+          "filename": "RenderDoc_1.41_32.msi",
+          "sha256": "391e0310e7c167a8f48219840189e727bb3020eafd8bb16b2d39c9aab83483e1",
+          "product_code": "{7AA20B47-B3A9-46C2-8A6C-4F529239E557}",
+          "switches": {
+            "install_location": "INSTALLDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "dds",
+            "exr",
+            "hdr",
+            "psd",
+            "rdc",
+            "tga"
+          ],
+          "apps_and_features": [
+            {
+              "upgrade_code": "{D320753C-4B18-4905-A752-E68959943E7D}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://renderdoc.org/stable/1.41/RenderDoc_1.41_64.msi",
+          "host": "renderdoc.org",
+          "filename": "RenderDoc_1.41_64.msi",
+          "sha256": "67d925e531ec8fba147933f9e3fb71348182adef16a10a3436a2733e963fe42a",
+          "product_code": "{78055FE4-CBE9-4D7B-98B7-92F66F3D037D}",
+          "switches": {
+            "install_location": "INSTALLDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "dds",
+            "exr",
+            "hdr",
+            "psd",
+            "rdc",
+            "tga"
+          ],
+          "apps_and_features": [
+            {
+              "upgrade_code": "{D320753C-4B18-4905-A752-E68959943E7D}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.40.0",
+      "release_date": "2025-09-05",
+      "release_notes": "This release adds support for some new Vulkan extensions, including VK_EXT_descriptor_buffer, as well as Vulkan 1.4. It contains some other quality of life improvements and the usual bug fixes. NOTE: currently AMD's official drivers contain a bug that will likely cause any captures using VK_EXT_descriptor_buffer to fail. This can't be worked around on RenderDoc's side and requires a driver fix.\nAs an update to previous releases, note that the latest nvidia drivers now support raytracing pipeline capture and replay so will function in RenderDoc.\nAs always binary builds with installers, zips and tarballs are available on renderdoc.org.\nPython API changes\n- ShaderDirectAccess.category has been changed to ShaderDirectAccess.type which is a DescriptorType. The category if needed can be determined via CategoryForDescriptorType.\n- VKDescriptorSet.descriptorSetResourceId may be unset now if a capture is using descriptor buffers.\nFeatures/Improvements\n- All: Fix compilation of application API header with pedantic C mode.\n- UI: Added the ability to cancel a download in progress.\n- UI: Display an explicit note for resource usage when the resource is not tracked, rather than showing an empty panel.\n- D3D: More clearly display read-only DSVs in the pipeline state.\n- D3D12: Root signature viewer shows space + register for root parameters.\n- Vulkan: Add support for NonSemantic.DebugBreak as a breakpoint, however on most current drivers this instruction causes an unconditional GPU crash so is not useful for debugging.\n- Vulkan: Add support for core version 1.4 and the following extensions:\n  - VK_EXT_descriptor_buffer\n  - VK_KHR_surface_maintenance1\n  - VK_KHR_swapchain_maintenance1\n  - VK_EXT_host_image_copy\n  - VK_KHR_map_memory2\n  - VK_KHR_shader_bfloat16\n  - VK_KHR_unified_image_layouts\n  - VK_EXT/KHR_present_mode_fifo_latest_ready\n  - VK_KHR_present_id/wait2\n  - VK_KHR_maintenance6 to VK_KHR_maintenance9\n  - VK_EXT_pipeline_robustness\n  - VK_EXT_pipeline_protected_access\nBugfixes\n- UI: Fix a potential rare crash while closing a capture.\n- UI: Fix a hang when editing some shaders with complex #include trees.\n- UI: Fix a problem where raw binary buffer exports would be truncated wrongly when exporting from a large offset into a buffer.\n- Python: Fix a bug when creating a CaptureViewer implementation in python where only some methods are overridden.\n- Linux: Follow symlinks when loading python extension folders.\n- Android: Fix a potential race condition during applications that start very quickly.\n- D3D: Fix a potential crash when debugging DXBC shaders that use groupshared memory with arrays of large stride.\n- D3D: Fix an error debugging a pixel shader if it contains inputs which are not written by the vertex shader.\n- D3D11: Fix handling of zero-sized constant buffer bindings not being correctly truncated to have no data.\n- D3D11: Fix a crash when calling Unmap() a buffer in a captured frame when the Map() happened in a previous frame.\n- D3D12: Fix a crash when processing callstacks that refer to namespaces.\n- D3D12: Fix root constant updates inside a ExecuteIndirect not properly inheriting values from previous updates before the ExecuteIndirect.\n- D3D12: Fix a potential GPU crash when selecting a draw in an ExecuteIndirect that updates root constants and uses bindless resources.\n- D3D12: Ensure pixel history shows the proper blended results for multiple fragments per pixel in the same draw when displaying the Tex After\n- D3D12: Fix a potential crash if ExecuteIndirect is called with MaxCommandCount == 0.\n- D3D12: Fix a GPU crash if an ExecuteIndirect's argument buffer fails to patch when using a count buffer.\n- D3D12: Fix wrong results being displayed for bindless usage on sub-draws in an ExecuteIndirect after the first.\n- D3D12: Fix a crash on load when ExecuteIndirect is run on a compute command buffer.\n- Vulkan: Fix a potential crash if a descriptor array is accessed out-of-bounds by a shader.\n- Vulkan: Fix a potential rare crash with window display.\n- Vulkan: Add a missing sample shading feature check for internal shader creation.\n- Vulkan: Fix detection of scalar block layout where it is only necessary due to misalignment of vectors in a structure array.\n- Vulkan: Add workaround for nvidia driver bug with capture/replay of BDA buffers.\n- Vulkan: Fix a crash when editing SPIR-V that doesn't declare types early enough for certain integers.\n- Vulkan: Fix a crash fetching mesh output data on Vulkan devices that support only a small number of buffers.\n- Vulkan: Disable reporting of extensions like VK_EXT_fragment_density_map2 if their dependency parent extension is not reported.\n- Vulkan: Fix a potential crash when displaying mesh output data if the index buffer is read out of bounds.\n- GL: Treat zink as a different platform for the purpose of vendor checks.\n- GLES: Fix handling of emulated image copies with formats that are not color renderable.\n- GLES: Fix handling of emulated image copies for D16 images.",
+      "release_notes_url": "https://github.com/baldurk/renderdoc/releases/tag/v1.40",
+      "manifest_version": "1.10.0",
+      "manifest_dir": "manifests/b/BaldurKarlsson/RenderDoc/1.40.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://renderdoc.org/stable/1.40/RenderDoc_1.40_32.msi",
+          "host": "renderdoc.org",
+          "filename": "RenderDoc_1.40_32.msi",
+          "sha256": "cfd5ac1799dc194944173585ee57ebd6578255e3496dee58c03541356751707f",
+          "product_code": "{0E32092F-4B0B-4B9F-9B01-BE3FA7A60ECE}",
+          "switches": {
+            "install_location": "INSTALLDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "dds",
+            "exr",
+            "hdr",
+            "psd",
+            "rdc",
+            "tga"
+          ],
+          "apps_and_features": [
+            {
+              "upgrade_code": "{D320753C-4B18-4905-A752-E68959943E7D}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://renderdoc.org/stable/1.40/RenderDoc_1.40_64.msi",
+          "host": "renderdoc.org",
+          "filename": "RenderDoc_1.40_64.msi",
+          "sha256": "5ad8bda19bcde11cb968ce28d425e72646537c39e03a278d1a608a29e65eee17",
+          "product_code": "{9728D775-2140-49FF-8C81-1BB8D0F871A2}",
+          "switches": {
+            "install_location": "INSTALLDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "dds",
+            "exr",
+            "hdr",
+            "psd",
+            "rdc",
+            "tga"
+          ],
+          "apps_and_features": [
+            {
+              "upgrade_code": "{D320753C-4B18-4905-A752-E68959943E7D}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.39.0",
+      "release_date": "2025-06-27",
+      "release_notes": "This version contains a number of bugfixes as work continues on the foundations for future functionality.\nAs always binary builds with installers, zips and tarballs are available on renderdoc.org.\nPython API changes\n- No breaking changes to the Python API.\nFeatures/Improvements\n- UI: Adjust shader debugger colours when using the dark theme.\n- D3D12: Match variable names to disassembly for resource access SSA names.\n- D3D12: Ensure SSA variables are displayed until the end of their use.\n- D3D12: Add support for variable length strings in PIX strings, as well as V2 PIX strings.\n- D3D12: Improve DXIL disassembly for global pointers.\n- Vulkan: Improve SPIR-V disassembly when basic block order is unconventional.\n- Vulkan: Add support for extensions:\n  - VK_KHR_robustness2\n  - VK_EXT_dynamic_rendering_unused_attachments\nBugfixes\n- Windows: Fix problems caused by windows 11 hotpatch DLLs.\n- UI: Show an error if a working directory is specified but does not exist.\n- UI: Detect if an application with a reserved filename such as explorer.exe is launched and show an error.\n- UI: Fix interpreting pointers to basic non-structure types.\n- UI: Fix a crash that could happen when making edits to shader debug locations.\n- Vulkan: Fix handling of acceleration structures in push descriptors.\n- Vulkan: Fix incorrect callstack being generated for inlined function calls.\n- Vulkan: Fix reading from BDA pointers to basic types in push constants not correctly respecting declared array strides.\n- Vulkan: Fix reads and writes from storage texel buffers in shader debugging.\n- Vulkan: Fix display of texel buffers when VK_WHOLE_SIZE is specified as the size.\n- D3D: Fix a potential crash debugging shaders that use groupshared memory.\n- D3D: Fix a crash if a programmatic capture is triggered after presenting to and then deleting a swapchain.\n- D3D11: Handle unusual arrangement of mapping and unmapping buffers across frame boundaries.\n- D3D11: Fix state tracking for D3D11.1 offsetted constant buffer bindings.\n- D3D12: Fix reflection of 16-bit types in external shader interfaces.\n- D3D12: Fix pixel history over ExecuteIndirects that contain multiple draws.\n- D3D12: Fix internal command allocator not being reset leading to a leak or potentially a crash when shader debugging.\n- OpenGL: Fix separable patching in some cases where individual gl_PerVertex members are redeclared as individual globals.\n- OpenGL ES: Fix an error generated during context creation.",
+      "release_notes_url": "https://github.com/baldurk/renderdoc/releases/tag/v1.39",
+      "manifest_version": "1.10.0",
+      "manifest_dir": "manifests/b/BaldurKarlsson/RenderDoc/1.39.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://renderdoc.org/stable/1.39/RenderDoc_1.39_32.msi",
+          "host": "renderdoc.org",
+          "filename": "RenderDoc_1.39_32.msi",
+          "sha256": "6b58643e8f46470e98c439a22b8a12bcc014d4100d77bed437b01397f0e527b8",
+          "product_code": "{BB4D83A3-76D0-4008-A5DA-00E65077C49A}",
+          "switches": {
+            "install_location": "INSTALLDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "dds",
+            "exr",
+            "hdr",
+            "psd",
+            "rdc",
+            "tga"
+          ],
+          "apps_and_features": [
+            {
+              "upgrade_code": "{D320753C-4B18-4905-A752-E68959943E7D}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://renderdoc.org/stable/1.39/RenderDoc_1.39_64.msi",
+          "host": "renderdoc.org",
+          "filename": "RenderDoc_1.39_64.msi",
+          "sha256": "8283379c7186ae1248330d5244bba894c0a66300da828844e66b705c27128cae",
+          "product_code": "{7A663B18-3A76-412D-A051-BA4C4656CF1A}",
+          "switches": {
+            "install_location": "INSTALLDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "dds",
+            "exr",
+            "hdr",
+            "psd",
+            "rdc",
+            "tga"
+          ],
+          "apps_and_features": [
+            {
+              "upgrade_code": "{D320753C-4B18-4905-A752-E68959943E7D}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.38.0",
+      "release_date": "2025-05-02",
+      "release_notes": "This version contains a number of new bugfixes and some usability improvements.\nAs always binary builds with installers, zips and tarballs are available on renderdoc.org.\nPython API changes\n- No breaking changes to the Python API.\nFeatures/Improvements\n- UI: RGB casts of values in the Shader Debugger watch window or Buffer Viewer now treat values as linear, not sRGB.\n- UI: Constant buffer variables can now be shown with an RGB swatch using the [[rgb]] annotation.\n- UI: The texture goto-pixel window no longer closes when the mouse leaves the window, it closes when the window loses focus.\n- UI: Shader search paths now have a 'recursive' toggle which defaults to on. When unchecked, this path will never be searched recursively for files to locate missing separate debug information. This can be useful for slow shared drives or very large folders with many files, where exact filename matches are expected as standard.\n- AMD: Update version of GPUPerfAPI to 4.0.\n- Android: Add specific error message for broken devices.\n- D3D12: When reflection information is stripped from an SM5 shader and separate debug info is available in a pdb, try to regenerate best-effort reflection with the debug data available.\n- D3D12: Improve custom DXIL disassembly for resource/cbuffer array access.\n- D3D12: Improve matching of separate debug information and add some new heuristics to match PIX's undocumented search behaviour.\n- Vulkan & D3D12: Improve error messages when mesh shader output comes back as invalid, in case of application errors.\n- Vulkan: Remove change of pipeline cache UUID to allow applications to preserve pipeline cache between running with and without RenderDoc.\n- Vulkan: Implement support for extensions:\n  - VK_KHR_maintenance5\n  - VK_EXT_image_compression_control\n  - VK_EXT_image_compression_control_swapchain\nBugfixes\n- UI: Fixed Shader Debugger tooltips inconsistent behaviour for array variables .\n- UI: Ensure that copy-pasted strings in command line can't include newlines.\n- UI: Fix target control connections not being made successfully if remote server is using an alternate port.\n- D3D: Fix crash with out of bounds clamping behaviour when debugging SM5 shaders with loads/stores near the end of buffers.\n- D3D12: Fixed array variables being displayed as matrices when debugging SM6 shaders.\n- D3D12: Fix global array value loads retrieving the wrong values when debugging SM6 shaders.\n- D3D12: Fix initialiser values for mutable global variables not properly being set when debugging SM6 shaders.\n- D3D12: Fix some cases of debug data for complex types not being properly processed when debugging SM6 shaders.\n- D3D12: Fix shader debugging loads from UAVs created with UNKNOWN format when underlying resource format should be used when debugging SM6 shaders.\n- D3D12: Fix cases where source-level debugging would not properly be activated when source information is available in separated PDBs.\n- D3D12: Fix debugging pixel shaders failing when mesh shaders are in use.\n- D3D12: Fix extremely slow loading and debugging of SM5 shaders with arrays of structures in the debug data.\n- D3D12: Fix debug data being incorrect for array-of-struct variables in SM5 shaders.\n- D3D12: Fix calculation of derivatives after a discard when debugging SM6 shaders.\n- D3D12: Fix a crash when capturing application using sparse MSAA textures.\n- D3D12: Fix incorrect handling of resources with ALLOW_SIMULTANEOUS_ACCESS flag which are discarded.\n- D3D12: Improve handling of NULL initialisers when debugging SM6 shaders.\n- Vulkan: Fix dynamic storage buffers not properly reflecting dynamic offsets in pipeline state view.\n- Vulkan: Fix some situations where shader debugging would be wrong due to incorrect derivative readback.\n- Vulkan: Fix mesh output data being wrong when vertex attribute offset is larger than its stride.\n- Vulkan: Fix overlay usage when using EXT_shader_object.\n- Vulkan: Fix crash on Intel when running pixel history due to driver workaround.\n- Vulkan: Fix crash debugging pixel shader with 16-bit input.\n- Vulkan: Fix incorrect mesh data generated from vertex shader with 16-bit output.\n- Vulkan: Fix sparse buffers used only via bufferDeviceAddress having incorrect data.\n- Vulkan: Fix incorrect flags being used for internal pipelines when recompiling EXT_graphics_pipeline_library pipelines.\n- Vulkan: Fix centroid interpolator not being stripped for patched compute shader when fetching mesh output data.\n- Vulkan: Don't force buffer device address flags for image dedicated memory allocations.\n- Vulkan: Fix resource usage not being propagated for secondary command buffers if dynamic rendering is used.\n- Vulkan: Fix incorrect display of other instances/previous draws when selected if mesh shaders are used.\n- Vulkan: Fix image states not being correctly tracked in some case with secondary command buffers.\n- Vulkan: Fix crash when using manual swapchain image creation.\n- Vulkan: Fix crash displaying YUV textures when using remote replay (e.g. on Android).\n- Vulkan: Fix a case where a pNext chain is modified in user memory instead of locally patched memory.\n- Vulkan: Fix shader debugging when using class member functions.\n- Vulkan: Fix a case where if the same descriptor set is bound to compute and graphics with dynamic offsets the offsets could be applied twice when shader debugging.\n- OpenGL: Fix incorrect display for quad overdraw overlay when using renderbuffer for depth.\n- OpenGL: On windows try to prevent hooking problems if libraries are loaded and unloaded repeatedly.\n- OpenGL: Fix emulation of glCopyImageSubData failing for some compressed texture formats and dimensions.\n- OpenGL ES: Fix custom visualisation shaders not compiling.",
+      "release_notes_url": "https://github.com/baldurk/renderdoc/releases/tag/v1.38",
+      "manifest_version": "1.10.0",
+      "manifest_dir": "manifests/b/BaldurKarlsson/RenderDoc/1.38.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://renderdoc.org/stable/1.38/RenderDoc_1.38_32.msi",
+          "host": "renderdoc.org",
+          "filename": "RenderDoc_1.38_32.msi",
+          "sha256": "d46c2620232e76735720d495123c8eeed60ccc275fd5b3131b51e5ba3c1855b8",
+          "product_code": "{1BBEDA0D-6BB1-45C3-9AF1-42029B4C5C1D}",
+          "switches": {
+            "install_location": "INSTALLDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "dds",
+            "exr",
+            "hdr",
+            "psd",
+            "rdc",
+            "tga"
+          ],
+          "apps_and_features": [
+            {
+              "upgrade_code": "{D320753C-4B18-4905-A752-E68959943E7D}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://renderdoc.org/stable/1.38/RenderDoc_1.38_64.msi",
+          "host": "renderdoc.org",
+          "filename": "RenderDoc_1.38_64.msi",
+          "sha256": "c152b501ef88aed81c3219905799afa94ef0cbfb683045c1baa0a439a0f11b39",
+          "product_code": "{9F8B12D2-B450-46DA-8230-1F637D7E8485}",
+          "switches": {
+            "install_location": "INSTALLDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "dds",
+            "exr",
+            "hdr",
+            "psd",
+            "rdc",
+            "tga"
+          ],
+          "apps_and_features": [
+            {
+              "upgrade_code": "{D320753C-4B18-4905-A752-E68959943E7D}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.37.0",
+      "release_date": "2025-03-02",
+      "release_notes": "This version contains primarily bugfixes after v1.36, but also includes some improvements and additional functionality support.\nAs always binary builds with installers, zips and tarballs are available on renderdoc.org.\nNote\nIn this release RenderDoc now is able to decode an undocumented previously unknown DXBC blob chunk which contains embedded shader source information when building with separate PDBs. If you were previously compiling shaders with -Qembed_source_in_debug to ensure shader source was available for RenderDoc this is no longer necessary and you may want to remove that flag to reduce the size of the separate PDBs.\nPython API changes\n- ReplayOutput.SetDimensions has been removed. This was only valid for headless windows, you should recreate the window directly.\nFeatures/Improvements\n- UI: Python extension registration has more error checking and is more robust to syntax errors during register/unregister functions.\n- UI: Try to preserve selected pipeline stage when switching between mesh and normal draws.\n- D3D12: Bitfield declarations are reflected from DXIL metadata for structure types.\n- D3D12: Add handling of undocumented chunk in DXBC containers that can include source code files.\n- D3D12: Improve detection of code scopes during DXIL shader debugging.\n- D3D12: Improve handling of debug info mapping source variables to information in DXIL.\n- D3D12: Do limited parse of DXBC container to determine state object entry points.\n- D3D12: Improve display of root buffer structured buffers.\n- Vulkan: Improved capture memory overhead for cases of many images aliased in one location with only a small number used.\n- Vulkan: Optimise repeated name-setting of objects to not record every name.\n- Vulkan: Improve speed of processing printf messages for large shaders.\n- Vulkan: Ignore certain WSI-only extensions for replay compatibility as they are unused.\n- Vulkan: Preserve selected stage where possible when switching between mesh-shader and normal draws.\n- Vulkan: Implement capture and replay support for a number of extensions (not including shader debugging):\n  - VK_KHR_shader_quad_control\n  - VK_KHR_shader_maximal_reconvergence\n  - VK_KHR_shader_expect_assume\n  - VK_KHR_shader_float_controls2\n  - VK_KHR_shader_subgroup_rotate\n  - VK_KHR_ray_tracing_position_fetch\n  - VK_KHR_ray_tracing_maintenance1\nBugfixes\n- All: Fix expansion of pre-processed shader debug source when #line directives are self-referential to a file.\n- All: Fix installer to hopefully work out of the box on windows 11 where vbscript has been disabled.\n- All: Fix remote-replay of integer textures which require a format-remap.\n- Linux: Fix a potential crash on startup accessing invalid memory.\n- Linux: Fix vkconfig not being correctly identified and warned about in some cases.\n- Linux: Fix failure to properly launch program if it contained r-xp in the binary path.\n- Linux: Fix a potential use-after-destroy with replay loop window.\n- UI: Fix the mesh viewer arcball/flycam controls getting out of sync when reloading captures.\n- UI: When exporting matrices in CSV, add quotes around the multiple lines.\n- GL: Add extra checking for MultiDraw functions to protect against crashes due to bad application data.\n- GLES: Fix an out of bounds write for non-standard ASTC dimensions.\n- D3D: Work around old fxc version bug with MSAA per-sample loads.\n- D3D: Prefer loading a new fxc version over an old fxc version, even if it means loading two into the same process.\n- D3D: Fix debugging of DXBC shaders in cases where the input signature is packed with multiple integer SV semantics such as SV_InstanceID and SV_PrimitiveID.\n- D3D11: Fix output targets being considered as used incorrectly and shown in pipeline state as if an error.\n- D3D12: Fix a case when debugging shaders where control flow was not identified correctly.\n- D3D12: Display the index-buffer strip cut value in the pipeline state view.\n- D3D12: Fix shader debugging when writing to UAVs on elements that go out of bounds on only some components.\n- D3D12: Fix a crash debugging a shader with an unbound SRV.\n- D3D12: Recalculate offsets for UAV structures manually to ignore incorrect offsets provided in DXIL reflection data.\n- D3D12: Fix shader debugging with shaders containing anonymous structs.\n- D3D12: Fix shader debugging with non-square temporary matrices.\n- D3D12: Fix tracking of sparse page tables not working in mip tails with wrapping binds.\n- D3D12: Fix a case where an empty d3d12sdklayers.dll would be attempted to be loaded if it wasn't available during capture.\n- D3D12: Fix a crash if an AS is specified with geometry with a vertex stride of 0.\n- D3D12: Fix a potential crash if ASs are built on a compute-only command buffer.\n- D3D12: Fix disassembly of constant buffers with a single scalar type.\n- D3D12: Fix debugging of shaders with SM6.6 direct heap access for buffers.\n- D3D12 & Vulkan: Fix handling of overlapping and nested GPU address ranges with aliased resources.\n- Vulkan: Work around AMD driver bug in vkGetAccelerationStructureBuildSizesKHR.\n- Vulkan: Mark mesh shaders using task payloads as unsupported for debugging.\n- Vulkan: Don't emit performance counter queries for events on compute/transfer queues.\n- Vulkan: Fix fossilize serialisation of mutable descriptors.\n- Vulkan: Fix handling of swapchains for Android devices that report an absurd minimum number of swapchain images.\n- Vulkan: Fix case where swapchain resizing could cause cascading errors and lead to a GPU crash/hang.\n- Vulkan: Fix a crash when RT is enabled and allocating memory on multiple threads.\n- Vulkan: Fix a crash freeing memory on multiple threads.\n- Vulkan: Fix adding duplicate structs to pNext chain when capturing a program that uses BDA capture/replay.\n- Vulkan: Display task and mesh shaders correctly when used with graphics pipeline libraries.\n- Vulkan: Fix a crash when loading captures that include waiting resolves of AS queries.",
+      "release_notes_url": "https://github.com/baldurk/renderdoc/releases/v1.37",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/b/BaldurKarlsson/RenderDoc/1.37.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://renderdoc.org/stable/1.37/RenderDoc_1.37_32.msi",
+          "host": "renderdoc.org",
+          "filename": "RenderDoc_1.37_32.msi",
+          "sha256": "bac3b7981caeff66224590c84738240e2e1bc8d25e3cc44f05dfe2f03435aa02",
+          "product_code": "{E87D518E-68CD-459C-8AB3-CD310CBA6A83}",
+          "switches": {
+            "install_location": "INSTALLDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "dds",
+            "exr",
+            "hdr",
+            "psd",
+            "tga",
+            "rdc"
+          ],
+          "apps_and_features": [
+            {
+              "upgrade_code": "{D320753C-4B18-4905-A752-E68959943E7D}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://renderdoc.org/stable/1.37/RenderDoc_1.37_64.msi",
+          "host": "renderdoc.org",
+          "filename": "RenderDoc_1.37_64.msi",
+          "sha256": "2c33b559c0d2caf760cfa8e8d37c93ad88ccb4eda5aaeab864b6e6b9e3ac965f",
+          "product_code": "{A773E50D-A9E4-4E5A-9A20-B931B0500621}",
+          "switches": {
+            "install_location": "INSTALLDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "dds",
+            "exr",
+            "hdr",
+            "psd",
+            "tga",
+            "rdc"
+          ],
+          "apps_and_features": [
+            {
+              "upgrade_code": "{D320753C-4B18-4905-A752-E68959943E7D}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.36.0",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/b/BaldurKarlsson/RenderDoc/1.36.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://renderdoc.org/stable/1.36/RenderDoc_1.36_32.msi",
+          "host": "renderdoc.org",
+          "filename": "RenderDoc_1.36_32.msi",
+          "sha256": "4385aefef9c344938b6c78b800cd81e384552b1b55b741dbbb5042d71795df65",
+          "product_code": "{A558E31B-49ED-4630-B972-5EEC5F7E2CB5}",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "custom": "/norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "upgrade_code": "{D320753C-4B18-4905-A752-E68959943E7D}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://renderdoc.org/stable/1.36/RenderDoc_1.36_64.msi",
+          "host": "renderdoc.org",
+          "filename": "RenderDoc_1.36_64.msi",
+          "sha256": "7b4eaa4033a21a320b05aa68d12e17b66d053e25e5ce00e9cc8601ea573b45b6",
+          "product_code": "{66DEE742-71FC-4C03-99C5-BB3CAC8CBA3C}",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "custom": "/norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "upgrade_code": "{D320753C-4B18-4905-A752-E68959943E7D}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.35.0",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/b/BaldurKarlsson/RenderDoc/1.35.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://renderdoc.org/stable/1.35/RenderDoc_1.35_32.msi",
+          "host": "renderdoc.org",
+          "filename": "RenderDoc_1.35_32.msi",
+          "sha256": "55be4f4b45848b5c622a976f2e05ebb67bcc576651d6b98b911182e8cc141f95",
+          "product_code": "{DB19BDB8-1845-4FF1-8458-FF178F3D8B1E}",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "custom": "/norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "upgrade_code": "{D320753C-4B18-4905-A752-E68959943E7D}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://renderdoc.org/stable/1.35/RenderDoc_1.35_64.msi",
+          "host": "renderdoc.org",
+          "filename": "RenderDoc_1.35_64.msi",
+          "sha256": "62a7482627f4c67e6de92ae583c74d757b39b99d5833b6f0722225319271aed9",
+          "product_code": "{25C14FDC-2122-4E0E-9C74-8DE74486D1DF}",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "custom": "/norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "upgrade_code": "{D320753C-4B18-4905-A752-E68959943E7D}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.34.0",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/b/BaldurKarlsson/RenderDoc/1.34.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://renderdoc.org/stable/1.34/RenderDoc_1.34_32.msi",
+          "host": "renderdoc.org",
+          "filename": "RenderDoc_1.34_32.msi",
+          "sha256": "e3c99e8015d091562ba075fc9911a671fb7860625df6df0a144fd68cef0ee8d2",
+          "product_code": "{71CF6A11-96BA-40FD-A251-540E0B38A49F}",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "custom": "/norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "upgrade_code": "{D320753C-4B18-4905-A752-E68959943E7D}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://renderdoc.org/stable/1.34/RenderDoc_1.34_64.msi",
+          "host": "renderdoc.org",
+          "filename": "RenderDoc_1.34_64.msi",
+          "sha256": "7692131c15f8eaf0150b3bcf492177f5ccd46431e12e9116766d3c798503f075",
+          "product_code": "{37114EB4-1CE3-44F4-9ADD-20DE5BAD1B5D}",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "custom": "/norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "upgrade_code": "{D320753C-4B18-4905-A752-E68959943E7D}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.33.0",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/b/BaldurKarlsson/RenderDoc/1.33.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://renderdoc.org/stable/1.33/RenderDoc_1.33_32.msi",
+          "host": "renderdoc.org",
+          "filename": "RenderDoc_1.33_32.msi",
+          "sha256": "4b406aa026f26032f9791271d1cc9fecd6eb63388dc6637c601ed94ae846a409",
+          "product_code": "{1D13C9A8-C364-450F-A477-9D2C049362C2}",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "custom": "/norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "upgrade_code": "{D320753C-4B18-4905-A752-E68959943E7D}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://renderdoc.org/stable/1.33/RenderDoc_1.33_64.msi",
+          "host": "renderdoc.org",
+          "filename": "RenderDoc_1.33_64.msi",
+          "sha256": "2eef555b72a7bb3118e795e116b0a59b9d280b7cf12f46a3f6c7db0c0e8e403c",
+          "product_code": "{8AD12FA2-27A3-45D5-9CA0-7017B548CC90}",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "custom": "/norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "upgrade_code": "{D320753C-4B18-4905-A752-E68959943E7D}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.32.0",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/b/BaldurKarlsson/RenderDoc/1.32.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://renderdoc.org/stable/1.32/RenderDoc_1.32_32.msi",
+          "host": "renderdoc.org",
+          "filename": "RenderDoc_1.32_32.msi",
+          "sha256": "f25633462066c2162c03c9ed6d7777923642ce5152f0ca1264602f3ce00e178a",
+          "product_code": "{94993879-4B75-41E8-9855-62014F846D32}",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "custom": "/norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "upgrade_code": "{D320753C-4B18-4905-A752-E68959943E7D}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://renderdoc.org/stable/1.32/RenderDoc_1.32_64.msi",
+          "host": "renderdoc.org",
+          "filename": "RenderDoc_1.32_64.msi",
+          "sha256": "19bf3b25ceb3ce32c05adfe77d7e833ab8cd2d36d38b090d4c1235863cbe87a6",
+          "product_code": "{4755DCFB-4ACB-4CEF-BBBB-5F5FDF34F340}",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "custom": "/norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "upgrade_code": "{D320753C-4B18-4905-A752-E68959943E7D}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.31.0",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/b/BaldurKarlsson/RenderDoc/1.31.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://renderdoc.org/stable/1.31/RenderDoc_1.31_32.msi",
+          "host": "renderdoc.org",
+          "filename": "RenderDoc_1.31_32.msi",
+          "sha256": "dcfe6c33458b2383216da024f04552f6ce53c97069ef915539ee6a24d923c94d",
+          "product_code": "{833000CB-C38D-4B93-9E89-CA08399A9BC1}",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "custom": "/norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "upgrade_code": "{D320753C-4B18-4905-A752-E68959943E7D}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://renderdoc.org/stable/1.31/RenderDoc_1.31_64.msi",
+          "host": "renderdoc.org",
+          "filename": "RenderDoc_1.31_64.msi",
+          "sha256": "13b3df0606627cbb1c54d1aa6eb7b4a4e8d54de2ce9fba91b6115b8b38df3923",
+          "product_code": "{D9DCBBAC-41A5-4079-B138-3CE65A7D84F6}",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "custom": "/norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "upgrade_code": "{D320753C-4B18-4905-A752-E68959943E7D}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.27.0",
+      "release_date": "2023-06-02",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/b/BaldurKarlsson/RenderDoc/1.27.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://renderdoc.org/stable/1.27/RenderDoc_1.27_32.msi",
+          "host": "renderdoc.org",
+          "filename": "RenderDoc_1.27_32.msi",
+          "sha256": "4561505bb1f5b249a4137d6133708b36b518b550a9a93958a7813408b4f116b0",
+          "product_code": "{A3D3F179-0885-4BDA-B100-6851138E4988}",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "custom": "/norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "upgrade_code": "{D320753C-4B18-4905-A752-E68959943E7D}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://renderdoc.org/stable/1.27/RenderDoc_1.27_64.msi",
+          "host": "renderdoc.org",
+          "filename": "RenderDoc_1.27_64.msi",
+          "sha256": "e19337fa307b23c3b0e73559dc15daebf037eb0f447e919e459f8fa4e64ef197",
+          "product_code": "{E1E8730B-FE76-49EC-8077-AAE65D2BC58D}",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "custom": "/norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "upgrade_code": "{D320753C-4B18-4905-A752-E68959943E7D}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.26.0",
+      "release_date": "2023-03-31",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/b/BaldurKarlsson/RenderDoc/1.26.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://renderdoc.org/stable/1.26/RenderDoc_1.26_32.msi",
+          "host": "renderdoc.org",
+          "filename": "RenderDoc_1.26_32.msi",
+          "sha256": "a66ff7548e0823cbc597f34decef68091c9549a99a2ba5d74f2ca8b79bf8b378",
+          "product_code": "{AAEA93DB-E38A-4D45-A64C-B5BD1EC2A934}",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "custom": "/norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "upgrade_code": "{D320753C-4B18-4905-A752-E68959943E7D}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://renderdoc.org/stable/1.26/RenderDoc_1.26_64.msi",
+          "host": "renderdoc.org",
+          "filename": "RenderDoc_1.26_64.msi",
+          "sha256": "359fe4355770c52b8408158bd18e90cfc803d18c18977d4c4a27946dd66731d7",
+          "product_code": "{A96C3DEA-767D-4574-BA23-C5D061E56E6A}",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "custom": "/norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "upgrade_code": "{D320753C-4B18-4905-A752-E68959943E7D}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.24.0",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/b/BaldurKarlsson/RenderDoc/1.24.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://renderdoc.org/stable/1.24/RenderDoc_1.24_64.msi",
+          "host": "renderdoc.org",
+          "filename": "RenderDoc_1.24_64.msi",
+          "sha256": "4a59ebcf0ed465c9f7922a8320957e058575b37710c18a206bd20df66bd11df4",
+          "product_code": "{79D94DED-6CA7-420C-AB39-718074E5E0B5}",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "custom": "/norestart"
+          },
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://renderdoc.org/stable/1.24/RenderDoc_1.24_32.msi",
+          "host": "renderdoc.org",
+          "filename": "RenderDoc_1.24_32.msi",
+          "sha256": "74c591aff74f1a1c24a70974eca0a1b5b0dc8d727f5ae74ab536c409ed4796b1",
+          "product_code": "{D551DE27-EBB7-4D5E-8539-69534A343CA4}",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "custom": "/norestart"
+          },
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.21.0",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/b/BaldurKarlsson/RenderDoc/1.21.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://renderdoc.org/stable/1.21/RenderDoc_1.21_64.msi",
+          "host": "renderdoc.org",
+          "filename": "RenderDoc_1.21_64.msi",
+          "sha256": "48c91f3cd64154e67bcdcbca3f01ea811d7cce3f98efce2e8ba3601874563caf",
+          "product_code": "{BFB9FD46-C4F8-4C3B-AC56-D9FBFFFEFF04}",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "custom": "/norestart"
+          },
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://renderdoc.org/stable/1.21/RenderDoc_1.21_32.msi",
+          "host": "renderdoc.org",
+          "filename": "RenderDoc_1.21_32.msi",
+          "sha256": "fa385ada6cbb65a4246062364c6e852257c4f56a58da3f62cb2d0674f2b5008b",
+          "product_code": "{FE3A66CB-F22A-4908-A785-CB2EA3C0A9C2}",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "custom": "/norestart"
+          },
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.20.0",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/b/BaldurKarlsson/RenderDoc/1.20.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://renderdoc.org/stable/1.20/RenderDoc_1.20_64.msi",
+          "host": "renderdoc.org",
+          "filename": "RenderDoc_1.20_64.msi",
+          "sha256": "cf450c545507205570a9a3f8df85d3c4c29425d3c2af9441812faad0fd178ae1",
+          "product_code": "{1CBFD5CF-338C-441C-8D41-1F3A0EED942D}",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "custom": "/norestart"
+          },
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://renderdoc.org/stable/1.20/RenderDoc_1.20_32.msi",
+          "host": "renderdoc.org",
+          "filename": "RenderDoc_1.20_32.msi",
+          "sha256": "ddb11ab5d70f879137f521b0be5accd33540648e7637946cb5f43658a9042174",
+          "product_code": "{4A67C591-82BC-4CDB-ACF8-371AE9525B55}",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "custom": "/norestart"
+          },
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.19.0",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/b/BaldurKarlsson/RenderDoc/1.19.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://renderdoc.org/stable/1.19/RenderDoc_1.19_64.msi",
+          "host": "renderdoc.org",
+          "filename": "RenderDoc_1.19_64.msi",
+          "sha256": "be01d27889d66476af3b6b66bf85f42c3ed1205afb4d55956af4afeddadf98dd",
+          "product_code": "{C3B6F33F-5245-47A6-8F31-054037EC1148}",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "custom": "/norestart"
+          },
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://renderdoc.org/stable/1.19/RenderDoc_1.19_32.msi",
+          "host": "renderdoc.org",
+          "filename": "RenderDoc_1.19_32.msi",
+          "sha256": "86471448f16834c8333d7b5d16f03e17988a80a460675f345d2f8d17a7caa9c9",
+          "product_code": "{8715B934-5579-45F2-8573-BA0F9E34E17F}",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "custom": "/norestart"
+          },
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.18.0",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/b/BaldurKarlsson/RenderDoc/1.18.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://renderdoc.org/stable/1.18/RenderDoc_1.18_64.msi",
+          "host": "renderdoc.org",
+          "filename": "RenderDoc_1.18_64.msi",
+          "sha256": "ad10d5e7fdbcc18a36f67c74c0aab8d8e39a5a463c13b3e2eecd0fa3473bba4c",
+          "product_code": "{933D757B-6164-4B2D-9755-E2F23510FA5D}",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "custom": "/norestart"
+          },
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://renderdoc.org/stable/1.18/RenderDoc_1.18_32.msi",
+          "host": "renderdoc.org",
+          "filename": "RenderDoc_1.18_32.msi",
+          "sha256": "b2168b7bcb0354332d639f63700afeb13c4ae269b806a81952c8886dd950ad02",
+          "product_code": "{03577EB0-305B-4440-BF7A-FE14746BB857}",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "custom": "/norestart"
+          },
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.17.0",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/b/BaldurKarlsson/RenderDoc/1.17.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://renderdoc.org/stable/1.17/RenderDoc_1.17_64.msi",
+          "host": "renderdoc.org",
+          "filename": "RenderDoc_1.17_64.msi",
+          "sha256": "f4eee2e128016b8fdff01da3dc4ae379702014da96896e85d4dfd38863b4bc96",
+          "product_code": "{2CBE398C-4C9E-4546-A6D0-DF2B91694E10}",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "custom": "/norestart"
+          },
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://renderdoc.org/stable/1.17/RenderDoc_1.17_32.msi",
+          "host": "renderdoc.org",
+          "filename": "RenderDoc_1.17_32.msi",
+          "sha256": "70fde73851e35935ea31f21131e4016e65c6aa30d88918e25c9406243b808762",
+          "product_code": "{40849410-DD34-4A80-AAE0-3DDB283119FF}",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "custom": "/norestart"
+          },
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.16.0",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/b/BaldurKarlsson/RenderDoc/1.16.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://renderdoc.org/stable/1.16/RenderDoc_1.16_64.msi",
+          "host": "renderdoc.org",
+          "filename": "RenderDoc_1.16_64.msi",
+          "sha256": "8e4d1373c651addf6f87ac2d354f022df7e9d0e1d22c4c6bdca04759ed8637f5",
+          "product_code": "{6620549A-6D6A-4398-9936-B2FD9DD5866D}",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "custom": "/norestart"
+          },
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://renderdoc.org/stable/1.16/RenderDoc_1.16_32.msi",
+          "host": "renderdoc.org",
+          "filename": "RenderDoc_1.16_32.msi",
+          "sha256": "caa2e30fb82e7748a24a70e7abbeb1f76e679fc63b077e837bf8c2fb3b50ff49",
+          "product_code": "{D430FF68-8BE5-46A3-9916-C1E27B250EB7}",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "custom": "/norestart"
+          },
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.15.0",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/b/BaldurKarlsson/RenderDoc/1.15.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://renderdoc.org/stable/1.15/RenderDoc_1.15_64.msi",
+          "host": "renderdoc.org",
+          "filename": "RenderDoc_1.15_64.msi",
+          "sha256": "125ea318871538d458e72f5846663050ec4f02e3fce9a1677f205aeefd2f059f",
+          "product_code": "{2034A335-02C2-4124-9E64-58CEC669FE2B}",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "custom": "/norestart"
+          },
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://renderdoc.org/stable/1.15/RenderDoc_1.15_32.msi",
+          "host": "renderdoc.org",
+          "filename": "RenderDoc_1.15_32.msi",
+          "sha256": "b718050b6b274d6d9c8a559e388357675f368a2a2fc21ac4cb684036f7b59677",
+          "product_code": "{C0558B23-4796-41F7-81D1-9D769097FD31}",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "custom": "/norestart"
+          },
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.14.0",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/b/BaldurKarlsson/RenderDoc/1.14.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "locale": "en-US",
+          "url": "https://renderdoc.org/stable/1.14/RenderDoc_1.14_64.msi",
+          "host": "renderdoc.org",
+          "filename": "RenderDoc_1.14_64.msi",
+          "sha256": "fbef41ac6e2ff674208a1b63f32c6f39c7f7a3a6ba0e70c919aae08ad2c179f1",
+          "product_code": "{652A2E64-481C-436E-9ED9-78B7E0EC230A}",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "locale": "en-US",
+          "url": "https://renderdoc.org/stable/1.14/RenderDoc_1.14_32.msi",
+          "host": "renderdoc.org",
+          "filename": "RenderDoc_1.14_32.msi",
+          "sha256": "9d5aee11109d090bb8ef0e3f493b77468b429f39cd640c6cb6218362224342d8",
+          "product_code": "{3597D018-874B-4479-8E3E-B332FF6E44DF}",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.13.0",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/b/BaldurKarlsson/RenderDoc/1.13.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://renderdoc.org/stable/1.13/RenderDoc_1.13_64.msi",
+          "host": "renderdoc.org",
+          "filename": "RenderDoc_1.13_64.msi",
+          "sha256": "b089473c0625ad3699d9c7cfb72cee398f58fe394fb1fff95af8350d2f2e38c2",
+          "product_code": "{BC63EEE9-610D-4947-9D7A-27FC5CA627E2}",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://renderdoc.org/stable/1.13/RenderDoc_1.13_32.msi",
+          "host": "renderdoc.org",
+          "filename": "RenderDoc_1.13_32.msi",
+          "sha256": "715ed17d9a3bb6edd8b2972fc8921f19d52040689552ef72f28747fbf781d9bb",
+          "product_code": "{F7AD3FD9-2921-41F2-B12C-C21CD8CC9FFB}",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "level": 0,
+    "label": "Hashes copied from upstream package manifests (winget-pkgs, Homebrew cask). Not independently re-computed; signatures not checked.",
+    "checks": {
+      "hash_in_manifest": true,
+      "hash_recomputed": false,
+      "signature_checked": false
+    }
+  },
+  "provenance": [
+    {
+      "source": "winget-pkgs",
+      "platform": "windows",
+      "repo": "https://github.com/microsoft/winget-pkgs",
+      "commit": "b59bfd902b2bfa049e720a0788c44164be2e569d",
+      "retrieved_at": "2026-12-17T18:10:08.510Z",
+      "path": "manifests/b/BaldurKarlsson/RenderDoc"
+    }
+  ]
+}
