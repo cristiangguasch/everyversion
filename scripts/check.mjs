@@ -144,10 +144,10 @@ for (const f of oldFiles) {
   if (!/<aside class="ov-side"/.test(o)) bad(f, 'no sidebar');
 }
 
-// .htaccess: canonical https, no listings, hidden files
+// .htaccess: canonical https, no listings, hidden files, noindex header on the .json/.md twins
 const ht = exists('/.htaccess') || existsSync(join(DIST, '.htaccess')) ? readFileSync(join(DIST, '.htaccess'), 'utf8') : null;
 if (!ht) bad('.htaccess', 'missing from dist/ (the build copies assets/htaccess)');
-else for (const [what, re] of [['https redirect', /RewriteCond %\{HTTPS\} !=on/], ['canonical host', /https:\/\/everyversion\.net\/\$1 \[R=301/], ['no listings', /Options -Indexes/], ['404 for folders without index.html', /REQUEST_FILENAME\}\/index\.html !-f/], ['hidden files', /well-known/]]) if (!re.test(ht)) bad('.htaccess', `missing rule: ${what}`);
+else for (const [what, re] of [['https redirect', /RewriteCond %\{HTTPS\} !=on/], ['canonical host', /https:\/\/everyversion\.net\/\$1 \[R=301/], ['no listings', /Options -Indexes/], ['404 for folders without index.html', /REQUEST_FILENAME\}\/index\.html !-f/], ['hidden files', /well-known/], ['noindex for the .json/.md twins', /<FilesMatch "\\\.\(json\|md\)\$">\s*Header always set X-Robots-Tag "noindex"/]]) if (!re.test(ht)) bad('.htaccess', `missing rule: ${what}`);
 // robots.txt: one group for everyone and a single Sitemap line (the index). Nothing blocks the .json / .md twins.
 const robots = existsSync(join(DIST, 'robots.txt')) ? readFileSync(join(DIST, 'robots.txt'), 'utf8') : '';
 if (!/User-Agent: \*\n[^\n]*\nAllow: \/\n/i.test(robots)) bad('robots.txt', 'the general group must still allow everything (AI agents read the twins)');

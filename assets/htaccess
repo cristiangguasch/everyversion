@@ -101,3 +101,15 @@ Header always set Cache-Control "public, max-age=3600" "expr=%{QUERY_STRING} =~ 
 Header always unset Expires
 </FilesMatch>
 </IfModule>
+
+
+# ---------------------------------------------------------------------------------------------------------
+# 6. Keep the .json and .md data copies out of search results
+# ---------------------------------------------------------------------------------------------------------
+# Every app has /{slug}/{slug}.json and /{slug}/{slug}.md, which repeat its HTML page, plus the API and schema JSON files.
+# They stay crawlable (robots.txt allows them, so AI agents and scripts still read them), but search engines must not index them.
+<IfModule mod_headers.c>
+<FilesMatch "\.(json|md)$">
+Header always set X-Robots-Tag "noindex"
+</FilesMatch>
+</IfModule>
