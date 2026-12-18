@@ -647,7 +647,7 @@ function appPage(rec) {
   const platText = platformList(plats);
   const free = isFree(rec);
   const hasOld = Object.values(rec.versions_total).some((n) => n > 1);
-  const h1 = nameWithFormer(rec); // the H1: the app name (and its former name), then "for <platforms> <version>" in a smaller span
+  const h1 = nameWithFormer(rec); // the H1: the app name (and its former name), then "<version> for <platforms>" in a smaller span
   const latestOf = Object.fromEntries(plats.map((p) => [p, versionsOf(rec, p)[0]]));
   // The version in the <title>: the first platform's, unless another platform's version is the same number without a build suffix.
   const titleVersion = (() => {
@@ -1642,7 +1642,7 @@ ${similarHtml ? '<div class="ov-layout app-layout">\n' : ''}<article data-slug="
 <div class="app-head">
 ${iconHtml}
 <div class="app-head-text">
-<h1>${esc(h1)} <span class="h1-ver"${new Set(plats.map((p) => latestOf[p].version)).size > 1 ? ` title="${esc(latestText)}"` : ''}>for ${esc(plats.map((p) => PLATFORM[p]).join(', '))} ${esc(latestOf[plats[0]].version)}</span></h1>
+<h1>${esc(h1)} <span class="h1-ver"${new Set(plats.map((p) => latestOf[p].version)).size > 1 ? ` title="${esc(latestText)}"` : ''}>${esc(latestOf[plats[0]].version)} for ${esc(plats.map((p) => PLATFORM[p]).join(', '))}</span></h1>
 <div class="title-actions">${safeBadgeWith(badgeScore)}${aiMenu(rec)}</div>
 </div>
 </div>
