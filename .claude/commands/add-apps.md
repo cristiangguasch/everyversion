@@ -18,6 +18,7 @@ Add $ARGUMENTS new apps to everyversion. If no number was given, add 20.
 - **Flathub:** look the app up at `https://flathub.org/api/v2/appstream/<id>`, or search with `POST https://flathub.org/api/v2/search`. Same rule: the name and the homepage or developer must agree. Use `flathub=none` when it is not on Flathub.
 - **Custom source:** only for software winget does not have (see `config/custom-sources.json`). Say so if none of the new apps needs one.
 - **Supplement feed:** a new JetBrains app gets its winget ID and product code added to `products` in the `jetbrains` source of `config/custom-sources.json`, so the releases winget and Homebrew lack are filled in.
+- **Microsoft Store (icon):** when neither the winget manifest, Flathub nor a Homebrew cask is likely to give an icon, look for the app on `https://apps.microsoft.com`. Add `"<slug>": "<product id>"` to `apps` in `config/msstore.json` only when the listing's website or publisher is the app's own; a repackager's listing never goes there. Do it before step 3, so the run picks it up. The script checks the match again before saving.
 - Use `free-to-download` for proprietary apps that are free to download, `slug=` and `name=` when the manifest's PackageName makes a bad slug or name.
 - **Renamed apps:** if a new app turns out to be a renamed one already listed (same publisher and product, new name, sometimes a new winget ID), do not add a second page. Tell me, and follow the rename rule: the URL never changes: keep the old slug (add `slug=<old-slug>` when the new name would make a different one), set `name=<New_Name> formerly=<Old_Name>` in `config/apps.txt` (`app.name` and `app.formerly` for a custom source), and the H1 and `<title>` of the app page and its old-versions page then read "New name (formerly Old name)". `npm run check` fails if they do not. When the rename came with a new winget ID, switch the line to the new ID and add `previous=<OldId>` so the old versions stay on the same page; then verify, link-check and look up the new installers on VirusTotal, and update the app's feature notes.
 - Before running anything, show me the table of winget ID, cask, Flathub ID and the reason for every non-match.
@@ -25,6 +26,7 @@ Add $ARGUMENTS new apps to everyversion. If no number was given, add 20.
 ## 3. Run the full process
 
 - Run `npm run add -- "<Id> [label] cask=<token> flathub=<id>" ...` with all the apps in one call, in the background, logging to a file in the scratchpad. It ingests, reads custom sources and Flathub, validates, fetches icons, verifies installers (SHA-256 and signatures), checks links, looks hashes up on VirusTotal, runs the malware check (MalwareBazaar and CIRCL) on every version, new and old, builds and checks.
+- **Resumed runs:** the icon step only covers apps that were not in `data/apps` when that run started. If the run fails after the ingest and you start it again, the apps from the failed run get no icon. List every new app without an entry in `data/icons.json` and run the icon scripts for them by hand (the five commands in 4c), then `npm run og`.
 - Give me a short progress update at each stage (verify, link check, VirusTotal, malware check, build).
 - Add every new app to `config/categories.json` (one primary category, the right group when the category has groups, `also` where it fits).
 
@@ -54,11 +56,22 @@ Every new app whose latest version has release notes gets `config/whatsnew/<slug
 
 ## 4c. Check each new app's icon and license
 
-**Icon.** `data/icons.json` says where each new app's icon came from (`source`). The order is in README, "App icons": winget manifest, custom source, Flathub, the Mac app, Logo.dev, then the generic GitHub mark.
+**Icon.** `data/icons.json` says where each new app's icon came from (`source`). The order is in README, "App icons": winget manifest, custom source, Flathub, the Mac app, the Microsoft Store, Logo.dev, the website's favicon, then the generic GitHub mark, else no icon. `npm run add` tries them all. To run them by hand, use this order, with the slugs as separate words (zsh does not split an unquoted variable):
 
-- **Logo.dev icons** (`source: "logo-dev"`) are brand logos, so look at each one (open `data/icons/<slug>.png`). Keep it when it is the app's own icon. When it is a company logo (the maker's, not the app's), a wordmark or a banner that cannot be read at icon size, add `logo=none` to the app's line in `config/apps.txt`, delete its entry from `data/icons.json` and the file `data/icons/<slug>.png`, then run `node scripts/icons.mjs <slug>` and `node scripts/macicons.mjs --missing <slug>` so it falls back to the GitHub mark or no icon.
-- **"Still being indexed"**: Logo.dev indexes a domain the first time it is asked about it, which is usual for new apps. Run `node scripts/logodevicons.mjs --missing <slugs>` again a few minutes later, look at what it saved as above, then run `npm run og`, `npm run build` and `npm run check`.
-- **No icon or only the GitHub mark** because the homepage is a code host or shared with other apps: when the app has its own website, set `logo_domain=<domain>` on its line and run the Logo.dev script for it.
+```
+node scripts/icons.mjs <slugs>
+node scripts/macicons.mjs --missing <slugs>
+node scripts/storeicons.mjs --missing <slugs>
+node scripts/logodevicons.mjs --missing <slugs>
+node scripts/favicons.mjs --missing <slugs>
+```
+
+`--missing` only fills apps with no icon or the GitHub mark. **To replace an icon,** first delete the app's entry from `data/icons.json` and its own file `data/icons/<slug>.png` (never the shared `github-mark.svg`), then run the five commands for it. After any icon change, run `npm run og`, `npm run build` and `npm run check`.
+
+- **Logo.dev icons** (`source: "logo-dev"`) are brand logos, so look at each one (open `data/icons/<slug>.png`). Keep it when it is the app's own icon. When it is a company logo (the maker's, not the app's), a wordmark or a banner that cannot be read at icon size, add `logo=none` to the app's line in `config/apps.txt` and replace the icon as above, so it falls back to the favicon, the GitHub mark or no icon.
+- **"Still being indexed"**: Logo.dev indexes a domain the first time it is asked about it, which is usual for new apps. By then the favicon step may have filled the gap, and `--missing` would skip the app. A few minutes later, replace the icon as above, and look at what Logo.dev saved.
+- **No icon or only the GitHub mark** because the homepage is a code host or shared with other apps: when the app has its own website, set `logo_domain=<domain>` (Logo.dev) or `favicon_domain=<host>` (favicon) on its line and run those two scripts for it.
+- **Favicons** (`source: "favicon"`): look at each one too. The maker's logo is accepted here, since the alternative is no icon. When it is wrong or unreadable, set `favicon_domain=<host>` to use another site, or `favicon=none` to turn it off (for example when the GitHub mark says more than the maker's logo), then replace the icon as above. `logo=none` does not turn favicons off.
 - The app page credits Logo.dev in its footer by itself; `npm run check` fails if the credit is missing or misplaced.
 
 **License.** The license comes from the winget manifest's License field, which is sometimes wrong or out of date. Compare it with the project's own LICENSE or COPYING file (and a source file header for "or later"), or the publisher's license page for closed source. When they differ, add `license=<SPDX>` (underscores for spaces, e.g. `GPL-2.0-only_OR_GPL-3.0-only`) and, when the link should change, `license_url=<url>` to the app's line in `config/apps.txt`, then re-read that app with `npm run daily -- --only=<WingetId>` (it runs the full pipeline for that app, Homebrew and Flathub included). The price label follows the license.
@@ -66,7 +79,7 @@ Every new app whose latest version has release notes gets `config/whatsnew/<slug
 ## 5. Report
 
 - One line per new app: platforms, cask, Flathub ID, hash result, signatures, VirusTotal rating, malware check (files checked out of the total, and any listed on MalwareBazaar, old versions included), icon source, and the feature-note count with its `best_for` line.
-- List the Logo.dev icons you kept and the ones you turned off with `logo=none`, any domains still being indexed, and every license you corrected with `license=` (old value, new value, the file that shows it).
+- List the Logo.dev icons you kept and the ones you turned off with `logo=none`, the favicons you kept or turned off with `favicon=none`, any Microsoft Store IDs you added, any domains still being indexed, and every license you corrected with `license=` (old value, new value, the file that shows it).
 - Name any app whose notes came out thin (few official pages, only five points) so I can review it.
 - Call out anything MEDIUM or HIGH risk, with the engines and detection names, and do not change a rating by hand.
 - List failed downloads, new dead links and other problems, saying which belong to existing apps.
