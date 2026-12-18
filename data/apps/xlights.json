@@ -1,0 +1,1429 @@
+{
+  "schema_version": 2,
+  "slug": "xlights",
+  "name": "xLights",
+  "publisher": "xLightsSequencer",
+  "ids": {
+    "winget": "xLightsSequencer.xLights"
+  },
+  "platforms": [
+    "windows"
+  ],
+  "summary": "xLights is a free and open source program that enables you to design, create and play amazing lighting displays through the use of DMX controllers, E1.31 Ethernet controllers and more.",
+  "locale": "en-US",
+  "urls": {
+    "homepage": "https://github.com/xLightsSequencer/xLights",
+    "publisher": "https://github.com/xLightsSequencer/",
+    "support": "https://github.com/xLightsSequencer/xLights/issues",
+    "bug_tracker": "https://github.com/xLightsSequencer/xLights/issues",
+    "release_notes": "https://github.com/xLightsSequencer/xLights/releases/tag/2026.23"
+  },
+  "license": {
+    "name": "GPL-3.0",
+    "url": "https://github.com/xLightsSequencer/xLights/blob/HEAD/License.txt",
+    "spdx": "GPL-3.0"
+  },
+  "pricing": {
+    "status": "open-source",
+    "source": "derived-from-license"
+  },
+  "latest_versions": {
+    "windows": "2026.23"
+  },
+  "last_updated": "2026-12-17",
+  "versions_total": {
+    "windows": 36
+  },
+  "versions": [
+    {
+      "platform": "windows",
+      "version": "2026.23",
+      "release_date": "2026-12-17",
+      "release_notes": "2026.23 — December 17, 2026\nEnhancements\n- kylegrymonprez — Right-click Bulk Edit on the State / Timing Track options of the State effect, and the Phoneme / Timing Track options of the Faces effect, switches all selected effects to that source\n- ryanbuzzanca — Faster rendering, mostly on large models, video matrices, model groups, canvas layers and models with model blending on; Video effects also render faster on Windows and Linux\n- ryanbuzzanca — Faster layer blending on a discrete graphics card (Windows, Linux and Intel Macs)\n- ryanbuzzanca — Faster rendering of a layer blur of 2 (and small blurs on small buffers) on effects that render on the CPU, such as Fire on a whole-house group\n- ryanbuzzanca — Rendering sequences with many video clips uses less memory, and on Windows less CPU and far fewer threads\n- ryanbuzzanca — Faster saving of large rendered sequences in zstd .fseq format, mostly on Windows\n- dkulp — DMX moving heads: zoom, iris, focus and frost channels and shutter ranges (closed, open, strobe, pulse, random). The preview draws a round beam that zooms, softens and strobes, the Moving Head effect has a Beam tab to drive them, and GDTF import maps them (plus the dimmer)\n- dkulp — DMX moving heads: up to two gobo wheels with named slots, using 18 built-in gobo images or image files (including SVG; a file picked from outside the show and media folders is copied into the show's gobos folder), with shake and index/spin rotation (16 bit with a fine channel). The preview projects the gobo into the beam, the Moving Head effect picks, rotates and shakes it, and GDTF import maps the wheels with their gobo images\n- dkulp — DMX moving heads: prisms (slots with a facet count, ring or linear, and index/spin rotation) and colour wheel split colours and scroll ranges. The preview (3D and the flat top/side views) fans the beam into facets and splits or scrolls the wheel colours, the Moving Head effect picks and rotates the prism and scrolls the wheel, and GDTF import maps prism and colour wheels\n- dkulp — New DMX Light Bar model (Add DMX > LED Bar, Blinder, Strobe Bar or Moving Bar): a grid of cells that each repeat the same channels (red, green, blue, white, amber, UV, cell dimmer, strobe, tilt and zoom), with master dimmer, shutter/strobe, tilt, zoom and fixed channels before or after the cells. Pixel effects drive the cells directly while the dimmer and shutter are held open, each cell is one pixel in model groups, and the DMX effect still writes the raw channels. The preview shows the lit cells, with beams in 3D that follow the zoom. Tilt turns the whole bar or each cell at the fixture's travel time, other models can ride the bar's tilt, and Check Sequence warns when a tilt is asked to move too fast. White, Amber, UV and cell Strobe channels get their own submodels so an On or any pixel effect can drive them (Submodels > Import > Add Default SubModels adds them to an existing bar)\n- dkulp — DMX Servo / Servo 3D: a Per Servo buffer style, and one slot per servo in model groups, so pixel effects (Bars, Wave, chases) move servo props. Servos can be pneumatic cylinders (single or double acting) with extend and retract times, and servos can have a travel time, both shown in the preview. Check Sequence warns about cylinders sent back mid-stroke, servos asked to move too fast, too many cylinders moving on one air supply and cylinders left extended at the end. DMX Skull servos get the same drives, travel times and checks\n- dkulp — New DMX Snow Machine and Bubble Machine models (Experimental): output and fan channels (the fan held, following the output, or left to the DMX effect), RGB lights on bubble machines, a preview of flakes that drift down and bubbles that sink, wander and pop, and Check Sequence warnings for running with too little fan or too long. Bubble-haze machines get a haze channel that fills the bubbles with fog, with a warm-up check\n- dkulp — DMX Fountain water acts more like real water: air drag shortens and rounds the arcs, a pump can have a start delay, a separate fall time and an instant first jump, a jet coming back up into its own falling water bursts into spray, and jets aimed at each other meet, splash and fall where they hit\n- dkulp — DMX Fountain, Cold Spark, Flame, CO2 and other emitter models can be laid out as a ring with a centre nozzle (with its own max height), a square or a grid, numbered in reverse, and drawn with a pool\n- dkulp — New DMX Channels setting in Layer Blending lets an effect drive only the output (height, fire, valves, aim) or only the lights of DMX fountain, emitter, light bar and servo models, leaving the rest to the layers below\n- dkulp — DMX Flame and Cold Spark: one safety / arm channel shared by every head, among the model's channels or at its own address (a separate safety box). Cold Spark gets an On/Off fire mode, ignition delay and Check Sequence limits for the shortest trigger, longest firing and time between shots; Flame gets a limit for every head burning at once\n- dkulp — New Enable SFX Output setting (Preferences > Output; on iPad, the Layout editor's output settings), off by default: until it is turned on, xLights sends 0 to flame, cold spark and CO2 models while outputting to lights\n- dkulp — GDTF import: CMY colour mixing, pan/tilt fine channels (even when not next to the coarse one) and their travel, and channels whose functions depend on a mode channel use the default mode's functions\n- dkulp — GDTF import: fixtures made of repeated cells without pan (LED bars, battens, blinders, moving bars) become DMX Light Bars, with the cell grid, tilt and zoom ranges, shutter ranges, and mode or control channels held at their default values\n- alex,heffneil — FPP Connect: new Only Show Configured FPPs option lists only the show's controllers, their FPP proxies and the FPPs added by IP. Other FPPs found on the network are hidden and are not asked for a password\n- dkulp — FPP Connect retries a request an FPP doesn't answer, and an FPP that stops answering is reported once and skipped instead of failing at every step\n- heffneil — The startup splash shows what the show folder is loading. On macOS, when the show folder's files have not downloaded yet from iCloud Drive, Dropbox or another sync app, startup offers Wait / Choose a Different Show Folder / Quit\n- scott — Batch Render flags sequences with missing referenced files or relocated media as they render, in a new Issues column in the render progress window\n- scott — Batch Render: new Check for Missing/Relocated Files option (on by default, remembered) to skip that check, which can be slow on network or cloud show folders\n- scott — Model Group panel: the layout, camera, grid size, preview and centre offset settings moved into a collapsible More Settings section (remembered between sessions); the Show... filter checkboxes for the models list stay visible\n- dkulp — The bar above the sequencer that shows AI assistants and scripts editing the sequence has one row per client instead of one per edit session, scrolls past three rows, and has Close to remove a finished client. Undo last / Undo all reach back across all of that client's sessions\n- ryanbuzzanca — Automation: exportVideoPreview takes an optional start and end (ms) to export only part of the sequence\n- ryanbuzzanca — Automation: getModelWiring answers quickly on large layouts and lists only the first few overlapping models per model (new onlyProblems and overlapsDetail options), so an AI agent gets a usable reply right after adding many models\n- dkulp — Automation: exportFrame, exportLayoutImage and exportClip draw the picture with the house preview's own GPU drawing (pixel styles and sizes, DMX fixtures, meshes); \"renderer\":\"cpu\" keeps the dots\nBug Fixes\n- derwin12 — Curtain Open dropped a column on its first frame and was fully open one step before the effect ended\n- derwin12 — A new Faces effect picked \"Default\" instead of the model's first face definition\n- kylegrymonprez — Bulk editing a slider by typing a value saved it unformatted (1.5 instead of 1.50), so matching effects were stored as different effects in the sequence file\n- kylegrymonprez — Bulk editing the State, Phoneme or Timing Track of State and Faces effects left the old choice in place, so the effects kept rendering the old setting\n- ryanbuzzanca — Clicking a State or Faces effect added by an AI assistant (MCP) could switch it to its timing track option and leave the prop dark\n- derwin12 — State names with capital letters (from imported .xmodel or GDTF fixtures) never lit in the State effect (#7498)\n- ryanbuzzanca — States created when importing a GDTF fixture (colour wheel, gobo and other channel sets) output nothing in the State effect\n- ryanbuzzanca — Text effect countdowns to a date in 'm' or 's', 's' and 'h:m:s' formats left out whole days, so a date days away could count down from under a day, or show seconds\n- ryanbuzzanca — Text effect: accented and other non-ASCII letters (Ñ, É, ¿, €...) and emoji (skin tones, flags...) drew as \"�\" or in pieces with two or more palette colours or with vertical text\n- ryanbuzzanca — Rendering could differ from run to run: Twinkle, Snowflakes and similar effects sometimes ran one frame ahead for the rest of the effect\n- dkulp — A transition such as Fold or Swap on a submodel's bottom layer could show the model below as it was a frame earlier, and render differently each time with the GPU on\n- dkulp — A submodel canvas effect that starts from Blend could hide a layer of a Duplicate effect with Include Submodels\n- dkulp — A value-curve sub-buffer on a Per Model group effect now covers the same part of the group as the same fixed sub-buffer\n- ryanbuzzanca — Model groups using Horizontal or Vertical Stack - Scaled with an inactive member squeezed the other models and left the end of the buffer unlit",
+      "release_notes_url": "https://github.com/xLightsSequencer/xLights/releases/tag/2026.23",
+      "manifest_version": "1.28.0",
+      "manifest_dir": "manifests/x/xLightsSequencer/xLights/2026.23",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "inno",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/xLightsSequencer/xLights/releases/download/2026.23/xLights64_2026_23.exe",
+          "host": "github.com",
+          "filename": "xLights64_2026_23.exe",
+          "sha256": "e3beca98cf20e4273f4fa9c3844d4699ed339547182f818d9583466e2d792194",
+          "product_code": "xLights_is1",
+          "elevation_requirement": "elevatesSelf",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "silent": "/sp- /verysilent /norestart",
+            "silent_with_progress": "/sp- /silent /norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_version": "2026.23",
+              "product_code": "xLights_is1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2026.22",
+      "release_date": "2026-12-08",
+      "release_notes": "2026.22 — December 8, 2026\nEnhancements\n- dkulp — Experimental, subject to change - New DMX Fountain model: a line or ring of variable-height water jets with optional valve and RGB/RGBW light channels, previewed as a water spray that splashes up and foams where it lands\n- dkulp — Experimental, subject to change - New DMX Cold Spark model: a line or ring of cold spark machines with an optional arm channel (value window and on value), previewed as sparks that hang, drift down and burn out\n- dkulp — Experimental, subject to change - New DMX Flame model: a line or ring of flame projectors with on/off or variable-height fire and an optional safety channel (value window and on value), previewed as a flame that flares up, flickers and burns off. A Poofer style rolls each burst off as a fireball that floats up and burns out\n- dkulp — Experimental, subject to change - New DMX CO2 Jet and DMX Smoke Machine models, previewed as white vapour jets that billow and vanish, and as smoke that drifts into a cloud or, for low fog, settles into a layer along the ground\n- dkulp — DMX Fountain and Cold Spark models have a \"Per Head\" render style so pixel effects (Bars, Shimmer, Single Strand, ...) can drive the heads: brightness sets the height (between each model's start and max values, so pumps that differ can be evened out), colour sets the lights, and a lit pixel opens the valve / arms the machine. In a model group every head works the same way, whatever the group's render style\n- dkulp — DMX Fountain and Cold Spark heads can be aimed: a fixed tilt and pan with Same, Outward, Inward or Alternate patterns (leaping jets, converging rings, crossing jets), and optional pan and tilt channels for moving nozzles. Fountain jets can be drawn as a spray of drops or as a smooth laminar stream\n- dkulp — Check Sequence checks DMX Fountain, Cold Spark, Flame, CO2 Jet and Smoke Machine output against per-model hardware limits: valves or pumps switched too fast, sparks fired while disarmed or before warming up, fire outside the safety window or from a flame model with no safety channel, flame burns or CO2 blasts that are too long, flames burning too often, and smoke machines run too long without a break\n- dkulp — Models can follow a moving part of a DMX Servo, Servo 3D or Skull model in the house preview (Motion Parent), so pixels on a waving arm or a pop-up skull move with it. A whole prop (servo plus its pixels) can be shared as one multi-model .xmodel\n- dkulp — Exported .xmodel files carry the images, 3D meshes (with their materials and textures) and matrix face images the models use, so they work when shared; importing one puts the files in the show's modeldownload folder\n- dkulp — Export a model or model group as an fseq that holds only its channels (row heading Export menus, desktop and iPad)\n- MrPaulAR — Check Sequence reports video and audio files in formats that will not work on upcoming versions or on iPad, with an option to turn the check off\n- scott — Model group editor: compact Group Settings layout, and the group can be renamed directly from its Name field\n- scott — Color preferences for the Import Effects compare previews (background, vendor model, your model and the rest of the model) so they can be made visible in dark mode\n- scott — Taking a sequence's audio from an .xsqz/.zip package adds that package to Import > Open Original File\n- derwin12 — Controller spreadsheet exports can include start / end NULL pixels as their own cells before / after each model (new \"Model NULL Pixels\" field; always on for iPad)\n- frenchmakers — Controller discovery remembers each device's id (FPP uuid, ESPixelStick and WLED MAC) and updates the controller's IP address when the device comes back on a new one\n- dkulp — Live collaboration (beta, off by default): host or join a session on the local network and edit one sequence together (File > Collaborate)\n- dkulp — Live collaboration: the layout and controllers can be edited during a session too; single-model editors (submodels, faces, states, custom model...) lock for others\n- dkulp — Live collaboration: host or join a session over SharePlay (FaceTime or Messages) to work with people who aren't on the same network\n- dkulp — Live collaboration: the host can make people view-only, and rows can be assigned to one person so only they can edit them (right- click a row heading)\n- dkulp — Live collaboration: if the host drops out, another participant takes over and the session carries on (local network and SharePlay)\n- dkulp — Live collaboration on Windows and Linux: host and join local- network sessions with Macs and iPads; join by address where the network can't be browsed\n- dkulp — Automation (xlDo, MCP, Lua) can edit the open sequence live, each command one undo step: read and write timing tracks and lyrics, add / change / move / delete many effects at once, insert and delete layers, clear a time range, find effects by row, type or time, look up each effect's setting keys, ranges and choices, and undo / redo. Edits sent over the network need the user's approval first (an edit session, optionally limited to some rows; Tools > End Automation Edit Sessions stops it)\n- dkulp — Automation can also edit song structure, sequence rows, embedded media, effect symbols, sequence faces and tags, copy or move effects between rows, import another sequence with a mapping (no dialog), change the sequence length, cut time out or insert space across every row, and add, rename or remove alternate audio tracks\n- dkulp — Automation: effects on strand and node rows can be read and edited, clips can be exported as animated GIFs, and every value curve type can be described\n- dkulp — Automation can show what it did: pictures of a frame or of the layout from the front, a 3D camera or any angle (also as images over MCP), contact sheets and MP4 clips of a time range, each light's colour, render status, and model positions and details\n- dkulp — Automation can set up the layout live, after you allow it: place, size and rotate models and view objects in 3D, add, rename and delete models, groups and view objects (such as a house mesh), set any model property, wire models to controller ports or start channels, edit model sets, set preview backgrounds, canvas size and 2D/3D, author submodels, faces and states, and save the layout; each change is one layout undo step\n- dkulp — Automation can describe each model type's settings and DMX channels, report the layout's real-world scale from its ruler (and take feet or metres), and analyse the music (loudness, beats, onsets, highlights) or save that as a timing track\n- dkulp — Automation clients show up like collaborators: a bar in the sequencer names each one and what it is working on, its rows are highlighted in its colour, and Stop, Undo last and Undo all take back only its changes (refused where you changed the same thing since); Undo in the Edit menu still undoes everything in order\n- dkulp — The MCP server supports protocol versions 2025-11-25 and 2026-07-28 and answers with the client's own version when it supports it; bad tool arguments come back as a tool error\n- dkulp — iPad - The Render Style choice lists the styles the effect's model offers, not a fixed three\n- dkulp — iPad - Live collaboration (beta, off by default): host a sequence or join one from the sequence list and edit it together with Macs and iPads on the same network\n- dkulp — iPad - Live collaboration: edit the layout and controllers during a session, with view-only participants and rows assigned to one person\n- dkulp — iPad - Optional automation API (Settings > Automation, off by default): assistants such as Claude Desktop or Claude Code can edit the open sequence live over MCP or xlDo, after you allow them, while xLights is on screen; it answers only on the iPad unless Access from is set to Other computers too, and Settings shows the address to connect to\n- dkulp — iPad - The automation API can also save the sequence, render it, turn output to the lights on and off, and report the show folder, open sequence and controllers\nBug Fixes\n- Upercat — Sequencer: keep previously selected effect edges when adding to the selection with Ctrl+drag\n- dkulp — Sequencer: fix a possible crash when undoing during a Ctrl+drag selection\n- ryanbuzzanca — Scrolling the Sequencer row headings on a large show is fast again with Group Effect Indicator on (#7476)\n- ryanbuzzanca — An Average blend layer with a fade no longer flashes the layers below to full brightness on its last fade-out frame (or dips on its first fade-in frame)\n- ryanbuzzanca — One-frame effects with a Brightness, Hue/Saturation/Value adjust or Sparkles value curve could come out black or the wrong colour (worse on Windows)\n- ryanbuzzanca — macOS/iPad: Shader effects from the Black Cherry Cosmos family (Space Is The Place, Simply Nebulous, Cosmic Journey...) no longer flash solid for one frame (#7486)\n- dkulp — Morph could leave a few pixels at the far end of a sweep dark\n- derwin12 — Scaled Faces and Pictures images are no longer blurred; they keep hard pixel edges again (#7458)\n- dkulp — Windows/Linux: fix a possible crash when a Shader effect is edited while it is rendering\n- heffneil — macOS/iPad: rendering no longer stalls on online-only cloud files (Faces, Pictures, ...) when the cloud provider (Dropbox, iCloud, ...) is paused or offline; they are used on a later render once they arrive. Check Sequence flags Faces images that haven't downloaded\n- dkulp — After a Duplicate effect rendered, effect backgrounds in the grid (such as the Servo position line) stopped appearing until xLights was restarted\n- dkulp — The Servo effect's position line now shows in the grid before the sequence is rendered, and when the effect has no palette colors selected\n- scott — Fix loading a data layer with a relative path next to the xsq when it is not in the show folder root\n- dkulp — Renaming a submodel lost the effects on its row in the open sequence; the row is now renamed with it",
+      "release_notes_url": "https://github.com/xLightsSequencer/xLights/releases/tag/2026.22",
+      "manifest_version": "1.28.0",
+      "manifest_dir": "manifests/x/xLightsSequencer/xLights/2026.22",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "inno",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/xLightsSequencer/xLights/releases/download/2026.22/xLights64_2026_22.exe",
+          "host": "github.com",
+          "filename": "xLights64_2026_22.exe",
+          "sha256": "86d6ba596f075b58d6d615f37508f64bb54058666ba5c515a3a14f12a61865f8",
+          "product_code": "xLights_is1",
+          "elevation_requirement": "elevatesSelf",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "silent": "/sp- /verysilent /norestart",
+            "silent_with_progress": "/sp- /silent /norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_version": "2026.22",
+              "product_code": "xLights_is1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2026.21",
+      "release_date": "2026-11-24",
+      "release_notes": "2026.21 — November 24, 2026\nEnhancements\n- dkulp — Layout, controller and effect preset changes saved by someone else to a shared show folder are merged with yours when you save: you choose only where you both changed the same thing, or where they deleted a model the open sequence has effects on (keep it, delete it with its effects, or map the effects to another model), and a report lists renames and broken references\n- dkulp — Shared show folders: changes someone else saves to the layout, controllers or effect presets are brought into the open show once playback stops, merged with your unsaved edits; where you both changed the same thing, a status bar notice offers Review\n- dkulp — Shared show folders: warn when opening a sequence someone else has open, and show who else is editing the layout or controllers in the status bar\n- dkulp — Warn instead of silently overwriting layout, controller, preset or sequence changes saved by someone else to a shared show folder\n- dkulp — Autosaves in a shared show folder are kept per computer and only offered back on the computer that wrote them; restoring one no longer discards changes someone else saved since (merge them, save as a copy, or restore anyway)\n- dkulp — Opening a sequence saved before models were renamed in the layout (here or by someone sharing the show folder) renames its rows to match instead of asking about missing models\n- dkulp — Offer to merge the conflicted copies Dropbox, iCloud, OneDrive, Google Drive or Syncthing leave of the layout, controller or preset files; the copy is then moved to the Backup folder\n- dkulp — Show files are saved in one step, so a crash or a sync client never sees a half-written file; tags, permissions, creation date and hard links are kept\n- dkulp — Undo now covers adding, deleting, renaming and reordering timing tracks, adding, removing and reordering models in the sequence, timing imports, tags, song structure and sequence face edits\n- dkulp — Import Effects (every format, and the automation import commands) can be undone in one step, including the timing tracks, models, images and faces it added\n- dkulp — Shift Effects, Shift Effects And Timing, Shift Selected Effects, Convert Data To Effects, Promote Node Effects and the clearModelEffects / cloneModelEffects automation commands can be undone in one step\n- dkulp — Creating, linking, unlinking, renaming and deleting effect symbols and Convert Symbols to Effects can be undone\n- dkulp — Sequence media edits can be undone: add, embed, extract, rename, remove, re-embed, re-select, bulk find/copy, embed/extract all, and removing unused media and AI images\n- Upercat — Custom Model: drag with the middle mouse button to pan the grid (#7416)\n- derwin12 — Layout: Esc exits the active model drawing tool (e.g. Single Line)\n- scott — Lyrics: Generate AI Image for Phrase adds a Pictures effect with an AI-generated image for the phrase's time range\n- scott — Controller Visualiser: drag a port's label onto another port to move all its models there, or onto the model pool to remove them\n- derwin12 — FPP Connect: the upload log and Completed list show whether each controller's media was uploaded (with its size), already up to date, or not found\n- heffneil — FPP Connect upload window: draggable divider between the controller gauges and the Completed list, which now gets any extra window height\n- PeteMatthews — ILightThat controllers: upload grouping, zig zag and start/end null pixels, and refuse settings the board's firmware does not support\n- dkulp — iPad - Layout, controller and effect preset changes saved by someone else to a shared show folder are merged with yours when you save: you choose only where you both changed the same item, or where they deleted a model the open sequence has effects on (keep it, delete it with its effects, or map the effects)\n- dkulp — iPad - Shared show folders: changes someone else saves to the layout, controllers or effect presets are brought into the open show once playback or a drag ends, merged with your unsaved edits; where you both changed the same thing, a banner offers Review. Can be turned off in Settings\n- dkulp — iPad - Shared show folders: warn when opening a sequence someone else has open (open anyway or read-only), and show who else is editing the layout or controllers in the layout editor\n- dkulp — iPad - Warn instead of silently overwriting layout, controller, preset or sequence changes saved by someone else to a shared show folder\n- dkulp — iPad - Autosaves in a shared show folder are kept per device and only offered back on the iPad that wrote them; restoring one no longer discards changes someone else saved since (save as a copy or restore anyway)\n- dkulp — iPad - Timing imports, new timing tracks (every type, including AI lyrics, tempo, chords and onsets), renaming, deleting and making a timing track variable, moving rows, tags, sequence faces and song structure edits can be undone and redone\n- dkulp — iPad - Import Effects, SuperStar import and Import Lyrics can be undone in one step, including the timing tracks, models, images and faces they added\n- dkulp — iPad - Renaming and deleting effect symbols and Convert All Symbols to Effects can be undone\n- dkulp — iPad - Media manager edits can be undone: add, embed, extract, rename, remove, re-embed, replace, embed/extract all, and removing unused media and AI images\n- dkulp — iPad - Song structure boundaries can be dragged in the waveform strip; each drag is one undo step\nBug Fixes\n- dkulp — Undo could change or delete the wrong effect after some edits, lose effects deleted from a layer that was later removed, and do nothing after a timing track was renamed\n- dkulp — Undo of effect settings panel changes restores the effect exactly, including its type and settings added or removed; changes to a second effect of the same type could not be undone; edits after a pause of over a second are their own undo step\n- dkulp — Undo of removing a layer brings back the layer's name and effects\n- dkulp — Split Effect and Paste as Layers are undone in one step (the first Undo after a split did nothing); a Morph assist double-click can be undone\n- dkulp — Undo of Auto Label and Convert Effects To restores the previous label or effect type; undo of deleting an effect linked to a symbol keeps it linked; the automation deleteEffect command can be undone\n- dkulp — Undo of Import Lyrics and Breakdown Phrases/Words restores the timing track's previous layers instead of leaving them empty; Remove Words/Phonemes can be undone\n- dkulp — Servo linked start/end values: undo takes back the change to the neighbouring effect along with the edited one\n- dkulp — Shift Effects no longer moves locked effects (Shift Selected Effects could leave one before the start of the sequence)\n- dkulp — Promote Node Effects no longer adds an empty layer when nothing can be promoted\n- MrPierreB — Bulk editing a DMX channel slider could clear value curves on unrelated channels of other selected effects\n- dkulp — Bulk editing a setting could crash when a submodel or strand row held effects of an unknown type\n- dkulp — Adding or removing layers on a submodel or strand row while it rendered could crash\n- dkulp — SingleStrand FX with exactly 6 colours on the Default or \"* Color Gradient\" palette could crash, and its gradient left out colour 5\n- derwin12 — Layered Arches with an Inside starting location rendered Strand effects on the wrong nodes when the layers had different sizes\n- MrPierreB — Moving Head Adv: position zones were not applied when the effect was on a group containing the model\n- derwin12 — Moving Head Adv: the position zone indicator ring stands upright around the yoke again instead of lying flat around the base\n- derwin12 — Select Effects listed models with no effects matching all of the Effect Type, Render Style, time and colour filters\n- derwin12 — Effect Presets: presets saved with a timing track selected showed a black preview instead of the animated GIF\n- NotAFlightRisk — AI Lyrics from Audio could add a very short word as a zero-length mark on 50 ms sequences\n- dkulp — AC mode: turning lights off over a range that fully covered a locked effect could hang xLights\n- dkulp — Saving pixel edits to an embedded image from the Pictures assist window was silently discarded\n- dkulp — Extract All left SVG, shader and text media under their old name while effects were pointed at the extracted file\n- dkulp — Renaming embedded media to a path effects already use (but that isn't embedded) no longer fails with \"already in use\"\n- alex — SubModels: Import Custom Model Overlay ignored the chosen alignment column and placed the overlay upside down; all 9 positions now work\n- alex — SubModels: Import Custom Model Overlay filled in the empty cells of the outline, importing it as a solid block instead of its shape\n- dkulp — Generate Custom Model could crash when the video returned too few frames\n- derwin12 — Print Layout printed a different, shifted part of the layout than the dialog's preview showed\n- dkulp — Bulk Edit Properties could crash when closed while a property was still being edited\n- dkulp — LOR S5 import: Marquee took its speed from the wrong field\n- dkulp — LMS import: channels with the same name on different networks got identical names\n- dkulp — HLS import: strand names lost their last character, so Map CCR/Strand found no nodes\n- derwin12 — Layout Controllers page: the selected controller's red/green status light refreshes on its own (and when clicked) without setting a ping interval\n- derwin12 — FPP Connect no longer adds uploaded .eseq effect files to the selected playlist as sequences (#7411)\n- derwin12 — FPP Connect with \"Keep window open\" added sequences from earlier uploads to the playlist, not just the ones selected (#7395)\n- derwin12 — FPP Connect: an effect sequence with no channels on a controller reports \"Skipped - no channels on this controller\" instead of \"Already up to date\"",
+      "release_notes_url": "https://github.com/xLightsSequencer/xLights/releases/tag/2026.21",
+      "manifest_version": "1.28.0",
+      "manifest_dir": "manifests/x/xLightsSequencer/xLights/2026.21",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "inno",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/xLightsSequencer/xLights/releases/download/2026.21/xLights64_2026_21.exe",
+          "host": "github.com",
+          "filename": "xLights64_2026_21.exe",
+          "sha256": "b097d3635bc6cb3ac5c8d1b6b9a73028db992873ae3fd5f1b2bb7a01559eb803",
+          "product_code": "xLights_is1",
+          "elevation_requirement": "elevatesSelf",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "silent": "/sp- /verysilent /norestart",
+            "silent_with_progress": "/sp- /silent /norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_version": "2026.21",
+              "product_code": "xLights_is1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2026.19",
+      "release_date": "2026-10-23",
+      "release_notes": "2026.19 — October 23, 2026\nEnhancements\n- dkulp — Bars: new \"Custom\" direction with an Angle slider (-180 to 180) to move the bars in any direction\n- dkulp — Pictures effect can use SVG images, drawn sharp at the model's size\n- dkulp — Palette and effect colour buttons preview the colour live while the colour picker is open, and Cancel restores the original\n- dkulp — Palette menu: new \"Update Only Colors\" applies just the palette colours to the selected effects, leaving each effect's palette checkboxes as they were\n- derwin12 — Find Possible Source Effects is available from any view; opening a result for a model not in the current view switches to Master View\n- derwin12 — Tools > Generate Moving Head Effects adds white moving head effects (section sweeps, chorus ping-pong, outro, dark pre-position links) from bars and sections timing tracks\n- derwin12 — Windows: Stem separation adds Guitar and Piano stems (the 6-stem model is downloaded the first time either is picked)\n- derwin12 — Faster renders for sequences with large models or groups set to Render Disabled\n- dkulp — Import Effects: unsupported imported videos (e.g. AVI) can be converted during the import instead of on the next open\n- dkulp — LOR S5/S6 import: effects on LOR motion-row regions (strands, tiers, columns) land on the matching part of the model, later LOR rows draw on top, Single Block imports as Morph, embedded pictures and GIFs are carried into the sequence, and starfield, moving shapes, spin fade and simple shape effects are no longer dropped; imported effects use as few layers as possible\n- dkulp — LOR S5/S6 import: custom motion rows (bows, outlines, arms, stripes...) are listed as their own sources so they can be mapped to submodels or groups instead of covering the whole model\n- dkulp — LOR S5/S6 import: sketch effects (singing faces, drawings) import as SVG pictures instead of empty Sketch effects\n- dkulp — LOR S5/S6 import: singing faces get lip-sync timing tracks built from their mouth shapes (one per voice), and each face can be mapped onto a model as a Faces effect driven by that track\n- heffneil — The Faces, States and SubModels \"Import From Model\" pickers have a filter box to narrow a long model list\n- derwin12 — Layout Controllers tab: clicking a model in the preview switches to the Models (or Groups) tab with that model selected\n- dkulp — \"Promote to Base Show Folder\" on models, groups, 3D objects and controllers copies them (and what they depend on) into the base show folder and links them\n- heffneil — Pin favorite show folders with a name in the Directories dialog and switch to them from File > Favorite Show Folders\n- heffneil — Batch Render shows a window with each sequence's result and time, overall progress and time left, a Stop button, and Copy Results\n- heffneil — FPP Connect upload window shows the current step and sequence, time left, and a list of each finished step and sequence with per- controller results (Keep Open)\n- derwin12 — FPP Connect remembers the Keep Open setting\n- dkulp — Controller Connection: \"LOR Enhanced\" protocol on FPP controllers' serial ports. Models take a Unit ID and Start Pixel instead of a channel, long strings carry on into the next unit ID, and uploading configures FPP's LOR Enhanced output; Check Sequence flags two models on the same pixels of a unit\n- dkulp — FPP string capes and hats: models can go on USB serial adapters plugged into the controller (ttyUSB0-7, ttyACM0-3) as well as the cape's own serial ports. Uploading turns off a serial output xLights wrote earlier once its port has no models, and adapter ports stay put when a reboot renumbers the adapters (on an FPP that reports its serial devices)\n- dkulp — Automation: importSuperStar (with all import dialog options, plus \"replace\" to clear the model and its unused media first), clearModelEffects and removeUnusedMedia, for re-importing after a model's size changes\n- dkulp — Automation: importS5Sequence imports a LOR .loredit with a mapping file and/or auto map, without the mapping dialog\n- dkulp — iPad - Controller visualizer: drop a model on the top half of a row to put it before that model, and Move to Front puts a model at the head of its port\nBug Fixes\n- derwin12 — Some shaders rendered as random noise since 2026.13\n- dkulp — Shader effects on a buffer larger than the GPU texture limit now show yellow instead of crashing\n- dkulp — Windows: fix Shader effect crashes with background shader rendering enabled\n- derwin12 — Bars: the gradient no longer picks up extra hues (rainbow) when the layer blending is anything other than Normal\n- dkulp — Windows/Linux: Bars gradient colours rendered on the GPU (Vulkan) now match macOS and CPU rendering\n- derwin12 — Chroma Key no longer turns transparent areas of the layer black, which hid the layers below when the effect didn't cover the whole buffer (#7195)\n- derwin12 — Pictures: Loop Animated GIF and Suppress GIF Background are no longer lost when copying and pasting the effect\n- derwin12 — Moving Head Adv: Position Zone colours and the zone indicator no longer show in the preview when Enable Position Zones is off; the indicator ring is now sized to the model base\n- derwin12 — Fix crash rendering a Butterfly effect whose Bkgrd Skip was saved as 0\n- dkulp — Butterfly: fix crash (Intel Macs with AMD GPUs) and wrong output on buffers more than 65535 pixels wide or high, e.g. Single Line on a large matrix\n- dkulp — Fix crash rendering a Music effect that starts before the beginning of the sequence\n- derwin12,dkulp — Fix crash rendering a model group with a very large buffer (e.g. Horizontal/Vertical Stack - Scaled on a big group); the buffer size is now capped\n- derwin12 — Model groups whose models sit in a near-perfect row (e.g. a row of floods) could build a giant render buffer and render very slowly\n- derwin12 — Fix crash when the render cache folder or its files are damaged\n- dkulp — Fix crash when a sequence starts rendering while it is still being opened (e.g. after picking missing audio in the settings dialog)\n- derwin12 — Switching audio tracks while a sequence is playing now moves playback to the new track instead of leaving the previous track playing (#7188)\n- dkulp — macOS/iPad: fix crash closing a sequence or changing its audio while another audio track was playing\n- derwin12 — Display Elements: Show All / Hide All / Hide Unused now stick for timing tracks instead of going hidden again after editing a timing track\n- derwin12 — Fix crash adding an Audio Tempo or Audio Chords timing track from the Add Timing Track dialog\n- dkulp — Fix crash drawing the waveform after the selected effect was deleted outside the grid (e.g. by an import)\n- dkulp — Fix crash clicking a Search result whose effect was deleted after the search\n- dkulp — Fix crash dragging an effect from the toolbar over the Effect Presets window\n- dkulp — Fix crash in the effect Assist panel after the effect's model was changed in Layout\n- dkulp — Fix crash playing a model group after Replace Model in Layout\n- dkulp — macOS: picking a colour in the system colour picker and clicking OK no longer shifts the colour\n- derwin12 — Fix crashes reported against 2026.18: FPP Connect with an invalid reply, Falcon V4/V5 controllers whose status query times out, controller discovery when FPP and DDP both answer from one IP, HinksPix export of a damaged FSEQ, the Fire effect on oversized buffers, loading a corrupt FSEQ, Check Sequence with effects on models missing from the layout, dragging an effect after the timing rows changed, playback/scrub after the previewed model was removed, the 3D layout after switching show folders, the Video effect preview, and the New Sequence wizard\n- dkulp — Package Sequence could leave out shader, video and other media files used by effects added since the sequence was opened (e.g. by Import Effects or paste)\n- dkulp — Import Effects: copied images, videos, shaders and faces are stored show-relative, so the next open no longer reports them all as relocated\n- derwin12 — Fix crash importing effects from a zip, or opening a sequence, whose file names use old Windows/DOS accented characters\n- derwin12 — Fix crash opening a sequence whose media file name contains characters Windows can't map\n- dkulp — Fix crash when a batch render or automation request closed the sequence while the Import Effects dialog was open\n- dkulp — SuperStar import: effects that overlap on one SuperStar layer no longer land behind other layers' effects, and re-importing no longer reuses old images sized for the previous model\n- dkulp — LOR S5/S6 import: effects with an Overlay mix no longer import invisible or at half brightness, bars and spirals move at LOR's speed, curtains finish with the effect, and diagonal bars, text colour, meteor colours and single-colour washes convert correctly\n- dkulp — Convert: fix crash converting a LOR sequence whose channels exceed the xLights controllers\n- derwin12 — Circle models with an Inner starting location and different layer sizes put the outer layer's nodes on the inner ring\n- derwin12 — Multi-string Cube models showed every node on string 2 in the wiring view and controller port highlighting (#7248)\n- derwin12 — Multi-layer arches from pre-2026 layouts lost their Zig-Zag Layers setting when opened\n- derwin12 — Older DMX models from the vendor download library (and old shows) failed to load with \"Unknown Model Type: DMX\"\n- dkulp — Fix crash loading a layout containing older DMX Moving Head 3D models\n- derwin12 — Align Front/Back on boxed models (matrices, trees, etc.) uses the pixels' actual depth, so flat models line up at the same depth\n- derwin12 — Model Sets can no longer mix base show folder models with the show's own models; existing mixed Sets are held in place\n- derwin12 — Model previews (e.g. the Submodels node layout) could get stuck panning with no mouse button held\n- DPattee — Layout: Add Object is available on startup when the layout is already in 3D on the Default preview",
+      "release_notes_url": "https://github.com/xLightsSequencer/xLights/releases/tag/2026.19",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/x/xLightsSequencer/xLights/2026.19",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "inno",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/xLightsSequencer/xLights/releases/download/2026.19/xLights64_2026_19.exe",
+          "host": "github.com",
+          "filename": "xLights64_2026_19.exe",
+          "sha256": "a95761e4977f4e7207ab67cdffe93dc9e969509207ce76b5aba820fa3f1d70aa",
+          "product_code": "xLights_is1",
+          "elevation_requirement": "elevatesSelf",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "silent": "/sp- /verysilent /norestart",
+            "silent_with_progress": "/sp- /silent /norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_version": "2026.19",
+              "product_code": "xLights_is1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2026.18",
+      "release_date": "2026-10-02",
+      "release_notes": "2026.18 — October 2, 2026\nEnhancements\n- AGFazio — Sequencer grid: Shift now holds timing in place while dragging, and a collision slide stops at the obstruction instead of continuing past it (#7042)\n- heffneil — \"Show All Timing Tracks\" is now offered from any view and from right-clicking a timing row, not just the Master View's model-row menu (#7145)\n- derwin12 — Selecting an effect in the Select Effects panel now scrolls the sequencer grid to bring it into view\n- derwin12 — New sequence wizard defaults the master view to a sensible model order (groups at top by size, then models by name) when no default view is chosen\n- heffneil — Filter and search boxes now match words in any order, ignore separators (\"all house\", \"allhouse\" and \"all-house\" all find grp_all_house_display), and support * ? wildcards and /regex/\n- heffneil — Display Elements: find bar with next/previous buttons for the Added models list (#6929)\n- derwin12 — Moving Head effect now warns when a drawn Path does a \"bad flip\" (#7083)\n- derwin12 — Moving Head Advanced: Position Zones can be exported to, and imported from, other moving head props (#6926)\n- heffneil — Import Effects: the filter boxes narrow the mapping tree and the source list (display only - Ok, Save Map, Auto Map and Clear All still cover hidden rows)\n- heffneil — Import Effects: right-click a group in the source list to add it to the layout and map it; Cancel removes groups added during the import\n- heffneil — Import Effects: the mapping tree redraws once after Auto Map instead of row by row, removing a 30+ second stall on large shows on macOS (#7142)\n- heffneil — Import Effects can record the sequence effects were imported from (listed in Sequence Settings > Meta Data) so it can be reopened later from Import > Open Original File\n- AGFazio — Perspectives now also capture the Layout tab's panel arrangement, including panels floated onto a second monitor (#6889)\n- heffneil — Layout Resize right-click menu gets a Match Depth option in 3D mode (#7095)\n- heffneil — The model picked in the Visualiser is highlighted in the Layout preview (colour set by \"Model Picked In Visualiser\" in Preferences)\n- heffneil — Layout Controllers page: the selected controller's box is highlighted along with its models, and controller labels have a Label Size setting\n- AGFazio — Added a Cancel option to the Model States delete confirmation\n- derwin12 — Check Sequence has a redesigned report with a table of contents, a next/previous issue stepper, per-section show/hide and Expand All/Collapse All (#7150)\n- derwin12 — Media Manager: new \"Check Media...\" button checks the sequence's audio and video files for formats that won't render in upcoming xLights versions\n- derwin12 — Added a keybinding to toggle the video preview panel, and the key binding list can be sorted by Type or Key (#7091)\n- AlexB — Added an \"additional tools\" toolbar (Batch Render, Bulk Controller Upload, Check Sequence, FPP Connect) (#6801)\n- derwin12 — Batch Import Sequence Lua script: browse buttons for the source and destination folders, and right-click Select All/None/Highlighted on the sequence list (#7089)\n- dkulp — New -q / --quiet command line switch logs the startup notices (show directory, files loaded) instead of showing them in a dialog\n- derwin12 — More logging for stem separation to help diagnose hangs, and a StemSeparationCPU special option to skip the GPU on Windows\n- dkulp — FPP Connect model upload now also sends submodels and model groups so FPP can run overlay effects on them (FPP 10+)\n- dkulp — FPP Connect warns when models uploaded to FPP earlier no longer match the layout and offers to upload them again\n- PeteMatthews — ILT controllers: added a new Scene controller type; serial outputs can now stand in for relays (#7093)\nBug Fixes\n- dkulp — Fixed crashes when a model was edited, deleted, replaced or renamed, or a sequence was opening, while a render was running; importing models from another show and updating from the base show folder now wait for the render to stop\n- dkulp — Fixed several sequencer grid crashes: dragging an effect edge or using the right-click menu after an undo, redo or delete; closing or deleting while a row was being drawn; rubber-band selecting with only timing rows visible; pasting into a timing range that no longer exists; dropping an effect on a row whose model no longer exists; and moving an effect with the arrow keys while a render was stopping\n- heffneil,dkulp — Crash closing a sequence, changing a musical sequence to Animation in Sequence Settings, or loading a new song (#7144)\n- dkulp — Crash adding pre/post milliseconds when the sequence duration is longer than the audio\n- dkulp — Crash loading a sequence with negative effect/palette references\n- dkulp — Fixed a render crash when the show folder's render cache is on a network drive\n- derwin12 — Effect settings with a leading space in their value (seen in some older sequences) were treated as 0, so fade in/out and other numeric settings could render wrong (#7055)\n- derwin12 — Model > Paste Effects on a submodel or group row no longer erases every submodel's effects and pastes them onto the main model (#7141)\n- derwin12 — Changing the sequencer View now clears the prop filter\n- derwin12 — Right-click \"Convert Effects to 'Per Model'\" now refreshes the Layer Settings panel when it is showing an affected effect (#7060)\n- derwin12 — Changing the effect type from the Effect panel drop-down no longer resets Layer Settings Render Style to the default when the effect is on a model group\n- derwin12 — A preset saved or updated with \"Apply preset as: Relative\" now applies as Relative instead of reverting to Using Layers\n- dkulp — Crash using the Effect Presets panel after switching show folders\n- dkulp — Crash rendering a Candle effect (single flame, not Per Node) in some cases\n- dkulp — Butterfly, Plasma, Pinwheel, Fan and Video effects could corrupt memory on a variable sub-buffer and crash later in an unrelated place\n- dkulp — Faces effect with Eyes set to Auto rarely blinked on a tightly sung timing track\n- dkulp — Text effects naming an unknown xLights font crashed instead of falling back to the OS font\n- dkulp — Shader effect no longer renders a solid frame at the lowest Zoom setting\n- dkulp — Shader effects rendered on the GPU (Metal on macOS/iPad, Vulkan on Windows/Linux) started one frame ahead of the OpenGL path\n- dkulp — A Shader effect whose GPU resources cannot be created now renders yellow like any other failed shader instead of closing the app\n- dkulp — Linux: fixed Shader effect crashes and corrupt rendering with hardware OpenGL (#7052)\n- derwin12 — Moving Head effects with a drawn Path and Cycles > 1 no longer jump to a wild tilt/pan for one frame at each cycle boundary (#7113)\n- derwin12 — Moving Head effects moved, pasted or imported onto a different single-fixture moving head could render nothing until the effect panel was reopened (#7080)\n- derwin12 — Copying and pasting a Moving Head effect onto the model group it came from no longer collapses every fixture's settings to one fixture's\n- derwin12 — Moving Head Path Scale/Time Offset/Ignore Pan/Tilt edits no longer replace the selected heads' path with one drawn for other heads\n- derwin12 — Moving Head Dimmer tab now shows the saved dimmer curve when the selected heads use different colors (#7133)\n- dkulp — Crashes in the Moving Head path sketch editor when closing an empty path, deleting handles, or dragging a path closed with a curve\n- dkulp — Moving Head effect panel could show an assert when the Path \"crosses behind\" warning appeared\n- derwin12 — Windows: Moving Head RGB color wheel picker was clipped and sized wrong\n- dkulp — Crash importing a GDTF moving-head fixture\n- dkulp — Shows and model imports from before 2024.05 with 3D moving heads failed to load (\"Unknown model type: DmxMovingHead3D\"); they are converted to Moving Head Adv again\n- dkulp — A single model that could not be loaded aborted loading the whole layout and could hang xLights on exit; it is now skipped and logged\n- derwin12 — Arches model's starting location was wrong\n- AGFazio — Layout now rejects a blank model name (#7079)\n- derwin12 — Polyline: dragging a curve segment's Bezier handle along the Z axis in 3D no longer snaps it to Z=0 and locks further Z movement (#7045)\n- derwin12 — Cloning a model group left both the original and the clone highlighted, with the property grid still editing the original (#7049)\n- derwin12 — Layout tab could open on the \"Unassigned\" preview instead of \"Default\" when the last-saved preview no longer existed, showing no models\n- derwin12 — Selecting a controller no longer loses its yellow \"models on this controller\" highlight in the layout preview when a model is moved\n- dkulp — 3D layout preview no longer crashes when hovering over models with Ctrl held after a model was deleted\n- dkulp — Fixed a crash changing a named preview's background image, brightness, transparency or fill after that preview was deleted or another show folder was opened\n- bcole808,dkulp — Named preview background images, custom model background images and model dimming curve files were lost when the show folder was moved or opened on another machine\n- dkulp — Fixed a crash importing submodels when the model chosen in the import dialog no longer exists\n- derwin12 — Opening a sequence in read only mode (.xsqz) no longer allows the layout to be saved\n- dkulp — Dragging a smart remote onto an unexpected target in the Controller Visualiser no longer crashes\n- derwin12 — macOS: Controller Visualiser's Print Preview screen now responds to clicks\n- dkulp — Import Effects groups are readable in dark mode again for layouts saved by 2024.09-2024.18\n- derwin12 — Importing effects from a sequence with embedded shaders, SVGs or text files now keeps them embedded",
+      "release_notes_url": "https://github.com/xLightsSequencer/xLights/releases/tag/2026.18",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/x/xLightsSequencer/xLights/2026.18",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "inno",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/xLightsSequencer/xLights/releases/download/2026.18/xLights64_2026_18.exe",
+          "host": "github.com",
+          "filename": "xLights64_2026_18.exe",
+          "sha256": "96a1c7f44c4408e11594d289f71705ab6858ab16f66b48f63576cf28b07ae525",
+          "product_code": "xLights_is1",
+          "elevation_requirement": "elevatesSelf",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "silent": "/sp- /verysilent /norestart",
+            "silent_with_progress": "/sp- /silent /norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "product_code": "xLights_is1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2026.17",
+      "release_date": "2026-09-08",
+      "release_notes": "2026.17 — September 8, 2026\nEnhancements\n- dkulp — Renders on sequences with many models start sooner - preparing the per model render buffers now runs across cores\n- dkulp — Setting up a render now happens off the UI thread, so starting one on a large sequence no longer freezes the interface while it is prepared\n- dkulp — Large shows start renders faster, most noticeably on slower machines\n- dkulp — The render progress dialog opens faster on large sequences\n- dkulp — Large speedup rendering the Faces effect on big matrix models\n- bulldozer2003 — Matrix faces now support movement, positioning, and scaling controls matching the Pictures effect (direction, X/Y offset, start/end scale, wrap, pixel offsets, vector mode)\n- derwin12 — ML stem separation (Drums/Bass/Other/Vocals) now saves each stem as an alternate audio track under Sequence Settings > Audio Tracks, so they survive closing the sequence and don't need reprocessing (#6856)\n- derwin12 — Picking a video/picture/other media file outside the show or media folders now also offers \"Copy to sequence's imported media folder\", which files it under ImportedMedia// instead of the show folder root (#7013)\n- scott — Custom Model Wiring view: added a text size slider and a \"3D (drag to rotate)\" mode using each node's real depth - Cube models, which now also support the Wiring view, use it by default\n- scott — The Custom Model Wiring dialog now remembers its size and position\n- derwin12 — House Preview's \"Keep on Top\" setting is now remembered across restarts and reapplied automatically when it's undocked again\n- derwin12 — The Presets dialog now shows the count of blank rows alongside its other row counts (#6975)\n- scott — Added an MCP (Model Context Protocol) server alongside the existing REST Automation API, so MCP-aware AI tools can drive xLights over the same xFade port (POST /mcp)\n- derwin12 — Windows: added a TestHeadlessRenderOptions Lua script that renders the sequence(s) several times with different GPU and hardware decode options and recommends a setting (#7014)\n- dkulp — Windows: the preview graphics \"Auto\" setting now falls back to Vulkan when the machine has no vendor display driver or is on Remote Desktop, where OpenGL cannot be hardware accelerated\n- derwin12 — Increased logging around FPP Connect errors, to help diagnose upload and discovery failures (#7024)\n- dkulp — Windows: record the graphics adapters, the OpenGL renderer and the Vulkan device in the log and in crash reports, so a machine running the generic Microsoft display driver can be identified\n- dkulp — Linux: log the graphics adapters (name, PCI id and kernel driver), which was previously reported on macOS and Windows only\n- dkulp — Log each display's refresh rate, the highest rate it offers at its current resolution, and whether it is variable - a sequence asking for more frames per second than the display can present cannot preview at its own rate\nBug Fixes\n- dkulp — Playback no longer stalls on a render it triggered - a model that needs re-rendering mid playback is picked up on a later frame\n- dkulp — Fix a crash rendering a model group while the layout was being edited\n- dkulp — Fix a crash rendering a model group after models were replaced by a base show folder sync\n- dkulp — Fix a deadlock renaming a model, or loading model groups, while a render was in progress\n- dkulp — Fix a crash from two threads finishing renders at the same time\n- dkulp — The Batch Render dialog no longer flashes a progress window while it scans for sequences unless the scan is actually slow\n- dkulp — Batch Render no longer crashes when one of the selected sequences cannot be opened - it is skipped and the rest of the batch continues\n- dkulp — The Render Progress window stays above xLights without stealing keyboard focus every time the main window is clicked\n- AGFazio — Windows: fix xLights hanging when a sequence frame takes longer than the frame interval - most easily hit by creating a 40fps animation sequence and dropping an effect (#7002)\n- dkulp — Fix the Ripple effect drawing garbage, or spinning, when its timing trigger Duration is no longer than one frame\n- derwin12 — Fix the Bars effect wrapping the first row/column to the wrong color when the buffer size didn't divide evenly by the color count (#6988)\n- derwin12 — Fix a possible crash in the Butterfly and Plasma effects when handed a palette with more than eight colors (#6999)\n- derwin12 — Fix Windows OS-font Text effects rendering corrupted or broken glyphs on small buffers such as a 35x7 matrix (#6995)\n- derwin12 — Fix the Text effect's Color Per Word setting not affecting the render - toggling the checkbox kept serving a stale cached image\n- dkulp — A Pictures effect whose image file was missing is picked up again on the next render once the file is put in place, instead of staying red until the sequence is reopened\n- dkulp — Fix a crash rendering a Moving Head effect whose colour setting held a partial colour, and no longer crash when a moving head group contains a model that is not a moving head\n- derwin12 — Fix an Off effect on a moving head/DMX fixture with a dimmer resetting pan/tilt/color channels to black instead of just turning off the dimmer, which snapped the head out of position (#6990)\n- derwin12 — Fix the Moving Head effect's Dimmer/Pathing/Pattern tabs staying disabled after dropping the effect on a fixture group or checking a fixture, and staying enabled after unchecking all fixtures or clicking None\n- derwin12 — Fix the missing material on the 3D Moving Head model's head mesh\n- derwin12 — Fix switching an effect's Render Style to \"Per Preview\" on a model group no longer applying the group's configured Default Camera - it was silently staying on 2D\n- dkulp — Fix a crash releasing the mouse in the Sketch effect assist panel after the selected path changed mid-drag\n- dkulp — macOS: uncompressed (rawvideo) .mov files no longer stop rendering after a few renders on macOS 26.7 (\"no decodable frames\" / blank video)\n- dkulp — macOS: videos with B-frames (most H.264/HEVC .mp4) started two frames late and re-decoded repeatedly for each frame requested past the end of the file\n- dkulp — Windows: a hardware decoded video no longer silently drops to software decode whenever the effect starts part way into the file\n- dkulp — Fixed a crash rendering a Video effect when the decoder switched mid-file (hardware decode dropping back to software)\n- dkulp — Fix a crash generating the preview for a video effect\n- derwin12 — Fix Export House Preview Video appearing to hang when the House Preview is undocked with Keep on Top enabled - its window was covering the export dialogs (#7003)\n- dkulp — Fixed a crash opening a show folder containing a Poly Line or Multi Point model saved with fewer than two points\n- dkulp — A Multi Point model with a single light no longer loads as two lights\n- derwin12 — Fix the \"model perhaps flipped\" warning firing on nearly every two- point model (Single Line, Matrix, Arches, Icicles, etc.) regardless of its actual orientation (#6993)\n- derwin12 — Fix deleting a model leaving its submodels behind in any model group it belonged to, showing as invalid entries in the group's model list (#7018)\n- derwin12 — A group no longer shows the submodels of a model that has been set to inactive (#7021)\n- derwin12 — Face and State definition names can no longer contain commas or other characters that submodel names already disallow, whether typed in or brought in from an imported model file (#7026)\n- dkulp — Fix a crash opening the Faces editor on a custom model that has no nodes defined\n- dkulp — Fix a crash choosing a background image in the custom model editor when the model's grid is too large to rasterise the image behind it\n- dkulp — Fix a crash ticking \"Output to lights\" in the States or Faces tab on a SuperString model with more than eight colours\n- scott — Fix Custom Model Wiring view zoom sometimes flying off-screen or crashing when scrolled out fully, and drifting away from the mouse pointer while zooming on displays with Windows scaling above 100%\n- derwin12 — Fix the Layout tab's Background Properties pane getting dragged to zero height and disappearing with no divider left to grab it back, which persisted across restarts; also fix Reset to Defaults not actually restoring it once collapsed (#7008)\n- derwin12 — Fix the Layout tab model list losing its chosen column sort order (reverting to name order) after editing various model properties (#6981)\n- derwin12 — Fix the Select Effects, Search Effects, and Effect Presets panels having no way to scroll to their controls (and, for Effect Presets, squishing buttons and text illegible) when docked or resized smaller than their contents (#6979)\n- derwin12 — Fix the \"could not calculate start channels\" warning growing tall enough to scroll off screen (#6970)\n- dkulp — Fix a crash when toggling a docked pane, loading a perspective or opening a sequence\n- derwin12 — Fix the AC Toolbar: hiding it while AC mode is enabled now turns AC mode off instead of leaving normal sequencing controls disabled (#7034)\n- heffneil — Check \"Set Default\" animation duration for validity (#6972)\n- AGFazio — Fix importing a group from another show's rgbeffects skipping it (or importing it with the wrong membership) when its models weren't also selected for import (#7012)\n- derwin12 — Fix Auto Map import not mapping node-level effects (Dimmer, Pan, Tilt, etc.) on DMX moving-head strings when the model's strand also had its own effects (#7000)\n- dkulp — Kulp K16A-B is now two variants, 1.x and 2.x/3.x, as the two board revisions run different FPP string drivers and support different pixel protocols and smart receivers. Existing shows resolve to 1.x; discovery picks the right one from the cape. Uploads now take the string driver from the cape itself, so a mismatched variant no longer writes a config the controller cannot run (#6978)",
+      "release_notes_url": "https://github.com/xLightsSequencer/xLights/releases/tag/2026.17",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/x/xLightsSequencer/xLights/2026.17",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "inno",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/xLightsSequencer/xLights/releases/download/2026.17/xLights64_2026_17.exe",
+          "host": "github.com",
+          "filename": "xLights64_2026_17.exe",
+          "sha256": "f7124330f928482a9ec79af5c9bf80ec7ceb86194a8bd2c136992ce41a2e5abe",
+          "product_code": "xLights_is1",
+          "elevation_requirement": "elevatesSelf",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "silent": "/sp- /verysilent /norestart",
+            "silent_with_progress": "/sp- /silent /norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "product_code": "xLights_is1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2026.16",
+      "release_date": "2026-08-24",
+      "release_notes": "2026.16 — August 24, 2026\nEnhancements\n- scott — Print Layout Image is now a print-preview dialog: pick a Preview or the whole layout, set the render resolution, choose which labels are shown (with adjustable label size/color), and optionally invert colors before printing\n- scott — Layout: right-click a model and choose \"Wire to Closest Controller with Open Port\" to auto-assign it to the nearest controller with enough consecutive open pixel ports for all its strings\n- scott — Model Definitions: the preview's pencil tool and click-drag node selection are disabled when they cannot apply (nothing selected, a SubModel in SubBuffer mode, or a Face in Matrix mode)\n- derwin12 — Lyric phrases and words can now be duplicated (#3923)\n- derwin12 — Ripple can now trigger a new cycle from a timing track, matching Shockwave (Timing Track/Filter/Regex/Duration settings)\n- derwin12 — Export House Preview Video now lets you choose the output resolution\n- derwin12 — Custom models have a Background Image Transparency % setting, so props positioned behind the background image show through it\n- derwin12 — SubModels and States dialogs: editing node ranges while the Play preview animation is running now stops the animation automatically\n- derwin12 — Automation: new BatchCheckSequence lua script\n- derwin12,dkulp — Windows/macOS: Generate Custom Model can capture from a USB webcam and generate an .xmodel (#3791)\n- AlexB — macOS/Linux: the scroll wheel and trackpad slides adjust sliders and dropdowns, matching Windows. The control has to be clicked or focused first, so scrolling past a control never changes it by accident\n- cybercop23 — A submodel alias in \"Model/Submodel\" format now matches when the model part also matches a model alias, and \"Update Aliases\" promotes a submodel alias to the model itself when the submodel name already matches\n- dkulp — Export Models: bulb counting is now per node, so shadow models and other models sharing a channel range are counted once; the Totals sheet gains \"Model Channels (incl. overlap)\" and \"DMX Channels\" rows to reconcile channel counts\n- dkulp — FPP shift-string capes (K8/K16/K32 and the K16A-B, K64D-B, K128D-B) now offer the pixel protocols FPP can actually drive on them - the WS2811 family by name, TM1814, the 16 bit UCS8903/8904, and slower parts such as UCS1903 and TM1803 - and the protocol is uploaded per port. A mix of timings that cannot work on one cape is reported rather than uploaded\n- dkulp — FPP: Falcon v4 smart receivers can be selected on any string cape FPP drives itself; a cape that has no v5 listener now falls back to v4 rather than v2\n- dkulp — The show's id is now written to the log, so a submitted report identifies which show it came from\n- dkulp — Crash reports now include a recent-activity trace of the last few hundred events and playback actions, so a report shows what the program was doing without debug logging enabled\n- dkulp — iPad - Sequencer grid and house preview do much less work per frame, so dragging and scrolling stay smooth on large sequences\n- dkulp — iPad - Show-folder backup and restore: File > Back Up Show Folder copies the show's sequence and configuration files into a timestamped Backup folder (the same format desktop's F10 Backup writes, so backups restore across both), with an optional backup on show-folder open, an automatic backup before autosave recovery, and a Restore Backup sheet that can bring back controllers, layout, presets and selected sequences\n- dkulp — iPad - Jukebox: link numbered buttons to effects (by description or model/layer/time) and tap to select and play them, matching the desktop Jukebox panel; buttons saved in the sequence work on both platforms\n- dkulp — iPad - Dragging out a region of the grid with a timing track active now selects that block of cells, and long-pressing empty grid space opens a menu to paste into it, fill it with random effects, or drop in the armed effect\n- dkulp — iPad - An image, video, Glediator or shader file dropped onto the grid becomes the matching effect at that spot\n- dkulp — iPad - Press T to drop a timing mark at the play marker on the active timing track, and S to split the mark under it, so beats can be tapped out while the sequence plays\n- dkulp — iPad - Lyric breakdown can be run on a single word, or on just the marks you have selected, rather than only a whole track or a single phrase\n- dkulp — iPad - Effect presets can be exported as .xpreset and imported from one, so a preset library moves between the iPad and the desktop in either direction\n- dkulp — iPad - Models in the Master View can be dragged into a new order\n- dkulp — iPad - Long-press the render button to see per-model render progress, with the status of each model being rendered\n- dkulp — iPad - Layout changes are now autosaved. If the app is closed or crashes with unsaved layout work, the next open offers the autosaved copy back\n- dkulp — iPad - Previews can be renamed and deleted, not just created. Deleting one leaves its models in the show as Unassigned; renaming one takes its models with it\n- dkulp — iPad - The Layout Editor's preview now has the same viewpoint menu as the House Preview: apply, save, delete and restore the default view\n- dkulp — iPad - Several selected models can be exported to a single .xmodel file\n- dkulp — iPad - Models, groups and viewpoints can be imported from another show. Pick that show's xlights_rgbeffects.xml, tick what you want, and it merges into the preview you are editing; a name already in use is imported under a new one\n- dkulp — iPad - The visualizer can work on a whole port at once: remove every model from a port or from the controller, move a port's models to another port, and set or clear the port's smart remote and its type\n- dkulp — iPad - Controller output settings can now be edited for every ethernet protocol, not just E1.31, ArtNet and KiNET. KiNET gains its Version setting and labels its outputs as ports, and a controller with no known model can be set to Player Only\n- dkulp — iPad - Light Test gains Groups and Outputs targeting, so a model group or a raw universe can be tested directly, plus a filter box for finding what to test in a large show\n- dkulp — iPad - Check Sequence results can be exported and shared as an HTML report\n- dkulp — iPad - The AI image generator now shows all of a generator's settings, not just the ones offering a fixed list of choices\n- dkulp — iPad - Divide Timing Marks gained the missing 12 and 16 entries\n- dkulp — iPad - Opening a show that uses a base show folder no longer re- merges the base controllers when that file hasn't changed since the last merge. \"Update From Base Now\" still merges unconditionally\n- dkulp — iPad - Crash-report uploads no longer run while the app is launching\n- dkulp — iPad - Crash reports now carry a backtrace taken at the moment of the crash, plus every thread's stack and the recent-activity trace the desktop already sent\n- dkulp — iPad - Automatic diagnostic uploads now include a redacted copy of the show configuration, so a report can be opened as a show folder to reproduce a problem. File paths and controller addresses are replaced. Sharing logs yourself is unchanged and still sends the real files\nBug Fixes\n- dkulp — Export Models: fix the Bulbs total counting dumb string types (Single Colour, 3/4 Channel, Strobes, Node Single Colour) many times over, fix the per-model Light Count reporting only one string's worth of bulbs, and stop DMX fixtures such as moving heads having their pan/tilt/gobo channels counted as bulbs\n- dkulp — Fix the Single Strand FX effects rendering their first frame from uninitialised memory, which blanked part of the model and made the render non-deterministic\n- derwin12 — Fix the Text effect rendering nondeterministically (and occasionally crashing)\n- derwin12 — Fix Ripple effect shapes rendering very differently/broken since 2026.15 (#6934)\n- derwin12 — Fix a Custom value curve copying the prior effect's curve (#6937)\n- scott — Fix multi-row lasso-selected effects pasting 1-3 rows below the row you clicked (#6944)\n- derwin12 — Fix locked effects duplicating when dragged across rows/layers (#6697)\n- cybercop23 — Fix effect start/end times becoming corrupted when dragging an effect past another effect on the same row, then resizing it (#6908)\n- cybercop23 — Fix pasting effects onto a Model Group expanding it to show its member models/strands (#6900)\n- cybercop23 — Fix Face and State effect definition choices when switching between different model groups\n- dkulp — Fix a crash right-clicking the sequencer grid on a row with no element, and a crash when a row-heading right-click menu item is chosen after the sequence has been closed or reloaded\n- derwin12 — Don't re-prompt to use the rgbeffects autosave backup after the user already chose to discard those changes on exit\n- derwin12 — Fix Import Effects: picking a color for a mapped row (or dismissing the color picker) no longer toggles that row's Map To mapping off, and a narrow saved dialog size no longer clips the Color column\n- dkulp — Fix a crash selecting rows in the Select Effects panel after the listed effects had been deleted\n- dkulp — Fix a crash editing a State effect after the model it referred to was deleted or the show folder was changed\n- dkulp — Fix a crash opening a sequence whose effects use a \"Per Model\" buffer style the model does not support\n- dkulp — Fix a crash opening a sequence that stores more timing tags than xLights keeps\n- dkulp — Fix a crash importing a Vixen .vix sequence whose channel numbers are not contiguous\n- dkulp — Fix a crash opening the DMX effect panel when no sequence is loaded\n- dkulp — Fix a crash closing xLights while the Effect Assist panel was in automatic mode\n- dkulp — Fix a crash showing or hiding a panel from the View menu\n- dkulp — Fix a crash closing the Replace Color dialog with its colour dropdown open",
+      "release_notes_url": "https://github.com/xLightsSequencer/xLights/releases/tag/2026.16",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/x/xLightsSequencer/xLights/2026.16",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "inno",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/xLightsSequencer/xLights/releases/download/2026.16/xLights64_2026_16.exe",
+          "host": "github.com",
+          "filename": "xLights64_2026_16.exe",
+          "sha256": "73eb34010244cc3d8ff3d6c0588c80972b6286440aa7f335daa77b028e4b105f",
+          "product_code": "xLights_is1",
+          "elevation_requirement": "elevatesSelf",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "silent": "/sp- /verysilent /norestart",
+            "silent_with_progress": "/sp- /silent /norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "product_code": "xLights_is1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2026.15",
+      "release_date": "2026-08-04",
+      "release_notes": "2026.15 — August 4, 2026\nEnhancements\n- dkulp — Layout: controllers can be shown as a movable, resizable box in the 2D or 3D preview so they can be placed where they physically sit. Set via Show on Layout on the Controllers tab (Off by default); Off / Controller Tab Only / Layout Panel / Always control where the box appears. Position, size and rotation are editable in the controller properties alongside an optional name label (off by default)\n- cybercop23 — Added a View > Toolbars menu to independently show/hide each dockable toolbar (Main, Play, Windows, Paste, AC, View, Effects); visibility persists across restarts. The old standalone AC Lights Toolbar checkbox now lives here, grouped next to Show AC Ramps\n- cybercop23 — Preferences: the Random Effects and Toolbars pages now show each effect's icon beside its name\n- cybercop23 — Layout: the Import Previews/Models/Groups dialog can now also import named Viewpoints (2D/3D camera presets).\n- cybercop23 — Layout: setting a model's shadow target automatically links the target model's start channel to the shadow model (@SHADOWMODEL:1) and clears its controller.\n- cybercop23 — Layout: added ability to freeform draw node selection and deselection for SubModels, Model Faces, and Model States panels\n- cybercop23 — Bulk Controller Upload: added controller upload status\n- cybercop23 — All Controller Columns dialog: reopens with the controller you last worked on selected\n- cybercop23 — Select Directories dialog now closes automatically after a successful change to the temporary or permanent show folder, or after opening the base show folder.\n- cybercop23 — Sequence Settings: the media trim fields accept longer values\n- heffneil — Replace Model(s): a Model Groups option decides what happens to the groups the replaced models belonged to - leave them alone, replace them with the source model's groups, or merge the two\n- heffneil — Tools - Test: every tab now has a live name filter\n- AGFazio — Layout: a Controllers-tab preview right-click entry selects every model that has no controller assigned and highlights it in the preview\n- scott — Controller layout print preview: paper size and orientation are now chosen in the preview dialog itself rather than through the OS page-setup dialog\n- derwin12 — MovingHead: add save/recall presets for the Pattern tab, matching the existing Position and Dimmer presets\n- derwin12 — MovingHead: Left and Right join All/None/Evens/Odds for choosing which fixtures an edit applies to\n- derwin12 — Add an Other Preferences option for what double-clicking a model in the layout does.\n- derwin12 — The log now records how long a batch render took, whether it finished or was cancelled\n- mpl1337 — Node Layout grids can be zoomed from 10–300% or fitted to the window\n- dkulp — Fire effect has a new Style setting, and new Fire effects now default to \"New Render Method\". It carries the flame from frame to frame so it rises and drifts like real fire instead of flickering in place, and renders roughly 10x faster again because the whole flame updates at once on the GPU (Metal on macOS/iPad, Vulkan on Windows/Linux). Existing sequences are migrated to \"Old Render Method\" so their look is unchanged\n- dkulp — FPP: support several LED panel matrices on one controller driven different ways at once. New \"LED Panel Matrix - Hat/Cap/Cape\" and \"LED Panel Matrix - ColorLight\" protocols name which kind a model targets, and the port number is the matrix number the controller's LED Panels page shows. The original \"LED Panel Matrix\" still works and matches whatever is on that port\n- dkulp — Automation API: added getMedia, embedMedia and extractMedia so a script can inventory a sequence's media and embed or extract it in bulk\n- dkulp — Automation API: added getMediaIssues and convertMedia so a script can find and convert media that isn't playable on all platforms, without opening each sequence by hand\n- dkulp — Windows video decode: hardware decoding and the DirectX11 reader are now the default, and that reader converts and scales on the GPU with the colour space stated explicitly instead of leaving it to the system. Video-heavy sequences render 2-3x faster (the weaker the CPU, the bigger the gain); formats the reader cannot open still fall back to FFmpeg automatically\n- dkulp — Sequences open several times faster when they contain many file-based effects (Pictures, Video, Text, Shader, ...): the per-effect file existence checks are now cached per load. On macOS each check was a round trip to the iCloud file provider, so picture-heavy sequences paid seconds re-checking the same files.\n- dkulp — Sequence load: file-based effects resolve their media once through the sequence's media list, and the images are decoded in parallel on the background thread pool rather than one at a time. Images embedded in the .xsq are included, and an embedded multi-frame image no longer decodes every frame while the file is still being parsed. A sequence with a few hundred picture effects opens about twice as fast; rendered output is unchanged.\n- dkulp — Sequence load: embedded media no longer does a file-system path search per entry, which dominated the open of a sequence with a few thousand images\n- dkulp — Video: the decoder's scaled-frame cache is now sized by a memory budget instead of a fixed 48 entries, so a clip reused by several effects at the same output size is decoded once rather than once per effect. Rendered output is unchanged.\n- dkulp — MacOS Video: a single large effect on a file made the decode-scale anti-alias headroom overshoot the source, so the file decoded at full native size and the scaling bought nothing, however small every other effect using it was. Such files now decode at the size actually rendered, and both decoder frame caches are bounded in bytes as well as frame count so a 4K file cannot cost 8x a 1080p one per cached frame. A sequence with 164 video effects over nine files, one of them 4K: peak memory 22GB -> 8GB, render CPU -35%\n- dkulp — Render: throttle frame concurrency when memory use approaches the limit the OS will kill the process at, and XL_RENDER_MEM=1 reports what a render is spending memory on\n- dkulp — Frame rendering, per-model buffers and every parallel_for now share one round-robin worker pool instead of running three pools of their own. The render nests all three, so the separate pools put about three times as many threads on the machine as there are cores, and the extra threads cost context switches rather than adding throughput. How much that was costing depends on the platform: macOS gains the most (render CPU down 20-30%, system time roughly halved), Windows a few percent. Output is byte-identical.\n- dkulp — Render: a row rendering frames in parallel now farms its whole run of frames to a round-robin worker pool instead of fixed-size windows with a barrier between them, so it is no longer resynchronised every few frames and clone memory follows the row's concurrency, not the run length\n- dkulp — Render: a row carrying an effect whose state cannot be recomputed per frame (Strobe, Snowstorm, Fireworks and the like) no longer has its parallel run cut short - the state capture is now the head of a pipeline rather than a serial pre-pass, and the memory it needs is a fixed bound instead of one snapshot per frame. Output is unchanged.\n- dkulp — Model load, parallel output transmission and FPP Connect frame upload spread their work across the pool by index rather than by walking a linked list behind a lock, so they no longer serialise every worker on that lock. Output is byte-identical.\n- dkulp — Windows: Text and Shape effects now render through Direct2D/DirectWrite directly instead of via wxWidgets, roughly 3.6x faster on text-heavy sequences. Text using a font not installed on the machine may pick a different substitute than before\n- dkulp — Text effect renders much faster where the same text repeats: rendered text is now cached across rows and frames instead of per render buffer, so it survives the parallel render split (measured up to 4x faster on prop-heavy sequences on Windows). Output is unchanged.\n- dkulp — Pictures effect renders much faster: the image path is no longer re-resolved on every frame. On macOS that resolve reached iCloud and dominated prop-heavy sequences (one measured 7.7s -> 1.1s, and a 56-sequence show -5.9%). Output is unchanged\n- dkulp — Meteors: the Implode and Explode styles render several times faster on large buffers, use far less memory while rendering, and draw their trails across cores again (the other styles already did). Output is unchanged\n- dkulp — Ripple renders about 9x faster, and drawing to the render buffer got cheaper for every effect - VU Meter, SingleStrand, Marquee, Shape and Kaleidoscope all gained 10-38%. Output is unchanged.\n- dkulp — SingleStrand renders 15-25% faster. The settings it reads that cannot change during an effect are now decoded once instead of on every frame of every model, and the chase draw writes whole buffer columns directly. Output is unchanged.\n- dkulp — Shader: on Vulkan (Windows/Linux) the input upload now rides the frame's own command buffer and the GPU wait is deferred until the pixels are actually needed, so rows overlap on the GPU instead of serializing. Renders a shader-heavy test sequence ~30% faster with identical output\n- dkulp — Sped up the number-aware name sort used by the model, group, view and import lists - it no longer copies and re-splits both names on every comparison (~2.3x on its own), and the Import Effects mapping tree no longer converts each name through wxString twice per comparison. Both showed up as multi-minute freezes while sorting a large mapping tree.\n- derwin12 — Replace Model(s): the candidate list is built once and filtered by hiding rows, instead of destroying and recreating every checkbox on each keystroke\n  - the dialog was unusably slow on a large show",
+      "release_notes_url": "https://github.com/xLightsSequencer/xLights/releases/tag/2026.15",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/x/xLightsSequencer/xLights/2026.15",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "inno",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/xLightsSequencer/xLights/releases/download/2026.15/xLights64_2026_15.exe",
+          "host": "github.com",
+          "filename": "xLights64_2026_15.exe",
+          "sha256": "22eff7527022e0c644efc69cab707073b72a6a6ec68c0842a2464d4e094b6607",
+          "product_code": "xLights_is1",
+          "elevation_requirement": "elevatesSelf",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "silent": "/sp- /verysilent /norestart",
+            "silent_with_progress": "/sp- /silent /norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "product_code": "xLights_is1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2026.14",
+      "release_date": "2026-07-25",
+      "release_notes": "2026.14 — July 14, 2026\nEnhancements\n- scott — Controller layout printing: right-click \"Print...\" now opens a resizable print preview dialog (adjustable box size, fit-to-page) before printing, replacing the old direct-to-printer menu entry\n- cybercop23 — Moved the Controllers tab into the Layout tab and split Models and Groups into their own tabs, matching the iPad; added a controller port/model selector showing what is selected in the layout, plus right-click FPP Connect for a single controller\n- cybercop23 — Show and base show folder settings moved to a Directories dialog opened from the Layout tab; controller list columns can be shown/hidden from the header\n- cybercop23 — Directories dialog: buttons to pick a directory and to open it in Finder/Explorer; double-clicking a model opens the unified model definitions panel\n- cybercop23 — Key bindings are now stored in both the show folder and the platform app-data folder, kept in sync on every save, backup and restore; a new Preferences > Other > \"Use keybindings from\" option picks which copy is authoritative (default Show Folder)\n- cybercop23 — Faces, States and SubModels editors combined into one tabbed dialog with a shared model preview, reachable from the Layout menu and the property grid\n- cybercop23 — Show folders skip the automatic base-show-folder merge (controllers, models, view objects) when the base folder has not changed since the last saved sync\n- scott — Layout tab: shows a \"Loading show...\" message while a large show folder loads, and no longer re-resolves the FPP proxy address on every redraw\n- scott — Layout tab: added a button to open the show folder\n- nick — New Preferences > Toolbars page: choose which effects appear in the always-visible Effects toolbar and reorder them, handy once the toolbar no longer fits smaller screens; right-click the toolbar to jump there, and \"Reset to Defaults\" restores every effect in the default order\n- nick — Media panel: \"Bulk Find\" now offers to redirect a whole set of already-working media files to a new folder (e.g. a show copied to a new year), not just to fix missing ones\n- heffneil — Added live filter boxes to the Import Previews and Models tree, the vendor model download catalog, and the Choose Model(s) dialog, which also now shows the model being copied from\n- heffneil — Model Sets: right-click Align and Distribute now move the whole Set rigidly instead of pulling the clicked model out of its arrangement; a Set containing a locked model is skipped with a message\n- AGFazio — 3D Layout: Shift + scroll wheel, or a two-finger touchpad drag, pans the view on every platform (#6699)\n- dkulp — Sequence-level face definitions: a new Faces tab in Sequence Settings defines matrix (image) faces stored in the .xsq and usable by any matrix/group/submodel in that sequence, so a face need not be duplicated on every model; images embed via the Media tab, and Package Sequence, Import Effects and Check Sequence handle them\n- dkulp — Import Effects: new \"Import matrix face definitions into the sequence\" option (on by default) stores imported models' Matrix faces in the sequence with images embedded, instead of adding them to your layout\n- derwin12 — Moving Head: new warmup \"Link\" tab can snap an effect's end Pan/Tilt to the next Moving Head effect's start\n- dkulp — FPP Connect: preserve the per-controller UDP pacing/bandwidth caps already configured on FPP10 instead of wiping them when regenerating the universe outputs file; a new optional controller cap applies the rate under full xLights control and otherwise seeds it as a default (WLED and ESPixelStick ESP8266/ESP32 default to 30 Mbps)\n- MartinMueller — ESPixelStick: added the Octa2Go and several other ESP32 variants, TLS3001 protocol support on the V4 variants, and corrected the maximum pixel-port channel counts\n- dkulp — Preferences: the \"Automation\" port is now labelled the \"API\" port, and the port numbers are shown\n- dkulp — Stem separation: Cancel now stops the run at the next chunk instead of waiting for the whole track (all backends)\n- dkulp — Read .fseq files with a parallel block decompressor when the whole sequence is being loaded (FPP/HinksPix upload, convert, fseqcmp): ~10x faster on a multi-core machine, and faster even on one core\n- dkulp — Batch render and -r no longer read the existing fseq they are about to overwrite, speeding up sequence open (canvas mode still loads it)\n- dkulp — Render: group rows, large single-model rows (matrices, megatrees) and rows carrying submodel/strand effects now render several frames concurrently when the effects on them are frame-independent, cutting whole-show render time (~5% on a typical show) with byte-identical output; XL_NO_PARALLEL_FRAMES=1 forces the serial path\n- dkulp — Render: Twinkle, Circles, Candle, Lines, Curtain and 16 VU Meter modes can now render frames concurrently, and GPU-accelerated Candle, Circles, Twinkle, Wave and Meteors keep their Metal/Vulkan acceleration inside those windows instead of falling back to the CPU\n- dkulp — Render: edit-triggered renders now jump ahead of a running Render All, so the grid and preview update promptly\n- dkulp — Render: the per-node output copy is now serial instead of fanning out to the job pool - the dispatch cost far exceeded the few bytes copied and slowed the effect rendering beside it; cut the output stage ~76% and total render CPU ~30%\n- dkulp — Render: reuse cached transition-mask and sparkle GPU buffers across frames instead of reallocating them on every blend (the biggest single GPU win)\n- dkulp — Fire effect renders about 3x faster with byte-identical output: the flame grid stops once the flame has died out, and the Hue Shift conversion runs once per frame into a palette instead of once per pixel\n- dkulp — Meteors: particles are bucketed by buffer line instead of testing every meteor against every pixel (CPU, Metal and Vulkan); large-matrix Meteors is dramatically faster\n- dkulp — Kaleidoscope: Triangle and Square styles render many times faster (2-5x faster total render time on sequences using them)\n- dkulp — Pictures: much faster when the image is larger than the model (no-scaling mode with big photos)\n- dkulp — Ripple: faster circle drawing\n- dkulp — Render: effect settings and value curves are parsed once per effect instead of every frame\n- dkulp — Render: further per-frame savings - parallel Per Model group merge/unmerge, cached sub-buffer node mapping for animated sub-buffers, a flat blend dispatch table, no dimming-curve lookup on models without one, hoisted value-curve evaluation out of the canvas gap-fill loop, and a reused scratch buffer for CPU rotate/zoom and small blurs\n- dkulp — GPU render (Metal and Vulkan): the render cache no longer forces a GPU->CPU readback right after a GPU effect renders, so effect+blur+rotozoom+blend stay in one command queue; cheap-to-recompute GPU effects skip the cache and slow CPU effects still use it. Output is unchanged\n- dkulp — GPU render (Metal and Vulkan): the small/narrow box blur now runs on the GPU, bit-identical to the CPU path, when the layer already rendered there\n- dkulp — GPU render (Metal and Vulkan): props with a large buffer but few nodes now blend on the GPU when most of their layers already have GPU work queued, instead of waiting on each layer; the win is on discrete GPUs, and those props' output shifts by the usual GPU float rounding\n- dkulp — Vulkan: a compute buffer grown mid-frame is retired to a deferred-free list and released once its command buffer completes, instead of stalling the pipeline (matches Metal)\n- dkulp — macOS: video files are now decoded at the size they are actually rendered at instead of full native resolution, cutting peak video render memory 25-35% (a video-heavy sequence dropped from ~16GB to ~12GB) and often rendering a little faster\n- dkulp — Render: fixed parallel_for's worker-completion wait (it busy-spun on one path and polled around a lost-wakeup race on the other)\n- dkulp — Render: XL_RENDER_PROFILE=1 dumps per-model/per-effect render, blend, output, GPU-wait and upstream-wait timings at the end of each render batch\n- dkulp — --fseqcmp: XL_FSEQCMP_RANGE picks the frame window for the per-channel dump, XL_FSEQCMP_PNG= writes an A|B|amplified-diff PNG strip per frame, and XL_FSEQCMP_FRAMES=1 reports which frame ranges differ\nBug Fixes\n- cybercop23 — Fix 15 effects (Bars, Shockwave, ColorWash, Spirals, Circles, Candle, Fan, Garlands, Kaleidoscope, Life, Meteors, Shimmer, Tree, Twinkle, Wave) producing no output on DMX models such as floodlights and moving heads; the SIMD render path wrote raw pixel data instead of going through SetPixel(), which is what spreads a colour across a fixture's channels (#6719)\n- dkulp — Shockwave: pixels on large GPU-rendered matrices now match small models exactly (the Metal/Vulkan kernels rounded the ring edge differently than the CPU path)\n- dkulp — Fix Shader effect rendering vertically flipped on Vulkan (Linux and Windows; Canvas/warp shaders over other layers appeared upside down)\n- dkulp — Vulkan: ISF/GLSL shaders that define their own copy of a GLSL built-in (sinh/cosh/tanh) no longer fail to translate and render solid yellow\n- dkulp — Shader effect ignored the GPU rendering preference and still built GPU pipelines with it turned off; turning it off now really keeps the effect on the CPU/OpenGL path\n- derwin12 — Vulkan Shader effect: fix a startup race that let one render thread use the shared sampler/dummy image before another had finished creating them\n- dkulp — Vulkan Shader effect: check the allocation results that were being ignored, so an out-of-resources driver falls back instead of crashing\n- dkulp — Vulkan: GPU-built transition masks (e.g. Wipe) are now bound directly to the blend as Metal already does, instead of being copied from the still-in-flight GPU buffer; that race rendered masked transitions nondeterministically (a wipe edge landing a row or two off)",
+      "release_notes_url": "https://github.com/xLightsSequencer/xLights/releases/tag/2026.14",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/x/xLightsSequencer/xLights/2026.14",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "inno",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/xLightsSequencer/xLights/releases/download/2026.14/xLights64_2026_14.exe",
+          "host": "github.com",
+          "filename": "xLights64_2026_14.exe",
+          "sha256": "693bb31fd0a0e61b2f8dd5950a6c60cbaa95356dd78e86bb0027d373a4be55d7",
+          "product_code": "xLights_is1",
+          "elevation_requirement": "elevatesSelf",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "silent": "/sp- /verysilent /norestart",
+            "silent_with_progress": "/sp- /silent /norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "product_code": "xLights_is1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2026.13",
+      "release_date": "2026-07-14",
+      "release_notes": "2026.13 — July 14, 2026\nEnhancements\n- charlie — Effect Symbols: define a reusable effect once and link any number of effects to it; editing one propagates to all linked effects. Symbols round-trip through .xsq with a \"Convert All Symbols to Effects\" escape hatch for compatibility export (#2671)\n- scott — Windows: experimental Vulkan preview rendering backend (model preview, sequencer grid, waveform, color canvases), switchable via Preferences > Other > \"Preview graphics\"; defaults to OpenGL with automatic fallback\n- dan — Linux: Vulkan preview rendering backend with X11 and native Wayland surface support; new \"Auto\" default picks Vulkan only when OpenGL would fall back to software rendering (llvmpipe)\n- dkulp — Linux/Windows: GPU-accelerated rendering (Vulkan) for blur, rotozoom, transitions, layer blending and most effects, mirroring the Metal backend on macOS; enable via Preferences > Other > GPU rendering\n- dkulp — macOS/iPad: Shader effect now renders natively on Metal (GLSL translated to Metal via SPIR-V and cached); set XL_NO_NATIVE_SHADER=1 to force the OpenGL fallback\n- dkulp/scott — Linux/Windows: Shader effect now renders natively on Vulkan (GLSL -> SPIR-V via glslang); falls back to OpenGL when Vulkan is unavailable\n- dkulp — GPU/SIMD rendering for additional effects: Tree, Shimmer, Candle (per-node), Wave, Garlands, Fill, Life, Twinkle, and Meteors\n- dkulp — Galaxy effect: faster per-pixel rendering method (ISPC/Metal/Vulkan)\n- dkulp — Galaxy effect: blend passes now scan only the bounding box instead of the whole buffer, up to ~5x faster on large 2D models\n- dkulp — Much faster saving of large .fseq files via multi-threaded zstd compression\n- dkulp — Add headless render mode (--headless -s <seq.xsq>): renders sequences to .fseq with no window, then exits\n- cybercop23 — Effect Presets track unsaved changes independently; preset-only edits no longer mark the RGB effects file dirty\n- alex — Tools - Test: defer controller connection until a model/port is selected, eliminating startup delay; re-resolve hostnames on demand for controllers that were offline at startup\n- daryl — Recall the last directory used in Open Sequence and Save Sequence As dialogs (#3107)\nBug Fixes\n- daryl — Undo of a Model Set move now restores every member of the Set, not just the grabbed prop (#6681)\n- daryl — Mark the layout as needing a save when aliases are added\n- charlie — Fix app hang when changing a color to a gradient/color curve on an effect linked to an Effect Symbol (deadlock in symbol propagation)\n- daryl — Fix Align To Closest Timing Mark doing nothing when both ends of an effect are closest to the same mark (#6659)\n- daryl — Fix Align To Closest Timing Mark creating impossible effect overlaps (#6652)\n- cybercop23 — Fix crash configuring a 3D Servo model when servo count is increased (#6663)\n- cybercop23 — Fix \"Copy Layers/SubModels to Models\" for submodels with trailing empty layers (#6647)\n- dkulp — Fix crash cancelling or failing a model download/import with a malformed .xmodel (double-free)\n- dkulp — Fix crash in 3D layout preview after deleting a model (stale cached model list)\n- dkulp — Fix crash closing the Key Bindings editor with an uncommitted property edit\n- dkulp — Fix crash clicking \"Render All\" while a sequence is closing\n- dkulp — macOS: fix crash after deleting a model while a property-grid combo popup is being torn down (wxWidgets fork fix)\n- dkulp — Metal: fix crash when the GPU refuses a texture allocation (memory pressure or zero-sized image)\n- dkulp — Windows: fix crash rendering Shader effects after a GPU device reset (WDDM TDR)\n- dkulp — Linux: fix random startup crash from Moving Head panel adding its Color page to a notebook twice (use-after-free)\n- dkulp — Fix non-deterministic Meteors effect rendering (threading race in overlapping trails)\n- dkulp — macOS GPU: fix layer blending ignoring CPU-computed transition masks, causing wrong/non-deterministic transitions\n- dkulp — Fix non-deterministic rendering with \"Per Model\" buffer style (race reading effect settings during parallel member renders)\n- dkulp — Fix non-deterministic rendering of groups containing a nested group plus its own members (race on shared channels)\n- dkulp — Fix \"Random\" value/color curves re-randomizing on every render instead of producing stable results\n- dkulp — macOS GPU: fix non-deterministic Blur output (replaced MPS tent filter with deterministic compute kernel)\n- dkulp — macOS GPU: fix RotoZoom X/Y rotate writing past buffer bounds into adjacent layers, causing run-to-run corruption\n- dkulp — macOS: fix Video effect occasionally dropping frames or choosing different frames per render; playback is now frame-exact\n- dkulp — macOS GPU: fix non-deterministic Canvas layer output when group nodes share a buffer pixel\n- dkulp — macOS GPU: fix non-deterministic Rotate/Zoom output when multiple source pixels map to the same destination\n- dkulp — Fix non-deterministic Twinkle effect when twinkling by node on groups with shared buffer pixels\n- dkulp — Fix non-deterministic Kaleidoscope effect (Square/Triangle) rendering\n- dkulp — Fix headless render not honoring the \"Use GPU For Rendering\" preference\n- dkulp — Fix Galaxy effect rendering extremely slowly on very wide/short buffers (e.g. \"Single Line\" render style)\nChanges\n- dkulp — Render jobs now suspend and reschedule instead of blocking threads, reducing the thread pool to roughly CPU+GPU core count and lowering memory use on large sequences",
+      "release_notes_url": "https://github.com/xLightsSequencer/xLights/releases/tag/2026.13",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/x/xLightsSequencer/xLights/2026.13",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "inno",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/xLightsSequencer/xLights/releases/download/2026.13/xLights64_2026_13.exe",
+          "host": "github.com",
+          "filename": "xLights64_2026_13.exe",
+          "sha256": "cf85e9e732cac4b20e94306e748728c4cc2932dc9595e088e5c1c63b1e278446",
+          "product_code": "xLights_is1",
+          "elevation_requirement": "elevatesSelf",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "silent": "/sp- /verysilent /norestart",
+            "silent_with_progress": "/sp- /silent /norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "product_code": "xLights_is1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2026.12",
+      "release_date": "2026-07-02",
+      "release_notes": "2026.12 — July 2, 2026\nEnhancements\n- scott — Added new Tip of the Day info for recent release updated items\n- derwin12 — Sequencer: add \"Select Effects incl SubModels\" to model right-click menu (#6618)\n- derwin12 — Lua automation: expose all video export formats (High Quality MP4, Lossless RGB, ProRes 4444, HD ProRes) via exportModel / exportModelWithRender\n- scott — Moving Head effect: new Pattern tab generates pan/tilt from parametric shapes (Circle, Eight, Diamond, Lissajous, etc.) modeled on QLC+ EFX, with a value-curve-animatable rotation\n- scott — Moving Head effect: Enable Shutter checkbox (in the Control tab, for both RGB and color wheel) holds the shutter open at the model's Shutter On Value; Auto Shutter still takes over when active. Check Sequence warns if a shutter channel has a Shutter On Value of 0\n- derwin12 — Effect sequence wizard now adds a default New Timing track (#6612)\n- derwin12 — Add Timing Track option to Single Strand chase (cycles per timing mark) (#4771)\n- derwin12 — Allow timeline to zoom out to see any effects outside the duration (#6528)\n- derwin12 — Sync smart remote type across port block for controllers requiring it (#3468)\n- scott — First run with no show folder set: offer to create and use a default show folder at Documents/xLights (or pick one)\n- scott — Update dialog can download the new release installer from GitHub and run it (instead of opening a browser)\n- scott — Show the active OpenGL backend (ANGLE vs native) in the About dialog and startup log\n- cybercop23 — Add set default option for sequence duration and fps (#5233)\n- cybercop23 — Sequencer timeline fits the full sequence to the viewport width on load, keep same width for 20/40 fps.\n- jessica12ryan — Show last input/output dates in the controller properties (#5728)\n- cybercop23 — Add cylinder shape and offset to cube model (#4369)\n- neil — Add ability to link props into \"sets\" so they move as one (#3703)\n- derwin12 — House Preview: right-click \"Keep on Top\" keeps the popped-out window above other apps (#5533)\n- AlexB — During a multi-effect drag, only the colliding ghost effects turn red instead of all of them (#6553)\n- neil — Bulk Edit Rotate skips models whose type doesn't support that axis and reports the skipped models (#6521)\n- derwin12 — Grey out Symmetrize/Combine Strands in the SubModels menu when they don't apply (#6554)\n- dkulp — Crash reports now record the C++ exception type (demangled) and message, including the error code and file paths for filesystem/system errors\nBug Fixes\n- derwin12 — Fix uploadFPPConfig/uploadSequence LUA commands failing with a hostname instead of a numeric IP\n- derwin12 — Fix video/image/shader filenames containing commas being truncated when saved (#6638)\n- derwin12 — Wheel of Effects was not honoring the Reset Effects on Effect change nor setting defaults\n- derwin12 — Fix floating sequencer panes shifting position on macOS after switching to the Layout tab and back (#6631)\n- dkulp — Wait for renders to abort before deleting models/groups so a render worker can't crash on freed model data\n- dkulp — Fix waveform render crash when the audio/zoom view list is rebuilt mid-paint (stale view index)\n- dkulp — Fix crash hovering the layout preview in 3D mode when the model list contains a null entry\n- dkulp — Fix crash mousing over the sequencer grid when a row's effect layer is momentarily unavailable\n- dkulp — Fix crash selecting a controller in the Setup list when the named controller could not be found\n- dkulp — Fix intermittent crash with a 3Dconnexion mouse when motion/button events referenced a window being destroyed on the main thread\n- dkulp — Fix ColorWash/Bars/Shockwave/Spirals crash writing past the pixel buffer when rendered into a variable/oversized sub-buffer\n- dkulp — Fix crash loading a malformed OBJ mesh that references vertex/normal/texcoord data it does not contain\n- dkulp — Fix crash hovering the 3D layout preview while placing a new model before its nodes are populated\n- dkulp — Fix crash/heap corruption opening a sequence while a render from the previous sequence was still finishing\n- dkulp — Fix crash saving-with-render or changing sequence timing while a render is still running (sequence data was freed out from under the render threads)\n- derwin12 — Allow multiple timing tracks to be active simultaneously in master view (was limited to one)\n- derwin12 — Fix missing video display and re-render in Select Videos panel\n- derwin12 — Fix State/Face effect dropdowns resetting on icon click (#6595)\n- cybercop23 — Ensure channels are recalculated when merging base models to show models\n- derwin12 — Fix corrupted Export House Preview on Windows with odd dimensions\n- derwin12 — Crash in Check Sequence with Models that had extra Layers\n- derwin12 — Missing video files now show in red in the Select Videos panel with Re-select/Bulk Find options\n- agfazio — Auto scroll during the drag + copy on drag operations\n- derwin12 — Spinner model with large hollow was not dimensionally correct (#6558)\n- agfazio — Fix shader dynamic parameters not persisting (#6567)\n- cybercop23 — Restore the ability to slide multiple effects with shift key (#6576)\n- dkulp — Fix crash closing/switching sequences with a Moving Head effect selected (programmatic default reset fired live update handlers that dereferenced a stale model)\n- dkulp — Fix crash clicking a sequencer row heading when the visible row information was momentarily unavailable\n- charlie — Fix crash when pressing Escape to cancel a polyline drag during creation that leaves the model with a single point\n- dkulp — Fix crash importing/downloading a DmxServo3Axis model (factory didn't recognize the legacy type alias); unrecognized/malformed model files now cancel the import with an error instead of crashing\n- dkulp — Don't crash drawing when a Metal pipeline fails to compile (e.g. older macOS); skip the draw instead\n- dkulp — Fix crash drawing a texture on the OpenGL backend (Windows/Linux) when the vertex accumulator or texture was null; skip the draw instead, matching the existing drawPrimitive guards\n- dkulp — Fix crash logging an OpenGL shader compile/link failure when the \"opengl\" logger was never registered (e.g. on the iPad/Metal-only path); fall back to the default logger\n- derwin12 — Linux: fix Controllers/Layout property panes permanently freezing (no repaint) after editing a dropdown-style property (#6215, #4175)\n- cybercop23 — Fix model rename in Layout not preserving position in non-master Display Element views (#6574)\n- cybercop23 — Fix Export Faces/States/SubModels from Layout right-click menu creating ghost duplicate submodels instead of replacing same-name entries; extra faces/states/submodels unique to the target model now survive (#6587)\n- cybercop23 — Fix Sort By Name/Location in the model group panel incorrectly adding a blank entry at the top (#6588)\n- agfazio — Fix Double click to expand on group\n- neil — Fix Replace Model \"keep position and size\" being ignored for locked, base-linked, and two-point models; base-linked models are now blocked as replace targets (#6548)\n- derwin12 — Fix possible crash in the Moving Head effect panel when recalling/loading settings\n- derwin12 — Fix crash writing the preview GIF for a preset\n- agfazio — Fix crash with CUDA/NVDEC hardware decoded video (#6560)\n- derwin12 — Linux: fix crash on startup from a Moving Head panel resize before it is shown on screen (#6586)\n- derwin12 — Refresh the Display Elements panel after renaming a model so the new name shows immediately\n- agfazio — Sequencer drag now clamps effects flush against blocking neighbors instead of bouncing back; group stays selected after drop; Ctrl+drag adds to selection (#6556)\n- agfazio — Fix being unable to move effects on timing/lyric tracks after the ghost drag-to-move change (#6620)\n- derwin12 — Windows: graceful exit instead of crash on Snapdragon/ARM when OpenGL 3.x is unavailable, without blocking resize repaints (#6630)\nChanges\n- dkulp — Windows installer and executables are now Authenticode signed (Azure Trusted Signing), reducing SmartScreen/antivirus false positives\n- derwin12 — Remove Keep Channel Numbers for FPP devices (#5459)\n- scott — Preferences dialog (Windows/Linux) uses a list of pages on the left with icons instead of tabs across the top",
+      "release_notes_url": "https://github.com/xLightsSequencer/xLights/releases/tag/2026.12",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/x/xLightsSequencer/xLights/2026.12",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "inno",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/xLightsSequencer/xLights/releases/download/2026.12/xLights64_2026_12.exe",
+          "host": "github.com",
+          "filename": "xLights64_2026_12.exe",
+          "sha256": "ee0a9ba6df6b3a12494dd7a56a0576723ac56e5b01ff9ab01f0632652d49825d",
+          "product_code": "xLights_is1",
+          "elevation_requirement": "elevatesSelf",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "silent": "/sp- /verysilent /norestart",
+            "silent_with_progress": "/sp- /silent /norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "product_code": "xLights_is1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2026.11",
+      "release_date": "2026-06-14",
+      "release_notes": "2026.11 — June 14, 2026\nEnhancements\n- charlie — Command palette (Ctrl/Cmd+Shift+K): a searchable launcher for any menu command or effect with fuzzy match, keyboard nav, and SF Symbol icons on macOS (#6258).\n- charlie — Song Structure Regions: divide the timeline into named, colored sections with per-region bulk actions (copy/fill/apply-palette, create from timing marks) and export region(s) as new sequences (#6268).\n- cybercop23 — Radial effect wheel popup on empty sequencer-grid double-click for quick keybinding/effect access (ignored on timing tracks) (#6486).\n- cybercop23 — Shift-drag effect edges in the sequencer grid to adjust fade-in/fade-out times (#6492).\n- agfazio — Drag/drop effects in the sequencer, including ghost drag-to-move (#6478).\n- agfazio — Drag rows in the sequencer row header to reorder models and timing tracks (#6493).\n- agfazio — Multi-model import now keeps the models' relative positions (#6438).\n- cybercop23 — Paste selected effects positioned at their original times (#5064).\n- cybercop23 — Add an Edit Display Elements panel on the Layout tab, like the sequencer's (#6471).\n- derwin12 — Sequencer: Shift+double-click a model row to expand/collapse its strands (#2411).\n- derwin12 — \"Collapse Layers\" now also collapses Timing Tracks (#6462).\n- derwin12 — Add transition blur to many transitions (#816).\n- cybercop23 — Add a Cycles parameter (1-10) to Custom value curves to allow replication (#6488).\n- cybercop23 — Import Effects: stacked mappings (Replace / Add Additional prompt), loading multiple xmap files, and a new key-binding for the Import Effects window (#6474).\n- derwin12 — Add Lua scripting for sequence importing and auto-mapping (#6475).\n- cybercop23 — In sequence import, add a right-click option to sort submodels within a model (#4636).\n- cybercop23 — Controller Visualizer: show a link icon on model boxes that come from the base show folder (#6516).\n- cybercop23 — Add the ability to access base show folder presets (#2524).\n- cybercop23 — KulpLights controllers with 2 serial ports now support independent protocols per port (#3926).\n- cybercop23 — FPP \"Player Only\" now also sets \"xLights Only\" (#6453).\n- cybercop23 — Add the ability to move the background image in Model Data (#5506).\n- cybercop23 — Closing the Faces or States editor now prompts for confirmation before discarding (#6470).\n- scott — SubModels Symmetrize: choose Degree of Symmetry, rotation direction, and build order, all remembered between openings.\n- scott — Alternate-audio selection in Sequence Settings now supports multi-select.\n- scott — AI Services: ChatGPT, the Generic OpenAI client, and Ollama now fetch the model list from the server and present it as a dropdown, including a model picker in the AI image generation dialog.\n- scott — Auto-discover WLED controllers via mDNS (_wled._tcp); discovered devices are added as DDP with auto-size/auto-layout.\n- derwin12 — Add an HD upscale option for model export (#4228).\n- derwin12 — Add a \"Swap Start/End\" right-click option to Single Line and Poly Line models (#5450).\n- derwin12 — Clean up the Moving Head UI to show and refresh presets on all panels (#4667).\n- dkulp — macOS: Export House Preview Video now uses AVFoundation (AVAssetWriter).\n- dkulp — Model video export and media transcoding now share a VideoWriter abstraction: AVFoundation on macOS (incl. alpha-preserving, bit-exact uncompressed .mov at any size) and FFmpeg for AVI/MPEG-4.\n- dkulp — Add a \"ProRes 4444 Video, *.mov\" model export option: 4:4:4 near-lossless, much smaller than uncompressed RGB, and decodes on all platforms.\nBug Fixes\n- dkulp — macOS: Model export failed when a filename was typed instead of chosen via the file dialog. The Export Sequence dialog is now a format list + Next that always opens a Save As panel so the sandbox grants write access.\n- dkulp — Fix crash selecting a view after a view was deleted (out-of-bounds current view in PopulateRowInformation).\n- dkulp — Fix a crash on app close (EffectsGrid::SetRCToolTip touching a half-destroyed window during CloseSequence).\n- dkulp — Fix render-buffer crash building per-preview 3D node positions when no house preview is available.\n- derwin12 — Fix shader effects going blank on Windows when sequences with many video effects are loaded (#6449).\n- derwin12 — Fix creation of some new native 3D models being limited in width and location (#6526).\n- derwin12 — Don't mark the layout dirty when importing a sequence via batch render (#6522).\n- derwin12 — REST API packageSequence wrote the .xsqz to the wrong folder (#3114).\n- derwin12 — Warn before uploading channels too large for F16V3 DDP + serial mode, and stop Falcon V3 controllers from receiving DDP channel numbers beyond the hardware maximum (#5584).\n- derwin12 — Keep custom models centered in their bounding box after editing (#6452).\n- derwin12 — Fix Moving Head color wheel showing wrong color choices when switching, and reset values when existing ones aren't found (#4667, #4660).\n- derwin12 — Sketch effect: background image not displaying in Effect Assist (#6476).\n- derwin12 — Fix Text effect xlFont up/down scroll (#6460).\n- derwin12 — Fix state and face import from the new xmodel file format (#6499).\n- derwin12 — Fix the model tree stealing focus after non-import model selections (#6461).\n- derwin12 — Catch a crash on AlphaPix upload (#6536).\n- derwin12 — Guard against a controller-discovery crash in ESPixelStick/PowerDMX (#5844).\n- derwin12 — Missing assets screen was not clickable / was too large (#6457).\n- cybercop23 — Fix model movement in the layout using the cursor keys (#6459).\n- cybercop23 — Fix Copy Layers/SubModels to Models placing a single-effect paste at the wrong time position (#6482, #6514).\n- cybercop23 — Import Effects: fix stashed (unused) model mappings being silently dropped from saved map files when the model existed in the xLights layout but not the current sequence.\n- cybercop23 — Base show folder merge: preserve show-folder controller/port assignments when the base model has no controller (#6518).\n- heffneil — Fix Faces/States/SubModels count badges not updating after editing (#6512).\n- scott — Flip the color wheel in the Color picker to match the moving-head standard.\n- scott — Fix the AI image generation dialog always shrinking.\n- agfazio — Default transition adjust was not correctly defaulted (#6524).\n- cybercop23 — Preserve relative start channels on import even when Individual Start Channels is off (#6447).\n- dkulp — Fix Moving Head dimmer panel crash when the timing window is zero-width (div-by-zero produced NaN paint coordinates).\n- dkulp — Maybe fix crash closing a sequence/show folder before the sequencer tab fully exists (null EffectsPanel1 in ResetAllPanelDefaultSettings).\n- dkulp — Harden the property-grid combo popup teardown against re-entrancy so hiding a deleting combo can't repaint with a stale property (top macOS crash).\n- dkulp — Fix crash undoing a model property change (null property-grid adapter when DoUndo re-selects the model before the deferred grid rebuild).\n- dkulp — Fix PolyLine model crash when deleting a handle during placement (stale per-segment sizes ran the light distribution past the point array).\n- dkulp — Fix Windows crash drawing color-vertex primitives when the accumulator type doesn't match (null-check the dynamic_cast).\nChanges\n- dkulp — Model GIF export now uses a wx-free encoder (gif-h) shared with the iPad app, replacing the wxWidgets GIF writer.",
+      "release_notes_url": "https://github.com/xLightsSequencer/xLights/releases/tag/2026.11",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/x/xLightsSequencer/xLights/2026.11",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "inno",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/xLightsSequencer/xLights/releases/download/2026.11/xLights64_2026_11.exe",
+          "host": "github.com",
+          "filename": "xLights64_2026_11.exe",
+          "sha256": "86ae038e47230b8b057de7c587c04d748b098b5dd3b71014fca1497c4b580f13",
+          "product_code": "xLights_is1",
+          "elevation_requirement": "elevatesSelf",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "silent": "/sp- /verysilent /norestart",
+            "silent_with_progress": "/sp- /silent /norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "product_code": "xLights_is1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2026.10",
+      "release_date": "2026-05-31",
+      "release_notes": "2026.10 — May 31, 2026\nEnhancements\n- cybercop23 — Add State effect on SubModels. Ensure only nodes that are part of the SubModel are lit. Same node-index translation on Faces effect if using Faces effect on a SubModel.\n- derwin12 — Sketch effect path management: multi-select, Delete key, Move Up/Down buttons, per-path description labels, and a description text editor (#5871).\n- scott — FPP discovery now uses mDNS on Windows (native windns.h DNS-SD) in addition to the existing broadcast/multicast ping.\n- heffneil — Replace Model: new dialog replaces multiple models at once with a filtered, checkbox list of targets (fixes #4462).\n- dkulp — Convert Incompatible Videos now encodes near-lossless when the source was a high-quality video, near lossles.\n- heffneil — Show Face/State/SubModel/Node count badges on the Model pane\n- cybercop23 — Add right-click option to hide unused submodels when expanding a model row\n- cybercop23 — Add EffectPreset to the restore options\n- cybercop23 — Add include submodel opton to the Duplicate effect\n- cybercop23 — Add vendor copyright disclaimer to bottom of Model Download dialog\n- derwin12 — Add \"Per Model Default\" layout option to model groups so effects using the Default render style automatically render per-model on that group (#4125).\n- heffneil — Add Bulk Edit Rotate X / Y / Z to the Layout tab right-click menu.\n- heffneil — Layout copy/paste: smarter placement of the duplicate and only the new copy is selected after paste (#6192).\n- derwin12 — Select Effects panel results are now sorted by time (#6389).\n- derwin12 — FPP Connect upload now also calls SetInputUniversesBridge so inputs match the Controller upload path (#2747).\n- derwin12 — Import Mapping switched back to checkboxes for lyric tracks; remembers the show-timeline setting (#6403).\n- jessica12ryan — RenderProgressDialog now stays on top of other windows (#6404).\n- scott — Custom color picker: skip duplicate colors in the recent colors list.\n- dkulp — macOS: include MetricKit crash diagnostics in packaged log uploads; clean up older MetricKit data.\nBug Fixes\n- cybercop23 — Importing a multi-model xmodel file now preserves @model:N and >Model:N start-channel references instead of resetting them to absolute channels.\n- derwin12 — Package Log Files: fix duplicate primary log in zip; rolled log now included.\n- derwin12 — Fix lasso selection corrupting State/Faces effect values (#5783)\n- derwin12 — Better handle multi chord MIDI tracks (#6434)\n- Neil — Fix edit display elements eye-icon for HiDPI (#5015)\n- dkulp — macOS: Provide other attempts to open Lua Script editor\n- dkulp — macOS: Package Sequence to a location outside any persistent bookmark (e.g. Desktop) no longer fails — the in-progress zip is now written to the system temp dir and atomically moved into the user-chosen path.\n- dkulp — macOS: Videos AVFoundation can't decode (e.g. lossless H.264 / High 4:4:4 at small sizes) now fall back to FFmpeg at load instead of grinding for hours per-frame during render.\n- dkulp — Render: the render tree now rebuilds whenever any model is added/replaced/ deleted (ModelManager generation counter), so it can never hand a freed model to the renderer; PixelBuffer::GetColors also bounds-checks node channel writes (mirroring SetColors) and sequence-data reallocation is skipped if an in-flight render can't be drained first — fixes render crashes when models or the channel count change mid-render.\n- dkulp — Stem separation: lock the UI down (render-style) while inference runs and refuse re-entry, so the sequence can't be closed and a second pass can't start mid-run — fixes a crash on a freed model in the worker thread.\n- dkulp — Manage Media \"Bulk Find\" now extracts the filename from Windows-style (backslash) paths when run on macOS/Linux, so images authored on Windows are matched and relinked instead of always reporting \"not found\".\n- derwin12 — Fix hidden timing tracks reappearing when another timing track is expanded or collapsed (#6424)\n- dkulp — Fix 3D Objects (Image/Mesh/Gridlines/Terrain/Ruler) handle picking on the Layout tab — selecting, dragging, and center-handle tool cycling now work again after the DragSession refactor.\n- derwin12 — Renaming a preview now updates all pick lists and the View menu (fixes #6430).\n- derwin12 — Fix pivot point for rotating multiple objects (#6418)\n- dkulp — Fix drag-and-drop of Video/Pictures/Glediator/Shader files onto the effect grid losing the filename\n- dkulp — macOS: Video effect now renders rawvideo MOV files (rgb24/bgr24/rgba/bgra)\n- derwin12 — Fix imports for both old and new xmodel formats (Layout import, Node Select Grid, SubModels dialog) (#6411).\n- derwin12 — Re-Map Custom Model now handles the new xmodel format (#6397, #6400).\n- derwin12 — PolyLine division-by-zero produced NaN coords that crashed the macOS depth sort (#6407).\n- derwin12 — Fix the model preview for PolyLine with Drops (#6208).\n- derwin12 — Various crashes seen in submitted logs: harden Model/ModelManager null guards, TwinklyOutput error handling, and main-frame model lookups (#6402).\n- derwin12 — Color picker crashes and timeline startup crashes (#6387).\n- derwin12 — Fix hangs in the Face/State Definition dialogs on large models (#6374).\n- derwin12 — Shockwave effect: end time no longer exceeds the effect end time (#6398).\n- derwin12 — Text effect: fix multi-line \"color per word\" rendering (#6393).\n- derwin12 — Shape effect: fix browse-button enable/disable logic (#6390).\n- derwin12 — SubModels dialog: extra comma appearing after the wxSplit→Split switch because of empty-string handling differences (#6377).\n- derwin12 — Don't flag embedded images as missing in the sequence checker (#6378).\n- derwin12 — Color picker swatch panel: full repaint on resize fixes artifacts (#6376).\n- AlexB — Keep individual start channels when importing models (#6384).\n- AlexB — Fix vendor catalog download issues — surface errors and use longer timeouts for the large-file fetches (#6381).\n- dkulp — Avoid creating and destroying wxCursor objects on every mouse move across the grid canvases, color/value curve dialogs, and assist panels.\n- dkulp — macOS: fix waveform cursor memory leak (cursors were never released).\n- dkulp — Fix top macOS crash in Model::DisplayModelOnWindow when a freshly-placed model is rendered before its node coords are populated.\n- dkulp — Fix Windows crash in xlOGL3GraphicsContext::drawPrimitive when the vertex accumulator is null/wrong-type (seen in the Waveform render path).\n- dkulp — PixelBufferClass::reset now guards against a null model pointer and logs the caller instead of crashing; also AbortRender at the remaining model-mutation entry points (FinalizeModel, paste, group create/clone, LOR / channel-map imports, controller rename / IP change / delete) so render jobs can no longer race a model add or start-channel rewrite. Addresses the long-standing ModelGroup::CheckForChanges off-main-thread crashes.\n- dkulp — Fix Windows crash in LayoutPanel::FinalizeModel when a download / progress dialog pumped events and re-entered FinalizeModel against a freed _newModel. Added a re-entrancy guard and a Reset() cleanup for show-folder loads.\n- dkulp — Fix crash when an OBJ mesh file fails to parse or contains no geometry; the mesh draw path now skips LoadBuffers instead of dereferencing an empty tinyobj attrib (xlGLMesh::LoadBuffers, xlMetalMesh::LoadBuffers).",
+      "release_notes_url": "https://github.com/xLightsSequencer/xLights/releases/tag/2026.10",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/x/xLightsSequencer/xLights/2026.10",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "inno",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/xLightsSequencer/xLights/releases/download/2026.10/xLights64_2026_10.exe",
+          "host": "github.com",
+          "filename": "xLights64_2026_10.exe",
+          "sha256": "73b046db381136994a566ff95e498947a65d92c071a8c542479beb24c5d968b9",
+          "product_code": "xLights_is1",
+          "elevation_requirement": "elevatesSelf",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "silent": "/sp- /verysilent /norestart",
+            "silent_with_progress": "/sp- /silent /norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "product_code": "xLights_is1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2026.09",
+      "release_date": "2026-05-18",
+      "release_notes": "2026.09 — May 9, 2026\nEnhancements\n- dkulp — Controller delete now clears any model's \"!ControllerName:...\" start channel so dependent models become unassigned instead of pointing at a missing controller.\n- scott — Add experimental custom color picker (Preferences > Other) with HSV disc, brightness slider, CSS named-color swatches, recent colors, and hex entry.\n- cybercop23 — \"Paste Effects\" auto-inserts the needed layers when pasting multi-layer effects; new \"Copy Layers/SubModels to Models\" pastes effects to multiple models at once.\n- dkulp — macOS crash report: capture every thread's backtrace at the moment of the crash into a new all-threads.txt file.\n- Neil — Custom Model Wiring header overlay now shows \"Total Nodes: N\" below Rotation.\n- dkulp — MediaCompatibility flags rawvideo .mov with non-8-aligned row stride so the on-load convert dialog catches them and converts to ProRes 4444 before playback.\n- dkulp — AVFoundationVideoReader detects rawvideo .mov with non-8-aligned stride at construction so desktop falls back to FFmpeg; iPad surfaces them as unreadable.\nBug Fixes\n- dkulp — Shader effect (Windows): return the GL context to the pool every frame instead of pinning one per ShaderRenderCache.\n- dkulp — Fast-math hazard audit: fixed TempoDetector, ChordDetector, and mapbox earcut OBJ triangulation; switched isnan/isinf/isfinite guards to _builtin* so -ffinite-math-only no longer elides them.\n- dkulp — OpenGL (Windows): check the LoadGLFunctions return value before initializing shaders, and check every required GL entry point inside ShaderProgram::Init.\n- dkulp — EffectsPanel::SetDefaultEffectValues: null-check effectManager and effectPanelManager before iterating.\n- dkulp — LayoutPanel::FinalizeModel: null-check the dynamic_cast<PolyLineModel*> of _newModel before calling ClearPolyLineCreate/GetNumHandles.\n- dkulp — LayoutPanel: null-check event.GetProperty() in OnPropertyGridChanging — fixes crashes editing BkgSizeWidth/Height while a layout group is being switched.\n- dkulp — Layout preview: guard DisplayModelOnWindow/DisplayEffectOnWindow against null Nodes/empty Coords — fixes top macOS crash 3D drag-placing new Tree/Sphere/Cube.\n- dkulp — Stem Separator: guard the CoreML inference call with @try/@catch and reject outputs whose strides have fewer dimensions than the shape.\n- cybercop23 — 3D shift+drag lasso was selecting models outside the box when zoomed in: the OBB test now projects all 8 AABB corners (was 2) and depth-filters background models.\n- dkulp — Fix Apple Intelligence crash in FoundationModels.respond() on macOS 26 by reordering rpath so /usr/lib/swift wins over the bundled libswift_Concurrency.\n- scott — HTDemucs ONNX model download was failing because the 12s curl timeout meant for short API calls also killed the large-file download.\n- dkulp — Backup: per-file copy now uses std::filesystem::copy_file (logs path/errno on failure), and requests write access so sandboxed builds get a writable bookmark.\n- Neil — macOS: opening a .xsqz package while a sequence is loaded now spawns a new xLights process via open -n instead of replacing the current show folder in-place.\n- cjd — Audio not playing on first Play after opening a sequence — AudioManager::Seek() now lazy-adds the audio stream the same way Play() does.\n- dkulp — Generate AI Lyrics now feeds the recogniser the currently-selected waveform (RAW, HTDemucs vocals stem, band-passed, etc.) instead of always sending the mix.\n- dkulp — Video transcode: when a chosen encoder (e.g. libx265's 16x16 minimum) refuses the source dimensions, fall through to the next candidate. Fixes very small videos.\n- dkulp — Video transcode + Export Model Video (.mov): AVFoundation rawvideo decoder needs row stride divisible by 8, so non-8-aligned widths now route through ProRes 4444.",
+      "release_notes_url": "https://github.com/xLightsSequencer/xLights/releases/tag/2026.09",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/x/xLightsSequencer/xLights/2026.09",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "inno",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/xLightsSequencer/xLights/releases/download/2026.09/xLights64_2026_9.exe",
+          "host": "github.com",
+          "filename": "xLights64_2026_9.exe",
+          "sha256": "bf6a02bf4fd8f4e5bc4ca0433b6456a126aba9cd7f13fe8d39d0c329daaa6f16",
+          "product_code": "xLights_is1",
+          "elevation_requirement": "elevatesSelf",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "silent": "/sp- /verysilent /norestart",
+            "silent_with_progress": "/sp- /silent /norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "product_code": "xLights_is1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2026.08",
+      "release_date": "2026-05-08",
+      "release_notes": "2026.08 — May 7, 2026\nEnhancements\n- dkulp — When a JobPool worker thread dies from an unhandled C++ exception, the log now records the exception type, what() message, and the in-flight job name instead of just \"unknown exception\". Helps diagnose render-thread crashes.\n- agfazio — Add \"Also add alias to model\" checkbox to the Select Model dialog shown when renaming a missing submodel during sequence load.\n- charlie — Right-click a timing track → \"Search for Lyrics Online...\" searches LRCLIB by song title/artist (auto-filled from sequence header) and imports the chosen result's synced .lrc lyrics as a phrase-per-line timing track.\n- dkulp — macoS: Hook up Apple \"Speech Recognizer\" to Apple Intelligence to create timing tracks. Really only usable for very clean voice tracks and \"Announcement\" kind of things.\n- dkulp — Liquid effect: velocity slider rescaled to allow full use of range instead of just values between 0 and 6 providing visual changes\n- dkulp — Liquid effect: now frame-rate independent. Sequences imported between different frame rates render visually the same instead of emitting more particles per second at higher frame rates. Flow is now particles-per-second; Warm Up Frames renamed to Warm Up Time (hundredths of a second). Particle solver sub-stepping adapts to the frame rate. Existing sequences migrate automatically using each sequence's stored frame interval.\n- dkulp — Liquid effect: Flow slider is now non-linear (linear 0-500 to 2000 particles/sec, exponential 500-1000 to 20000 particles/sec) with a sub-frame accumulator so low slider values emit occasionally instead of jumping straight from 0 to a constant stream.\n- derwin12 — Add duration to lrclib lyric results\n- derwin12 — Add option to add alias when opening a sequence and missing models were found\n- derwin12 — Provide option to select which groups to import to when importing from layout\n- dkulp — Liquid effect: added an Enabled checkbox for particle source 1 (defaults to on)\n- dkulp — Linux: text rendering switched from wxGraphicsContext (Cairo+Pango) to a portable FreeType+HarfBuzz+Fontconfig backend in src-core/. Text and Shape effects can now render on background threads on Linux (previously forced to the main thread because the wx/Pango stack isn't off-thread safe), parallelizing rendering of sequences with heavy text/emoji content.\nBug Fixes\n- dkulp — Fix House Preview / Model Preview floating panes coming up gray after a perspective load (would only render once manually docked and re-floated). The fix runs the same dock+refloat cycle automatically right after perspective load, preserving the saved float position.\n- dkulp — Fix status bar stuck showing \"Batch Rendering ... ## sequences left to render\" after cancelling a batch render or batch check-sequence with Escape.\n- MrPierreB — Fix house-preview video export producing dark/washed-out colors on Windows and when uploaded to YouTube. Also fixes Windows GPU encoder selection to prefer the correct hardware encoder (NVIDIA, AMD, or Intel) for faster exports.\n- agfazio — Fix channel numbers not recalculating after deleting a model from the layout.\n- dkulp — macOS: fix Metal compute-render buffer leak. MetalComputeUtilities was double-retaining MTLBuffer/MTLTexture objects allocated via newBufferWith*/newTextureWithDescriptor: but releasing only once, leaking a reference per render-buffer resize.\n- dkulp — Fix scrambled rendering of interlaced animated GIFs (Pictures effect, etc.).\n- dkulp — macOS: process the unselect-effect / choicebook-page-change events synchronously before starting an effect-button drag, instead of posting them async. Posted events were firing inside DoDragDrop's nested event loop, racing with AppKit's NSCoreDragManager and producing a null deref inside NSCoreDragProcessSourceDrag. Suspected cause of the AppKit drag crash.\n- dkulp — Fix EXC_BAD_ACCESS in MetalRenderBufferComputeData::bufferResized when a model has nodes with zero coordinates. Empty-coord nodes now use the same -1 sentinel as out-of-bounds single-coord nodes instead of dereferencing past end of vector.\n- derwin12 — Validate values for fadein/fadeout and add check for bad values in Check Sequence (#6297)\n- derwin12 — Fix Dimensions showing incorrectly in 2D vs 3D (#6294)\n- derwin12 — Some WMA music files were hard crashing. (#6306)\n- derwin12 — Restored the missing assets alert (#6276)\n- derwin12 — Fix in the lua script for batch rendering\n- derwin12 — Imported sequences placed media in inocrrect folder if sequence was not previously saved\n- derwin12 — Fix download model search (#6252)\n- dkulp — Circles effect: GPU (Metal) path was clearing non-circle pixels to (0,0,0,0), wiping the buffer's pre-existing contents. Now leaves background pixels untouched, matching the CPU and ISPC paths.\nChanges\n- dkulp — Windows shader effect: GL work now runs on a dedicated worker thread inside GLContextManager instead of being dispatched to the wx UI thread.\n- dkulp — Render engine cleanup: removed the main-thread effect render queue and all the wx CallAfter / drain plumbing that supported it. No effect now needs main-thread dispatch.",
+      "release_notes_url": "https://github.com/xLightsSequencer/xLights/releases/tag/2026.08",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/x/xLightsSequencer/xLights/2026.08",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "inno",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/xLightsSequencer/xLights/releases/download/2026.08/xLights64_2026_8.exe",
+          "host": "github.com",
+          "filename": "xLights64_2026_8.exe",
+          "sha256": "095e1ba3abf9ebe7255ba73a3fa3d8c567b6154c690050962f8be12180de3bf8",
+          "product_code": "xLights_is1",
+          "elevation_requirement": "elevatesSelf",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "silent": "/sp- /verysilent /norestart",
+            "silent_with_progress": "/sp- /silent /norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "product_code": "xLights_is1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2026.07",
+      "release_date": "2026-04-28",
+      "release_notes": "2026.07 — April 28, 2026\nEnhancements\n- MrPierreB — Add node animation playback to SubModels dialog.\n- dkulp — Media-compatibility \"Convert Now\" now special-cases animated GIFs that were used as Video effects and turns them into normal Pictures effects that properly handle animated GIFs\n- dkulp — Waveform (macOS 12+): four new \"Stem — Drums / Bass / Other / Vocals (ML)\" right-click filters run Apple CoreML inference against HTDemucs to split the audio into its constituent parts. Both the waveform and the playback signal follow the picked stem — so \"Stem — Drums\" lets you see and hear just the drum line for timing work. First activation prompts to download the model (~65 MB) into an ai-models/ subdir of the show folder or any media folder; subsequent picks are instant cache hits. Inference runs on a background thread with a progress dialog so the UI stays responsive.\n- dkulp — AI services backend moved to wx-free core (src-core/ai/). Services now expose their settings as a declarative ServiceProperty schema; secrets go through an injectable IServiceSettingsStore so platform secure storage can be plugged in.\n- dkulp — Waveform: new \"View as spectrogram\" right-click entry replaces the peak polygons with an STFT magnitude view (log-frequency y-axis, dB-scaled magenta→yellow colormap). Computation happens once per track; zoom/scroll just resample the cached buffer into a new texture.\n- dkulp — Timing tracks: new \"Audio Chords\" option in the \"Add Timing Track\" dialog (after the FPP entries, before VAMP plugins). Builds a chromagram, matches against 24 major/minor templates, estimates key via Krumhansl–Schmuckler, and drops a variable timing track whose back-to-back marks are labelled with the detected chord names.\n- dkulp — Waveform: new \"Vocals waveform (center extract)\" filter emphasises centre-panned content via M - α|S| — a lightweight counterpart to the existing \"Non Vocals\" filter.\n- dkulp — Waveform: new \"Show Pitch Contour\" right-click toggle overlays a colour-coded pitch-vs-time polyline (colour = pitch class) scaled to a log-frequency y-axis. Useful for vocal / melody timing work; unvoiced frames break the polyline.\n- dkulp — Timing tracks: new \"Audio Tempo\" option in the \"Add Timing Track\" dialog runs autocorrelation on the audio's onset envelope, confirms the detected BPM, and drops a fixed timing track with back-to-back marks at each beat.\n- dkulp — Waveform (macOS): \"Classify Audio…\" right-click entry runs Apple's SNClassifySoundRequest offline and lets you pick a detected class (drums, vocals, guitar, …); the waveform then scales to show amplitude only where that class is present. Linux/Windows builds exclude this via ifdef since the classifier framework is Apple-only.\n- dkulp — Waveform: new \"Perceptual (LUFS)\" filter renders the BS.1770 K-weighted momentary-loudness envelope so timing marks line up with what the ear actually hears on heavily-compressed tracks where raw amplitude plateaus.\n- dkulp — Waveform: new \"Show Onsets\" right-click entry overlays faint amber verticals at detected percussive onsets. The \"Add Timing Track\" dialog gains an \"Audio Onsets\" option that drops a new variable timing track with back-to-back marks between detected onsets. Spectral-flux detection runs entirely on-device.\n- dkulp — Waveform: overlay the RMS energy band on top of the peak polygon so compressed sections read as \"loud\" even when their peaks plateau.\n- dkulp — Shape effect: Effect panel now organises its 27 properties into Shape / Size / Motion / Triggers tabs instead of a flat scroll, matching the grouped layout other large effects use.\n- MrPierreB — Value curve Exponential, Logarithmic, and Parabolic types now support Start/End.\n- scott — Add \"Show Names\" and \"Show Start Channel\" checkboxes to Layout tab to display model names and controller/port or start channel in the layout preview\n- derwin12 — Add timing track trigger for Shockwave effect\n- derwin12 — Include fonts in a Package Sequence (#3503)\n- derwin12 — Better cube visualizion for dumb rgb (#4652)\n- derwin12 — Windows now preserves audio pitch at various speeds (#2149)\n- derwin12 — Show losso box when selecting props in 3D (#3841)\n- derwin12 — Show warning if you set String property when Controller color order is available (#5441)\n- derwin12 — Up the pixielink port count capability (#4079)\n- derwin12 — Add new Label text model (#5145)\n- derwin12 — Add optional image to custom models (#3825)\n- derwin12 — Picture effect auto-sets scaling to \"Scale To Fit\" when appropriate\n- derwin12 — Add Speed as a Warp effect type (#4596)\n- derwin12 — Add more variability to Lines Effect. Now using float values (#4532)\n- AGFazio — Include Line Count in Submodel dialog (#5359)\n- dkulp — Render: RenderProgressInfo now self-signals completion via an atomic flag\n- dkulp — Shader effect: dynamic uniforms emit JSON matching the effect-panel schema; JsonEffectPanel gains a reusable point2d control type, so iPad and desktop build the dynamic rows from the same description.\nBug Fixes\n- dkulp — Replaced throwing std::stoi calls in OutputManager / xxxSerialOutput / HinksPix with non-throwing std::strtol so corrupt config or controller responses no longer crash.\n- dkulp — State / Faces / Shockwave / VUMeter / Lyric / MatrixModel: added div-by-zero and map.at() guards on render-thread paths that could crash on edge-case inputs.\n- dkulp — Faces / xlFontInfo / SpecialOptions / FileUtils / ip_utils / AudioManager: added missing locks around static / shared caches that were mutated concurrently from render workers and could corrupt or crash under heavy parallel rendering.\n- dkulp — E1.31 / ArtNet / DDP SetManyChannels: bounds-check the starting channel before memcpy so an out-of-range channel can't overflow the packet buffer.\n- dkulp — AlphaPix / WLED / HinksPix: free curl_slist headers (and the WLED CURL handle) on every exit path; firmware-upload filename copy now uses bounded strncpy.\n- dkulp — AudioManager: widened sample-loop counters to long so pcm conversion no longer overflows on multi-hour audio; added missing int16 clamp on the NONVOCALS / VOCALS mono fallback.\n- dkulp — Render engine: AggregatorRenderer::setPreviousFrameDone bounds-checks the frame index before indexing the per-frame counter array.\n- derwin12 — Fix state/face definitions copied in layout not rendering in sequence until restart (#6239)\n- derwin12 — Layout was sizing groups and model names too quickly (#6236)\n- derwin12 — Fix ON effect was resetting the intensity values (#6233)\n- derwin12 — Fix visualizer clearing all models (#6227)\n- derwin12 — Twinkly was blocking the render when devices were offline (#4101)\n- derwin12 — Fix copy-paste model not assigning the next available start channel\n- dkulp — Metal render: drain autoreleased MTLCommandEncoders per frame instead of per render-job (large memory growth during long renders), fix sparkleBuffer use-after-free, and release retained Metal objects at shutdown\n- dkup/derwin — Handle various codec issues in avi conversions (#6142, #6153)\n- derwin12 — Fix Use State as Outline for Face Effect default (#6148)\n- derwin12 — New polyline with default drop pattern did not render (#6156)\n- derwin12 — ESPixelStick: clear unused ports when uploading with FullxLights Control (#5689)\n- derwin12 — Fix base show folder merge not detecting child element changes (#4265)\n- derwin12 — Preserve Layer Blending and Settings when using Random Effects (#6136)\n- AGFazio — Honour 2D to 3D Layout changing (#6133)\n- AGFazio — Fix pixel sizing appearing zoomed in (#6139)\n- derwin12 — Downloadeded models now placed where you drop them (#5912)\n- derwin12 — Random Value Curve now holds the value properly (#4803)\n- scott — Fix some values not being stored in (new) settings file (#6134)\n- dkulp — Fix layout render glitches by sorting pixels back-to-front by camera-space Z (#6126)\n- charlie — Restore performance of House Preview Export to Video\nChanges\n- dkulp — Package Sequence: rewritten to walk SequenceMedia + every model/view-object's file references + Matrix face images so shaders, custom images, videos, meshes, and face/state assets are actually included. Show-relative paths preserved where possible; external files relocated under typed subdirs (Images/ Videos/ Shaders/ Glediators/ Meshes/ Faces/) with folder-based disambiguation on basename collisions so packaged filenames can't mimic PicturesEffect's animation-sequence detection. No more _lost/ dumping;\n- dkulp — Packaging preferences: \"Exclude Presets\" renamed to \"Exclude Videos\" — the old option stripped a rgbeffects element that no longer carries presets, so it was a no-op;",
+      "release_notes_url": "https://github.com/xLightsSequencer/xLights/releases/tag/2026.07",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/x/xLightsSequencer/xLights/2026.07",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "inno",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/xLightsSequencer/xLights/releases/download/2026.07/xLights64_2026_7.exe",
+          "host": "github.com",
+          "filename": "xLights64_2026_7.exe",
+          "sha256": "ca4595506b092408252dcc8d5b6c935fab31749ad9a9bbb03a14a22574c80d4f",
+          "product_code": "xLights_is1",
+          "elevation_requirement": "elevatesSelf",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "silent": "/sp- /verysilent /norestart",
+            "silent_with_progress": "/sp- /silent /norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "product_code": "xLights_is1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2026.06",
+      "release_date": "2026-04-16",
+      "release_notes": "2026.06 — April 16, 2026\nEnhancements\n- dkulp — Media-compatibility warning on sequence load now offers \"Convert Videos Now\" — transcodes flagged files to .mov next to the originals (rawvideo/rgb24 if the source is uncompressed, hevc_videotoolbox otherwise) and rewrites the matching video-effect filenames in the sequence.\n- AGFazio — Add 'Yes to All' / 'No to All' options when merging base show directory changes\n- derwin12 — Add alternate audio tracks support incl waveform, VU Meter and value curve access. (#3820)\n- derwin12 — Allow selecting audio from a sequence package (zip/piz/xsqz) in Sequence Settings (#5630)\n- derwin12 — Add sequencer prop filter to quickly jump to a prop by name (#5066)\n- derwin12 — Add \"Small\" option to Model Handle Size preference (#3583)\n- derwin12 — Add Render Styles to Select Effects Window (#4848)\n- dkulp — Add \"Lossless RGB Video, *.mov\" model export format — uncompressed RGB24 in a mov container, bit-exact and decoded natively by AVFoundation, replaces the deprecated uncompressed AVI export for pixel-perfect video capture. Compatibility warning now points users at this as the lossless replacement for uncompressed AVI.\n- dkulp — Warn the user when picking the deprecated \"Uncompressed Video, *.avi\" format from the model export dialog, suggesting the new lossless RGB MOV instead.\n- dkulp — Add \"Don't show again for this version\" checkbox to the AVFoundation media compatibility warning shown on sequence load\n- dkulp — Format GitHub release notes as markdown (sectioned headings, bullet list per author) instead of dumping the raw README text\n- dkulp — Wave effect \"Number of Waves\" slider is now a proper float cycles slider (0.5 .. 10.0) instead of a confusing integer degrees slider (180 .. 3600). Existing sequences are migrated automatically on first load.\nBug Fixes\n- dkulp — Fix HinksPix Pro V1/V2 sometimes reporting start channel 1 after auto-size, causing model overlaps. SetChannelSize now preserves the controller's base start channel across its internal output rebuild.\n- dkulp — Suppress startup \"Setting show directory to X\" info dialog when the -s argument matches the already-saved show directory.\n- dkulp — Help → Key Bindings now opens a resizable, scrollable dialog instead of a wxMessageBox so the bottom of the list is reachable on short displays (#5855).\n- dkulp — Fix several pre-existing effect default mismatches exposed during the JSON migration: Fan/Galaxy/Shockwave Blend_Edges now honor their JSON \"true\" default for newly-created effects, Shape StartSize matches JSON (1 instead of 5), Faces FaceDefinition fallback is now consistently \"Default\" across CheckEffectSettings and Render, Metal Spirals now matches CPU Spirals default for Rotation/Thickness.\n- dkulp — Fix Apple Intelligence service disappearing entirely on macOS prior to 26: weak-link FoundationModels and ImagePlayground frameworks so the binary loads on older macOS, gate Color Palette to macOS 26+ (FoundationModels) and Image Generation to macOS 15.4+ (ImagePlayground.ImageCreator)\n- derwin12 — Model preview reset after changing model (#5758)\n- derwin12 — Fix Twinkle Steps value curve capped at 100 instead of 400 (#4347)\n- AGFazio — Fix submodels in a group showing at wrong indent level in sequencer element list\n- derwin12 — Fix downloaded/imported models always getting start channel 1 (#6075)\n- derwin12 — Fix false \"newer version\" warning when importing effects from same version (#6113)\n- derwin12 — Fix Solid/Blended Circle pixel style appearing wrong size in model and effect panels (#4031, #4654, #4087)\n- derwin12 — Fix unintended setting of ShadowModelFor (#5634)\n- dkulp — Fix macOS 11/12 launch crash \"Symbol not found...\" due to using some stuff (like std::format) from newer C++ that is not available before macOS 13.3. This is likely temporary and expect minimal version to bump to at least 13.3 at some point in the near future. (#6080)\n- derwin12 — Fix Wave effect speed from a value curve (#3346)\n- derwin12 — Improve Shape effect emoji rendering on Windows and Direction (#5636)\n- derwin12 — Fix 3D Spiral gradient flip when Rotation value curve crosses zero (#4807)\n- AGFazio — Fix Square and Smooth Circle model appearances not scaling with zoom in the layout view (#5849)\n- dkulp — Fix Pinwheel Rotation default mismatch between renderer and panel\n- derwin12 — Fix crash after using Join in the SubModels dialog. (#6064)\n- dkulp — Fix Guitar BaseWaveFactor/StringWaveFactor losing user values after JSON panel migration. Old E_SLIDER_*WaveFactor int values are migrated forward to E_TEXTCTRL_*WaveFactor floats.\n- dkulp — Fix Circles effect Collide checkbox removal causing silent behavior change in old sequences. Sequences with Collide=1 are now migrated to Bounce=1 to preserve their non-wrapping render.\n- dkulp — Fix Shockwave effect rendering as invisible on macOS for new effects (Metal backend was using stale defaults of 0 for Start/End Radius/Width).\n- dkulp — Fix Pinwheel Rotation default mismatch between renderer and panel\nChanges\n- scott — Replace wxConfig with a custom JSON settings manager (AppData/xLights/settings.json). Settings are automatically migrated from the legacy system on first run.\n- dkulp — Pinwheel effect now defaults to the New Render Method; existing sequences are migrated to preserve the Old Render Method so their look is unchanged.\n- dkulp/derwin12 — Twinkle effect now defaults to the New Render Method; existing sequences are migrated to preserve the Old Render Method so their look is unchanged.\n- dkulp — Effect panels are now built from JSON metadata files in resources/effectmetadata/ instead of wxSmith-generated C++ code. All 54 \"standard\" effect panels migrated (Moving Head's 2345-line visual designer remains wxSmith-based).\n- dkulp — Effect default / min / max / divisor values are now read from the JSON metadata at startup instead of from #define constants in each effect. The JSON is the source of truth — adjusting a slider's default or range in resources/effectmetadata/ now actually changes the effect's render behavior. ~45 effects migrated.",
+      "release_notes_url": "https://github.com/xLightsSequencer/xLights/releases/tag/2026.06",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/x/xLightsSequencer/xLights/2026.06",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "inno",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/xLightsSequencer/xLights/releases/download/2026.06/xLights64_2026_6.exe",
+          "host": "github.com",
+          "filename": "xLights64_2026_6.exe",
+          "sha256": "bff49821c8f483a67d4a81bf1ac601083ffb955102073ce3a688a5970bdd752b",
+          "product_code": "xLights_is1",
+          "elevation_requirement": "elevatesSelf",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "silent": "/sp- /verysilent /norestart",
+            "silent_with_progress": "/sp- /silent /norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "product_code": "xLights_is1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2026.05",
+      "release_date": "2026-04-09",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/x/xLightsSequencer/xLights/2026.05",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "inno",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/xLightsSequencer/xLights/releases/download/2026.05/xLights64_2026_5.exe",
+          "host": "github.com",
+          "filename": "xLights64_2026_5.exe",
+          "sha256": "1c7a3f79d181e4452f44ff7a827fea6b35fd225472a6c855f92bf69c64b1ad9c",
+          "product_code": "xLights_is1",
+          "elevation_requirement": "elevatesSelf",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "silent": "/sp- /verysilent /norestart",
+            "silent_with_progress": "/sp- /silent /norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "product_code": "xLights_is1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2026.04",
+      "release_date": "2026-04-02",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/x/xLightsSequencer/xLights/2026.04",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "inno",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/xLightsSequencer/xLights/releases/download/2026.04/xLights64_2026_4.exe",
+          "host": "github.com",
+          "filename": "xLights64_2026_4.exe",
+          "sha256": "1fe69a71d491a4e917e07eb455def4f928ec7b22f699f6e5c64974612b2b397b",
+          "product_code": "xLights_is1",
+          "elevation_requirement": "elevatesSelf",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "silent": "/sp- /verysilent /norestart",
+            "silent_with_progress": "/sp- /silent /norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "product_code": "xLights_is1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2026.03",
+      "release_date": "2026-02-23",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/x/xLightsSequencer/xLights/2026.03",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "inno",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/xLightsSequencer/xLights/releases/download/2026.03/xLights64_2026_3.exe",
+          "host": "github.com",
+          "filename": "xLights64_2026_3.exe",
+          "sha256": "fc3e21c2efba1bd6f2c16075de350ed8e2e3d6f200d62081224f5c84d41cc00b",
+          "product_code": "xLights_is1",
+          "elevation_requirement": "elevatesSelf",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "silent": "/sp- /verysilent /norestart",
+            "silent_with_progress": "/sp- /silent /norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "product_code": "xLights_is1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2026.02",
+      "release_date": "2026-02-10",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/x/xLightsSequencer/xLights/2026.02",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "inno",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/xLightsSequencer/xLights/releases/download/2026.02/xLights64_2026_2.exe",
+          "host": "github.com",
+          "filename": "xLights64_2026_2.exe",
+          "sha256": "c31c57e4eb833001adc25778d4ac6812dbc0b2f47f6e5e4f116b81694a40b455",
+          "product_code": "xLights_is1",
+          "elevation_requirement": "elevatesSelf",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "silent": "/sp- /verysilent /norestart",
+            "silent_with_progress": "/sp- /silent /norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "product_code": "xLights_is1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2026.01",
+      "release_date": "2026-01-07",
+      "manifest_version": "1.10.0",
+      "manifest_dir": "manifests/x/xLightsSequencer/xLights/2026.01",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "inno",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/xLightsSequencer/xLights/releases/download/2026.01/xLights64_2026_1.exe",
+          "host": "github.com",
+          "filename": "xLights64_2026_1.exe",
+          "sha256": "7c8597107678bc42270c00b80184a4c69306f0b52d24099271662a60b33b1fa8",
+          "product_code": "xLights_is1",
+          "elevation_requirement": "elevatesSelf",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "silent": "/sp- /verysilent /norestart",
+            "silent_with_progress": "/sp- /silent /norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "product_code": "xLights_is1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2025.13",
+      "release_date": "2025-12-02",
+      "manifest_version": "1.10.0",
+      "manifest_dir": "manifests/x/xLightsSequencer/xLights/2025.13",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "inno",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/xLightsSequencer/xLights/releases/download/2025.13/xLights64_2025_13.exe",
+          "host": "github.com",
+          "filename": "xLights64_2025_13.exe",
+          "sha256": "c2b365d491a6cb5980a4cd5571c851258260c4811ef0283138d7aa55f2f8f099",
+          "product_code": "xLights_is1",
+          "elevation_requirement": "elevatesSelf",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "silent": "/sp- /verysilent /norestart",
+            "silent_with_progress": "/sp- /silent /norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "product_code": "xLights_is1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2025.12",
+      "release_date": "2025-11-07",
+      "manifest_version": "1.10.0",
+      "manifest_dir": "manifests/x/xLightsSequencer/xLights/2025.12",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "inno",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/xLightsSequencer/xLights/releases/download/2025.12/xLights64_2025_12_1.exe",
+          "host": "github.com",
+          "filename": "xLights64_2025_12_1.exe",
+          "sha256": "e16043f23e3072e6f901122c1d355dc256d8b12302cd7ea81c819d1259b3dbf7",
+          "product_code": "xLights_is1",
+          "elevation_requirement": "elevatesSelf",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "silent": "/sp- /verysilent /norestart",
+            "silent_with_progress": "/sp- /silent /norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_version": "2025.12_1",
+              "product_code": "xLights_is1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2025.11",
+      "release_date": "2025-10-17",
+      "manifest_version": "1.10.0",
+      "manifest_dir": "manifests/x/xLightsSequencer/xLights/2025.11",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "inno",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/xLightsSequencer/xLights/releases/download/2025.11/xLights64_2025_11_1.exe",
+          "host": "github.com",
+          "filename": "xLights64_2025_11_1.exe",
+          "sha256": "1e4457e4dd18299bad5f1dd6cf2d6270287fe84e6aa891e63f066d093756e584",
+          "product_code": "xLights_is1",
+          "elevation_requirement": "elevatesSelf",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "silent": "/sp- /verysilent /norestart",
+            "silent_with_progress": "/sp- /silent /norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_version": "2025.11_1",
+              "product_code": "xLights_is1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2025.10.2",
+      "release_date": "2025-10-08",
+      "manifest_version": "1.10.0",
+      "manifest_dir": "manifests/x/xLightsSequencer/xLights/2025.10.2",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "inno",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/xLightsSequencer/xLights/releases/download/2025.10.2/xLights64_2025_10_3.exe",
+          "host": "github.com",
+          "filename": "xLights64_2025_10_3.exe",
+          "sha256": "c9027c4618897a8a6addec6eb3f88a928c6241c8caf0a56b7a329cbaa6dbb6ce",
+          "product_code": "xLights_is1",
+          "elevation_requirement": "elevatesSelf",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "silent": "/sp- /verysilent /norestart",
+            "silent_with_progress": "/sp- /silent /norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_version": "2025.10_3",
+              "product_code": "xLights_is1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2025.10.1",
+      "release_date": "2025-10-03",
+      "manifest_version": "1.10.0",
+      "manifest_dir": "manifests/x/xLightsSequencer/xLights/2025.10.1",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "inno",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/xLightsSequencer/xLights/releases/download/2025.10.1/xLights64_2025_10.exe",
+          "host": "github.com",
+          "filename": "xLights64_2025_10.exe",
+          "sha256": "f7c83daf1a79294b34d1eb98b71b7a2e46fdc058e1f5585931603a9e5bbbf9bf",
+          "product_code": "xLights_is1",
+          "elevation_requirement": "elevatesSelf",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "silent": "/sp- /verysilent /norestart",
+            "silent_with_progress": "/sp- /silent /norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_version": "2025.10",
+              "product_code": "xLights_is1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2025.10",
+      "release_date": "2025-10-02",
+      "manifest_version": "1.10.0",
+      "manifest_dir": "manifests/x/xLightsSequencer/xLights/2025.10",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "inno",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/xLightsSequencer/xLights/releases/download/2025.10/xLights64_2025_10.exe",
+          "host": "github.com",
+          "filename": "xLights64_2025_10.exe",
+          "sha256": "40865f64c0215e2178a12f9733d7c40069e8ce134fcf22518db44b25d05dad39",
+          "product_code": "xLights_is1",
+          "elevation_requirement": "elevatesSelf",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "silent": "/sp- /verysilent /norestart",
+            "silent_with_progress": "/sp- /silent /norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "product_code": "xLights_is1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2025.09",
+      "release_date": "2025-09-16",
+      "manifest_version": "1.10.0",
+      "manifest_dir": "manifests/x/xLightsSequencer/xLights/2025.09",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "inno",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/xLightsSequencer/xLights/releases/download/2025.09/xLights64_2025_9.exe",
+          "host": "github.com",
+          "filename": "xLights64_2025_9.exe",
+          "sha256": "f3c568ff13f5a9084c858e5fd0e49eb157b260ac5f57a75d55430437d08e8d50",
+          "product_code": "xLights_is1",
+          "elevation_requirement": "elevatesSelf",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "silent": "/sp- /verysilent /norestart",
+            "silent_with_progress": "/sp- /silent /norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "product_code": "xLights_is1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2025.08",
+      "release_date": "2025-08-13",
+      "manifest_version": "1.10.0",
+      "manifest_dir": "manifests/x/xLightsSequencer/xLights/2025.08",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "inno",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/xLightsSequencer/xLights/releases/download/2025.08/xLights64_2025_8.exe",
+          "host": "github.com",
+          "filename": "xLights64_2025_8.exe",
+          "sha256": "99efacf80f757c1845f07de28b43708fc150a01eec3d357ffb952a41f27794f1",
+          "product_code": "xLights_is1",
+          "elevation_requirement": "elevatesSelf",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "silent": "/sp- /verysilent /norestart",
+            "silent_with_progress": "/sp- /silent /norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "product_code": "xLights_is1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2025.07",
+      "release_date": "2025-07-17",
+      "manifest_version": "1.10.0",
+      "manifest_dir": "manifests/x/xLightsSequencer/xLights/2025.07",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "inno",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/xLightsSequencer/xLights/releases/download/2025.07/xLights64_2025_7.exe",
+          "host": "github.com",
+          "filename": "xLights64_2025_7.exe",
+          "sha256": "8bccb5a23c6a4f4ddb6da82368cb58240f5bbf5a472966a76f20d07cd0adb288",
+          "product_code": "xLights_is1",
+          "elevation_requirement": "elevatesSelf",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "silent": "/sp- /verysilent /norestart",
+            "silent_with_progress": "/sp- /silent /norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "product_code": "xLights_is1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2025.06",
+      "release_date": "2025-06-10",
+      "release_notes_url": "https://github.com/xLightsSequencer/xLights/releases/tag/2025.06",
+      "manifest_version": "1.10.0",
+      "manifest_dir": "manifests/x/xLightsSequencer/xLights/2025.06",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "inno",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/xLightsSequencer/xLights/releases/download/2025.06/xLights64_2025_6.exe",
+          "host": "github.com",
+          "filename": "xLights64_2025_6.exe",
+          "sha256": "1806758670f8951d50933347f091d8f0b886c57800419b34e5cbe3dfa516b314",
+          "product_code": "xLights_is1",
+          "elevation_requirement": "elevatesSelf",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "silent": "/sp- /verysilent /norestart",
+            "silent_with_progress": "/sp- /silent /norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "product_code": "xLights_is1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2025.05",
+      "release_date": "2025-04-14",
+      "release_notes_url": "https://github.com/xLightsSequencer/xLights/releases/tag/2025.05",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/x/xLightsSequencer/xLights/2025.05",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "inno",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/xLightsSequencer/xLights/releases/download/2025.05/xLights64_2025_5.exe",
+          "host": "github.com",
+          "filename": "xLights64_2025_5.exe",
+          "sha256": "a8074683297b33ba5fbf51c7dff94a044deb0d7d79133ca4e7b2f051849c9e88",
+          "product_code": "xLights_is1",
+          "elevation_requirement": "elevatesSelf",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "silent": "/sp- /verysilent /norestart",
+            "silent_with_progress": "/sp- /silent /norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "product_code": "xLights_is1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2025.04.3",
+      "release_date": "2025-03-10",
+      "release_notes_url": "https://github.com/computergeek1507/xLights/releases/tag/2025.04.3",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/x/xLightsSequencer/xLights/2025.04.3",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "inno",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/computergeek1507/xLights/releases/download/2025.04.3/xLights64_2025_4.exe",
+          "host": "github.com",
+          "filename": "xLights64_2025_4.exe",
+          "sha256": "172e8cfc4f91b8633b01c888fe76e93086ed62780e1158f62df4956ffee39244",
+          "product_code": "xLights_is1",
+          "elevation_requirement": "elevatesSelf",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "silent": "/sp- /verysilent /norestart",
+            "silent_with_progress": "/sp- /silent /norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_version": "2025.4",
+              "product_code": "xLights_is1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2024.19",
+      "release_date": "2024-11-24",
+      "release_notes_url": "https://github.com/xLightsSequencer/xLights/releases/tag/2024.19",
+      "manifest_version": "1.6.0",
+      "manifest_dir": "manifests/x/xLightsSequencer/xLights/2024.19",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "inno",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/xLightsSequencer/xLights/releases/download/2024.19/xLights64_2024_19.exe",
+          "host": "github.com",
+          "filename": "xLights64_2024_19.exe",
+          "sha256": "f70582cd4d2d30c12e1b3abfc05a764d7829a2e14f61e112c1658f92581ed712",
+          "product_code": "xLights_is1",
+          "elevation_requirement": "elevatesSelf",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "silent": "/sp- /verysilent /norestart",
+            "silent_with_progress": "/sp- /silent /norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "product_code": "xLights_is1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2024.04",
+      "release_date": "2024-02-29",
+      "release_notes_url": "https://github.com/xLightsSequencer/xLights/releases/tag/2024.04",
+      "manifest_version": "1.6.0",
+      "manifest_dir": "manifests/x/xLightsSequencer/xLights/2024.04",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "inno",
+          "url": "https://github.com/xLightsSequencer/xLights/releases/download/2024.04/xLights64_2024_4.exe",
+          "host": "github.com",
+          "filename": "xLights64_2024_4.exe",
+          "sha256": "417c5971594da494b865c4e139dfaa52af3594234ec75814909a539f2eb37dbf",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "silent": "/sp- /verysilent /norestart",
+            "silent_with_progress": "/sp- /silent /norestart"
+          },
+          "upgrade_behavior": "install"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "level": 0,
+    "label": "Hashes copied from upstream package manifests (winget-pkgs, Homebrew cask). Not independently re-computed; signatures not checked.",
+    "checks": {
+      "hash_in_manifest": true,
+      "hash_recomputed": false,
+      "signature_checked": false
+    }
+  },
+  "provenance": [
+    {
+      "source": "winget-pkgs",
+      "platform": "windows",
+      "repo": "https://github.com/microsoft/winget-pkgs",
+      "commit": "a3d30f9b8382fffacc3c974e547ae5f1d117971f",
+      "retrieved_at": "2026-12-18T20:22:22.137Z",
+      "path": "manifests/x/xLightsSequencer/xLights"
+    }
+  ]
+}

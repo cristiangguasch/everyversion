@@ -1,0 +1,852 @@
+{
+  "schema_version": 2,
+  "slug": "normcap",
+  "name": "NormCap",
+  "publisher": "dynobo",
+  "author": "dynobo",
+  "ids": {
+    "winget": "dynobo.NormCap",
+    "flathub": "com.github.dynobo.normcap"
+  },
+  "platforms": [
+    "windows",
+    "linux"
+  ],
+  "summary": "OCR-powered screenshot tool to capture text instead of images.",
+  "tags": [
+    "capture",
+    "extract",
+    "extraction",
+    "extractor",
+    "ocr",
+    "recognition",
+    "recognize",
+    "screenshot",
+    "tesseract"
+  ],
+  "locale": "en-US",
+  "urls": {
+    "homepage": "https://dynobo.github.io/normcap",
+    "publisher": "https://github.com/dynobo",
+    "support": "https://dynobo.github.io/normcap/#support",
+    "release_notes": "https://github.com/dynobo/normcap/blob/main/CHANGELOG#v060-2025-08-31",
+    "documentation": [
+      {
+        "label": "FAQ",
+        "url": "https://dynobo.github.io/normcap/#faqs"
+      }
+    ]
+  },
+  "license": {
+    "name": "GPL-3.0-or-later",
+    "url": "https://github.com/dynobo/normcap/blob/main/LICENSE",
+    "spdx": "GPL-3.0-or-later",
+    "copyright": "Copyright (C) 2024  dynobo"
+  },
+  "pricing": {
+    "status": "open-source",
+    "source": "derived-from-license"
+  },
+  "latest_versions": {
+    "windows": "0.6.0",
+    "linux": "0.6.0"
+  },
+  "last_updated": "2025-08-31",
+  "versions_total": {
+    "windows": 27,
+    "linux": 1
+  },
+  "versions": [
+    {
+      "platform": "windows",
+      "version": "0.6.0",
+      "release_date": "2025-08-31",
+      "release_notes": "All systems:\n- 🗲 Breaking: Remove commandline argument --mode {parse,raw} in favor of a new argument --parse-text {True, False}.\n- Add (optional) QR-Code and barcode detection.\n- Add option --screenshot-handler to explicitly choose among available methods.\n- Fix language downloads for some specific languages by falling back to different model type (#744).\nWindows:\n- Add automatic export of debug logs (when running normcap.exe -v debug) to {DESKTOP_FOLDER}\\normcap.log for easier access.\n- Fix crash on start if user directory contains special characters (#608).\nLinux:\n- 🗲 Breaking: Drop support for Ubuntu 20.04 and Gnome < 41.0\n- 🗲 Deprecating: AppImage builds are being deprecated. Even with a lot of effort, it turns out that AppImage is too unreliable. (We will still build AppImage for a while, but they might go away any time.)\n- Change priority of clipboard handlers: wl-clipboard is now lowest priority (as it seems least reliable), below xsel and xclip. (Please open an issues, if this doesn't work well for you.)\n- Add handlers to take screenshots via gnome-screenshot or spectacle. Should mitigate some issue for screenshots on Wayland (not all!).\n- Fix AppImage requires libcrypt, which is not the case anymore.\n- Fix NormCap not getting focus when moved with Gnome extension \"Window Calls\"\n- Fix trying incompatible screenshot and clipboard handlers in Flatpak.\nMacOS:\n- 🗲 Breaking: Drop support for macOS 12 (Monterey) and older.",
+      "release_notes_url": "https://github.com/dynobo/normcap/blob/main/CHANGELOG#v060-2025-08-31",
+      "manifest_version": "1.10.0",
+      "manifest_dir": "manifests/d/dynobo/NormCap/0.6.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "url": "https://github.com/dynobo/normcap/releases/download/v0.6.0/NormCap-0.6.0-x86_64-Windows.msi",
+          "host": "github.com",
+          "filename": "NormCap-0.6.0-x86_64-Windows.msi",
+          "sha256": "3dc7eed6ab1834259dba2af1ba986e10064197a51da4fa0d84c21efa09ecc34e",
+          "product_code": "{30FCDD4D-8A38-4F91-85D7-EE59833E0A55}",
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "product_code": "{30FCDD4D-8A38-4F91-85D7-EE59833E0A55}",
+              "upgrade_code": "{63EE06C1-0030-59D7-A5AE-31B45FC8261A}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "0.5.9",
+      "release_date": "2024-11-10",
+      "release_notes": "- All: Add Chinese translation. Thanks, @mofazhe! (#661)\n- All: Add Portuguese translation. Thanks, ssantos!\n- Windows: Add portable package. Thanks, @mofazhe! (#660, #671)\n- macOS: Drop support for macOS 12 (end of life).",
+      "release_notes_url": "https://github.com/dynobo/normcap/blob/main/CHANGELOG#v059-2024-11-10",
+      "manifest_version": "1.6.0",
+      "manifest_dir": "manifests/d/dynobo/NormCap/0.5.9",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "url": "https://github.com/dynobo/normcap/releases/download/v0.5.9/NormCap-0.5.9-x86_64-Windows.msi",
+          "host": "github.com",
+          "filename": "NormCap-0.5.9-x86_64-Windows.msi",
+          "sha256": "7728d71125d2f08e2ad89ffb0a7cc13b738e26194fdb9852974e332e59778e5e",
+          "product_code": "{3763E489-7A10-4722-AF6A-8A1397FCA484}",
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "product_code": "{3763E489-7A10-4722-AF6A-8A1397FCA484}",
+              "upgrade_code": "{63EE06C1-0030-59D7-A5AE-31B45FC8261A}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "0.5.8",
+      "release_date": "2024-05-19",
+      "release_notes": "- Linux: Next try to fix issue on Ubuntu/Unity where the window doesn't show up. (#651)",
+      "release_notes_url": "https://github.com/dynobo/normcap/blob/main/CHANGELOG#v058-2024-05-19",
+      "manifest_version": "1.6.0",
+      "manifest_dir": "manifests/d/dynobo/NormCap/0.5.8",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "url": "https://github.com/dynobo/normcap/releases/download/v0.5.8/NormCap-0.5.8-x86_64-Windows.msi",
+          "host": "github.com",
+          "filename": "NormCap-0.5.8-x86_64-Windows.msi",
+          "sha256": "98e2a7512785259af31df7ef0ab930bf6ebe7308621712100df857ad0ebedf75",
+          "product_code": "{EC6248D1-BC16-4FB0-9745-F80BA0C9FDE8}",
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "product_code": "{EC6248D1-BC16-4FB0-9745-F80BA0C9FDE8}",
+              "upgrade_code": "{63EE06C1-0030-59D7-A5AE-31B45FC8261A}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "0.5.7",
+      "release_date": "2024-05-18",
+      "release_notes": "- All: Add french translation. Thanks, @NathanBnm! (#648)\n- Linux: Fix crash on wayland in case of user's home directory contains special character. Thanks, @supersonictw! (#643)\n- Linux: Fix issue on Ubuntu/Unity where the window doesn't show up. (#651)",
+      "release_notes_url": "https://github.com/dynobo/normcap/blob/main/CHANGELOG#v057-2024-05-18",
+      "manifest_version": "1.6.0",
+      "manifest_dir": "manifests/d/dynobo/NormCap/0.5.7",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "url": "https://github.com/dynobo/normcap/releases/download/v0.5.7/NormCap-0.5.7-x86_64-Windows.msi",
+          "host": "github.com",
+          "filename": "NormCap-0.5.7-x86_64-Windows.msi",
+          "sha256": "f2fabf407321e1c0225ff547812b78e68e6af84dd21b62327c96f3084c864b85",
+          "product_code": "{3ADDAF9B-A88F-487C-B966-2362E33D042F}",
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "product_code": "{3ADDAF9B-A88F-487C-B966-2362E33D042F}",
+              "upgrade_code": "{63EE06C1-0030-59D7-A5AE-31B45FC8261A}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "0.5.6",
+      "release_date": "2024-05-08",
+      "release_notes": "- All: Fix minor typos in translations. (#641)\n- Linux: Fix clipboard on Wayland desktops other than GNOME. (#640)",
+      "release_notes_url": "https://github.com/dynobo/normcap/blob/main/CHANGELOG#v056-2024-05-08",
+      "manifest_version": "1.6.0",
+      "manifest_dir": "manifests/d/dynobo/NormCap/0.5.6",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "url": "https://github.com/dynobo/normcap/releases/download/v0.5.6/NormCap-0.5.6-x86_64-Windows.msi",
+          "host": "github.com",
+          "filename": "NormCap-0.5.6-x86_64-Windows.msi",
+          "sha256": "61c2d8ff851f39545db33b0f0a82fe87293a5e44aeb08f624482d29425ef7464",
+          "product_code": "{A930A1FA-29CA-4194-A095-BD392D01106A}",
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "product_code": "{A930A1FA-29CA-4194-A095-BD392D01106A}",
+              "upgrade_code": "{63EE06C1-0030-59D7-A5AE-31B45FC8261A}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "0.5.5",
+      "release_date": "2024-05-07",
+      "release_notes": "- All: Add ukrainian translation. Thanks, @thevllad! (#625)\n- All: Add russian translation. Thanks, @ViktorOn! (#611)\n- All: Add italian translation. Thanks, @albanobattistella! (#622)\n- All: Add spanish translation. Thanks, @haggen88! (#614)\n- All: Add brazilian translation. Thanks, @NameLessGO! (#632)\n- Linux: Add xsel as another clipboard handler. Try --clipboard-handler xsel if Normcap's result isn't copied to the clipboard correctly.\n- Linux: Fix clipboard on Gnome 46 + Wayland. (#620)\n- Linux: Auto-remove screenshot file from pictures-directory on Wayland. Thanks, @PavelDobCZ23! (#600)\n- Linux: Fix grim being tried for screenshots on non-compatible compositors.\n- MacOS: Fix crash on start. (#584)\n- MacOS: Add automated build for M1. (#636)",
+      "release_notes_url": "https://github.com/dynobo/normcap/blob/main/CHANGELOG#v055-2024-05-07",
+      "manifest_version": "1.6.0",
+      "manifest_dir": "manifests/d/dynobo/NormCap/0.5.5",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "url": "https://github.com/dynobo/normcap/releases/download/v0.5.5/NormCap-0.5.5-x86_64-Windows.msi",
+          "host": "github.com",
+          "filename": "NormCap-0.5.5-x86_64-Windows.msi",
+          "sha256": "e098d6d8d3a891aeb1b68dee840149a876d208f0602ed633fb849960ab6ea3d8",
+          "product_code": "{8D1D3D8E-F39C-497E-B0CD-5DB44CC8A5FC}",
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "product_code": "{8D1D3D8E-F39C-497E-B0CD-5DB44CC8A5FC}",
+              "upgrade_code": "{63EE06C1-0030-59D7-A5AE-31B45FC8261A}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "0.5.4",
+      "release_date": "2024-01-15",
+      "release_notes": "- All: Fix duplicate capture window if started twice (#580)\n- Linux: Improve robustness of window positioning on Wayland.\n- Linux: Improve debug output regarding clipboard methods. (#581)",
+      "release_notes_url": "https://github.com/dynobo/normcap/blob/main/CHANGELOG#v054-2024-01-15",
+      "manifest_version": "1.5.0",
+      "manifest_dir": "manifests/d/dynobo/NormCap/0.5.4",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "url": "https://github.com/dynobo/normcap/releases/download/v0.5.4/NormCap-0.5.4-x86_64-Windows.msi",
+          "host": "github.com",
+          "filename": "NormCap-0.5.4-x86_64-Windows.msi",
+          "sha256": "adee6b9ae0fe8f9904618b134fed06eab89ec065536ee2c22911f1603758e41d",
+          "product_code": "{974FACF6-7894-46B2-813E-7A7749084688}",
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "product_code": "{974FACF6-7894-46B2-813E-7A7749084688}",
+              "upgrade_code": "{63EE06C1-0030-59D7-A5AE-31B45FC8261A}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "0.5.3",
+      "release_date": "2024-01-05",
+      "release_notes": "- All: Add CLI argument for selecting clipboard handler (mainly intended for debugging).\n- Linux: Revert clipboard handling to use Qt on Xorg, wl-clipboard on Wayland, and xclip only on AwesomeWM and Gnome 45. (#581)",
+      "release_notes_url": "https://github.com/dynobo/normcap/blob/main/CHANGELOG#v053-2024-01-04",
+      "manifest_version": "1.5.0",
+      "manifest_dir": "manifests/d/dynobo/NormCap/0.5.3",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "url": "https://github.com/dynobo/normcap/releases/download/v0.5.3/NormCap-0.5.3-x86_64-Windows.msi",
+          "host": "github.com",
+          "filename": "NormCap-0.5.3-x86_64-Windows.msi",
+          "sha256": "be32fea5626033ae9b1ae9a9d89586a245a815492b608c6e09782b3588d66d6f",
+          "product_code": "{07FA394E-FF1B-45D8-91B1-3B9865BC9F91}",
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "product_code": "{07FA394E-FF1B-45D8-91B1-3B9865BC9F91}",
+              "upgrade_code": "{63EE06C1-0030-59D7-A5AE-31B45FC8261A}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "0.5.2",
+      "release_date": "2023-12-12",
+      "release_notes": "- All: Fix normcap entry point to non-existing function.",
+      "release_notes_url": "https://github.com/dynobo/normcap/blob/main/CHANGELOG#v052-2023-12-12",
+      "manifest_version": "1.5.0",
+      "manifest_dir": "manifests/d/dynobo/NormCap/0.5.2",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "url": "https://github.com/dynobo/normcap/releases/download/v0.5.2/NormCap-0.5.2-x86_64-Windows.msi",
+          "host": "github.com",
+          "filename": "NormCap-0.5.2-x86_64-Windows.msi",
+          "sha256": "47e16fa142e44dcc3a649658b4cc611da211dc528efde1a2b5971bcb30227049",
+          "product_code": "{00A6B93E-6468-4783-87AC-C30F9D7C45EA}",
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "product_code": "{00A6B93E-6468-4783-87AC-C30F9D7C45EA}",
+              "upgrade_code": "{63EE06C1-0030-59D7-A5AE-31B45FC8261A}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "0.5.1",
+      "release_date": "2023-12-12",
+      "release_notes": "- All: Fix accidentally removed normcap entry point for Python package.",
+      "release_notes_url": "https://github.com/dynobo/normcap/blob/main/CHANGELOG#v051-2023-12-12",
+      "manifest_version": "1.5.0",
+      "manifest_dir": "manifests/d/dynobo/NormCap/0.5.1",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "url": "https://github.com/dynobo/normcap/releases/download/v0.5.1/NormCap-0.5.1-x86_64-Windows.msi",
+          "host": "github.com",
+          "filename": "NormCap-0.5.1-x86_64-Windows.msi",
+          "sha256": "7cdecff1e58f941b8bce4635f69750c04ec7172a594d986264f1e1f6fc66f9db",
+          "product_code": "{7B59688D-2014-4CDB-B214-A03F888CEF85}",
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "product_code": "{7B59688D-2014-4CDB-B214-A03F888CEF85}",
+              "upgrade_code": "{63EE06C1-0030-59D7-A5AE-31B45FC8261A}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "0.5.0",
+      "release_date": "2023-12-12",
+      "release_notes": "- All: Add Swedish localization. Thanks, @eson57! (#599)\n- All: Fix issue where introduction window was still visible on the screen capture UI. (#536 comment)\n- All: Fix missing line breaks in \"raw\"-mode (#502 comment)\n- All: Improve line breaks for paragraphs detected in \"parse\"-mode (#502)\n- All: Add verification of top level domains to reduce false positive URL detections in \"parse\"-mode.\n- All: Add cleansing of some UTF-8 chars in \"parse\"-mode, e.g. „ and “ will be replaced by \". (You can still use \"raw\"-mode to leave them intact.)\n- Windows, macOS: Fix notifications not clickable in \"raw\"-Mode. (#438 comment)\n- Linux: Fig segfault in AppImage. (#543)\n- Linux: Fix incorrect selection when display scaling is active. (#397)\n- Linux: Add support for using xclip to copy result to clipboard. This seems more stable on Wayland systems than wl-clipboard, at least until compatibility with latest Gnome updates is restored.",
+      "release_notes_url": "https://github.com/dynobo/normcap/blob/main/CHANGELOG#v050-2023-12-12",
+      "manifest_version": "1.5.0",
+      "manifest_dir": "manifests/d/dynobo/NormCap/0.5.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "url": "https://github.com/dynobo/normcap/releases/download/v0.5.0/NormCap-0.5.0-x86_64-Windows.msi",
+          "host": "github.com",
+          "filename": "NormCap-0.5.0-x86_64-Windows.msi",
+          "sha256": "0e9c19ac192826a918d134dc4686bfa44abd93a376d4537ee94537b63ca07ac5",
+          "product_code": "{26A91E05-B40B-44B3-A434-A31ECF16939D}",
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "product_code": "{26A91E05-B40B-44B3-A434-A31ECF16939D}",
+              "upgrade_code": "{63EE06C1-0030-59D7-A5AE-31B45FC8261A}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "0.4.4",
+      "release_date": "2023-06-04",
+      "release_notes": "- All: Fix regression causing exit through system tray not working. (#458)",
+      "release_notes_url": "https://github.com/dynobo/normcap/blob/main/CHANGELOG",
+      "manifest_version": "1.4.0",
+      "manifest_dir": "manifests/d/dynobo/NormCap/0.4.4",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://github.com/dynobo/normcap/releases/download/v0.4.4/NormCap-0.4.4-x86_64-Windows.msi",
+          "host": "github.com",
+          "filename": "NormCap-0.4.4-x86_64-Windows.msi",
+          "sha256": "a886d591a87821392a4c602395118de48121c29e6b4a0d9722e10c9994afbaa9",
+          "product_code": "{E812DA11-6591-4928-A4E5-EAA987C21190}",
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "product_code": "{E812DA11-6591-4928-A4E5-EAA987C21190}",
+              "upgrade_code": "{63EE06C1-0030-59D7-A5AE-31B45FC8261A}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "0.4.3",
+      "release_date": "2023-06-03",
+      "release_notes": "- All: Add command line flag --background-mode to start normcap minimized (#439)\n- macOS: Improve dialog that is shown in case screenshot permissions are missing.\n- Windows: Fix upgrading with msi-installer might lead to error on startup. (#452)\n- Windows: Upgrading with msi-installer should not remove downloaded languages in future versions anymore.",
+      "release_notes_url": "https://github.com/dynobo/normcap/blob/main/CHANGELOG",
+      "manifest_version": "1.4.0",
+      "manifest_dir": "manifests/d/dynobo/NormCap/0.4.3",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://github.com/dynobo/normcap/releases/download/v0.4.3/NormCap-0.4.3-x86_64-Windows.msi",
+          "host": "github.com",
+          "filename": "NormCap-0.4.3-x86_64-Windows.msi",
+          "sha256": "bed897ec934627aa8fd3b04f767a8f317d3f69c5020000468189df9496a878f9",
+          "product_code": "{24E71983-4323-4B69-9918-FCF088AEC7E1}",
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "product_code": "{24E71983-4323-4B69-9918-FCF088AEC7E1}",
+              "upgrade_code": "{63EE06C1-0030-59D7-A5AE-31B45FC8261A}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "0.4.2",
+      "release_date": "2023-05-21",
+      "release_notes": "- Fix quotes in detected text can result in wrong detection. (#446)\n- Update AppImage base image from Ubuntu 18.04 (deprected) to 20.04.",
+      "release_notes_url": "https://github.com/dynobo/normcap/blob/main/CHANGELOG",
+      "manifest_version": "1.4.0",
+      "manifest_dir": "manifests/d/dynobo/NormCap/0.4.2",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://github.com/dynobo/normcap/releases/download/v0.4.2/NormCap-0.4.2-x86_64-Windows.msi",
+          "host": "github.com",
+          "filename": "NormCap-0.4.2-x86_64-Windows.msi",
+          "sha256": "5320f1a2906af13ff97ab8df83bb3aa88e8b233000783fad95c28703206d90d9",
+          "product_code": "{8B7AB7D8-956C-4972-B3CC-38FC3B3E61DD}",
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "product_code": "{8B7AB7D8-956C-4972-B3CC-38FC3B3E61DD}",
+              "upgrade_code": "{63EE06C1-0030-59D7-A5AE-31B45FC8261A}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "0.4.1",
+      "release_date": "2023-05-01",
+      "release_notes": "All:\n- Enlarge settings button a bit to make it easier to spot. (#254)\n- Prevent running multiple instances and start capture in original instance instead. (#306)\n- Fix unintended re-capture if tray icon is disabled. (#254)\n- Fix occasional crashes after use of Language Manager.\n- Add experimental --cli-mode switch to print NormCap's detection to STDOUT and exit immediately. This is useful if you want to use the detected text as input for other programs or commands. E.g.:\n  normcap --cli-mode | xargs -I {} firefox \"http://duckduckgo.com/?q={}\"`",
+      "release_notes_url": "https://github.com/dynobo/normcap/blob/main/CHANGELOG",
+      "manifest_version": "1.4.0",
+      "manifest_dir": "manifests/d/dynobo/NormCap/0.4.1",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://github.com/dynobo/normcap/releases/download/v0.4.1/NormCap-0.4.1-x86_64-Windows.msi",
+          "host": "github.com",
+          "filename": "NormCap-0.4.1-x86_64-Windows.msi",
+          "sha256": "6c1612865426d213c3354b88f5e42ee171ef0d9031dd110a1dd74598316e11f4",
+          "product_code": "{979594C6-E9C7-4829-9EF4-583DC9168BF5}",
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "product_code": "{979594C6-E9C7-4829-9EF4-583DC9168BF5}",
+              "upgrade_code": "{63EE06C1-0030-59D7-A5AE-31B45FC8261A}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "0.4.0",
+      "release_date": "2023-01-29",
+      "release_notes": "- All: Remove support for Tesseract < 5.0\n- All: Faster startup if \"Check for updates\" is enabled.\n- All: Refactor icon handling. Fixes a bug in the AUR package. (#353)\n- All: Fix crash if tesseract data for English is missing. (#353)\n- Linux: Fix FlatPak crashes due to missing permissions (#320).\n- Prebuild packages: Add UI for downloading additional languages.\n- Prebuild packages: Remove all default languages except English to reduce size.\n- Prebuild packages (Windows): Switch to different tesseract binaries, which should work more reliable across systems. Unfortunately, it also enlarges the file size a lot. Would be great to get your feedback on this! (#254)",
+      "release_notes_url": "https://github.com/dynobo/normcap/blob/main/CHANGELOG.md",
+      "manifest_version": "1.2.0",
+      "manifest_dir": "manifests/d/dynobo/NormCap/0.4.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://github.com/dynobo/normcap/releases/download/v0.4.0/NormCap-0.4.0-x86_64-Windows.msi",
+          "host": "github.com",
+          "filename": "NormCap-0.4.0-x86_64-Windows.msi",
+          "sha256": "569b66ae9908db1b1c3cedb89274aa9e54177d91384e465ce71aad522ab21638",
+          "product_code": "{28F1BCBF-6ACE-40D2-9B88-028E304EE5A5}",
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "product_code": "{28F1BCBF-6ACE-40D2-9B88-028E304EE5A5}",
+              "upgrade_code": "{63EE06C1-0030-59D7-A5AE-31B45FC8261A}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "0.3.15",
+      "release_date": "2022-11-20",
+      "release_notes": "- All: Add possibility to capture by left-clicking (or double-clicking) the tray icon. This also improves a bit the situation regarding #306.\n- All: Fix bug when running with Python 3.11 #311.\n- Windows: Improve the msi-installer by doing a clean uninstallation that removes also log-folder and tessdata folder.",
+      "release_notes_url": "https://github.com/dynobo/normcap/blob/main/CHANGELOG.md",
+      "manifest_version": "1.2.0",
+      "manifest_dir": "manifests/d/dynobo/NormCap/0.3.15",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://github.com/dynobo/normcap/releases/download/v0.3.15/NormCap-0.3.15-x86_64-Windows.msi",
+          "host": "github.com",
+          "filename": "NormCap-0.3.15-x86_64-Windows.msi",
+          "sha256": "aa23a2f9fb00bd07a46ac07be5ee8e0fec9f4448b4d933aedd2b9627433aae1e",
+          "product_code": "{F1D0C059-5E2E-48D5-B51B-2F33E1A92419}",
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "product_code": "{F1D0C059-5E2E-48D5-B51B-2F33E1A92419}",
+              "upgrade_code": "{63EE06C1-0030-59D7-A5AE-31B45FC8261A}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "0.3.14",
+      "release_date": "2022-10-30",
+      "release_notes": "- All: Add --version command line flag to easily print NormCap version.\n- All: Slightly improved startup time.\n- Windows: Debug information can be printed on screen again. (No need for checking the log file anymore.)\n- Linux: Fix FlatPak crashing when gtk3-nocsd is enabled, e.g. in Unity DE (#190).\n- Linux: Fix full screen view in Unity DE (#190).\n- Linux: Fix failing notifications if detected text starts with certain characters.",
+      "release_notes_url": "https://github.com/dynobo/normcap/blob/main/CHANGELOG.md#v0314-2022-10-30",
+      "manifest_version": "1.2.0",
+      "manifest_dir": "manifests/d/dynobo/NormCap/0.3.14",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://github.com/dynobo/normcap/releases/download/v0.3.14/NormCap-0.3.14-x86_64-Windows.msi",
+          "host": "github.com",
+          "filename": "NormCap-0.3.14-x86_64-Windows.msi",
+          "sha256": "0d55b954583c095250845935efdfd2e796fe7f8b1b6083f95f42918b657f68a1",
+          "product_code": "{CC9999E7-C9A9-4169-A091-500E60CABD34}",
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "0.3.13",
+      "release_date": "2022-10-19",
+      "release_notes": "- All: Reduce interval for (optional) update check to 7 days instead on every run to saves startup-time.\n- macOS: Check for required screen recording permissions and warn if missing.\n- macOS: Fix issue where NormCap process keeps running in background after exit.\n- macOS: Work around failing screen recording permissions after installation of new NormCap version by resetting the permissions with every new NormCap version.",
+      "release_notes_url": "https://github.com/dynobo/normcap/blob/main/CHANGELOG.md#v0313-2022-10-19",
+      "manifest_version": "1.2.0",
+      "manifest_dir": "manifests/d/dynobo/NormCap/0.3.13",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://github.com/dynobo/normcap/releases/download/v0.3.13/NormCap-0.3.13-x86_64-Windows.msi",
+          "host": "github.com",
+          "filename": "NormCap-0.3.13-x86_64-Windows.msi",
+          "sha256": "f9d4da2939ae1c6297bfa967b5d4a2c893cacc8444ea119cf6c5f67f4e5c6c98",
+          "product_code": "{12C2E3EB-387C-4850-9010-1AD000B839EF}",
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "0.3.12",
+      "release_date": "2022-09-14",
+      "release_notes": "- All: Change color of tray icon on successful copy to clipboard to improve usability in case the notifications are turned off or not working.\n- All: Update dependencies.\n- Linux: Fix multi monitor support on Wayland.",
+      "release_notes_url": "https://github.com/dynobo/normcap/blob/main/CHANGELOG.md#v0312-2022-09-15",
+      "manifest_version": "1.2.0",
+      "manifest_dir": "manifests/d/dynobo/NormCap/0.3.12",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://github.com/dynobo/normcap/releases/download/v0.3.12/NormCap-0.3.12-x86_64-Windows.msi",
+          "host": "github.com",
+          "filename": "NormCap-0.3.12-x86_64-Windows.msi",
+          "sha256": "fefa14a7e7bf26728c1316629a74740c865d35c6321b6dfb42661a15e952d1a3",
+          "product_code": "{471B900D-965A-4EB6-85C3-A86C95EEE2D2}",
+          "min_os_version": "10.0.0.0",
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "0.3.11",
+      "release_date": "2022-09-03",
+      "release_notes": "- All: Improve removal of superfluous spaces in some eastern languages (#158).\n- Linux: Fix notification issues on some KDE distros (#260). Thx, @OLoKo64.",
+      "release_notes_url": "https://github.com/dynobo/normcap/blob/main/CHANGELOG.md#v0311-2022-09-04",
+      "manifest_version": "1.2.0",
+      "manifest_dir": "manifests/d/dynobo/NormCap/0.3.11",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://github.com/dynobo/normcap/releases/download/v0.3.11/NormCap-0.3.11-x86_64-Windows.msi",
+          "host": "github.com",
+          "filename": "NormCap-0.3.11-x86_64-Windows.msi",
+          "sha256": "cae4c837670ad21dbc7f561a394e4c7ba6cc7a2677a3bf83d9a99576800eb4f1",
+          "product_code": "{7FF716DA-0FA6-4240-A255-BC9C16050768}",
+          "min_os_version": "10.0.0.0",
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "0.3.10",
+      "release_date": "2022-09-03",
+      "release_notes": "- All: Ensure backwards compatibility for Pillow < 9.2.0 (#255).\n- Linux: Option to add additional languages to FlatPak (#239). Experimental, might not yet work!",
+      "release_notes_url": "https://github.com/dynobo/normcap/blob/main/CHANGELOG.md#v0310-2022-09-03",
+      "manifest_version": "1.2.0",
+      "manifest_dir": "manifests/d/dynobo/NormCap/0.3.10",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://github.com/dynobo/normcap/releases/download/v0.3.10/NormCap-0.3.10-x86_64-Windows.msi",
+          "host": "github.com",
+          "filename": "NormCap-0.3.10-x86_64-Windows.msi",
+          "sha256": "1e9021603e546ca4193cb2335ab026ea3f42cf4c56800105d4765efd064d1f6d",
+          "product_code": "{E1C72B05-E703-4615-B8AA-5F369C071E03}",
+          "min_os_version": "10.0.0.0",
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "0.3.9",
+      "release_date": "2022-08-28",
+      "release_notes": "- All: Make update check more robust.\n- Windows: Fix copy to clipboard (#250).\n- Windows: Write log files for debugging (see FAQs).\n- macOS: Use pbcopy for more reliable copy to clipboard.\n- Linux: Fix notifications not showing up in prebuild packages on some systems.",
+      "release_notes_url": "https://github.com/dynobo/normcap/blob/main/CHANGELOG.md#v039-2022-08-28",
+      "manifest_version": "1.2.0",
+      "manifest_dir": "manifests/d/dynobo/NormCap/0.3.9",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://github.com/dynobo/normcap/releases/download/v0.3.9/NormCap-0.3.9-x86_64-Windows.msi",
+          "host": "github.com",
+          "filename": "NormCap-0.3.9-x86_64-Windows.msi",
+          "sha256": "76eaac2aa48a0f20f6c96b5d5cf3a4100e5ffa76aaf0358bf30ecb72685a791d",
+          "product_code": "{D9ABD4FD-A48A-48B2-B96E-5E382A3ECAA9}",
+          "min_os_version": "10.0.0.0",
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "0.3.7",
+      "release_date": "2022-08-03",
+      "release_notes": "- Linux: Fix TypeError crash during detection of appropriate screenshot method (#235)",
+      "release_notes_url": "https://github.com/dynobo/normcap/blob/main/CHANGELOG.md#v037-2022-08-03",
+      "manifest_version": "1.1.0",
+      "manifest_dir": "manifests/d/dynobo/NormCap/0.3.7",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://github.com/dynobo/normcap/releases/download/v0.3.7/NormCap-0.3.7-Windows.msi",
+          "host": "github.com",
+          "filename": "NormCap-0.3.7-Windows.msi",
+          "sha256": "f1c33586366ccca51cd636c851eaf60eb3b731f9615cfc16efa5939f7942e6bd",
+          "product_code": "{DAC4044C-6AEA-4DF7-8855-53A351BFB1D7}",
+          "min_os_version": "10.0.0.0",
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "0.3.6",
+      "release_date": "2022-08-01",
+      "release_notes": "- All: Hide UI while processing. Useful for larger sections of text or slower machines, where processing can take a while.\n- All: Delay exit in case notification=on and tray=off to ensure notification is shown.\n- Linux: Latest NormCap is now always available on FlatHub (#147, #225). Thx, @Tim453.",
+      "release_notes_url": "https://github.com/dynobo/normcap/blob/main/CHANGELOG.md#v036-2022-08-01",
+      "manifest_version": "1.1.0",
+      "manifest_dir": "manifests/d/dynobo/NormCap/0.3.6",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://github.com/dynobo/normcap/releases/download/v0.3.6/NormCap-0.3.6-Windows.msi",
+          "host": "github.com",
+          "filename": "NormCap-0.3.6-Windows.msi",
+          "sha256": "692fc6a6702fd1a2594ffefbd675ef1014107dcb2d178eaf5f4231b8732a5e43",
+          "product_code": "{8D85EA78-021C-4DFE-A67A-11FB5B8E7DBB}",
+          "min_os_version": "10.0.0.0",
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "0.3.5",
+      "release_date": "2022-07-27",
+      "release_notes": "- All: Reduce the file size of prebuild packages.\n- Windows: Fix bug causing a 5 seconds delay during recognition #218.\n- Docu: Add Python version required for installing package from PyPi #221.",
+      "release_notes_url": "https://github.com/dynobo/normcap/blob/main/CHANGELOG.md#v035-2022-07-27",
+      "manifest_version": "1.1.0",
+      "manifest_dir": "manifests/d/dynobo/NormCap/0.3.5",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://github.com/dynobo/normcap/releases/download/v0.3.5/NormCap-0.3.5-Windows.msi",
+          "host": "github.com",
+          "filename": "NormCap-0.3.5-Windows.msi",
+          "sha256": "43f3069fe0beb4a11598ff0aefee313b8e5867e1b5fa9701c78640928ad7f529",
+          "product_code": "{8B88B818-364A-4537-A042-AE8DC59C7AE6}",
+          "min_os_version": "10.0.0.0",
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "0.3.4",
+      "release_date": "2022-06-25",
+      "release_notes": "- All: Various speed improvements.\n- All: Smaller size by updating to Pyside 6.3 without addons.\n- Linux: Avoid crash on denied screenshot on Wayland.\n- Docu: In README, complement dependencies for installing pip package. Thx, @thecoder-001 & @faveoled.\n- Docu: Fix broken link in website Thx, @LGro.",
+      "release_notes_url": "https://github.com/dynobo/normcap/blob/main/CHANGELOG.md#v034-2022-03-31",
+      "manifest_version": "1.1.0",
+      "manifest_dir": "manifests/d/dynobo/NormCap/0.3.4",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://github.com/dynobo/normcap/releases/download/v0.3.4/NormCap-0.3.4-Windows.msi",
+          "host": "github.com",
+          "filename": "NormCap-0.3.4-Windows.msi",
+          "sha256": "24f5e82e77e019fcfa10b6f292492f77fba40a637d28c9c18d207009dc00111b",
+          "product_code": "{1BD4752B-1264-43CF-B6F4-21B21F72CE4B}",
+          "min_os_version": "10.0.0.0",
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "version": "0.6.0",
+      "release_date": "2025-08-31",
+      "installers": [
+        {
+          "platform": "linux",
+          "architecture": "x64",
+          "type": "flatpak",
+          "url": "https://dl.flathub.org/repo/appstream/com.github.dynobo.normcap.flatpakref",
+          "host": "dl.flathub.org",
+          "filename": "com.github.dynobo.normcap.flatpakref",
+          "no_checksum": true
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "level": 0,
+    "label": "Hashes copied from upstream package manifests (winget-pkgs, Homebrew cask). Not independently re-computed; signatures not checked. Linux (Flatpak) installs come from Flathub, whose repository is signed; Flathub publishes no file checksum.",
+    "checks": {
+      "hash_in_manifest": true,
+      "hash_recomputed": false,
+      "signature_checked": false
+    }
+  },
+  "provenance": [
+    {
+      "source": "winget-pkgs",
+      "platform": "windows",
+      "repo": "https://github.com/microsoft/winget-pkgs",
+      "commit": "68b8d6586cbcc69d8a6e13f19b0e76d6dc6f4c28",
+      "retrieved_at": "2026-12-18T20:55:08.498Z",
+      "path": "manifests/d/dynobo/NormCap"
+    },
+    {
+      "source": "flathub",
+      "platform": "linux",
+      "repo": "https://github.com/flathub/com.github.dynobo.normcap",
+      "retrieved_at": "2026-12-18T20:22:32.526Z",
+      "path": "api/v2/appstream/com.github.dynobo.normcap",
+      "api_url": "https://flathub.org/api/v2/appstream/com.github.dynobo.normcap",
+      "content_sha256": "093f23a0e35643d76fd2eaa88d28d7333696f0a15da1d00cb87538ada0d86f29"
+    }
+  ],
+  "flathub": {
+    "app_id": "com.github.dynobo.normcap",
+    "page_url": "https://flathub.org/apps/com.github.dynobo.normcap",
+    "repo_url": "https://github.com/flathub/com.github.dynobo.normcap",
+    "install_command": "flatpak install flathub com.github.dynobo.normcap",
+    "run_command": "flatpak run com.github.dynobo.normcap",
+    "verified": true,
+    "verification": {
+      "method": "login_provider",
+      "login_provider": "github",
+      "login_name": "dynobo",
+      "login_is_organization": true,
+      "verified_on": "2024-04-21"
+    },
+    "license": "GPL-3.0-or-later",
+    "free_license": true,
+    "developer_name": "dynobo",
+    "categories": [
+      "Utility",
+      "Office"
+    ],
+    "download_size": 155935136,
+    "installed_size": 390719488,
+    "arches": [
+      "x64"
+    ]
+  }
+}

@@ -1,0 +1,2059 @@
+{
+  "schema_version": 2,
+  "slug": "dngrep",
+  "name": "dnGREP",
+  "publisher": "dnGrep Community Contributors",
+  "author": "dnGrep Community Contributors",
+  "ids": {
+    "winget": "dnGrep.dnGrep",
+    "moniker": "dngrep"
+  },
+  "platforms": [
+    "windows"
+  ],
+  "summary": "dnGrep allows you to search across files with easy-to-read results.",
+  "description": "dnGrep allows you to search across files with easy-to-read results.\nSearch through text files, Word, Excel and PowerPoint documents, PDFs, and archives using text, regular expression, XPath, and phonetic queries. dnGrep includes search-and-replace, whole-file preview, right-click search in File Explorer, and much more.",
+  "tags": [
+    "grep",
+    "search"
+  ],
+  "locale": "en-US",
+  "urls": {
+    "homepage": "https://dngrep.github.io/",
+    "publisher": "https://dngrep.github.io/",
+    "support": "https://github.com/dnGrep/dnGrep/issues",
+    "bug_tracker": "https://github.com/dnGrep/dnGrep/issues",
+    "release_notes": "https://github.com/dnGrep/dnGrep/releases/tag/v5.1.15.0"
+  },
+  "license": {
+    "name": "GPL-3.0",
+    "url": "https://raw.githubusercontent.com/dnGrep/dnGrep/master/license.txt",
+    "spdx": "GPL-3.0",
+    "copyright": "Copyright (C) 1989, 1991 Free Software Foundation, Inc.",
+    "copyright_url": "https://raw.githubusercontent.com/dnGrep/dnGrep/master/license.txt"
+  },
+  "pricing": {
+    "status": "open-source",
+    "source": "derived-from-license"
+  },
+  "latest_versions": {
+    "windows": "5.1.15.0"
+  },
+  "last_updated": "2026-12-08",
+  "versions_total": {
+    "windows": 33
+  },
+  "versions": [
+    {
+      "platform": "windows",
+      "version": "5.1.15.0",
+      "release_date": "2026-12-08",
+      "release_notes": "v5.1.15.0\nChanges in this release:\n#1551 Replace window: Fixed a bug selecting the first match in the Replace window.\n#1553 Memory usage: Lower memory use for large searches\nSearching very large files, especially with Search parallel on, now uses much less memory.\n- Large files wait their turn. When searching in parallel, big files start after others finish instead of all loading at once. In my tests on 200 MB files, peak memory dropped from about 6–7 GB to 1.3 GB with a 1 GB limit, and to 4–5 GB with the default. Ordinary files with normal line lengths are unaffected.\n- Fewer temporary copies. Reading lines, matching text and storing results make fewer allocations, so the garbage collector has less to clean up.\n- Archives extract to memory up to a size limit. Larger files go to a temporary file that is deleted afterwards.\n- Faster encoding detection. dnGrep now checks only the first 1 MB of a file.\nNew options\n- Options → Search options → Memory limit is a percent of installed memory (default 25%). No fixed limit turns it off.\n- Options → Archive options → Extract archive files to memory up to (MB) has a default of 64. Use 0 to always extract to disk, or 2047 to keep nearly everything in memory.\nBehavior changes\n- Pure-ASCII files over 1 MB are now treated as UTF-8.\n- A file that is ASCII in its first 1 MB but has Windows-1252 characters later may show those characters wrongly.\nFix\n- Fixed an occasional crash when reading default settings during a parallel search.\nSee the dnGrep help page for Search options\n#1554 Themed RadioButton focus rectangle Fixed two bugs in theme reference color names for the radio button and group box. Thank-you @HSU-YU-MING\n#1555 Replace error when using Everything search: Fixed a bug handling the Everything search string when doing replace and report data.\n#1558 Bug: dnGrep does not find patterns inside PDF files with a very long filenames Shorten long PDF cache filenames - hash lengthy filenames when generating PDF cache files to avoid pdftotext error creating output file.\n#1560 Swap button visibility: Hide the swap button when the 'Personalize control visibility' (declutter) options are set to hide the Replace button and Replace text input box.\n#1565 Search in binary files: New method to search text inside binary files\ndnGrep can now search for text in binary files such as .dll, .exe, .pdb and .bin, even when you don't know the encoding.\nBefore, you had to guess the encoding. Now dnGrep scans the raw bytes and pulls out the readable text strings, including ASCII, UTF-8, UTF-16 (little and big endian) and an ANSI code page of your choice. It then searches those strings with your normal search type (plain text, regex, fuzzy, etc.). Random binary data is discarded, but you will likely find random binary data converted to characters.\n- Byte offsets in results. Each match in the results tree shows where it was found in the file, as a hexadecimal byte offset.\n- Works inside archives. Binary files inside zip, 7z and other supported archives are searched the same way.\n- Fast on repeat searches. The extracted strings are cached, so searching the same file again is quick.\n- Better results for Windows and .NET programs. For .exe and .dll files, dnGrep reads the program's own text tables to get exact strings. This covers Windows string and message tables, and .NET resources and string literals. Text is no longer glued together or missing its first letter, and multi-line messages stay intact.\nNew options (Options > Search)\n- Search text strings in binary files: turns the feature on or off. It is on by default.\n- Include UTF-16 strings: also finds Windows-style wide text.\n- ANSI code page for binary file strings: pick the code page for older single-byte text, for example Windows-1251 for Cyrillic. The default is none, which means UTF-8 and UTF-16 only.\n- Minimum string length: the shortest string to report (default 5).\n- Minimum length of non-Latin strings: a stricter minimum for scripts such as Cyrillic, Greek or CJK, to cut down on false hits (default 10).\n- Reset: restores these options to their defaults.\nNote: EBCDIC code pages are not supported in this release.\nSee the dnGrep help page for Search in binary files\nRelease includes updates to\n.NET 10.0.16\nOther third-party library updates\nTranslations\nUpdated Translations to several other languages, thank-you for your contributions. Many languages need help to complete them. You are welcome and encouraged to complete or improve any of the existing translations, see Translate dnGrep for more information. Do as much or as little as you like, all help is welcome.\nThis program uses free code signing provided by SignPath.io, and a certificate by the SignPath Foundation.",
+      "release_notes_url": "https://github.com/dnGrep/dnGrep/releases/tag/v5.1.15.0",
+      "manifest_version": "1.28.0",
+      "manifest_dir": "manifests/d/dnGrep/dnGrep/5.1.15.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/dnGrep/dnGrep/releases/download/v5.1.15.0/dnGREP.5.1.15.x86.msi",
+          "host": "github.com",
+          "filename": "dnGREP.5.1.15.x86.msi",
+          "sha256": "4f24e4b5e84dab022e85aa4ec20d421bb0207e1bb48414ea2d94209c81236a53",
+          "product_code": "{072595D3-C305-45D1-ACB9-AFD672797A16}",
+          "switches": {
+            "silent": "/quiet",
+            "silent_with_progress": "/passive",
+            "install_location": "INSTALLDIR=\"<INSTALLPATH>\"",
+            "custom": "/norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "dnGrep 5.1.15 (x86)",
+              "product_code": "{072595D3-C305-45D1-ACB9-AFD672797A16}",
+              "upgrade_code": "{4CF55558-B642-482E-9FBF-06EA5AEC8276}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/dnGrep/dnGrep/releases/download/v5.1.15.0/dnGREP.5.1.15.x64.msi",
+          "host": "github.com",
+          "filename": "dnGREP.5.1.15.x64.msi",
+          "sha256": "980b17d5bcea2dfb045325116daac7df832d23187c4b9b24073b4742a5c132f6",
+          "product_code": "{0BD7A225-BB36-4818-B4BF-5818F2BA4AFF}",
+          "switches": {
+            "silent": "/quiet",
+            "silent_with_progress": "/passive",
+            "install_location": "INSTALLDIR=\"<INSTALLPATH>\"",
+            "custom": "/norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "dnGrep 5.1.15 (x64)",
+              "product_code": "{0BD7A225-BB36-4818-B4BF-5818F2BA4AFF}",
+              "upgrade_code": "{4CF55558-B642-482E-9FBF-06EA5AEC8276}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/dnGrep/dnGrep/releases/download/v5.1.15.0/dnGREP.5.1.15.ARM64.msi",
+          "host": "github.com",
+          "filename": "dnGREP.5.1.15.ARM64.msi",
+          "sha256": "90bbf8a3ba019eca8ca2b7edb2ea3a866b2913f886aff0cf26550d6067641ea4",
+          "product_code": "{0CD56072-DCC9-42DC-853B-9A484D63343C}",
+          "switches": {
+            "silent": "/quiet",
+            "silent_with_progress": "/passive",
+            "install_location": "INSTALLDIR=\"<INSTALLPATH>\"",
+            "custom": "/norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "dnGrep 5.1.15 (ARM64)",
+              "product_code": "{0CD56072-DCC9-42DC-853B-9A484D63343C}",
+              "upgrade_code": "{4CF55558-B642-482E-9FBF-06EA5AEC8276}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "5.0.80.0",
+      "release_date": "2026-11-10",
+      "release_notes": "v5.0.80.0\nChanges in this release:\n#1542 Replace log: Added a new log to show the before and after results of the replace operation, showing a full list of all the modified files. The log is shown in the main window while changes are accepted or rejected in the Replace dialog, and after the replace is committed. The log can be enabled or disabled using the \"Show replace log\" in the Search options section in the Options dialog. Thank-you to @DerellLicht for the contribution.\n#1546 Search in results: Made the \"Search in results\" checkbox on the main screen visible always and disabled or enabled based on the current search results, to make the feature more visible.\nRelease includes updates to\n.NET 10.0.15\n7Zip 26.06\nOther third-party library updates\nTranslations\nUpdated Translations to several other languages, thank-you for your contributions. Many languages need help to complete them. You are welcome and encouraged to complete or improve any of the existing translations, see Translate dnGrep for more information. Do as much or as little as you like, all help is welcome.\nThis program uses free code signing provided by SignPath.io, and a certificate by the SignPath Foundation.",
+      "release_notes_url": "https://github.com/dnGrep/dnGrep/releases/tag/v5.0.80.0",
+      "manifest_version": "1.28.0",
+      "manifest_dir": "manifests/d/dnGrep/dnGrep/5.0.80.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/dnGrep/dnGrep/releases/download/v5.0.80.0/dnGREP.5.0.80.x86.msi",
+          "host": "github.com",
+          "filename": "dnGREP.5.0.80.x86.msi",
+          "sha256": "dab68d91efec2dbf42fa46fb7b4c96cbfc5e4e8cbea2719e135c62627e13a279",
+          "product_code": "{DD054353-E3FA-4798-AA79-B1E3195ED33D}",
+          "switches": {
+            "silent": "/quiet",
+            "silent_with_progress": "/passive",
+            "install_location": "INSTALLDIR=\"<INSTALLPATH>\"",
+            "custom": "/norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "dnGrep 5.0.80 (x86)",
+              "product_code": "{DD054353-E3FA-4798-AA79-B1E3195ED33D}",
+              "upgrade_code": "{4CF55558-B642-482E-9FBF-06EA5AEC8276}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/dnGrep/dnGrep/releases/download/v5.0.80.0/dnGREP.5.0.80.x64.msi",
+          "host": "github.com",
+          "filename": "dnGREP.5.0.80.x64.msi",
+          "sha256": "4e4010229a21538d816c36b1a67c5e04071ee872d7ba4e3312a283b16bab286f",
+          "product_code": "{A9D05384-8795-4047-996C-A95A35C49FEC}",
+          "switches": {
+            "silent": "/quiet",
+            "silent_with_progress": "/passive",
+            "install_location": "INSTALLDIR=\"<INSTALLPATH>\"",
+            "custom": "/norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "dnGrep 5.0.80 (x64)",
+              "product_code": "{A9D05384-8795-4047-996C-A95A35C49FEC}",
+              "upgrade_code": "{4CF55558-B642-482E-9FBF-06EA5AEC8276}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/dnGrep/dnGrep/releases/download/v5.0.80.0/dnGREP.5.0.80.ARM64.msi",
+          "host": "github.com",
+          "filename": "dnGREP.5.0.80.ARM64.msi",
+          "sha256": "2e76abbd2949974c1223d8001ac2aa299c39dd46da0ace000b06ee9ac93dc6b8",
+          "product_code": "{26F8B78F-6651-4D0C-B328-3A00F0136D0D}",
+          "switches": {
+            "silent": "/quiet",
+            "silent_with_progress": "/passive",
+            "install_location": "INSTALLDIR=\"<INSTALLPATH>\"",
+            "custom": "/norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "dnGrep 5.0.80 (ARM64)",
+              "product_code": "{26F8B78F-6651-4D0C-B328-3A00F0136D0D}",
+              "upgrade_code": "{4CF55558-B642-482E-9FBF-06EA5AEC8276}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "5.0.65.0",
+      "release_date": "2026-10-13",
+      "release_notes": "v5.0.65.0\nChanges in this release:\n#1538 Testing for binary files: The revised IsBinary test released in August 2026 (5.0.49) includes a check for control characters in the file and marks the file as binary if they are found. Some text file may contain control characters and are incorrectly marked as binary. Added a new option to skip the control characters check: In the Search Options section of the Options dialog, check or uncheck \"Ignore control characters when detecting binary files\".\nRelease includes updates to\n.NET 10.0.13\n7Zip 26.04\nOther third-party library updates\nTranslations\nUpdated Translations to several other languages, thank-you for your contributions. Many languages need help to complete them. You are welcome and encouraged to complete or improve any of the existing translations, see Translate dnGrep for more information. Do as much or as little as you like, all help is welcome.\nThis program uses free code signing provided by SignPath.io, and a certificate by the SignPath Foundation.",
+      "release_notes_url": "https://github.com/dnGrep/dnGrep/releases/tag/v5.0.65.0",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/d/dnGrep/dnGrep/5.0.65.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/dnGrep/dnGrep/releases/download/v5.0.65.0/dnGREP.5.0.65.x86.msi",
+          "host": "github.com",
+          "filename": "dnGREP.5.0.65.x86.msi",
+          "sha256": "b832b549f4461ce3263550540070c72827f76124bb06d5aa899ee906f8f95f52",
+          "product_code": "{42A587F6-00E4-4638-841A-C11C89E1E21C}",
+          "switches": {
+            "silent": "/quiet",
+            "silent_with_progress": "/passive",
+            "custom": "/norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "dnGrep 5.0.65 (x86)",
+              "product_code": "{42A587F6-00E4-4638-841A-C11C89E1E21C}",
+              "upgrade_code": "{4CF55558-B642-482E-9FBF-06EA5AEC8276}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/dnGrep/dnGrep/releases/download/v5.0.65.0/dnGREP.5.0.65.x64.msi",
+          "host": "github.com",
+          "filename": "dnGREP.5.0.65.x64.msi",
+          "sha256": "200a100f499abc89a2a332dbb14d65728c7b851a80abfd8b13da67e6c68f836f",
+          "product_code": "{C6962139-E95D-4FBC-B631-11EAD564A419}",
+          "switches": {
+            "silent": "/quiet",
+            "silent_with_progress": "/passive",
+            "custom": "/norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "dnGrep 5.0.65 (x64)",
+              "product_code": "{C6962139-E95D-4FBC-B631-11EAD564A419}",
+              "upgrade_code": "{4CF55558-B642-482E-9FBF-06EA5AEC8276}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/dnGrep/dnGrep/releases/download/v5.0.65.0/dnGREP.5.0.65.ARM64.msi",
+          "host": "github.com",
+          "filename": "dnGREP.5.0.65.ARM64.msi",
+          "sha256": "4e763865725ab727b9ad01d077f252400a271a061ac28a259a019ba9a2318fb0",
+          "product_code": "{40623AA8-BFB1-4171-8377-9DA74747AE1D}",
+          "switches": {
+            "silent": "/quiet",
+            "silent_with_progress": "/passive",
+            "custom": "/norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "dnGrep 5.0.65 (ARM64)",
+              "product_code": "{40623AA8-BFB1-4171-8377-9DA74747AE1D}",
+              "upgrade_code": "{4CF55558-B642-482E-9FBF-06EA5AEC8276}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "5.0.57.0",
+      "release_date": "2026-09-09",
+      "release_notes": "v5.0.57.0\nChanges in this release:\nThis release does not include any fixes for dnGrep issues.\nRelease includes updates to\n.NET 10.0.12\n7Zip 26.03 (fixes CVE-2026-58052)\nOther third-party library updates\nTranslations\nUpdated Translations to several other languages, thank-you for your contributions. Many languages need help to complete them. You are welcome and encouraged to complete or improve any of the existing translations, see Translate dnGrep for more information. Do as much or as little as you like, all help is welcome.\nThis program uses free code signing provided by SignPath.io, and a certificate by the SignPath Foundation.",
+      "release_notes_url": "https://github.com/dnGrep/dnGrep/releases/tag/v5.0.57.0",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/d/dnGrep/dnGrep/5.0.57.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/dnGrep/dnGrep/releases/download/v5.0.57.0/dnGREP.5.0.57.x86.msi",
+          "host": "github.com",
+          "filename": "dnGREP.5.0.57.x86.msi",
+          "sha256": "18b3e43da541f158ddafd05ad6c5d70d7aa5307594e0ba0bb9746af854670777",
+          "product_code": "{EB8645BE-F886-4948-8B30-A61B0E757BDD}",
+          "switches": {
+            "silent": "/quiet",
+            "silent_with_progress": "/passive",
+            "custom": "/norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "dnGrep 5.0.57 (x86)",
+              "product_code": "{EB8645BE-F886-4948-8B30-A61B0E757BDD}",
+              "upgrade_code": "{4CF55558-B642-482E-9FBF-06EA5AEC8276}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/dnGrep/dnGrep/releases/download/v5.0.57.0/dnGREP.5.0.57.x64.msi",
+          "host": "github.com",
+          "filename": "dnGREP.5.0.57.x64.msi",
+          "sha256": "b302f4f1d3faee251b3565aefb380d05246e5cf6721e1eaaad6dfa12376d2bd5",
+          "product_code": "{13C49333-0E22-43AD-AFF7-78C3F9C67D28}",
+          "switches": {
+            "silent": "/quiet",
+            "silent_with_progress": "/passive",
+            "custom": "/norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "dnGrep 5.0.57 (x64)",
+              "product_code": "{13C49333-0E22-43AD-AFF7-78C3F9C67D28}",
+              "upgrade_code": "{4CF55558-B642-482E-9FBF-06EA5AEC8276}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/dnGrep/dnGrep/releases/download/v5.0.57.0/dnGREP.5.0.57.ARM64.msi",
+          "host": "github.com",
+          "filename": "dnGREP.5.0.57.ARM64.msi",
+          "sha256": "a76739210123e15fd94203717a09e9bed62f04cd7d23b1597d4f9bf4582009f8",
+          "product_code": "{EE8071BA-9508-4E0E-B02D-039273C49B10}",
+          "switches": {
+            "silent": "/quiet",
+            "silent_with_progress": "/passive",
+            "custom": "/norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "dnGrep 5.0.57 (ARM64)",
+              "product_code": "{EE8071BA-9508-4E0E-B02D-039273C49B10}",
+              "upgrade_code": "{4CF55558-B642-482E-9FBF-06EA5AEC8276}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "5.0.49.0",
+      "release_date": "2026-08-11",
+      "release_notes": "Other updates\n- .NET v10.0.11",
+      "release_notes_url": "https://github.com/dnGrep/dnGrep/releases/tag/v5.0.49.0",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/d/dnGrep/dnGrep/5.0.49.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/dnGrep/dnGrep/releases/download/v5.0.49.0/dnGREP.5.0.49.x86.msi",
+          "host": "github.com",
+          "filename": "dnGREP.5.0.49.x86.msi",
+          "sha256": "9914f9d15a3bd24d320f584ddb627ba438ce44ee42a0b0a2a57815c73da676dc",
+          "product_code": "{4540A0A5-6ED6-499E-B81D-3AB96F453E13}",
+          "switches": {
+            "silent": "/quiet",
+            "silent_with_progress": "/passive",
+            "custom": "/norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "dnGrep 5.0.49 (x86)",
+              "upgrade_code": "{4CF55558-B642-482E-9FBF-06EA5AEC8276}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/dnGrep/dnGrep/releases/download/v5.0.49.0/dnGREP.5.0.49.x64.msi",
+          "host": "github.com",
+          "filename": "dnGREP.5.0.49.x64.msi",
+          "sha256": "a8d3bca28307d538fd4201650abd23a13549584406a28c2f997efe69d5ebed38",
+          "product_code": "{DE07B61C-7B0D-46B9-AEAA-E7E9F54CE4DB}",
+          "switches": {
+            "silent": "/quiet",
+            "silent_with_progress": "/passive",
+            "custom": "/norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "dnGrep 5.0.49 (x64)",
+              "upgrade_code": "{4CF55558-B642-482E-9FBF-06EA5AEC8276}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/dnGrep/dnGrep/releases/download/v5.0.49.0/dnGREP.5.0.49.ARM64.msi",
+          "host": "github.com",
+          "filename": "dnGREP.5.0.49.ARM64.msi",
+          "sha256": "09e4fbde890fae9cf04d3baf841f94a735486a941f55ad3921769cc70c81eb16",
+          "product_code": "{75DF5D29-3802-4773-B5B0-40FAEA9C07FC}",
+          "switches": {
+            "silent": "/quiet",
+            "silent_with_progress": "/passive",
+            "custom": "/norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "dnGrep 5.0.49 (ARM64)",
+              "upgrade_code": "{4CF55558-B642-482E-9FBF-06EA5AEC8276}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "5.0.30.0",
+      "release_date": "2026-07-14",
+      "release_notes": "Other updates\n- .NET v10.0.10",
+      "release_notes_url": "https://github.com/dnGrep/dnGrep/releases/tag/v5.0.30.0",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/d/dnGrep/dnGrep/5.0.30.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/dnGrep/dnGrep/releases/download/v5.0.30.0/dnGREP.5.0.30.x86.msi",
+          "host": "github.com",
+          "filename": "dnGREP.5.0.30.x86.msi",
+          "sha256": "535657500faa5a207dbc3389cf1c9e817e7718786e73022033b38be943b66847",
+          "product_code": "{6BD53B19-A5A9-4E51-A2F0-DC46F185C7C5}",
+          "switches": {
+            "silent": "/quiet",
+            "silent_with_progress": "/passive",
+            "custom": "/norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "dnGrep 5.0.30 (x86)",
+              "upgrade_code": "{4CF55558-B642-482E-9FBF-06EA5AEC8276}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/dnGrep/dnGrep/releases/download/v5.0.30.0/dnGREP.5.0.30.x64.msi",
+          "host": "github.com",
+          "filename": "dnGREP.5.0.30.x64.msi",
+          "sha256": "a934eb64ded4d3de45240d3b3def21fe5c104076677e1197f5a5b16adc0b2c37",
+          "product_code": "{9D6A36D2-6A21-455B-A22A-CC0CBEB52AF4}",
+          "switches": {
+            "silent": "/quiet",
+            "silent_with_progress": "/passive",
+            "custom": "/norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "dnGrep 5.0.30 (x64)",
+              "upgrade_code": "{4CF55558-B642-482E-9FBF-06EA5AEC8276}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/dnGrep/dnGrep/releases/download/v5.0.30.0/dnGREP.5.0.30.ARM64.msi",
+          "host": "github.com",
+          "filename": "dnGREP.5.0.30.ARM64.msi",
+          "sha256": "72e7938ffc6411c18911e7e1dd87365695689c0d7655061aeab5512ebd50d404",
+          "product_code": "{6AE78328-9E15-4FBA-AC19-9B7E7A6C2B89}",
+          "switches": {
+            "silent": "/quiet",
+            "silent_with_progress": "/passive",
+            "custom": "/norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "dnGrep 5.0.30 (ARM64)",
+              "upgrade_code": "{4CF55558-B642-482E-9FBF-06EA5AEC8276}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "5.0.9.0",
+      "release_date": "2026-06-09",
+      "release_notes": "Other updates\n- .NET v10.0.9",
+      "release_notes_url": "https://github.com/dnGrep/dnGrep/releases/tag/v5.0.9.0",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/d/dnGrep/dnGrep/5.0.9.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/dnGrep/dnGrep/releases/download/v5.0.9.0/dnGREP.5.0.9.x86.msi",
+          "host": "github.com",
+          "filename": "dnGREP.5.0.9.x86.msi",
+          "sha256": "0ce7b2c6b56e1fede2e9a0d1773da0336231d0c769a7026f762b6f03cfbd4d19",
+          "product_code": "{815C7B2C-60F8-451D-BA6A-6F49BB224170}",
+          "switches": {
+            "silent": "/quiet",
+            "silent_with_progress": "/passive",
+            "custom": "/norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "dnGrep 5.0.9 (x86)",
+              "upgrade_code": "{4CF55558-B642-482E-9FBF-06EA5AEC8276}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/dnGrep/dnGrep/releases/download/v5.0.9.0/dnGREP.5.0.9.x64.msi",
+          "host": "github.com",
+          "filename": "dnGREP.5.0.9.x64.msi",
+          "sha256": "e83a9610c2766fe3c67688ea9b5b5486b5862f57a8d4a2734e367992ca75e19d",
+          "product_code": "{358F4700-B751-404F-BBD4-75F6438B815C}",
+          "switches": {
+            "silent": "/quiet",
+            "silent_with_progress": "/passive",
+            "custom": "/norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "dnGrep 5.0.9 (x64)",
+              "upgrade_code": "{4CF55558-B642-482E-9FBF-06EA5AEC8276}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/dnGrep/dnGrep/releases/download/v5.0.9.0/dnGREP.5.0.9.ARM64.msi",
+          "host": "github.com",
+          "filename": "dnGREP.5.0.9.ARM64.msi",
+          "sha256": "cd9063ce6580f3ea85c59e9cf2b3c12f13990e6229ee489e0bc71baa6fbb8d00",
+          "product_code": "{97E2A220-D3D2-4173-B8D0-DC08FB6B8BBC}",
+          "switches": {
+            "silent": "/quiet",
+            "silent_with_progress": "/passive",
+            "custom": "/norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "dnGrep 5.0.9 (ARM64)",
+              "upgrade_code": "{4CF55558-B642-482E-9FBF-06EA5AEC8276}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "4.7.54.0",
+      "release_date": "2026-05-12",
+      "release_notes": "Other updates\n- .NET v9.016",
+      "release_notes_url": "https://github.com/dnGrep/dnGrep/releases/tag/v4.7.54.0",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/d/dnGrep/dnGrep/4.7.54.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/dnGrep/dnGrep/releases/download/v4.7.54.0/dnGREP.4.7.54.x86.msi",
+          "host": "github.com",
+          "filename": "dnGREP.4.7.54.x86.msi",
+          "sha256": "f345d0a65a4756aa8db1856a66e655caadd53eec2e73cd5e0782ce5786ecb539",
+          "product_code": "{CA6E08DF-3D1C-451B-9CFE-FEBD59BD1E40}",
+          "switches": {
+            "silent": "/quiet",
+            "silent_with_progress": "/passive",
+            "custom": "/norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "dnGrep 4.7.54 (x86)",
+              "upgrade_code": "{4CF55558-B642-482E-9FBF-06EA5AEC8276}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/dnGrep/dnGrep/releases/download/v4.7.54.0/dnGREP.4.7.54.x64.msi",
+          "host": "github.com",
+          "filename": "dnGREP.4.7.54.x64.msi",
+          "sha256": "25a5afb7ab38b422b657ae4fdef21cdafeab7e7ca55d057d75a55365e63d6663",
+          "product_code": "{15A727DD-19EE-49E7-BB46-0AA21C75F418}",
+          "switches": {
+            "silent": "/quiet",
+            "silent_with_progress": "/passive",
+            "custom": "/norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "dnGrep 4.7.54 (x64)",
+              "upgrade_code": "{4CF55558-B642-482E-9FBF-06EA5AEC8276}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/dnGrep/dnGrep/releases/download/v4.7.54.0/dnGREP.4.7.54.ARM64.msi",
+          "host": "github.com",
+          "filename": "dnGREP.4.7.54.ARM64.msi",
+          "sha256": "bac52772d2c8d620c0169058d218ff264b4e0c5baca687bca0e1b22f9c4e25a8",
+          "product_code": "{421BC2A2-19BA-4E88-8B00-3897D9C0E40D}",
+          "switches": {
+            "silent": "/quiet",
+            "silent_with_progress": "/passive",
+            "custom": "/norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "dnGrep 4.7.54 (ARM64)",
+              "upgrade_code": "{4CF55558-B642-482E-9FBF-06EA5AEC8276}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "4.7.25.0",
+      "release_date": "2026-04-14",
+      "release_notes": "Other updates\n- .NET v9.0.15",
+      "release_notes_url": "https://github.com/dnGrep/dnGrep/releases/tag/v4.7.25.0",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/d/dnGrep/dnGrep/4.7.25.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/dnGrep/dnGrep/releases/download/v4.7.25.0/dnGREP.4.7.25.x86.msi",
+          "host": "github.com",
+          "filename": "dnGREP.4.7.25.x86.msi",
+          "sha256": "74348f9cc7c6cb965133c073e046182a0472a305cd465f29b19b4b5f0bd02aae",
+          "product_code": "{63BF9F48-16A9-4F85-AF84-F6DFC2402414}",
+          "switches": {
+            "silent": "/quiet",
+            "silent_with_progress": "/passive",
+            "custom": "/norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "dnGrep 4.7.25 (x86)",
+              "upgrade_code": "{4CF55558-B642-482E-9FBF-06EA5AEC8276}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/dnGrep/dnGrep/releases/download/v4.7.25.0/dnGREP.4.7.25.x64.msi",
+          "host": "github.com",
+          "filename": "dnGREP.4.7.25.x64.msi",
+          "sha256": "2af708fcecbd7a9a4799de92d2bf321735be9a771879a9582f69250e25fbe579",
+          "product_code": "{0CD8B5ED-BFEA-45B2-95E3-36854F633C31}",
+          "switches": {
+            "silent": "/quiet",
+            "silent_with_progress": "/passive",
+            "custom": "/norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "dnGrep 4.7.25 (x64)",
+              "upgrade_code": "{4CF55558-B642-482E-9FBF-06EA5AEC8276}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/dnGrep/dnGrep/releases/download/v4.7.25.0/dnGREP.4.7.25.ARM64.msi",
+          "host": "github.com",
+          "filename": "dnGREP.4.7.25.ARM64.msi",
+          "sha256": "32ecdab72379da49f0f83bdbc06ec691645fa5071f3cc07493fe739b359cefdf",
+          "product_code": "{DDAD4378-12E4-4952-BBB6-FA5F31BD82AA}",
+          "switches": {
+            "silent": "/quiet",
+            "silent_with_progress": "/passive",
+            "custom": "/norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "dnGrep 4.7.25 (ARM64)",
+              "upgrade_code": "{4CF55558-B642-482E-9FBF-06EA5AEC8276}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "4.7.10.0",
+      "release_date": "2026-03-10",
+      "release_notes": "Other updates\n- .NET v9.0.14",
+      "release_notes_url": "https://github.com/dnGrep/dnGrep/releases/tag/v4.7.10.0",
+      "manifest_version": "1.10.0",
+      "manifest_dir": "manifests/d/dnGrep/dnGrep/4.7.10.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/dnGrep/dnGrep/releases/download/v4.7.10.0/dnGREP.4.7.10.x86.msi",
+          "host": "github.com",
+          "filename": "dnGREP.4.7.10.x86.msi",
+          "sha256": "e7aa89df02c0baae10f02fd0dc5c0d7debe53e7c633479366240f0ceda6c9d47",
+          "product_code": "{BD8A1D12-2212-443C-BA8D-DDA4917C226B}",
+          "switches": {
+            "silent": "/quiet",
+            "silent_with_progress": "/passive",
+            "custom": "/norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "dnGrep 4.7.10 (x86)",
+              "upgrade_code": "{4CF55558-B642-482E-9FBF-06EA5AEC8276}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/dnGrep/dnGrep/releases/download/v4.7.10.0/dnGREP.4.7.10.x64.msi",
+          "host": "github.com",
+          "filename": "dnGREP.4.7.10.x64.msi",
+          "sha256": "e19c8eaedb21b2a0fe1c7245e31b9727aad50f89ef1bd47792b2934a40470b47",
+          "product_code": "{98DC0E2F-A9F7-4D6F-909E-C4F1805853CC}",
+          "switches": {
+            "silent": "/quiet",
+            "silent_with_progress": "/passive",
+            "custom": "/norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "dnGrep 4.7.10 (x64)",
+              "upgrade_code": "{4CF55558-B642-482E-9FBF-06EA5AEC8276}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "4.6.110.0",
+      "release_date": "2026-02-11",
+      "release_notes": "Other updates\n- .NET v9.0.13",
+      "release_notes_url": "https://github.com/dnGrep/dnGrep/releases/tag/v4.6.110.0",
+      "manifest_version": "1.10.0",
+      "manifest_dir": "manifests/d/dnGrep/dnGrep/4.6.110.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/dnGrep/dnGrep/releases/download/v4.6.110.0/dnGREP.4.6.110.x86.msi",
+          "host": "github.com",
+          "filename": "dnGREP.4.6.110.x86.msi",
+          "sha256": "032860b25c6519f09eae0017456226e066615c69548335ef9546e14484a42614",
+          "product_code": "{506F09AC-F633-4C65-A1BE-236C58D2D8FB}",
+          "switches": {
+            "silent": "/quiet",
+            "silent_with_progress": "/passive",
+            "custom": "/norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "dnGrep 4.6.110 (x86)",
+              "upgrade_code": "{4CF55558-B642-482E-9FBF-06EA5AEC8276}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/dnGrep/dnGrep/releases/download/v4.6.110.0/dnGREP.4.6.110.x64.msi",
+          "host": "github.com",
+          "filename": "dnGREP.4.6.110.x64.msi",
+          "sha256": "687d3f3f4a7bd567bcbf5c1a12a5f09b6d3fc2764d33a7e38c4a55c5dfb00213",
+          "product_code": "{B870B77E-9678-47D8-BD52-7F918FB0B994}",
+          "switches": {
+            "silent": "/quiet",
+            "silent_with_progress": "/passive",
+            "custom": "/norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "dnGrep 4.6.110 (x64)",
+              "upgrade_code": "{4CF55558-B642-482E-9FBF-06EA5AEC8276}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "4.6.95.0",
+      "release_date": "2026-01-13",
+      "release_notes": "Other updates\n- .NET v9.0.12",
+      "release_notes_url": "https://github.com/dnGrep/dnGrep/releases/tag/v4.6.95.0",
+      "manifest_version": "1.10.0",
+      "manifest_dir": "manifests/d/dnGrep/dnGrep/4.6.95.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/dnGrep/dnGrep/releases/download/v4.6.95.0/dnGREP.4.6.95.x86.msi",
+          "host": "github.com",
+          "filename": "dnGREP.4.6.95.x86.msi",
+          "sha256": "0d3f43e07bd3feecc0eb1c360097990d92c5a8fcce0ffcdf0901ac8ebbb0d250",
+          "product_code": "{F7EB466F-A428-4DA1-9A67-45D8628346C2}",
+          "switches": {
+            "silent": "/quiet",
+            "silent_with_progress": "/passive",
+            "custom": "/norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "dnGrep 4.6.95 (x86)",
+              "upgrade_code": "{4CF55558-B642-482E-9FBF-06EA5AEC8276}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/dnGrep/dnGrep/releases/download/v4.6.95.0/dnGREP.4.6.95.x64.msi",
+          "host": "github.com",
+          "filename": "dnGREP.4.6.95.x64.msi",
+          "sha256": "2cae376abc5ef99a63a0d6234fc42379c80e292cfc5905a935546821ef8ae9fe",
+          "product_code": "{B5BB0B98-2A96-434B-B5A9-22032DD0750E}",
+          "switches": {
+            "silent": "/quiet",
+            "silent_with_progress": "/passive",
+            "custom": "/norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "dnGrep 4.6.95 (x64)",
+              "upgrade_code": "{4CF55558-B642-482E-9FBF-06EA5AEC8276}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "4.6.63.0",
+      "release_date": "2025-12-10",
+      "release_notes": "Other updates\n- .NET v9.0.11",
+      "release_notes_url": "https://github.com/dnGrep/dnGrep/releases/tag/v4.6.63.0",
+      "manifest_version": "1.10.0",
+      "manifest_dir": "manifests/d/dnGrep/dnGrep/4.6.63.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/dnGrep/dnGrep/releases/download/v4.6.63.0/dnGREP.4.6.63.x86.msi",
+          "host": "github.com",
+          "filename": "dnGREP.4.6.63.x86.msi",
+          "sha256": "3bc3633247520efe23252acb9c36b81328d1122801742aa87b4a26fe0499117d",
+          "product_code": "{53AB1165-76AF-4059-9C75-9A1D86B4158D}",
+          "switches": {
+            "silent": "/quiet",
+            "silent_with_progress": "/passive",
+            "custom": "/norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "dnGrep 4.6.63 (x86)",
+              "upgrade_code": "{4CF55558-B642-482E-9FBF-06EA5AEC8276}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/dnGrep/dnGrep/releases/download/v4.6.63.0/dnGREP.4.6.63.x64.msi",
+          "host": "github.com",
+          "filename": "dnGREP.4.6.63.x64.msi",
+          "sha256": "14332f4aded5ed1187ee8962e79cba89f8734d43c264d391dff655a0b73037fd",
+          "product_code": "{BC88F0FD-F289-4B7D-985A-17DD9D7050BF}",
+          "switches": {
+            "silent": "/quiet",
+            "silent_with_progress": "/passive",
+            "custom": "/norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "dnGrep 4.6.63 (x64)",
+              "upgrade_code": "{4CF55558-B642-482E-9FBF-06EA5AEC8276}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "4.6.52.0",
+      "release_date": "2025-11-11",
+      "release_notes": "Other updates\n- .NET v.net 9.0.11",
+      "release_notes_url": "https://github.com/dnGrep/dnGrep/releases/tag/v4.6.52.0",
+      "manifest_version": "1.10.0",
+      "manifest_dir": "manifests/d/dnGrep/dnGrep/4.6.52.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/dnGrep/dnGrep/releases/download/v4.6.52.0/dnGREP.4.6.52.x86.msi",
+          "host": "github.com",
+          "filename": "dnGREP.4.6.52.x86.msi",
+          "sha256": "05b0a31dcb2a8aa75786ff905d129d4f5c83d15fc371fdcea1fccd00e17eaf13",
+          "product_code": "{3B2B65BC-515C-4464-93AC-EE9E18BEA661}",
+          "switches": {
+            "silent": "/quiet",
+            "silent_with_progress": "/passive",
+            "custom": "/norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "dnGrep 4.6.52 (x86)",
+              "upgrade_code": "{4CF55558-B642-482E-9FBF-06EA5AEC8276}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/dnGrep/dnGrep/releases/download/v4.6.52.0/dnGREP.4.6.52.x64.msi",
+          "host": "github.com",
+          "filename": "dnGREP.4.6.52.x64.msi",
+          "sha256": "7175b3473bde9705e1832c3e269d9c00d1cc1fe37acc0ba5b589bc726d6d7761",
+          "product_code": "{05820381-160E-4BCC-BF1B-1D4B2938602A}",
+          "switches": {
+            "silent": "/quiet",
+            "silent_with_progress": "/passive",
+            "custom": "/norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "dnGrep 4.6.52 (x64)",
+              "upgrade_code": "{4CF55558-B642-482E-9FBF-06EA5AEC8276}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "4.6.39.0",
+      "release_date": "2025-10-16",
+      "release_notes": "Other updates\n- .NET v9.0.10",
+      "release_notes_url": "https://github.com/dnGrep/dnGrep/releases/tag/v4.6.39.0",
+      "manifest_version": "1.10.0",
+      "manifest_dir": "manifests/d/dnGrep/dnGrep/4.6.39.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/dnGrep/dnGrep/releases/download/v4.6.39.0/dnGREP.4.6.39.x86.msi",
+          "host": "github.com",
+          "filename": "dnGREP.4.6.39.x86.msi",
+          "sha256": "77e410430bd0128571e6d1f8f5efe2d55ae6bfa0855875374753d93578a9e76b",
+          "product_code": "{67478F42-A2F8-4985-B40D-413C957714E5}",
+          "switches": {
+            "silent": "/quiet",
+            "silent_with_progress": "/passive",
+            "custom": "/norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "dnGrep 4.6.39 (x86)",
+              "upgrade_code": "{4CF55558-B642-482E-9FBF-06EA5AEC8276}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/dnGrep/dnGrep/releases/download/v4.6.39.0/dnGREP.4.6.39.x64.msi",
+          "host": "github.com",
+          "filename": "dnGREP.4.6.39.x64.msi",
+          "sha256": "ab38934090af5f3495de03852d3345b30f3bd5d38cf3a96eb5e26eedcb1dd968",
+          "product_code": "{26291440-C15F-4313-8D96-12F417AF3B40}",
+          "switches": {
+            "silent": "/quiet",
+            "silent_with_progress": "/passive",
+            "custom": "/norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "dnGrep 4.6.39 (x64)",
+              "upgrade_code": "{4CF55558-B642-482E-9FBF-06EA5AEC8276}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "4.6.7.0",
+      "release_date": "2025-09-09",
+      "release_notes": "Other updates\n- .NET v9.0.9",
+      "release_notes_url": "https://github.com/dnGrep/dnGrep/releases/tag/v4.6.7.0",
+      "manifest_version": "1.10.0",
+      "manifest_dir": "manifests/d/dnGrep/dnGrep/4.6.7.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/dnGrep/dnGrep/releases/download/v4.6.7.0/dnGREP.4.6.7.x86.msi",
+          "host": "github.com",
+          "filename": "dnGREP.4.6.7.x86.msi",
+          "sha256": "64469472330405aa7ed9084f0364721459583ad00d55e6cb0d1e01d03db543d1",
+          "product_code": "{5CA0550F-967C-49CE-9CC0-270D2D22903F}",
+          "switches": {
+            "silent": "/quiet",
+            "silent_with_progress": "/passive",
+            "custom": "/norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "dnGrep 4.6.7 (x86)",
+              "upgrade_code": "{4CF55558-B642-482E-9FBF-06EA5AEC8276}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/dnGrep/dnGrep/releases/download/v4.6.7.0/dnGREP.4.6.7.x64.msi",
+          "host": "github.com",
+          "filename": "dnGREP.4.6.7.x64.msi",
+          "sha256": "ab36625195b441ce30f7696d8a6236b5d7883713ed87432e0459ee300f468adc",
+          "product_code": "{57C06A89-6FDF-46E5-9A1B-6B1D0AB584FB}",
+          "switches": {
+            "silent": "/quiet",
+            "silent_with_progress": "/passive",
+            "custom": "/norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "dnGrep 4.6.7 (x64)",
+              "upgrade_code": "{4CF55558-B642-482E-9FBF-06EA5AEC8276}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "4.5.66.0",
+      "release_date": "2025-08-12",
+      "release_notes": "Other updates\n- .NET v9.0.8",
+      "release_notes_url": "https://github.com/dnGrep/dnGrep/releases/tag/v4.5.66.0",
+      "manifest_version": "1.10.0",
+      "manifest_dir": "manifests/d/dnGrep/dnGrep/4.5.66.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/dnGrep/dnGrep/releases/download/v4.5.66.0/dnGREP.4.5.66.x86.msi",
+          "host": "github.com",
+          "filename": "dnGREP.4.5.66.x86.msi",
+          "sha256": "e0ac69d5b4a60b5e62c599dad07c2a8fb50076d876fe35cd628a74cdd724e9af",
+          "product_code": "{2DE9D7A9-6401-4F03-97E3-E98E1C6E1766}",
+          "switches": {
+            "silent": "/quiet",
+            "silent_with_progress": "/passive",
+            "custom": "/norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "dnGrep 4.5.66 (x86)",
+              "upgrade_code": "{4CF55558-B642-482E-9FBF-06EA5AEC8276}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/dnGrep/dnGrep/releases/download/v4.5.66.0/dnGREP.4.5.66.x64.msi",
+          "host": "github.com",
+          "filename": "dnGREP.4.5.66.x64.msi",
+          "sha256": "da45e7baf3620674dd924628ff630b1c43652d7f4b0bb122e105a982d2564876",
+          "product_code": "{6812572F-E15B-4CFB-B2E0-714049C8AB93}",
+          "switches": {
+            "silent": "/quiet",
+            "silent_with_progress": "/passive",
+            "custom": "/norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "dnGrep 4.5.66 (x64)",
+              "upgrade_code": "{4CF55558-B642-482E-9FBF-06EA5AEC8276}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "4.5.55.0",
+      "release_date": "2025-07-09",
+      "release_notes": "Other updates\n- .NET v9.0.7",
+      "release_notes_url": "https://github.com/dnGrep/dnGrep/releases/tag/v4.5.55.0",
+      "manifest_version": "1.10.0",
+      "manifest_dir": "manifests/d/dnGrep/dnGrep/4.5.55.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/dnGrep/dnGrep/releases/download/v4.5.55.0/dnGREP.4.5.55.x86.msi",
+          "host": "github.com",
+          "filename": "dnGREP.4.5.55.x86.msi",
+          "sha256": "a8b8d227bda12b443ecbc45bcb348d59e640b5ac7ea8b8eb10586e1ae986fc98",
+          "product_code": "{0DB39EA6-923D-4F94-B2BA-1A6B712B45BA}",
+          "switches": {
+            "silent": "/quiet",
+            "silent_with_progress": "/passive",
+            "custom": "/norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "dnGrep 4.5.55 (x86)",
+              "upgrade_code": "{4CF55558-B642-482E-9FBF-06EA5AEC8276}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/dnGrep/dnGrep/releases/download/v4.5.55.0/dnGREP.4.5.55.x64.msi",
+          "host": "github.com",
+          "filename": "dnGREP.4.5.55.x64.msi",
+          "sha256": "bbfae0f61c31b79a388dafca1ac312a8ea595bbc4f61cd8c0f1577255a58d891",
+          "product_code": "{D518F3AD-5B25-4125-B6D0-1BCDD71BE900}",
+          "switches": {
+            "silent": "/quiet",
+            "silent_with_progress": "/passive",
+            "custom": "/norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "dnGrep 4.5.55 (x64)",
+              "upgrade_code": "{4CF55558-B642-482E-9FBF-06EA5AEC8276}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "4.5.41.0",
+      "release_date": "2025-06-10",
+      "release_notes": "Other updates\n- .NET v9.0.6",
+      "release_notes_url": "https://github.com/dnGrep/dnGrep/releases/tag/v4.5.41.0",
+      "manifest_version": "1.10.0",
+      "manifest_dir": "manifests/d/dnGrep/dnGrep/4.5.41.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/dnGrep/dnGrep/releases/download/v4.5.41.0/dnGREP.4.5.41.x86.msi",
+          "host": "github.com",
+          "filename": "dnGREP.4.5.41.x86.msi",
+          "sha256": "c9099236e04646513c7e4f4c4fcaf4fd1c1a511eeeaac9210e81f1515a56d408",
+          "product_code": "{F403B6C5-0AF7-4B9C-ABE5-861C6DED4131}",
+          "switches": {
+            "silent": "/quiet",
+            "silent_with_progress": "/passive",
+            "custom": "/norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "dnGrep 4.5.41 (x86)",
+              "upgrade_code": "{4CF55558-B642-482E-9FBF-06EA5AEC8276}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/dnGrep/dnGrep/releases/download/v4.5.41.0/dnGREP.4.5.41.x64.msi",
+          "host": "github.com",
+          "filename": "dnGREP.4.5.41.x64.msi",
+          "sha256": "cdf01bbe7a32d9a9a1c6415581b2736b0a8c8df7c268d81ced8451daa2a048c8",
+          "product_code": "{A7D8AB83-3E4E-4442-9FCE-A631D472316C}",
+          "switches": {
+            "silent": "/quiet",
+            "silent_with_progress": "/passive",
+            "custom": "/norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "dnGrep 4.5.41 (x64)",
+              "upgrade_code": "{4CF55558-B642-482E-9FBF-06EA5AEC8276}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "4.5.30.0",
+      "release_date": "2025-05-14",
+      "release_notes": "Other updates\n- .NET v9.0.5",
+      "release_notes_url": "https://github.com/dnGrep/dnGrep/releases/tag/v4.5.30.0",
+      "manifest_version": "1.10.0",
+      "manifest_dir": "manifests/d/dnGrep/dnGrep/4.5.30.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/dnGrep/dnGrep/releases/download/v4.5.30.0/dnGREP.4.5.30.x86.msi",
+          "host": "github.com",
+          "filename": "dnGREP.4.5.30.x86.msi",
+          "sha256": "5a185dd6b11efd2f5f1c9dda79fb1e548487b70bf2eb0d0c5d3e2ddc19518958",
+          "product_code": "{9CAD096E-7DFB-4418-8842-76952428034B}",
+          "switches": {
+            "silent": "/quiet",
+            "silent_with_progress": "/passive",
+            "custom": "/norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "dnGrep 4.5.30 (x86)",
+              "upgrade_code": "{4CF55558-B642-482E-9FBF-06EA5AEC8276}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/dnGrep/dnGrep/releases/download/v4.5.30.0/dnGREP.4.5.30.x64.msi",
+          "host": "github.com",
+          "filename": "dnGREP.4.5.30.x64.msi",
+          "sha256": "a0848bc728a40af440004587f809ce887991bd630e8e1bdb6846f434ed2fe893",
+          "product_code": "{080F9182-437A-4BB3-A5C2-B1323390C62F}",
+          "switches": {
+            "silent": "/quiet",
+            "silent_with_progress": "/passive",
+            "custom": "/norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "dnGrep 4.5.30 (x64)",
+              "upgrade_code": "{4CF55558-B642-482E-9FBF-06EA5AEC8276}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "4.5.8.0",
+      "release_date": "2025-04-14",
+      "release_notes": "Other updates\n- .NET v9.0.4",
+      "release_notes_url": "https://github.com/dnGrep/dnGrep/releases/tag/v4.5.8.0",
+      "manifest_version": "1.10.0",
+      "manifest_dir": "manifests/d/dnGrep/dnGrep/4.5.8.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/dnGrep/dnGrep/releases/download/v4.5.8.0/dnGREP.4.5.8.x86.msi",
+          "host": "github.com",
+          "filename": "dnGREP.4.5.8.x86.msi",
+          "sha256": "7e614348f9a5dbc47e76d114fc315bcd93fbd5b64af6ae112194bab1625e5fc9",
+          "product_code": "{78441272-E2D1-4C10-8134-19DEB6E41FE4}",
+          "switches": {
+            "silent": "/quiet",
+            "silent_with_progress": "/passive",
+            "custom": "/norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "dnGrep 4.5.8 (x86)",
+              "upgrade_code": "{4CF55558-B642-482E-9FBF-06EA5AEC8276}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/dnGrep/dnGrep/releases/download/v4.5.8.0/dnGREP.4.5.8.x64.msi",
+          "host": "github.com",
+          "filename": "dnGREP.4.5.8.x64.msi",
+          "sha256": "9276698a34394fd96655753e56a30d2cd0ae7109b1f3a80c1ff4e2aa9dc9960a",
+          "product_code": "{1308F5DD-470B-4F58-9C2E-CA79FD3C4D53}",
+          "switches": {
+            "silent": "/quiet",
+            "silent_with_progress": "/passive",
+            "custom": "/norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "dnGrep 4.5.8 (x64)",
+              "upgrade_code": "{4CF55558-B642-482E-9FBF-06EA5AEC8276}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "4.3.3.0",
+      "release_date": "2025-01-14",
+      "release_notes": "Other updates\n- .NET v8.0.12",
+      "release_notes_url": "https://github.com/dnGrep/dnGrep/releases/tag/v4.3.3.0",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/d/dnGrep/dnGrep/4.3.3.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/dnGrep/dnGrep/releases/download/v4.3.3.0/dnGREP.4.3.3.x86.msi",
+          "host": "github.com",
+          "filename": "dnGREP.4.3.3.x86.msi",
+          "sha256": "df633c5b63dad7c5b396a4d297308fbef2011844a944efc04ff180fda2e73456",
+          "product_code": "{59D5D2E9-0EF6-4536-8999-B96893D50DA0}",
+          "switches": {
+            "silent": "/quiet",
+            "silent_with_progress": "/passive",
+            "custom": "/norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "dnGrep 4.3.3 (x86)",
+              "upgrade_code": "{4CF55558-B642-482E-9FBF-06EA5AEC8276}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/dnGrep/dnGrep/releases/download/v4.3.3.0/dnGREP.4.3.3.x64.msi",
+          "host": "github.com",
+          "filename": "dnGREP.4.3.3.x64.msi",
+          "sha256": "f0686c5f7f89d55916766bf42c11735b6e20415f89f3fde6fc078b46c3b8447e",
+          "product_code": "{851094AD-64C1-4372-BD35-D5FFEFDD3FAE}",
+          "switches": {
+            "silent": "/quiet",
+            "silent_with_progress": "/passive",
+            "custom": "/norestart"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "dnGrep 4.3.3 (x64)",
+              "upgrade_code": "{4CF55558-B642-482E-9FBF-06EA5AEC8276}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "3.0.42.0",
+      "release_date": "2022-03-27",
+      "release_notes_url": "https://github.com/dnGrep/dnGrep/releases/tag/v3.0.42.0",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/d/dnGrep/dnGrep/3.0.42.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://github.com/dnGrep/dnGrep/releases/download/v3.0.42.0/dnGREP.3.0.42.x64.msi",
+          "host": "github.com",
+          "filename": "dnGREP.3.0.42.x64.msi",
+          "sha256": "e6145701b4af7e300555d92a7f649a602aa0aa304515714928a0e550bcc91eb7",
+          "product_code": "{55A66A31-74E5-4B75-B357-1DC273CC4C40}",
+          "min_os_version": "10.0.0.0",
+          "switches": {
+            "silent": "/quiet",
+            "silent_with_progress": "/passive",
+            "custom": "/norestart"
+          },
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "url": "https://github.com/dnGrep/dnGrep/releases/download/v3.0.42.0/dnGREP.3.0.42.x86.msi",
+          "host": "github.com",
+          "filename": "dnGREP.3.0.42.x86.msi",
+          "sha256": "34b2cfea7a0489a134fe59a6d4a2c98789f2141ecdb467d020cd657e8e3cb94f",
+          "product_code": "{350836B4-5EB6-42BF-8E31-D9A56AD67523}",
+          "min_os_version": "10.0.0.0",
+          "switches": {
+            "silent": "/quiet",
+            "silent_with_progress": "/passive",
+            "custom": "/norestart"
+          },
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "3.0.29.0",
+      "release_date": "2022-02-26",
+      "release_notes_url": "https://github.com/dnGrep/dnGrep/releases/tag/v3.0.29.0",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/d/dnGrep/dnGrep/3.0.29.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://github.com/dnGrep/dnGrep/releases/download/v3.0.29.0/dnGREP.3.0.29.x64.msi",
+          "host": "github.com",
+          "filename": "dnGREP.3.0.29.x64.msi",
+          "sha256": "0d19d0c1b48ee37d8bbf56cb50371bafda81e4234789cd76351a6587745e5538",
+          "product_code": "{4AE57AA2-3BEB-4CED-B353-CD3BF0A876C4}",
+          "min_os_version": "10.0.0.0",
+          "switches": {
+            "silent": "/quiet",
+            "silent_with_progress": "/passive",
+            "custom": "/norestart"
+          },
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "url": "https://github.com/dnGrep/dnGrep/releases/download/v3.0.29.0/dnGREP.3.0.29.x86.msi",
+          "host": "github.com",
+          "filename": "dnGREP.3.0.29.x86.msi",
+          "sha256": "c64906c7f915cccace286fdf66bed21e59ce12950f5fcdfbbe0541b8b4b758e7",
+          "product_code": "{71CA3680-9D9A-496E-89DC-E14506B966C9}",
+          "min_os_version": "10.0.0.0",
+          "switches": {
+            "silent": "/quiet",
+            "silent_with_progress": "/passive",
+            "custom": "/norestart"
+          },
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "3.0.0.0",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/d/dnGrep/dnGrep/3.0.0.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://github.com/dnGrep/dnGrep/releases/download/v3.0.0.0/dnGREP.3.0.0.x64.msi",
+          "host": "github.com",
+          "filename": "dnGREP.3.0.0.x64.msi",
+          "sha256": "ca60e9df4605b72c6c1af009fb2301a163cb437e100361707c758ee5041a2f4b",
+          "product_code": "{CCB701E0-B1C1-42A3-8384-49037ADDE3F6}",
+          "min_os_version": "10.0.0.0",
+          "switches": {
+            "silent": "/quiet",
+            "silent_with_progress": "/passive",
+            "custom": "/norestart"
+          },
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "url": "https://github.com/dnGrep/dnGrep/releases/download/v3.0.0.0/dnGREP.3.0.0.x86.msi",
+          "host": "github.com",
+          "filename": "dnGREP.3.0.0.x86.msi",
+          "sha256": "2fc311e6b835052e7aecaa9a2fc70c249a3773d4537206dad3b4f448222a2a65",
+          "product_code": "{91F60650-C857-48F2-BE77-04EDC3731D7A}",
+          "min_os_version": "10.0.0.0",
+          "switches": {
+            "silent": "/quiet",
+            "silent_with_progress": "/passive",
+            "custom": "/norestart"
+          },
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2.9.482.0",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/d/dnGrep/dnGrep/2.9.482.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/dnGrep/dnGrep/releases/download/v2.9.482.0/dnGREP.2.9.482.x64.msi",
+          "host": "github.com",
+          "filename": "dnGREP.2.9.482.x64.msi",
+          "sha256": "59cadfa678eca183ebdd9840455da3b3ac9872eb69b39d8175bc6594ebe0532f",
+          "product_code": "{F42ED4F4-E8B3-4AD6-B288-3EA0585DFFC5}",
+          "min_os_version": "10.0.0.0",
+          "switches": {
+            "silent": "/quiet",
+            "silent_with_progress": "/passive",
+            "custom": "/norestart"
+          },
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "locale": "en-US",
+          "url": "https://github.com/dnGrep/dnGrep/releases/download/v2.9.482.0/dnGREP.2.9.482.x86.msi",
+          "host": "github.com",
+          "filename": "dnGREP.2.9.482.x86.msi",
+          "sha256": "ffe7136771bd90fb884587b89341a64a2fd2b0cc4008e55222cd496e47a9d813",
+          "product_code": "{B14C6868-0E53-41E9-B7C1-73CF91F65CCB}",
+          "min_os_version": "10.0.0.0",
+          "switches": {
+            "silent": "/quiet",
+            "silent_with_progress": "/passive",
+            "custom": "/norestart"
+          },
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2.9.428.0",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/d/dnGrep/dnGrep/2.9.428.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/dnGrep/dnGrep/releases/download/v2.9.428.0/dnGREP.2.9.428.x64.msi",
+          "host": "github.com",
+          "filename": "dnGREP.2.9.428.x64.msi",
+          "sha256": "4546f7726d70396a2322d31e349cb01a9c043c0be292bccf4f742c0593260004",
+          "product_code": "{67ADE5C5-9C2A-480D-8D3C-7F1F62E4F0AE}",
+          "min_os_version": "10.0.0.0",
+          "switches": {
+            "silent": "/quiet",
+            "silent_with_progress": "/passive",
+            "custom": "/norestart"
+          },
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "locale": "en-US",
+          "url": "https://github.com/dnGrep/dnGrep/releases/download/v2.9.428.0/dnGREP.2.9.428.x86.msi",
+          "host": "github.com",
+          "filename": "dnGREP.2.9.428.x86.msi",
+          "sha256": "84af5f3b8aa784e9a0d1d6d99bcc9bc606bff326d7979f95a1d06747f6334383",
+          "product_code": "{470278AB-8440-400B-8074-E9702DC4DB0B}",
+          "min_os_version": "10.0.0.0",
+          "switches": {
+            "silent": "/quiet",
+            "silent_with_progress": "/passive",
+            "custom": "/norestart"
+          },
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2.9.400.0",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/d/dnGrep/dnGrep/2.9.400.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/dnGrep/dnGrep/releases/download/v2.9.400.0/dnGREP.2.9.400.x64.msi",
+          "host": "github.com",
+          "filename": "dnGREP.2.9.400.x64.msi",
+          "sha256": "e8602d63a908392bab0b95cc0736ad588533eccd2755ad9f7f7ee5403efde7a4",
+          "product_code": "{CE7D1AB4-ABEE-4B27-80F5-7DFDBD296A2C}",
+          "min_os_version": "10.0.0.0",
+          "switches": {
+            "silent": "/quiet",
+            "silent_with_progress": "/passive",
+            "custom": "/norestart"
+          },
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "locale": "en-US",
+          "url": "https://github.com/dnGrep/dnGrep/releases/download/v2.9.400.0/dnGREP.2.9.400.x86.msi",
+          "host": "github.com",
+          "filename": "dnGREP.2.9.400.x86.msi",
+          "sha256": "33dd573fdeea0b9c87735faa74066de554d10714c79b8812109fd767d9a8d215",
+          "product_code": "{E98128ED-7841-43D9-AC3A-1F550C56AF62}",
+          "min_os_version": "10.0.0.0",
+          "switches": {
+            "silent": "/quiet",
+            "silent_with_progress": "/passive",
+            "custom": "/norestart"
+          },
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2.9.391.0",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/d/dnGrep/dnGrep/2.9.391.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://github.com/dnGrep/dnGrep/releases/download/v2.9.391.0/dnGREP.2.9.391.x64.msi",
+          "host": "github.com",
+          "filename": "dnGREP.2.9.391.x64.msi",
+          "sha256": "fbb6286c8f3b8fa29506c9c252c2774f775c4fb752027d35daf78f75b51c2ab4",
+          "product_code": "{4F9A08A5-EC0E-4727-ACD8-F9EF065A3CFE}",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://github.com/dnGrep/dnGrep/releases/download/v2.9.391.0/dnGREP.2.9.391.x86.msi",
+          "host": "github.com",
+          "filename": "dnGREP.2.9.391.x86.msi",
+          "sha256": "5d712022bfab26c8e43b908abf53244296ab8a0b54ec1fabaa432e9993000f37",
+          "product_code": "{DB9C8083-C197-42DB-8772-CE8AF5518670}",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2.9.378.0",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/d/dnGrep/dnGrep/2.9.378.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/dnGrep/dnGrep/releases/download/v2.9.378.0/dnGREP.2.9.378.x64.msi",
+          "host": "github.com",
+          "filename": "dnGREP.2.9.378.x64.msi",
+          "sha256": "e1bf344ba90f4b0100839bcee0f62e81d5463e246914613639a2de24b6e8c0a8",
+          "product_code": "{CA0989D9-EB97-4323-865B-DF2B5A8B3406}",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/dnGrep/dnGrep/releases/download/v2.9.378.0/dnGREP.2.9.378.x86.msi",
+          "host": "github.com",
+          "filename": "dnGREP.2.9.378.x86.msi",
+          "sha256": "e882ae81a16a91ecf76a0fcc209cadc210a79a02a6a3ff2503cad2d3dd6512f6",
+          "product_code": "{FEC48BFA-5CF9-4EF5-859E-BC29E5CC4108}",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2.9.349.0",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/d/dnGrep/dnGrep/2.9.349.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/dnGrep/dnGrep/releases/download/v2.9.349.0/dnGREP.2.9.349.x64.msi",
+          "host": "github.com",
+          "filename": "dnGREP.2.9.349.x64.msi",
+          "sha256": "404aecf599d59d55349a89dcb0c0075f22797569add505276ff29fe45e9044bd",
+          "product_code": "{268B9C31-9D58-4774-A560-9346F203E9FB}",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/dnGrep/dnGrep/releases/download/v2.9.349.0/dnGREP.2.9.349.x86.msi",
+          "host": "github.com",
+          "filename": "dnGREP.2.9.349.x86.msi",
+          "sha256": "69d1f27b1ffd033f283025f758d1d5bbf593be0545d2d74a1b95ca758c9761aa",
+          "product_code": "{D6F76C48-94AE-4BDE-977F-0B0C48FEC8DC}",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2.9.345.0",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/d/dnGrep/dnGrep/2.9.345.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "url": "https://github.com/dnGrep/dnGrep/releases/download/v2.9.345.0/dnGREP.2.9.345.x64.msi",
+          "host": "github.com",
+          "filename": "dnGREP.2.9.345.x64.msi",
+          "sha256": "a729f8e0beef3053e8421ff0912558ac046cd95371723fbe309209b0c8ed0661",
+          "product_code": "{73D32400-AC4F-4A53-8BFB-E2D191305725}"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "url": "https://github.com/dnGrep/dnGrep/releases/download/v2.9.345.0/dnGREP.2.9.345.x86.msi",
+          "host": "github.com",
+          "filename": "dnGREP.2.9.345.x86.msi",
+          "sha256": "6466ee7ea8a7860148049cbea2cff92d73819138bce351888f19f6426d3e62e2",
+          "product_code": "{662F63F0-804B-41F6-BC79-F4E25B5D1BF0}"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2.9.326.0",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/d/dnGrep/dnGrep/2.9.326.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "url": "https://github.com/dnGrep/dnGrep/releases/download/v2.9.326.0/dnGREP.2.9.326.x64.msi",
+          "host": "github.com",
+          "filename": "dnGREP.2.9.326.x64.msi",
+          "sha256": "601b39dac7e52d9158990227ccf00e62a34739846419fa91e4ed84ac2c51720a",
+          "product_code": "{E5D21781-40E1-4A2B-A01A-919D581AC8AF}"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "url": "https://github.com/dnGrep/dnGrep/releases/download/v2.9.326.0/dnGREP.2.9.326.x86.msi",
+          "host": "github.com",
+          "filename": "dnGREP.2.9.326.x86.msi",
+          "sha256": "bc9722c4e30179956cc96271a6c148b62d02af7cf1d467a9cc47c24a109a1b08",
+          "product_code": "{480C848A-F90C-44B0-98B0-3AD61FE3FB7A}"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "level": 0,
+    "label": "Hashes copied from upstream package manifests (winget-pkgs, Homebrew cask). Not independently re-computed; signatures not checked.",
+    "checks": {
+      "hash_in_manifest": true,
+      "hash_recomputed": false,
+      "signature_checked": false
+    }
+  },
+  "provenance": [
+    {
+      "source": "winget-pkgs",
+      "platform": "windows",
+      "repo": "https://github.com/microsoft/winget-pkgs",
+      "commit": "a3d30f9b8382fffacc3c974e547ae5f1d117971f",
+      "retrieved_at": "2026-12-18T20:22:22.137Z",
+      "path": "manifests/d/dnGrep/dnGrep"
+    }
+  ]
+}

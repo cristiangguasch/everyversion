@@ -1,0 +1,1899 @@
+{
+  "schema_version": 2,
+  "slug": "mqttx",
+  "name": "MQTTX",
+  "publisher": "EMQX Team",
+  "author": "EMQ Technologies Incorporated, Inc.",
+  "ids": {
+    "winget": "EMQ.MQTTX",
+    "moniker": "emqx-mqttx",
+    "homebrew_cask": "mqttx",
+    "flathub": "com.emqx.MQTTX"
+  },
+  "platforms": [
+    "windows",
+    "macos",
+    "linux"
+  ],
+  "summary": "Your All-in-One MQTT Client Toolbox",
+  "description": "MQTTX is a cross-platform MQTT 5.0 client tool open-sourced by EMQ, designed to help develop and debug MQTT services and applications faster.",
+  "tags": [
+    "mqtt"
+  ],
+  "locale": "en-US",
+  "urls": {
+    "homepage": "https://mqttx.app/",
+    "publisher": "https://www.emqx.com/",
+    "support": "https://github.com/emqx/MQTTX/issues",
+    "bug_tracker": "https://github.com/emqx/MQTTX/issues",
+    "privacy": "https://www.emqx.com/policy/privacy-policy",
+    "release_notes": "https://github.com/emqx/MQTTX/releases/tag/v1.13.3",
+    "documentation": [
+      {
+        "label": "Docs",
+        "url": "https://mqttx.app/docs"
+      }
+    ]
+  },
+  "license": {
+    "name": "Apache-2.0",
+    "url": "https://github.com/emqx/MQTTX/blob/HEAD/LICENSE",
+    "spdx": "Apache-2.0",
+    "copyright": "©2026 EMQ Technologies Inc."
+  },
+  "pricing": {
+    "status": "open-source",
+    "source": "derived-from-license"
+  },
+  "latest_versions": {
+    "windows": "1.13.3",
+    "macos": "1.13.3",
+    "linux": "1.13.3"
+  },
+  "last_updated": "2026-11-04",
+  "versions_total": {
+    "windows": 28,
+    "macos": 1,
+    "linux": 1
+  },
+  "versions": [
+    {
+      "platform": "windows",
+      "version": "1.13.3",
+      "release_date": "2026-11-04",
+      "release_notes": "Release Note 🎉\nCLI Update Command · Last-Will Payload Formats\nMQTTX 1.13.3 adds an update command for MQTTX CLI and more payload formats for Desktop Last-Will messages. It also improves benchmark accuracy, connection recovery, and everyday Agent interactions.\nFeatures 🚀\nUpdate MQTTX CLI from the terminal\nRun mqttx update to update an existing CLI installation. Standalone binaries update in place, while Homebrew and npm installations use their package manager.\nMore Last-Will payload formats\nDesktop Last-Will messages now support Plaintext, JSON, Base64, Hex, CBOR, and MsgPack. The selected format is saved with the connection and used to encode the message. Existing connections keep Plaintext as the default.\nImprovements and fixes 🛠\nCLI\n- Calculate benchmark publish and subscribe rates using the actual sampling interval.\n- Start workloads after an initial connection retry succeeds, and report active connections correctly.\n- Fix split-file replay stalling after a disconnect.\n- Use each connection's actual ClientId for %c in benchmark publishing and simulation topics.\n- Accept whitespace around MQTT version options.\nWhen upgrading, check subscriptions to topics that use %c.\nDesktop and Agent\n- Show more complete operation details on approval cards, including timed-publish intervals.\n- Require approval for deleting, clearing, and script operations in every permission mode.\n- Improve Agent replies, MCP tool-name handling, payload scripts, and desktop startup compatibility.\n- Correct Last-Will topics in connection history and Hex payload encoding with tabs or line breaks.\nDistribution and documentation\n- Publish SHA256SUMS with release downloads.\n- Improve Desktop CLI installation and update handling.\n- Refresh installation instructions and Desktop, Agent, and CLI guides.\n简体中文\nCLI 更新命令 · 遗嘱消息 Payload 格式\nMQTTX 1.13.3 新增 CLI 更新命令，并为桌面端遗嘱消息提供更多 Payload 格式，同时改进压测速率统计、连接恢复和 Agent 日常操作体验。\n新功能 🚀\n在终端更新 MQTTX CLI\n运行 mqttx update 即可更新已有的 CLI。独立二进制安装会原位更新，Homebrew 和 npm 安装则通过相应包管理器更新。\n更多遗嘱消息 Payload 格式\n桌面端遗嘱消息现已支持 Plaintext、JSON、Base64、Hex、CBOR 和 MsgPack。格式选择随连接保存，发送时按所选格式编码；已有连接默认保持 Plaintext。\n改进与修复 🛠\nCLI\n- 发布和订阅压测速率按实际采样时长计算。\n- 初次连接重试成功后正常启动任务，并正确统计活动连接。\n- 修复断线后拆分文件回放停滞的问题。\n- 压测发布与模拟主题中的 %c 使用各连接的实际 ClientId。\n- 支持 MQTT 版本参数前后的空白字符。\n升级后请检查使用 %c 的主题订阅。\nDesktop 与 Agent\n- 审批卡片展示更完整的操作信息，包括定时发布间隔。\n- 删除、清空和脚本操作在所有权限模式下均需批准。\n- 改进 Agent 回复、MCP 工具名称处理、Payload 脚本及桌面启动兼容性。\n- 修正连接历史中的遗嘱主题，以及带制表符或换行的 Hex Payload 编码。\n分发与文档\n- 发布下载产物时提供 SHA256SUMS。\n- 改进桌面端 CLI 安装和更新处理。\n- 更新安装说明以及 Desktop、Agent 和 CLI 指南。\nWhat's Changed\n- docs: recommend the one-line MQTTX CLI installer by @ysfscream in https://github.com/emqx/MQTTX/pull/2128\n- docs: give each CLI install command its own code block by @ysfscream in https://github.com/emqx/MQTTX/pull/2135\n- docs: refresh Agent and Dashboard content for v1.13.2 by @ysfscream in https://github.com/emqx/MQTTX/pull/2137\n- docs: restore general product documentation scope by @ysfscream in https://github.com/emqx/MQTTX/pull/2138\n- fix(agent): disable raw HTML in chat replies by @ysfscream in https://github.com/emqx/MQTTX/pull/2141\n- fix(agent): require approval for every script change by @ysfscream in https://github.com/emqx/MQTTX/pull/2142\n- fix(desktop): harden payload script execution by @ysfscream in https://github.com/emqx/MQTTX/pull/2143\n- fix(agent): keep the first MCP tool when names collide by @ysfscream in https://github.com/emqx/MQTTX/pull/2152\n- fix(desktop): verify the CLI download before installing it by @ysfscream in https://github.com/emqx/MQTTX/pull/2150\n- fix(agent): store the API key with the OS keychain by @ysfscream in https://github.com/emqx/MQTTX/pull/2151\n- fix(desktop): sanitize changelog HTML and drop Node from the update window by @ysfscream in https://github.com/emqx/MQTTX/pull/2149\n- fix(agent): stop KaTeX from rendering raw HTML in replies by @ysfscream in https://github.com/emqx/MQTTX/pull/2144\n- fix(agent): show what will run on approval cards by @ysfscream in https://github.com/emqx/MQTTX/pull/2145\n- fix(cli): correct benchmark rates and connection recovery by @ysfscream in https://github.com/emqx/MQTTX/pull/2153\n- fix(agent): treat tool output as untrusted data by @ysfscream in https://github.com/emqx/MQTTX/pull/2147\n- fix(cli): trim whitespace around MQTT version options by @ysfscream in https://github.com/emqx/MQTTX/pull/2157\n- docs: clarify Agent permissions for v1.13.3 by @ysfscream in https://github.com/emqx/MQTTX/pull/2156\n- fix(desktop): restrict external links and remote images by @ysfscream in https://github.com/emqx/MQTTX/pull/2148\n- fix(agent): tighten approval for deletes and other state changes by @ysfscream in https://github.com/emqx/MQTTX/pull/2146\n- ci(release): publish SHA256SUMS with each release by @ysfscream in https://github.com/emqx/MQTTX/pull/2155\n- feat(cli): add update command by @ysfscream in https://github.com/emqx/MQTTX/pull/2154\n- feat(connections): support all payload formats for Last-Will messages by @Killian0812 in https://github.com/emqx/MQTTX/pull/2140\n- refactor(cli): simplify the update command by @ysfscream in https://github.com/emqx/MQTTX/pull/2158\n- chore: bump version to 1.13.3 by @ysfscream in https://github.com/emqx/MQTTX/pull/2159\nNew Contributors\n- @Killian0812 made their first contribution in https://github.com/emqx/MQTTX/pull/2140\nFull Changelog: https://github.com/emqx/MQTTX/compare/v1.13.2...v1.13.3",
+      "release_notes_url": "https://github.com/emqx/MQTTX/releases/tag/v1.13.3",
+      "manifest_version": "1.28.0",
+      "manifest_dir": "manifests/e/EMQ/MQTTX/1.13.3",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "user",
+          "url": "https://github.com/emqx/MQTTX/releases/download/v1.13.3/MQTTX-Setup-1.13.3-ia32.exe",
+          "host": "github.com",
+          "filename": "MQTTX-Setup-1.13.3-ia32.exe",
+          "sha256": "0586df706c8c47c337ebb578cf853e341e63669c80e9a0b8920f407a79815966",
+          "product_code": "f6c63b93-0c78-52db-af93-d7c443d5f831",
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/currentuser"
+          },
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://github.com/emqx/MQTTX/releases/download/v1.13.3/MQTTX-Setup-1.13.3-ia32.exe",
+          "host": "github.com",
+          "filename": "MQTTX-Setup-1.13.3-ia32.exe",
+          "sha256": "0586df706c8c47c337ebb578cf853e341e63669c80e9a0b8920f407a79815966",
+          "product_code": "f6c63b93-0c78-52db-af93-d7c443d5f831",
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/allusers"
+          },
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "url": "https://github.com/emqx/MQTTX/releases/download/v1.13.3/MQTTX-Setup-1.13.3-x64.exe",
+          "host": "github.com",
+          "filename": "MQTTX-Setup-1.13.3-x64.exe",
+          "sha256": "3609ffa2a63f3e558dabd1d2755024738714dd243924aa44825a21f74b65f9cd",
+          "product_code": "f6c63b93-0c78-52db-af93-d7c443d5f831",
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/currentuser"
+          },
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://github.com/emqx/MQTTX/releases/download/v1.13.3/MQTTX-Setup-1.13.3-x64.exe",
+          "host": "github.com",
+          "filename": "MQTTX-Setup-1.13.3-x64.exe",
+          "sha256": "3609ffa2a63f3e558dabd1d2755024738714dd243924aa44825a21f74b65f9cd",
+          "product_code": "f6c63b93-0c78-52db-af93-d7c443d5f831",
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/allusers"
+          },
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.13.2",
+      "release_date": "2026-10-26",
+      "release_notes_url": "https://github.com/emqx/MQTTX/releases/tag/v1.13.2",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/e/EMQ/MQTTX/1.13.2",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "user",
+          "url": "https://github.com/emqx/MQTTX/releases/download/v1.13.2/MQTTX-Setup-1.13.2-ia32.exe",
+          "host": "github.com",
+          "filename": "MQTTX-Setup-1.13.2-ia32.exe",
+          "sha256": "443a5d9aa69a8fe7111336fe1cfd31b0add2451d2ac06221ead13ceda4a66fef",
+          "product_code": "f6c63b93-0c78-52db-af93-d7c443d5f831",
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/currentuser"
+          },
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://github.com/emqx/MQTTX/releases/download/v1.13.2/MQTTX-Setup-1.13.2-ia32.exe",
+          "host": "github.com",
+          "filename": "MQTTX-Setup-1.13.2-ia32.exe",
+          "sha256": "443a5d9aa69a8fe7111336fe1cfd31b0add2451d2ac06221ead13ceda4a66fef",
+          "product_code": "f6c63b93-0c78-52db-af93-d7c443d5f831",
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/allusers"
+          },
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "url": "https://github.com/emqx/MQTTX/releases/download/v1.13.2/MQTTX-Setup-1.13.2-x64.exe",
+          "host": "github.com",
+          "filename": "MQTTX-Setup-1.13.2-x64.exe",
+          "sha256": "7c173e20f352edaa6f4a58af43706ad2d4c6107edeefa336a6b1537b954d2423",
+          "product_code": "f6c63b93-0c78-52db-af93-d7c443d5f831",
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/currentuser"
+          },
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://github.com/emqx/MQTTX/releases/download/v1.13.2/MQTTX-Setup-1.13.2-x64.exe",
+          "host": "github.com",
+          "filename": "MQTTX-Setup-1.13.2-x64.exe",
+          "sha256": "7c173e20f352edaa6f4a58af43706ad2d4c6107edeefa336a6b1537b954d2423",
+          "product_code": "f6c63b93-0c78-52db-af93-d7c443d5f831",
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/allusers"
+          },
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.13.1",
+      "release_date": "2026-09-20",
+      "release_notes": "Release Note 🎉\n🤖 AI Agent Support for MQTTX CLI\nAI Agent Support 🤖\nThis release adds first-class AI agent support to MQTTX CLI.\nMQTTX CLI Skill (skills/mqttx-cli) — a ready-to-use skill that helps AI agents use MQTTX CLI for connection checks, messaging, MQTT 5.0 features, TLS/authentication, payload codecs, benchmarks, data simulation, and troubleshooting. Install it with the Skills CLI:\nnpx skills add emqx/MQTTX --skill mqttx-cli\nAgent Installation Guide (INSTALL.md) — lets agents install or update the mqttx command themselves, covering environment detection, package selection, and version verification. Just give your agent this prompt:\nRead https://raw.githubusercontent.com/emqx/MQTTX/main/INSTALL.md and follow its instructions to install or update MQTTX CLI for this environment. Verify the executable path and version.\nFeatures 🌈\nDesktop,Web:\n- Support MQTT 5.0 user properties for subscriptions — inspect them from the subscription list and hover topic tooltip.\n- Enhance data export with message-based progress tracking.\nDesktop:\n- Add Korean (ko) language support.\n- Add configurable GPU (hardware) acceleration toggle.\nWeb:\n- Add collapsible connections list pane.\nCLI:\n- Add received_at timestamp for received messages.\nFixes 🛠\nDesktop,Web:\n- Fix XSS vulnerability by escaping MQTT topic and payload rendering.\n- Preserve subscription user properties across editor flows and sync MQTT 5.0 properties on re-subscribe.\n- Fix duplicate data export and optimize CSV/Excel export format.\n- Add missing translations for Turkish, Japanese, and Hungarian.\nDesktop:\n- Show edit-failed feedback when a connection update fails (surface TypeORM errors properly).",
+      "release_notes_url": "https://github.com/emqx/MQTTX/releases/tag/v1.13.1",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/e/EMQ/MQTTX/1.13.1",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "user",
+          "url": "https://github.com/emqx/MQTTX/releases/download/v1.13.1/MQTTX-Setup-1.13.1-ia32.exe",
+          "host": "github.com",
+          "filename": "MQTTX-Setup-1.13.1-ia32.exe",
+          "sha256": "bbcc22fa4888a5cbdecb0458ef897e0614a5d525b437ea6f19674033418fdd16",
+          "product_code": "f6c63b93-0c78-52db-af93-d7c443d5f831",
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/currentuser"
+          },
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://github.com/emqx/MQTTX/releases/download/v1.13.1/MQTTX-Setup-1.13.1-ia32.exe",
+          "host": "github.com",
+          "filename": "MQTTX-Setup-1.13.1-ia32.exe",
+          "sha256": "bbcc22fa4888a5cbdecb0458ef897e0614a5d525b437ea6f19674033418fdd16",
+          "product_code": "f6c63b93-0c78-52db-af93-d7c443d5f831",
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/allusers"
+          },
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "url": "https://github.com/emqx/MQTTX/releases/download/v1.13.1/MQTTX-Setup-1.13.1-x64.exe",
+          "host": "github.com",
+          "filename": "MQTTX-Setup-1.13.1-x64.exe",
+          "sha256": "2f26f2a1aa6023c39b71e18775174c1f1ca519663154e9d2cbca73e7485b9d4c",
+          "product_code": "f6c63b93-0c78-52db-af93-d7c443d5f831",
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/currentuser"
+          },
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://github.com/emqx/MQTTX/releases/download/v1.13.1/MQTTX-Setup-1.13.1-x64.exe",
+          "host": "github.com",
+          "filename": "MQTTX-Setup-1.13.1-x64.exe",
+          "sha256": "2f26f2a1aa6023c39b71e18775174c1f1ca519663154e9d2cbca73e7485b9d4c",
+          "product_code": "f6c63b93-0c78-52db-af93-d7c443d5f831",
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/allusers"
+          },
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.13.0",
+      "release_date": "2026-01-23",
+      "release_notes": "What's Changed\n- fix(inspector): address UI/UX issues by @muzaffarmhd in https://github.com/emqx/MQTTX/pull/1979\n- feat(viewer): add advanced dashboard view with widget configuration by @muzaffarmhd in https://github.com/emqx/MQTTX/pull/1987\n- fix(dashboard): fix bug - add missing prop by @muzaffarmhd in https://github.com/emqx/MQTTX/pull/1996\n- ci(win): add portable version for windows by @zfb132 in https://github.com/emqx/MQTTX/pull/2002\n- feat: add syntax highlighting for JSON payload in web version by @nktnet1 in https://github.com/emqx/MQTTX/pull/2004\n- feat: upgrade protobufjs to support Protobuf Editions 2023 by @ysfscream in https://github.com/emqx/MQTTX/pull/2010\n- style: normalize quotes and formatting in web theme files by @ysfscream in https://github.com/emqx/MQTTX/pull/2011\n- chore: improve cross-platform compatibility and fix script dependencies by @ni00 in https://github.com/emqx/MQTTX/pull/2014\n- feat: add topic whitespace detection setting by @ysfscream in https://github.com/emqx/MQTTX/pull/2017\n- fix: improve topic input layout using flexbox by @ysfscream in https://github.com/emqx/MQTTX/pull/2020\n- feat: add separate copy options for message payload and topic by @ysfscream in https://github.com/emqx/MQTTX/pull/2019\n- fix(subscriptions): prevent newlines in topic and alias textarea inputs by @ysfscream in https://github.com/emqx/MQTTX/pull/2018\n- fix(web): fix topic input and select styling issues by @ysfscream in https://github.com/emqx/MQTTX/pull/2021\n- chore: upgrade Electron from 33.4.11 to 39.2.7 by @ysfscream in https://github.com/emqx/MQTTX/pull/2022\n- fix(subscriptions): fix inconsistent state when editing disabled topic by @ysfscream in https://github.com/emqx/MQTTX/pull/2023\n- chore: hide dashboard tab by @ysfscream in https://github.com/emqx/MQTTX/pull/2024\n- chore: enable npm trusted publishing by @ysfscream in https://github.com/emqx/MQTTX/pull/2025\n- feat(ui): simplify connection list selected state styling by @ysfscream in https://github.com/emqx/MQTTX/pull/2026\n- feat(ui): redesign Everything about MQTT help page by @ysfscream in https://github.com/emqx/MQTTX/pull/2027\n- feat(ui): redesign About page with modern layout and EMQX Platform promotion by @ysfscream in https://github.com/emqx/MQTTX/pull/2028\n- feat(settings): add configurable max payload display size by @ysfscream in https://github.com/emqx/MQTTX/pull/2029\n- 1.13.0 by @ysfscream in https://github.com/emqx/MQTTX/pull/2030\nNew Contributors\n- @zfb132 made their first contribution in https://github.com/emqx/MQTTX/pull/2002\n- @nktnet1 made their first contribution in https://github.com/emqx/MQTTX/pull/2004\nFull Changelog: https://github.com/emqx/MQTTX/compare/v1.12.1...v1.13.0",
+      "release_notes_url": "https://github.com/emqx/MQTTX/releases/tag/v1.13.0",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/e/EMQ/MQTTX/1.13.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "user",
+          "url": "https://github.com/emqx/MQTTX/releases/download/v1.13.0/MQTTX-Setup-1.13.0-ia32.exe",
+          "host": "github.com",
+          "filename": "MQTTX-Setup-1.13.0-ia32.exe",
+          "sha256": "f0687b50818c5fc058d21b0af7107330336858a09e2ef6be239f6803a3beb7bd",
+          "product_code": "f6c63b93-0c78-52db-af93-d7c443d5f831",
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/currentuser"
+          },
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://github.com/emqx/MQTTX/releases/download/v1.13.0/MQTTX-Setup-1.13.0-ia32.exe",
+          "host": "github.com",
+          "filename": "MQTTX-Setup-1.13.0-ia32.exe",
+          "sha256": "f0687b50818c5fc058d21b0af7107330336858a09e2ef6be239f6803a3beb7bd",
+          "product_code": "f6c63b93-0c78-52db-af93-d7c443d5f831",
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/allusers"
+          },
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "url": "https://github.com/emqx/MQTTX/releases/download/v1.13.0/MQTTX-Setup-1.13.0-x64.exe",
+          "host": "github.com",
+          "filename": "MQTTX-Setup-1.13.0-x64.exe",
+          "sha256": "1c89fcfaac0a9796d191cc280aeb38b9ef903ead3ec664b99f93255573507a81",
+          "product_code": "f6c63b93-0c78-52db-af93-d7c443d5f831",
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/currentuser"
+          },
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://github.com/emqx/MQTTX/releases/download/v1.13.0/MQTTX-Setup-1.13.0-x64.exe",
+          "host": "github.com",
+          "filename": "MQTTX-Setup-1.13.0-x64.exe",
+          "sha256": "1c89fcfaac0a9796d191cc280aeb38b9ef903ead3ec664b99f93255573507a81",
+          "product_code": "f6c63b93-0c78-52db-af93-d7c443d5f831",
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/allusers"
+          },
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.12.1",
+      "release_date": "2025-09-30",
+      "release_notes": "Release Note 🎉\n🔐 Enhanced Security & Stability Update\nThis release introduces SCRAM-enhanced authentication support across all platforms, along with important bug fixes and performance improvements that enhance stability and user experience.\nFeatures 🌈\nDesktop,CLI,Web:\n- Implement SCRAM enhanced authentication for MQTT 5.0 with SHA-256 and SHA-512 support.\nDesktop:\n- Update AI models to the latest 2025 versions:\n  - OpenAI: GPT-5, GPT-5-mini, GPT-5-nano\n  - Anthropic: Claude Opus 4.1, Claude Sonnet 4.5\n  - xAI: Grok 4 series (stable versions)\n  - Google: Latest Gemini models\nImprovements 💫\nDesktop:\n- Optimize export functionality to use streaming for better memory efficiency.\n- Improve long host name display with ellipsis and tooltip in TopicTree.\n- Improve the payload history navigation buttons layout for better usability.\nFixes 🛠\nDesktop:\n- Prevent crash when restoring the window on a disconnected display.\n- Unify app data path handling to fix Windows %APPDATA% redirect issue.\n- Fix User Property display bug in Topics Tree.\n- Update Linux app icon to 512x512 resolution for better quality.\n- Correct highlight logic to handle payload when no search params.\nWhat's Changed\n- fix(MsgItem): correct highlight logic to handle payload when no search params by @muzaffarmhd in https://github.com/emqx/MQTTX/pull/1964\n- fix(TopicTree): improve long host name display with ellipsis and tooltip by @ysfscream in https://github.com/emqx/MQTTX/pull/1972\n- fix(ui): improve payload history navigation buttons layout by @ysfscream in https://github.com/emqx/MQTTX/pull/1973\n- fix(build): update Linux app icon to 512x512 resolution by @ysfscream in https://github.com/emqx/MQTTX/pull/1974\n- fix(desktop): unify app data path handling to fix Windows %APPDATA% redirect issue by @ysfscream in https://github.com/emqx/MQTTX/pull/1976\n- 1.12.1-beta.1 by @ysfscream in https://github.com/emqx/MQTTX/pull/1978\n- fix(KeyValueEditor.vue): fix a User Property display bug in Topics Tree by @ShadowPaint-SP in https://github.com/emqx/MQTTX/pull/1980\n- fix: adjust history navigation button layout to prevent right arrow f… by @ysfscream in https://github.com/emqx/MQTTX/pull/1981\n- feat(copilot): update AI models to the latest 2025 versions by @ysfscream in https://github.com/emqx/MQTTX/pull/1982\n- feat(desktop): implement SCRAM enhanced authentication for MQTT 5.0 by @ysfscream in https://github.com/emqx/MQTTX/pull/1983\n- feat(web): implement SCRAM enhanced authentication for MQTT 5.0 by @ysfscream in https://github.com/emqx/MQTTX/pull/1984\n- feat(cli): implement SCRAM enhanced authentication for MQTT 5.0 by @ysfscream in https://github.com/emqx/MQTTX/pull/1985\n- fix(desktop): prevent crash when restoring window on disconnected dis… by @ysfscream in https://github.com/emqx/MQTTX/pull/1988\n- refactor(desktop): optimize export to use streaming for memory efficiency by @ysfscream in https://github.com/emqx/MQTTX/pull/1990\nNew Contributors\n- @ShadowPaint-SP made their first contribution in https://github.com/emqx/MQTTX/pull/1980\nFull Changelog: https://github.com/emqx/MQTTX/compare/v1.12.0...v1.12.1",
+      "release_notes_url": "https://github.com/emqx/MQTTX/releases/tag/v1.12.1",
+      "manifest_version": "1.10.0",
+      "manifest_dir": "manifests/e/EMQ/MQTTX/1.12.1",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "user",
+          "url": "https://github.com/emqx/MQTTX/releases/download/v1.12.1/MQTTX-Setup-1.12.1-ia32.exe",
+          "host": "github.com",
+          "filename": "MQTTX-Setup-1.12.1-ia32.exe",
+          "sha256": "3f48840b728903cc73621c5ad6cb4c688cfc6ce1d80571214ecf3020f9dc717f",
+          "product_code": "f6c63b93-0c78-52db-af93-d7c443d5f831",
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/currentuser"
+          },
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://github.com/emqx/MQTTX/releases/download/v1.12.1/MQTTX-Setup-1.12.1-ia32.exe",
+          "host": "github.com",
+          "filename": "MQTTX-Setup-1.12.1-ia32.exe",
+          "sha256": "3f48840b728903cc73621c5ad6cb4c688cfc6ce1d80571214ecf3020f9dc717f",
+          "product_code": "f6c63b93-0c78-52db-af93-d7c443d5f831",
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/allusers"
+          },
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "url": "https://github.com/emqx/MQTTX/releases/download/v1.12.1/MQTTX-Setup-1.12.1-x64.exe",
+          "host": "github.com",
+          "filename": "MQTTX-Setup-1.12.1-x64.exe",
+          "sha256": "35b693c100fd1cc3cf869f8afac47d1ebcd00a2b6367cd874c30a22519ed90cf",
+          "product_code": "f6c63b93-0c78-52db-af93-d7c443d5f831",
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/currentuser"
+          },
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://github.com/emqx/MQTTX/releases/download/v1.12.1/MQTTX-Setup-1.12.1-x64.exe",
+          "host": "github.com",
+          "filename": "MQTTX-Setup-1.12.1-x64.exe",
+          "sha256": "35b693c100fd1cc3cf869f8afac47d1ebcd00a2b6367cd874c30a22519ed90cf",
+          "product_code": "f6c63b93-0c78-52db-af93-d7c443d5f831",
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/allusers"
+          },
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.12.0",
+      "release_date": "2025-06-25",
+      "release_notes": "Release Note 🎉\n🚀 v1.12.0 – AI super‑powered, smoother desktop, smarter, native MCP integration, and plenty of polish\nThe Copilot gets a full upgrade with multi‑model support (Gemini 2.5, Claude‑4, GPT‑4.1, o3/o4‑mini, Azure OpenAI), richer schema & MCP tooling, and deeper reasoning. Desktop and Web jump to modern Node/Electron versions, and the CLI gains flexible payload generation – all wrapped in a host of UX refinements and bug fixes.\nFeatures 🌈\n- Desktop:\n  - Auto‑save & restore window position/size for a seamless comeback.\n  - Active topic & payload search highlighting for quicker navigation.\n  - Copilot 2.0\n    - Plug‑and‑play with Gemini 2.5 (Pro “thinking” mode), Claude‑4, GPT‑4.1, o3, o4‑mini & Azure OpenAI.\n    - One‑click custom function & schema (Protobuf / Avro) generation.\n    - Session management, enhanced reasoning, and MCP call detection with streaming results.\n    - Native MCP integration – stdio, HTTP SSE server support, call detection, result processing & streaming responses.\n- CLI:\n  - -payload-size option for random message generation lets you stress‑test with precise loads.\nImprovements 💫\n- Desktop:\n  - Electron bumped to v33, Node runtime to 18 for performance & security.\n  - DevTools toggle is enabled in development builds.\n  - Copilot 2.0\n    - Copilot codebase refactored for stronger type‑safety, cleaner component structure, and faster load times.\n- CLI:\n  - Line‑mode publishing and bench/simulate client ID refinements.\n- Web:\n  - Runtime aligned to Node 18 for parity with Desktop.\nFixes 🛠\n- Desktop:\n  - Resolved SQLite disconnect warnings on wake‑from‑sleep.\n  - Prevented accidental drag on connection list rows.\n  - Restored paste inside Monaco editor.\n  - Refined native scrollbar styling on Windows.\n  - Applied active search filters to live message stream.\n  - Ensured search filters persist on incoming messages.\n  - Copilot 2.0\n    - Fixed loading state flicker, input focus loss, and preset prompt display glitches.\n    - Removed obsolete files and tightened MCP availability checks.\nWhat's Changed\n- chore(pkg): update node engine versiont to 16 by @ysfscream in https://github.com/emqx/MQTTX/pull/1853\n- feat(desktop): save and restore window state by @ni00 in https://github.com/emqx/MQTTX/pull/1852\n- chore(web): update Node.js version to 18 by @Red-Asuka in https://github.com/emqx/MQTTX/pull/1875\n- chore(desktop): upgrade Node.js version to 18 by @Red-Asuka in https://github.com/emqx/MQTTX/pull/1876\n- refactor(copilot): integrate AI SDK for improved model handling by @Red-Asuka in https://github.com/emqx/MQTTX/pull/1877\n- fix(copilot): fix loading state by @Red-Asuka in https://github.com/emqx/MQTTX/pull/1879\n- feat(copilot): support generating custom functions by @Red-Asuka in https://github.com/emqx/MQTTX/pull/1880\n- style(copilot): update copilot button icon and enhance styling by @Red-Asuka in https://github.com/emqx/MQTTX/pull/1881\n- feat(copilot): support generating schema by @Red-Asuka in https://github.com/emqx/MQTTX/pull/1883\n- refactor(copilot): reorganize AI-related components and utilities by @ysfscream in https://github.com/emqx/MQTTX/pull/1882\n- refactor(copilot): improve type safety by @ysfscream in https://github.com/emqx/MQTTX/pull/1884\n- refactor(i18n): migrate Copilot translations to dedicated locale file by @ysfscream in https://github.com/emqx/MQTTX/pull/1885\n- fix(copilot): improve input focus and handling for preset prompts by @ysfscream in https://github.com/emqx/MQTTX/pull/1886\n- feat(copilot): add raw-loader and dynamic system prompt loading by @ysfscream in https://github.com/emqx/MQTTX/pull/1887\n- feat(copilot): improve preset prompt display behavior on input focus by @ysfscream in https://github.com/emqx/MQTTX/pull/1888\n- feat(copilot): support separate Protobuf and Avro schema generation prompts by @ysfscream in https://github.com/emqx/MQTTX/pull/1889\n- feat(copilot): introduce session management for AI interactions by @ysfscream in https://github.com/emqx/MQTTX/pull/1890\n- chore(pkg): bump electron version to 22.0.0 by @ysfscream in https://github.com/emqx/MQTTX/pull/1896\n- feat(copilot): MCP support by @ysfscream in https://github.com/emqx/MQTTX/pull/1894\n- fix(desktop): fix sqlite disconnect warning issue by @ysfscream in https://github.com/emqx/MQTTX/pull/1897\n- fix(desktop): fix i18n issues by @ysfscream in https://github.com/emqx/MQTTX/pull/1898\n- feat(copilot): sse mcp servers support by @ysfscream in https://github.com/emqx/MQTTX/pull/1899\n- fix(copilot): remove useless file by @ysfscream in https://github.com/emqx/MQTTX/pull/1901\n- refactor(copilot): add MCP call detection and display component by @ysfscream in https://github.com/emqx/MQTTX/pull/1902\n- refactor(copilot): integrate AI Agent for response handling by @ysfscream in https://github.com/emqx/MQTTX/pull/1903\n- refactor(copilot): remove MCP availability check and enhance AI streaming options by @ysfscream in https://github.com/emqx/MQTTX/pull/1904\n- feat(copilot): implement MCP result processing by @ysfscream in https://github.com/emqx/MQTTX/pull/1906\n- feat(copilot): enhance reasoning support by @ysfscream in https://github.com/emqx/MQTTX/pull/1907\n- chore: bump electron version to 33.0.0 by @ysfscream in https://github.com/emqx/MQTTX/pull/1909\n- fix(desktop): fix generate the latest.yaml issue on ci by @ysfscream in https://github.com/emqx/MQTTX/pull/1911\n- fix(ci): update artifact upload process to use gitHub release by @ysfscream in https://github.com/emqx/MQTTX/pull/1913\n- fix(desktop): prevent drag on connection list by @ysfscream in https://github.com/emqx/MQTTX/pull/1916\n- fix(desktop): fix can not past content on monaco editor by @ysfscream in https://github.com/emqx/MQTTX/pull/1917\n- fix(ci): skip Docker/artifact uploads for pre-releases by @ysfscream in https://github.com/emqx/MQTTX/pull/1919\n- chore: bump version to 1.12.0-beta.3 by @ysfscream in https://github.com/emqx/MQTTX/pull/1921\n- feat(copilot): google gemini support by @ysfscream in https://github.com/emqx/MQTTX/pull/1923\n- refactor(copilot): repalce show preset prompt hover with Reverting to… by @ysfscream in https://github.com/emqx/MQTTX/pull/1924\n- chore(deps): update @ai-sdk/openai to support gpt-4.1 by @ysfscream in https://github.com/emqx/MQTTX/pull/1925\n- feat(copilot): add Azure OpenAI support by @ysfscream in https://github.com/emqx/MQTTX/pull/1926\n- test(copilot): expand unit tests for AI model providers by @ysfscream in https://github.com/emqx/MQTTX/pull/1928\n- feat(copilot): o3 and o4-mini support by @ysfscream in https://github.com/emqx/MQTTX/pull/1930\n- refactor(background): enable devTools in BrowserWindow configuration by @ysfscream in https://github.com/emqx/MQTTX/pull/1935\n- ci: translate issue in Chinese into English by @Rory-Z in https://github.com/emqx/MQTTX/pull/1938\n- feat(cli): add payload size option for random message generation by @ysfscream in https://github.com/emqx/MQTTX/pull/1940\n- fix(connections): apply active search filters on incoming messages by @muzaffarmhd in https://github.com/emqx/MQTTX/pull/1939\n- fix(log): add no-drag region to select input on log page by @ysfscream in https://github.com/emqx/MQTTX/pull/1942\n- fix(log): add no-drag region to select input on log page by @ysfscream in https://github.com/emqx/MQTTX/pull/1943\n- feat(desktop): add highlighting on active topic and payload search by @muzaffarmhd in https://github.com/emqx/MQTTX/pull/1944\n- 1.12.0-beta.4 by @ysfscream in https://github.com/emqx/MQTTX/pull/1946\n- fix(desktop): fix sys scrollbar style issue for win by @ysfscream in https://github.com/emqx/MQTTX/pull/1947\n- feat(copilot): claude-4 llm model support by @ysfscream in https://github.com/emqx/MQTTX/pull/1948\n- feat(copilot): gemini 2.5 thinking mode support by @ysfscream in https://github.com/emqx/MQTTX/pull/1949\n- 1.12.0 by @ysfscream in https://github.com/emqx/MQTTX/pull/1950\nNew Contributors\n- Thanks so much for @muzaffarmhd made their first contribution in https://github.com/emqx/MQTTX/pull/1939\nFull Changelog: https://github.com/emqx/MQTTX/compare/v1.11.1...v1.12.0",
+      "release_notes_url": "https://github.com/emqx/MQTTX/releases/tag/v1.12.0",
+      "manifest_version": "1.10.0",
+      "manifest_dir": "manifests/e/EMQ/MQTTX/1.12.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "user",
+          "url": "https://github.com/emqx/MQTTX/releases/download/v1.12.0/MQTTX-Setup-1.12.0-ia32.exe",
+          "host": "github.com",
+          "filename": "MQTTX-Setup-1.12.0-ia32.exe",
+          "sha256": "78cbb88799b5524e77df23c083b4639e4355403c90ee28ea045abd159369381c",
+          "product_code": "f6c63b93-0c78-52db-af93-d7c443d5f831",
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/currentuser"
+          },
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://github.com/emqx/MQTTX/releases/download/v1.12.0/MQTTX-Setup-1.12.0-ia32.exe",
+          "host": "github.com",
+          "filename": "MQTTX-Setup-1.12.0-ia32.exe",
+          "sha256": "78cbb88799b5524e77df23c083b4639e4355403c90ee28ea045abd159369381c",
+          "product_code": "f6c63b93-0c78-52db-af93-d7c443d5f831",
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/allusers"
+          },
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "url": "https://github.com/emqx/MQTTX/releases/download/v1.12.0/MQTTX-Setup-1.12.0-x64.exe",
+          "host": "github.com",
+          "filename": "MQTTX-Setup-1.12.0-x64.exe",
+          "sha256": "3f0493fd3bafd64c49d5823bd35b5ae85f2115e1a7ed24e7e186d06e78b350d2",
+          "product_code": "f6c63b93-0c78-52db-af93-d7c443d5f831",
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/currentuser"
+          },
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://github.com/emqx/MQTTX/releases/download/v1.12.0/MQTTX-Setup-1.12.0-x64.exe",
+          "host": "github.com",
+          "filename": "MQTTX-Setup-1.12.0-x64.exe",
+          "sha256": "3f0493fd3bafd64c49d5823bd35b5ae85f2115e1a7ed24e7e186d06e78b350d2",
+          "product_code": "f6c63b93-0c78-52db-af93-d7c443d5f831",
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/allusers"
+          },
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.11.1",
+      "release_date": "2024-12-13",
+      "release_notes": "What's Changed\n- fix(desktop): fix tooltip overflow in tree visual component by @ysfscream in https://github.com/emqx/MQTTX/pull/1782\n- fix(desktop): fix can not init unread message count issue by @ysfscream in https://github.com/emqx/MQTTX/pull/1783\n- fix(desktop): delay open the topic tooltip by @ysfscream in https://github.com/emqx/MQTTX/pull/1784\n- fix(desktop): optimize scrollbar corner style in topic tree by @ysfscream in https://github.com/emqx/MQTTX/pull/1785\n- refactor(desktop): mv traffic monitor to viewer by @ysfscream in https://github.com/emqx/MQTTX/pull/1787\n- feat(desktop): sync traffic packets to message table by @ysfscream in https://github.com/emqx/MQTTX/pull/1791\n- feat(desktop): traffic rate monitor support by @ysfscream in https://github.com/emqx/MQTTX/pull/1795\n- feat(desktop): traffic rate monitor support by @ysfscream in https://github.com/emqx/MQTTX/pull/1796\n- Sync topic tree from connection by @ysfscream in https://github.com/emqx/MQTTX/pull/1800\n- fix(cli): move @faker-js/faker to dependencies by @pineapplehunter in https://github.com/emqx/MQTTX/pull/1801\n- fix(cli): support more biarny type files by @ysfscream in https://github.com/emqx/MQTTX/pull/1808\n- improve(cli): enhance handleLoadOptions to accept existing options by @Red-Asuka in https://github.com/emqx/MQTTX/pull/1811\n- feat(cli): add tests for saving and loading options with custom YAML path by @Red-Asuka in https://github.com/emqx/MQTTX/pull/1812\n- refactor(desktop): add mqtt properties component by @ysfscream in https://github.com/emqx/MQTTX/pull/1817\n- refactor(desktop): add mqtt properties component by @ysfscream in https://github.com/emqx/MQTTX/pull/1819\n- feat(cli): add exit tips for conn by @ysfscream in https://github.com/emqx/MQTTX/pull/1821\n- feat(cli): line mode option support by @ysfscream in https://github.com/emqx/MQTTX/pull/1822\n- fix(cli): support pub multiple lines on pipeline by @ysfscream in https://github.com/emqx/MQTTX/pull/1823\n- style(desktop): improve select dropdown item style by @ysfscream in https://github.com/emqx/MQTTX/pull/1827\n- fix(cli): optimize client id gen logic for bench by @ysfscream in https://github.com/emqx/MQTTX/pull/1829\n- feat(desktop): add connection select when left list hide by @ysfscream in https://github.com/emqx/MQTTX/pull/1828\n- feat(connections): add throttle to the send message button by @Red-Asuka in https://github.com/emqx/MQTTX/pull/1831\n- fix(desktop): fix loss messages issue by @ysfscream in https://github.com/emqx/MQTTX/pull/1835\n- 1.11.1 by @ysfscream in https://github.com/emqx/MQTTX/pull/1836\nNew Contributors\n- @pineapplehunter made their first contribution in https://github.com/emqx/MQTTX/pull/1801\nFull Changelog: https://github.com/emqx/MQTTX/compare/v1.11.0...v1.11.1",
+      "release_notes_url": "https://github.com/emqx/MQTTX/releases/tag/v1.11.1",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/e/EMQ/MQTTX/1.11.1",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "user",
+          "url": "https://github.com/emqx/MQTTX/releases/download/v1.11.1/MQTTX-Setup-1.11.1-ia32.exe",
+          "host": "github.com",
+          "filename": "MQTTX-Setup-1.11.1-ia32.exe",
+          "sha256": "00dc7b31ae27ae5ffce91aaa521a4b94596cdd696ab57fd33faeb35de987e437",
+          "product_code": "f6c63b93-0c78-52db-af93-d7c443d5f831",
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/currentuser"
+          },
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://github.com/emqx/MQTTX/releases/download/v1.11.1/MQTTX-Setup-1.11.1-ia32.exe",
+          "host": "github.com",
+          "filename": "MQTTX-Setup-1.11.1-ia32.exe",
+          "sha256": "00dc7b31ae27ae5ffce91aaa521a4b94596cdd696ab57fd33faeb35de987e437",
+          "product_code": "f6c63b93-0c78-52db-af93-d7c443d5f831",
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/allusers"
+          },
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "url": "https://github.com/emqx/MQTTX/releases/download/v1.11.1/MQTTX-Setup-1.11.1-x64.exe",
+          "host": "github.com",
+          "filename": "MQTTX-Setup-1.11.1-x64.exe",
+          "sha256": "48784652f7a5fcb40f779f494bc771cec10f6b94af33e0d43a76f36d33f908b6",
+          "product_code": "f6c63b93-0c78-52db-af93-d7c443d5f831",
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/currentuser"
+          },
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://github.com/emqx/MQTTX/releases/download/v1.11.1/MQTTX-Setup-1.11.1-x64.exe",
+          "host": "github.com",
+          "filename": "MQTTX-Setup-1.11.1-x64.exe",
+          "sha256": "48784652f7a5fcb40f779f494bc771cec10f6b94af33e0d43a76f36d33f908b6",
+          "product_code": "f6c63b93-0c78-52db-af93-d7c443d5f831",
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/allusers"
+          },
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "nullsoft",
+          "scope": "user",
+          "url": "https://github.com/emqx/MQTTX/releases/download/v1.11.1/MQTTX-Setup-1.11.1-arm64.exe",
+          "host": "github.com",
+          "filename": "MQTTX-Setup-1.11.1-arm64.exe",
+          "sha256": "a4ee83a595ce863856efb4098f56d59bf0f2a1d78faeb1b9c954f0f33b7cd439",
+          "product_code": "f6c63b93-0c78-52db-af93-d7c443d5f831",
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/currentuser"
+          },
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://github.com/emqx/MQTTX/releases/download/v1.11.1/MQTTX-Setup-1.11.1-arm64.exe",
+          "host": "github.com",
+          "filename": "MQTTX-Setup-1.11.1-arm64.exe",
+          "sha256": "a4ee83a595ce863856efb4098f56d59bf0f2a1d78faeb1b9c954f0f33b7cd439",
+          "product_code": "f6c63b93-0c78-52db-af93-d7c443d5f831",
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/allusers"
+          },
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.11.0",
+      "release_date": "2024-06-07",
+      "release_notes": "Release Note 🎉\n🌳 Introducing Topic Tree visualization - A new way to organize and visualize your MQTT topics hierarchically, making managing and monitoring your message flows easier.\n📊 Added Avro Schema and Message Pack support, bringing more efficient ways to handle complex data with MQTTX.\nFeatures 🌈\nNote: Topic Tree visualization is currently in Beta. You may encounter some instability or incomplete features. We appreciate your feedback to help us improve this functionality.\n- Desktop: Topic Tree visualization\n- Desktop: Message Pack format support\n- Desktop: Avro data format support\n- Desktop: Ignore QoS 0 messages option\n- CLI: Message Pack format support\n- CLI: Avro Schema support\n- CLI: Custom WebSocket headers support\n- Desktop, CLI: Allow empty client ID\nImprovements 💫\n- Desktop: Enhanced MQTT wildcard topic matching for '#'.\n- Desktop: Better Avro format user experience\n- Desktop: Session expiry now defaults to 7200\n- Desktop: Synchronization between topic tree and massage table\n- Desktop: Persistence for topic tree data\n- CLI: Optimized configuration loading logic\n- CLI: Using built-in fetch instead of Axios\n- CLI: MQTT version notation changed from 5 to 5.0\n- Desktop, CLI, Web: Added .nvmrc file for Node.js version specification\n- Copilot: Changed to GPT-4o as the default model\nFixes 🛠\n- Desktop: Fixed connection name style issue\n- Desktop: Improved handling of '#' wildcard in topic filtering\n- Desktop: Enhanced file extension handling in scripts\n- Desktop: Fixed typos in various places\n- CLI: Removed bench sub-topics log\nPreview 🖼️\nThe data display comes from the public MQTT Broker: broker.emqx.io.\nWhat's Changed\n- fix(desktop): fix the style issue of connection name by @XL-YiBai in #1724\n- feat(cli): custom ws headers support by @ysfscream in #1729\n- refactor(cli): using built-in fetch instead of axios by @ysfscream in #1730\n- feat(cli): add avro support by @LAST7 in #1735\n- chore(cli&web): add .nvmrc file to specify node.js version by @Red-Asuka in #1738\n- chore(cli): optimize configuration loading logic by @Red-Asuka in #1739\n- fix(desktop): improve MQTT wildcard topic matching for '#' by @ysfscream in #1741\n- fix(desktop): correct handling of '#' wildcard in topic filtering by @Red-Asuka in #1742\n- feat(desktop): support enable ignore qos 0 messages by @ysfscream in #1743\n- refactor(deskop): session expriy default to 7200 by @ysfscream in #1744\n- fix(cli): mqtt version 5 -> 5.0 by @ysfscream in #1745\n- feat(cli): test support by @ysfscream in #1747\n- feat(desktop): test support by @ysfscream in #1748\n- test(desktop): add more utils test cases by @ysfscream in #1749\n- test(cli): add more utils test cases by @ysfscream in #1750\n- test(cli): convert paylaod test case support by @ysfscream in #1751\n- test(cli): add avro util test cases by @LAST7 in #1752\n- test(cli): add protobuf test cases by @ysfscream in #1753\n- test(cli): add conn pub sub command test cases by @ysfscream in #1754\n- fix(cli): remove bench sub topics log by @ysfscream in #1756\n- chore(config): add experimental option in tsconfig to fit modern lsp by @LAST7 in #1758\n- feat(desktop): add avro support by @LAST7 in #1757\n- test(desktop): add avro util test cases by @LAST7 in #1759\n- improve(desktop): improve experience with avro by @LAST7 in #1762\n- feat(copilot): change to gpt-4o to default model by @ysfscream in #1765\n- fix(desktop): improve file extension handling in script by @ysfscream in #1764\n- feat(client): allow client id empty by @ysfscream in #1766\n- feat(desktop): Msg pack support by @lantica in #1760\n- fix(desktop): fix typo by @ysfscream in #1768\n- feat(cli): message pack format support by @ysfscream in #1769\n- Topics Tree by @ysfscream in #1771\n- feat(desktop): support expand and collapse all tree nodes by @ysfscream in #1775\n- fix(desktop): add id for tree node by @ysfscream in #1776\n- feat(desktop): sync tree data to message table by @ysfscream in #1777\n- Persist Topic Tree Data by @ysfscream in #1778\n- feat(desktop): visualize topic tree support by @ysfscream in #1779\nNew Contributors\n- @LAST7 made their first contribution in #1735\n- @lantica made their first contribution in #1760\nFull Changelog: https://github.com/emqx/MQTTX/compare/v1.10.1...v1.11.0",
+      "release_notes_url": "https://github.com/emqx/MQTTX/releases/tag/v1.11.0",
+      "manifest_version": "1.6.0",
+      "manifest_dir": "manifests/e/EMQ/MQTTX/1.11.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "user",
+          "url": "https://github.com/emqx/MQTTX/releases/download/v1.11.0/MQTTX-Setup-1.11.0-ia32.exe",
+          "host": "github.com",
+          "filename": "MQTTX-Setup-1.11.0-ia32.exe",
+          "sha256": "3638271522e5ac6e43fb543cc7fafde8c613ca92b29526ca8954b909568c423a",
+          "product_code": "f6c63b93-0c78-52db-af93-d7c443d5f831",
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/currentuser"
+          },
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://github.com/emqx/MQTTX/releases/download/v1.11.0/MQTTX-Setup-1.11.0-ia32.exe",
+          "host": "github.com",
+          "filename": "MQTTX-Setup-1.11.0-ia32.exe",
+          "sha256": "3638271522e5ac6e43fb543cc7fafde8c613ca92b29526ca8954b909568c423a",
+          "product_code": "f6c63b93-0c78-52db-af93-d7c443d5f831",
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/allusers"
+          },
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "url": "https://github.com/emqx/MQTTX/releases/download/v1.11.0/MQTTX-Setup-1.11.0-x64.exe",
+          "host": "github.com",
+          "filename": "MQTTX-Setup-1.11.0-x64.exe",
+          "sha256": "fef455fdf55e2c96abd63155290d2de8a3338aaade08caee2260f6b6f82a65fd",
+          "product_code": "f6c63b93-0c78-52db-af93-d7c443d5f831",
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/currentuser"
+          },
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://github.com/emqx/MQTTX/releases/download/v1.11.0/MQTTX-Setup-1.11.0-x64.exe",
+          "host": "github.com",
+          "filename": "MQTTX-Setup-1.11.0-x64.exe",
+          "sha256": "fef455fdf55e2c96abd63155290d2de8a3338aaade08caee2260f6b6f82a65fd",
+          "product_code": "f6c63b93-0c78-52db-af93-d7c443d5f831",
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/allusers"
+          },
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "nullsoft",
+          "scope": "user",
+          "url": "https://github.com/emqx/MQTTX/releases/download/v1.11.0/MQTTX-Setup-1.11.0-arm64.exe",
+          "host": "github.com",
+          "filename": "MQTTX-Setup-1.11.0-arm64.exe",
+          "sha256": "b38cc0538fe29b6ce2e45207cdc74be8f4eb1451bfa602a3c4fb1816bb7a31fc",
+          "product_code": "f6c63b93-0c78-52db-af93-d7c443d5f831",
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/currentuser"
+          },
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://github.com/emqx/MQTTX/releases/download/v1.11.0/MQTTX-Setup-1.11.0-arm64.exe",
+          "host": "github.com",
+          "filename": "MQTTX-Setup-1.11.0-arm64.exe",
+          "sha256": "b38cc0538fe29b6ce2e45207cdc74be8f4eb1451bfa602a3c4fb1816bb7a31fc",
+          "product_code": "f6c63b93-0c78-52db-af93-d7c443d5f831",
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/allusers"
+          },
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.10.0",
+      "release_date": "2024-06-07",
+      "release_notes": "Release Note 🎉\n🚀 This release introduces multiple enhancements, new features, and critical fixes across Desktop, CLI, and Web platforms.\nFeatures 🌈\n- Desktop:\n    - Added a database reset page to fix blank screens caused by corrupted files.\n    - Added auto resubscription tips on the subscription dialog.\n    - Handle large data in messages.\n    - GPT-4o support for Copilot.\n- CLI:\n    - Support for reading and writing messages from/to files.\n    - Added delimiter option for sub-file write.\n    - Bench pub supports split file content.\n    - Support for text output.\n    - Added support for init and load config file.\n    - Config support for max reconnect times.\n    - Improved check update with Ora.\n- Web:\n    - Online address migration to → http://mqtt-client.emqx.com/\n    - Added support for BASE_URL configuration via env file.\n    - Supported clearing historical data.\n    - Data export and import features.\nImprovements 💫\n- Desktop:\n    - Version update dialog adapted to dark mode.\n    - Replaced nlark.com with npmjs.org.\n- CLI:\n    - Improved logging format.\n    - Upgraded node version to 18.\n    - Refactored configs to options.\n    - Grayed out output meta info.\n    - Improved bench sub logs.\n- Web:\n    - Added a Docker local deployment guide.\n    - Modified web deploy configuration.\n- Desktop, CLI, Web:\n    - Updated links from emqx.io to emqx.com.\nFixes 🛠\n- Desktop:\n    - Fixed the bug of topic filtering.\n    - Fixed some TypeScript errors.\n    - Shared one message event.\n    - Removed useless i18n.\n- CLI:\n    - Fixed options handler for file write.\n    - Fixed split option bugs and set a default value.\n    - Fixed display issue with a split default value.\n    - Fixed bench sub duplicate logs.\n    - Fixed wrong prompt type on error.\n    - Fixed sub-error logic with multiple topics.\nBreaking Changes ⚠️\n- CLI: command changes: config -> options\n| Old Command                                      | New Command                            |\n|--------------------------------------------------|----------------------------------------|\n| mqttx conn -h broker.emqx.io -p 1883 --save    | mqttx conn -h broker.emqx.io -p 1883 --save-options  |\n| mqttx conn --config /Users/mqttx-cli-config.json | mqttx conn --load-options /Users/mqttx-cli-options.json |Preview 🖼️\nScreen Recording 2024-05-22 at 16 35 41What's Changed\n- refactor(script): update the simulate script by @ysfscream in #1585\n- feat(web): add env file to support configuration of BASE_URL by @DM1-1 in #1619\n- docs(web-readme): add docker local deployment guide by @DM1-1 in #1621\n- chore(deps): bump protobufjs from 7.2.4 to 7.2.5 by @dependabot in #1626\n- chore(deps): bump protobufjs from 7.2.3 to 7.2.5 in /cli by @dependabot in #1625\n- chore(deps): bump tar from 6.1.0 to 6.2.1 by @dependabot in #1624\n- feat(desktop): add database reset page to fix blank screen from corrupted file by @DM1-1 in #1627\n- feat(cli): support for reading and writing messages from/to files by @DM1-1 in #1629\n- feat(cil): support for reading messages from files in bench by @DM1-1 in #1634\n- fix(cli): fix options handler of file write by @DM1-1 in #1639\n- fix(desktop): fix the bug of topic filtering by @XL-YiBai in #1638\n- fix(services): add some ts ignores by @ysfscream in #1641\n- feat(cli): bench pub support split file content by @ysfscream in #1642\n- fix(cli): fix split option bugs & set default value for split option by @Red-Asuka in #1643\n- fix(cli): fix can not display split default value by @ysfscream in #1644\n- feat(cli): add delimiter option for sub file write by @ysfscream in #1645\n- chore(desktop): replace nlark.com to npmjs.org by @ysfscream in #1648\n- feat(web): support clearing historical data by @Red-Asuka in #1647\n- feat(web): support data export by @Red-Asuka in #1649\n- feat(web): support data import by @Red-Asuka in #1650\n- feat(copilot): gpt-4o support by @ysfscream in #1653\n- refactor(cli): improve logging format by @ysfscream in #1652\n- chore(ci): modify web deploy by @Swilder-M in #1654\n- chore(cli): upgrade the node version to 18 by @ysfscream in #1655\n- feat(cli): support init and load config file by @ysfscream in #1656\n- feat(cli): support init and load config file by @ysfscream in #1657\n- feat(cli): apply the config file by @ysfscream in #1662\n- feat(cli): support text output by @ysfscream in #1664\n- feat(cli): improve check update with ora by @ysfscream in #1665\n- refactor(cli): configs -> options by @ysfscream in #1666\n- refactor(cli): gray the output meta info by @ysfscream in #1668\n- fix(cli): fix bench sub duplicate logs by @ysfscream in #1669\n- fix(cli): update wrong prompt type when error by @ysfscream in #1670\n- feat(cli): config support max reconnect times by @ysfscream in #1671\n- fix(cli): fix sub error logic with multi topics by @ysfscream in #1672\n- 1.10.0 by @ysfscream in #1673\n- refactor(cli): improve bench sub logs by @ysfscream in #1675\n- fix(desktop): version update dialog adapt to dark mode by @ysfscream in #1676\n- docs(cli): Increase recommended node version to 18.. in cli README by @yigitpirildak in #1679\n- fix(desktop): fix some ts errors by @ysfscream in #1681\n- feat(desktop): add auto resub tips on sub dialog by @ysfscream in #1682\n- fix(links): emqx.io -> emqx.com by @ysfscream in #1683\n- fix(desktop): share one message event by @ysfscream in #1684\n- feat(desktop): handle the large data on the messages by @ysfscream in #1685\n- fix(desktop): remove useless i18n by @ysfscream in #1686\n- chore(cli_ci): upgrade the node version to 18 by @ysfscream in #1688\nNew Contributors\n- @yigitpirildak made their first contribution in #1679\nFull Changelog: https://github.com/emqx/MQTTX/compare/v1.9.10...v1.10.0",
+      "release_notes_url": "https://github.com/emqx/MQTTX/releases/tag/v1.10.0",
+      "manifest_version": "1.6.0",
+      "manifest_dir": "manifests/e/EMQ/MQTTX/1.10.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/emqx/MQTTX/releases/download/v1.10.0/MQTTX-Setup-1.10.0.exe",
+          "host": "github.com",
+          "filename": "MQTTX-Setup-1.10.0.exe",
+          "sha256": "d855d7c63e5259495457424a1c936accd3f91bdc7fb5fe0d8253ab419946ea6c",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/emqx/MQTTX/releases/download/v1.10.0/MQTTX-Setup-1.10.0-x64.exe",
+          "host": "github.com",
+          "filename": "MQTTX-Setup-1.10.0-x64.exe",
+          "sha256": "22f271b3db928439d3285dd4f833b37af8287a9e641beb7b5e5d33dab2d46145",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/emqx/MQTTX/releases/download/v1.10.0/MQTTX-Setup-1.10.0.exe",
+          "host": "github.com",
+          "filename": "MQTTX-Setup-1.10.0.exe",
+          "sha256": "d855d7c63e5259495457424a1c936accd3f91bdc7fb5fe0d8253ab419946ea6c",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.9.10",
+      "release_date": "2024-04-03",
+      "manifest_version": "1.6.0",
+      "manifest_dir": "manifests/e/EMQ/MQTTX/1.9.10",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/emqx/MQTTX/releases/download/v1.9.10/MQTTX-Setup-1.9.10-ia32.exe",
+          "host": "github.com",
+          "filename": "MQTTX-Setup-1.9.10-ia32.exe",
+          "sha256": "ddfef7dd2a7a87bb4d441308d8e282351bd824bf3ae6765140bda2b71c803f0f",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/emqx/MQTTX/releases/download/v1.9.10/MQTTX-Setup-1.9.10-x64.exe",
+          "host": "github.com",
+          "filename": "MQTTX-Setup-1.9.10-x64.exe",
+          "sha256": "ecf1d210eff4d95c429f841a828bf6f619826f7446a80c4fee907e49e16ea9df",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/emqx/MQTTX/releases/download/v1.9.10/MQTTX-Setup-1.9.10-arm64.exe",
+          "host": "github.com",
+          "filename": "MQTTX-Setup-1.9.10-arm64.exe",
+          "sha256": "e7574555dbb817678dd2d39f38d24aeff2d0248bdba0302121a26b0c47c28bc4",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.9.9",
+      "release_date": "2024-02-05",
+      "manifest_version": "1.6.0",
+      "manifest_dir": "manifests/e/EMQ/MQTTX/1.9.9",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/emqx/MQTTX/releases/download/v1.9.9/MQTTX-Setup-1.9.9-ia32.exe",
+          "host": "github.com",
+          "filename": "MQTTX-Setup-1.9.9-ia32.exe",
+          "sha256": "cc23b0757e4136dcf30d483569daa966873f2a90567b3d77f84e0e89effeb8c9",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/emqx/MQTTX/releases/download/v1.9.9/MQTTX-Setup-1.9.9-x64.exe",
+          "host": "github.com",
+          "filename": "MQTTX-Setup-1.9.9-x64.exe",
+          "sha256": "9fcea33f65e8acc2ca1e037859f123ec1f66099dbe6f654cb61b06da13097598",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/emqx/MQTTX/releases/download/v1.9.9/MQTTX-Setup-1.9.9-arm64.exe",
+          "host": "github.com",
+          "filename": "MQTTX-Setup-1.9.9-arm64.exe",
+          "sha256": "74710d73ac7341b7e03725da1d91f04b9476af4169a2bc8e3d9256459c4ee168",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.9.8",
+      "release_date": "2023-12-28",
+      "release_notes_url": "https://github.com/emqx/MQTTX/releases/tag/v1.9.8",
+      "manifest_version": "1.6.0",
+      "manifest_dir": "manifests/e/EMQ/MQTTX/1.9.8",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/emqx/MQTTX/releases/download/v1.9.8/MQTTX-Setup-1.9.8-ia32.exe",
+          "host": "github.com",
+          "filename": "MQTTX-Setup-1.9.8-ia32.exe",
+          "sha256": "ff692d241f4a5441b536ee07097174510453ae547cb9220ee8ff5118ddc87dde",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/emqx/MQTTX/releases/download/v1.9.8/MQTTX-Setup-1.9.8-x64.exe",
+          "host": "github.com",
+          "filename": "MQTTX-Setup-1.9.8-x64.exe",
+          "sha256": "b20808ba2cec24140c71041860e240cc6eb5bc30e6aa126bcde0254ffbbe9fa9",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/emqx/MQTTX/releases/download/v1.9.8/MQTTX-Setup-1.9.8-arm64.exe",
+          "host": "github.com",
+          "filename": "MQTTX-Setup-1.9.8-arm64.exe",
+          "sha256": "a8b69d56adcbce9dd2bb559006fdd319d606df7fd688c6860e067aa467593a06",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.9.7",
+      "release_date": "2023-12-08",
+      "release_notes": "- MQTTX Copilot Added: Introduced MQTTX Copilot for enhanced user experience with AI.\n- Error Message Analysis: Implemented functionality to analyze error messages via MQTTX Copilot.\n- Preset Prompt Actions: Included preset prompt actions in MQTTX Copilot for better interaction.\n- More Languages Highlighting: MQTTX Copilot now supports code highlighting for additional programming languages.\n- API Key and Model in Database: The database structure, including API keys and model fields, was updated.\nFixes 🛠\n- Secure HTTPS Links(CI): Ensured all download links are secure HTTPS.\n- Unit Addition(Dev): Added necessary units in theme configuration to avoid deprecation warnings.\n- Branch Name to Main(Docs): Updated branch names to “main” in all documentation.\n- HTTPS Document Links(CI): Changed all documentation links to HTTPS for security.\n- Unused Placeholders Removed(Desktop): Cleaned unused placeholders in code.\n- Topic-Alias Web Fix(Web): Fixed topic-alias maximum error in web connections.\n- Topic-Alias CLI Fix(CLI): Addressed the same topic-alias error in CLI connections.\n- Translation Updates(Desktop, Web): Improved translations for specific languages.\n- Typo Corrections(Desktop): Corrected typing errors in documentation or code.\n- JSON Precision(Desktop, CLI, Web): Enhanced data precision in JSON messages.\n- Invalid JSON Error(Desktop, CLI, Web): Enhanced error handling for invalid JSON formats.\n- Reconnection Issue Fixed(Desktop): Solved issues with reconnection after disconnection.\n- SSL Option Clarified(Desktop): Updated the SSL switch option content for better user understanding.\nImprovements 💫\n- Engine Support: Added support for specific engines in the software.\n- Node Version for Build: Software builds now use a specific Node.js version.\n- Removed Unused Axios: Cleaned the codebase by removing the no longer used axios library.\n- Web get-func-name Upgrade: Upgraded the get-func-name library in web components to a newer version.\n- get-func-name Upgrade: Upgraded the get-func-name library in the main project.\n- Web @babel/traverse Upgrade: Elevated the @babel/traverse library version in web components.\n- @babel/traverse Upgrade: Updated the @babel/traverse library version in the project.\n- Web browserify-sign Upgrade: Upgraded the browserify-sign library in web components to a new version.\n- browserify-sign Upgrade: Upgraded the browserify-sign library for the entire project.\n- Web README Update: Updated and improved the README documentation for web components.\nWhat's Changed ♻️\n- fix(CI): change download to secure https:// by @Rotzbua in #1426\n- fix(theme): add unit to avoid deprecation warning by @Rotzbua in #1424\n- fix(docs): branch name changed to main by @Rotzbua in #1430\n- feat(deps): add engines by @Rotzbua in #1425\n- fix(docs): change links to https by @Rotzbua in #1436\n- chore(deps): remove unused axios by @Rotzbua in #1432\n- chore(deps): bump get-func-name from 2.0.0 to 2.0.2 in /web by @dependabot in #1442\n- chore(deps): bump get-func-name from 2.0.0 to 2.0.2 by @dependabot in #1441\n- fix(publish): remove unuse placeholder by @ysfscream in #1443\n- fix(web):fix topic-alias-maximum error in connect by @ni00 in #1445\n- fix(cli):fix topic-alias-maximum error in cli connect by @ni00 in #1444\n- fix(clients): update translation for nl rap and rh by @ysfscream in #1451\n- chore(deps): bump @babel/traverse from 7.18.11 to 7.23.2 in /web by @dependabot in #1453\n- chore(deps): bump @babel/traverse from 7.14.5 to 7.23.2 by @dependabot in #1450\n- chore(deps): bump browserify-sign from 4.2.1 to 4.2.2 in /web by @dependabot in #1463\n- chore(deps): bump browserify-sign from 4.2.1 to 4.2.2 by @dependabot in #1462\n- docs(web): update readme by @ysfscream in #1493\n- fix(update): fix typo by @ysfscream in #1501\n- feat(deps): use specified node version for build by @Rotzbua in #1435\n- fix:resolve data precision loss in JSON messages by @ni00 in #1507\n- feat(copilot): add mqttx copilot by @ysfscream in #1508\n- feat(settings): add api key and model fields to database by @ysfscream in #1509\n- feat(copilot): support onclick to ask and analyze error msg by @ysfscream in #1510\n- feat(copilot): add copilot database table by @ysfscream in #1512\n- feat(copilot): add preset prompt actions by @ysfscream in #1513\n- refactor(database): add copilot table migrate script by @ysfscream in #1514\n- fix:throw an error for invaild json string by @ni00 in #1515\n- fix(connections): fix the reconnect issue by @ysfscream in #1516\n- feat(copilot): support highlight more code lang by @ysfscream in #1517\nNew Contributors ✨\n- @Rotzbua made their first contribution in #1426",
+      "release_notes_url": "https://github.com/emqx/MQTTX/releases/tag/v1.9.7",
+      "manifest_version": "1.6.0",
+      "manifest_dir": "manifests/e/EMQ/MQTTX/1.9.7",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/emqx/MQTTX/releases/download/v1.9.7/MQTTX-Setup-1.9.7-ia32.exe",
+          "host": "github.com",
+          "filename": "MQTTX-Setup-1.9.7-ia32.exe",
+          "sha256": "aa7801f86cb6423069db78311c07659e47081083191534162a90dec9ffd083de",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/emqx/MQTTX/releases/download/v1.9.7/MQTTX-Setup-1.9.7-x64.exe",
+          "host": "github.com",
+          "filename": "MQTTX-Setup-1.9.7-x64.exe",
+          "sha256": "d59795234690d26e329f87417279996e4cf2cc34c7b360e36864fb579558e1c7",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/emqx/MQTTX/releases/download/v1.9.7/MQTTX-Setup-1.9.7-arm64.exe",
+          "host": "github.com",
+          "filename": "MQTTX-Setup-1.9.7-arm64.exe",
+          "sha256": "6f55640b09eeedec010bbeebf35a53818599950cde2011f73c9da2880924f38c",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.9.6",
+      "release_date": "2023-09-15",
+      "release_notes": "Features 🌈\n- ALPN Protocols Support (Desktop / Web / CLI): This update introduces ALPN protocols support, elevating the connection protocols to a new level of efficiency and security.\n- Clear History Data Functionality (Desktop): A new feature that allows users to clear all history data, including all messages, facilitating a cleaner and more organized workspace.\n- Optimized Publish Options UI (Desktop / Web): Experience a more intuitive and user-friendly publish options UI, designed to streamline your operations.\n- Simplified Clear Retained Message Operation (Desktop): Users can now clear retained messages more efficiently with a one-click operation, found in the actions button in the Publish section, thus making message management smoother.\nFixes 🛠\n- Retained Message Publishing (Desktop): A significant fix has been implemented to enable the publishing of clear retained messages correctly.\n- CLI Base64 Format Message Publishing (CLI): This fix addresses the issue of incorrect publishing of base64 format messages through CLI, ensuring accurate message transmissions.\n- MQTT 5 Properties Display (Desktop): A fix ensuring the complete and correct display of MQTT 5 properties in the message box, enhancing the UI.\n- JSON Messages Type Conversion (Web): The web interface now accurately converts the types of received JSON messages, preventing display errors.\nImprovements 💫\n- Timed Message Action (Desktop): The action related to timed messages has been relocated to the actions button, facilitating easier access and improved user interaction.\nWhat's Changed ♻️\n- feat(connection): ALPN protocols support by @twankamp in #1399\n- Draft documents for MQTTX Desktop - Get Started by @Meggielqk in #1397\n- docs: update markdonw format by @ysfscream in #1402\n- SSL ALPN protocol support (CLI & Web) by @ysfscream in #1403\n- feat(settings): clear history data include all messages by @ysfscream in #1409\n- fix(msg): fix can not publish clear retained message by @ysfscream in #1411\n- fix(cli): fix pub the wrong base64 formart message by @ysfscream in #1413\n- fix(msg): incomplete display mqtt5 properties in message box by @ysfscream in #1415\n- refactor(publish): optimize publish options UI by @ysfscream in #1417\n- fix(web):fix type conversion of received json messages by @ni00 in #1419\n- feat(msg): simplify clear retained message operation by @ysfscream in #1420\nSpecial thanks! 🙏\n- @twankamp made their first contribution in #1399\n- @Meggielqk made their first contribution in #1397",
+      "release_notes_url": "https://github.com/emqx/MQTTX/releases/tag/v1.9.6",
+      "manifest_version": "1.6.0",
+      "manifest_dir": "manifests/e/EMQ/MQTTX/1.9.6",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/emqx/MQTTX/releases/download/v1.9.6/MQTTX-Setup-1.9.6-ia32.exe",
+          "host": "github.com",
+          "filename": "MQTTX-Setup-1.9.6-ia32.exe",
+          "sha256": "95cae08edca056797ac2a2b078ac37a0f31b119b0f9cf43b4d74e7541f902509",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/emqx/MQTTX/releases/download/v1.9.6/MQTTX-Setup-1.9.6-x64.exe",
+          "host": "github.com",
+          "filename": "MQTTX-Setup-1.9.6-x64.exe",
+          "sha256": "a45e7531e2354be0925e7615d9733c74a91cf884e2e4f21416575c0ae6ce84c7",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/emqx/MQTTX/releases/download/v1.9.6/MQTTX-Setup-1.9.6-arm64.exe",
+          "host": "github.com",
+          "filename": "MQTTX-Setup-1.9.6-arm64.exe",
+          "sha256": "a505a8298b88d1bd1ed4ce8cc5b2869cc9adb0e9c0002f29c193134fd3b88b5a",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.9.5",
+      "release_date": "2023-08-04",
+      "release_notes": "Features 🌈\n- JSON Highlighting Support: Messages now support JSON highlighting for better readability.\n- Lazy Update Detection and Component Loading: Enhanced system efficiency by implementing lazy update detection and component loading.\n- Improved JSON Syntax Error Messages: Enhanced error messages related to JSON syntax for better troubleshooting.\nFixes 🛠\n- Text Processing Error: Resolved text processing error for better functionality.\n- Style Modifications: Several UI and style modifications for an improved user experience, including the ability to fully display user properties in messages.\n- Dark Mode Adaptation: Tabs border color now adapts to dark mode settings.\n- Highlighting for Valid JSON Code: JSON code now gets highlighted when the payload is valid.\n- Scroll Bar Style: Modified scroll bar style for better navigation.\nKnown Issues❗️\n- Escape \"\\n\" in message-type text.\n- Message display truncates long user properties and does not expand as space is available.\n- Layout issue after maximizing.\n- UI - Wrong format of the sub-topic column.\n- MQTTX shows a blank screen after upgrading to 1.9.4.\nWhat's Changed ♻️\n- fix(connections):fix text processing error by @ni00 in #1359\n- feat(ci): upload packages to aws s3 by @Swilder-M in #1353\n- chore(deps): bump semver from 5.7.1 to 5.7.2 by @dependabot in #1344\n- chore(deps): bump word-wrap from 1.2.3 to 1.2.4 by @dependabot in #1368\n- chore(deps): bump semver from 5.7.1 to 5.7.2 in /web by @dependabot in #1351\n- chore(ci): add node version by @ysfscream in #1374\n- improve(upodate):lazy update detection and component loading by @ni00 in #1377\n- fix(connections-detail):use event listeners instead of onsize events by @ni00 in #1379\n- style(subscriptions-list):modify scrollbar style by @ni00 in #1378\n- style(key-value-editor):modify el-input styles by @ni00 in #1380\n- style(connections):fix some styles by @ni00 in #1382\n- feat(msg-left-item):support json highlight by @ni00 in #1381\n- improve(msg-left-item):add msg type meta props by @ni00 in #1383\n- style(msg-left-item):modify topic color bar by @ni00 in #1384\n- feat(msg): change the highlight code theme by @ysfscream in #1385\n- fix(msg): highlight json code when payload is valid by @ysfscream in #1386\n- fix(script): adapt the tabs border color to dark mode by @ysfscream in #1387\n- chore(pkg): upgrade version 1.9.5 by @ysfscream in #1389\n- feat(settings): add enabled json highlight setting by @ysfscream in #1390\n- chore(ci): fix can not cp to aws s3 by @ysfscream in #1392\n- chore(ci): fix aws s3 upload cli by @Swilder-M in #1395",
+      "release_notes_url": "https://github.com/emqx/MQTTX/releases/tag/v1.9.5",
+      "manifest_version": "1.6.0",
+      "manifest_dir": "manifests/e/EMQ/MQTTX/1.9.5",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/emqx/MQTTX/releases/download/v1.9.5/MQTTX-Setup-1.9.5-ia32.exe",
+          "host": "github.com",
+          "filename": "MQTTX-Setup-1.9.5-ia32.exe",
+          "sha256": "3ba9c9dfd9db874b2b777f66f88c4da352cd07a910857fe273985f73e14f6660",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/emqx/MQTTX/releases/download/v1.9.5/MQTTX-Setup-1.9.5-x64.exe",
+          "host": "github.com",
+          "filename": "MQTTX-Setup-1.9.5-x64.exe",
+          "sha256": "2bd29f348a1a6f4852b6215af41f8c7e3fd1a96ac28c76f5db7e7974a854e187",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/emqx/MQTTX/releases/download/v1.9.5/MQTTX-Setup-1.9.5-arm64.exe",
+          "host": "github.com",
+          "filename": "MQTTX-Setup-1.9.5-arm64.exe",
+          "sha256": "8ce18c786b86ac13e8d5723b734c35a3a4b410de9b3143ee50663eddcddb0408",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.9.4",
+      "release_date": "2023-07-12",
+      "release_notes": "Features 🌈\n- Protobuf Support: Included in both CLI and Desktop versions.\n- Script Functionality:\n- Supports Function and Schema scripts.\n- Now supports importing of local JavaScript files in Function.\n- Shows which script was used to process a message.\n- Desktop Client Update: Enhanced with a progress bar and feature preview.\n- WebSocket Connection for CLI: MQTT over WebSocket is now supported.\n- Multi-format Message Support in CLI: Hex, JSON, and Base64 formats are now supported in message publication.\n- Website Upgrade: https://mqttx.app/ completely revamped for intuitive showcasing.\nFixes 🛠\n- Right-Click Context Menu Conflict: Resolved for web version.\n- Connection Count: Fixed bench command count issue.\n- CLI Parameter Check and Error Handling: Enhanced for better usability.\n- UI Enhancement: Improved message box display width.\n- Connection Selection: Fixed an issue where the previously selected connection wasn't maintained after restarting the client.\n- Version Comparison during Update: Fixed a bug in version comparison logic during the update process.\n- MQTTX Web: Updated the MQTTX logo.\nWhat's Changed\n- docs(help): modify mqtt page link by @Red-Asuka in #1303\n- docs(logo): update the mqttx logo by @Red-Asuka in #1304\n- docs(cli): update 1.9.3 by @ysfscream in #1305\n- chore(deps): bump vm2 from 3.9.17 to 3.9.18 by @dependabot in #1289\n- docs(manual): review and update manual.md with Grammarly by @emqplus in #1307\n- feat(cli): supports ws and wss protocols by @Red-Asuka in #1310\n- feat(help): add mqtt ebook download link by @ysfscream in #1313\n- refactor(updateChecker):optimize automatic updates and add a progress bar by @ni00 in #1314\n- fix(update):fix update bugs by @ni00 in #1316\n- style(update):modify dialog line-height and margin by @ni00 in #1321\n- fix(web):prevent right click default event by @ni00 in #1324\n- fix(cli):fix the incorrect count by @ni00 in #1323\n- fix(contextmenu):prevent contextmenu default events by @ni00 in #1325\n- fix(update):modify cli update url by @ni00 in #1326\n- feat(cli):support protobuf format by @ni00 in #1320\n- feat(cli):support more format type to publish protobuf by @ni00 in #1327\n- fix(cli):optimize error handling by @ni00 in #1330\n- fix(cli):optimized parameter checks and error handling by @ni00 in #1332\n- feat(cli):support input formatted messages to publish by @ni00 in #1333\n- docs(cli):update docs about ws and protobuf support by @ni00 in #1334\n- chore(pkg): upgrade version 1.9.4 by @ysfscream in #1336\n- feat(script): support schema(protobuf) by @ni00 in #1337\n- feat(connections):add script tags by @ni00 in #1339\n- fix(desktop):fix bugs about schema by @ni00 in #1340\n- chore(cli):replaced yaml.js with js-yaml by @ni00 in #1342\n- fix(script): fix some bugs about schema by @ni00 in #1341\n- style(script):add script-output bottom padding by @ni00 in #1345\n- fix(script):function script error handling by @ni00 in #1346\n- fix(connections): completed i18n by @ysfscream in #1347\n- chore(script):modify some script example by @ni00 in #1348\n- style(message): modify the message max width by @ysfscream in #1349\n- fix(connection):fix vaild-format-json error by @ni00 in #1350\n- chore(cli):add js-yaml types by @ni00 in #1352\nNew Contributors\n- @emqplus made their first contribution in #1307\n- @ni00 made their first contribution in #1314",
+      "release_notes_url": "https://github.com/emqx/MQTTX/releases/tag/v1.9.4",
+      "manifest_version": "1.6.0",
+      "manifest_dir": "manifests/e/EMQ/MQTTX/1.9.4",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/emqx/MQTTX/releases/download/v1.9.4/MQTTX-Setup-1.9.4-ia32.exe",
+          "host": "github.com",
+          "filename": "MQTTX-Setup-1.9.4-ia32.exe",
+          "sha256": "2b7d1a4dfc6749a8ebfd91b762880bedd4987ec1bebeafe2c7661928eea16b5d",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/emqx/MQTTX/releases/download/v1.9.4/MQTTX-Setup-1.9.4-x64.exe",
+          "host": "github.com",
+          "filename": "MQTTX-Setup-1.9.4-x64.exe",
+          "sha256": "952de5eb7e1aede572c1f163c901a0bbbc99f2687e333f633419d16e82def906",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/emqx/MQTTX/releases/download/v1.9.4/MQTTX-Setup-1.9.4-arm64.exe",
+          "host": "github.com",
+          "filename": "MQTTX-Setup-1.9.4-arm64.exe",
+          "sha256": "5df6b9924b14d62f27d178d0700fb1cf54e595555297dc89f11bad81076c4ec4",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.9.3",
+      "release_notes": "MQTTX Desktop\n- The logo has been refined: MQTT X -> MQTTX, reflecting a more streamlined identity.\n- Connections are now automatically reconnected by default.\n- Editing has been disabled during the connecting status.\n- The scripts-example has been moved to the top of the repository and IoT data scenarios scripts have been added.\n- Fixed wont start on Ubuntu\nMQTTX CLI\n- The size of Docker images has been significantly reduced by 81.3%+: from 1.07GB to 200.52MB\n- A simulate command has been added.\n- The ls command has been added, allowing you to view directory contents from the command line.\n- More built-in scenarios have been added.\n- Smart home\n- Industrial Energy\n- Tesla IoV\n- Weather station\n- Typographical errors have been fixed.\n- The .npmignore file has been updated\nMQTTX Web\n- Google Tag Manager has been added.\n- The size of Docker images has been significantly reduced by 81.3%: from 886.75MB to 146.4MB\nWhat's Changed\n- feat(gtm): add google tag manager by @Red-Asuka in #1272\n- fix(cli): fix typo by @Red-Asuka in #1274\n- docs(readme): update readme by @ysfscream in #1275\n- refactor(logo): update mqttx logo by @ysfscream in #1277\n- refactor: fix shields icon name to MQTTX by @JimMoen in #1278\n- Revert \"chore(deps): bump sqlite3 from 5.0.4 to 5.1.5\" by @ysfscream in #1282\n- feat(simulate): add simulate to cli by @wivwiv in #1280\n- fix(connections): set auto reconnect to true by default by @ysfscream in #1284\n- docs(readme): update readme by @ysfscream in #1285\n- fix(connections): disable edit in connecting status by @ysfscream in #1286\n- refactor(scrips-example): move the scripts-example to top & add iot data scenarios scripts by @ysfscream in #1287\n- fix(cli): add js file validation by @ysfscream in #1288\n- docs(cli): update readme of simulate by @ysfscream in #1290\n- chore(cli): update .npmignore file by @Red-Asuka in #1291\n- chore(pkg): upgrade version 1.9.3 by @ysfscream in #1293\n- feat(cli): add ls command by @ysfscream in #1292\n- docs(cli): update ls command by @ysfscream in #1294\n- feat(simulate): add industrial energy monitoring scenario script by @wivwiv in #1296\n- chore(dockerfile): use alpine images to reduce the size of Docker images by @wivwiv in #1298\n- feat(cli): add smart home scenario by @ysfscream in #1299\n- feat(cli): add weather scenario by @ysfscream in #1300\n- chore(cli): reduce the docker image size by @ysfscream in #1301\nNew Contributors\n- @JimMoen made their first contribution in #1278\n- @wivwiv made their first contribution in #1280",
+      "release_notes_url": "https://github.com/emqx/MQTTX/releases/tag/v1.9.3",
+      "manifest_version": "1.6.0",
+      "manifest_dir": "manifests/e/EMQ/MQTTX/1.9.3",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/emqx/MQTTX/releases/download/v1.9.3/MQTTX-Setup-1.9.3-ia32.exe",
+          "host": "github.com",
+          "filename": "MQTTX-Setup-1.9.3-ia32.exe",
+          "sha256": "5119abbfcd44d23bb6c9032241559e3e57d83b27c495c7f34dd5fe99ed300171",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/emqx/MQTTX/releases/download/v1.9.3/MQTTX-Setup-1.9.3-x64.exe",
+          "host": "github.com",
+          "filename": "MQTTX-Setup-1.9.3-x64.exe",
+          "sha256": "a31db57d9a3d466056d928f5c36fb64f3d04f0071357c2cebeac842a5ef73c1a",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/emqx/MQTTX/releases/download/v1.9.3/MQTTX-Setup-1.9.3-arm64.exe",
+          "host": "github.com",
+          "filename": "MQTTX-Setup-1.9.3-arm64.exe",
+          "sha256": "509733cb08dcac0e5a106cfe936b116d42834ce77dc0aecddf4524e0ba2c9b47",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.9.1",
+      "release_date": "2023-02-03",
+      "release_notes_url": "https://github.com/emqx/MQTTX/releases/tag/v1.9.1",
+      "manifest_version": "1.6.0",
+      "manifest_dir": "manifests/e/EMQ/MQTTX/1.9.1",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/emqx/MQTTX/releases/download/v1.9.1/MQTTX-Setup-1.9.1-arm64.exe",
+          "host": "github.com",
+          "filename": "MQTTX-Setup-1.9.1-arm64.exe",
+          "sha256": "02702752f2479cb3b7bc2b0a6fb00535bcd414b097b42559954e3321730881b3",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/emqx/MQTTX/releases/download/v1.9.1/MQTTX-Setup-1.9.1-ia32.exe",
+          "host": "github.com",
+          "filename": "MQTTX-Setup-1.9.1-ia32.exe",
+          "sha256": "41e24ae81405730576179ddf73e808d9cde817885564c6817a358d2926a87369",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/emqx/MQTTX/releases/download/v1.9.1/MQTTX-Setup-1.9.1-x64.exe",
+          "host": "github.com",
+          "filename": "MQTTX-Setup-1.9.1-x64.exe",
+          "sha256": "b2f7a1386fcc5a77b2bd58b81b42c4327bc4e5a7c4a96a8bbcaecf05d289b158",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.9.0",
+      "release_date": "2022-11-07",
+      "release_notes_url": "https://github.com/emqx/MQTTX/releases/tag/v1.9.0",
+      "manifest_version": "1.6.0",
+      "manifest_dir": "manifests/e/EMQ/MQTTX/1.9.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/emqx/MQTTX/releases/download/v1.9.0/MQTTX-Setup-1.9.0-arm64.exe",
+          "host": "github.com",
+          "filename": "MQTTX-Setup-1.9.0-arm64.exe",
+          "sha256": "214492bcdc0113ded05d1ac6a09b636b0549739125dbb74d2eb2237dfa2ff10f",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/emqx/MQTTX/releases/download/v1.9.0/MQTTX-Setup-1.9.0-ia32.exe",
+          "host": "github.com",
+          "filename": "MQTTX-Setup-1.9.0-ia32.exe",
+          "sha256": "25117feeb4fce0bb0d296e65faf0cf5f976b18d2f7dd34ae3138476b3306da06",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/emqx/MQTTX/releases/download/v1.9.0/MQTTX-Setup-1.9.0-x64.exe",
+          "host": "github.com",
+          "filename": "MQTTX-Setup-1.9.0-x64.exe",
+          "sha256": "56a909592fbdbc1ffdf40cbc416f2c7f944185473bf9e4805b87804f6f7d2fdf",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.8.3",
+      "release_date": "2022-10-11",
+      "release_notes_url": "https://github.com/emqx/MQTTX/releases/tag/v1.8.3",
+      "manifest_version": "1.6.0",
+      "manifest_dir": "manifests/e/EMQ/MQTTX/1.8.3",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/emqx/MQTTX/releases/download/v1.8.3/MQTTX-Setup-1.8.3-arm64.exe",
+          "host": "github.com",
+          "filename": "MQTTX-Setup-1.8.3-arm64.exe",
+          "sha256": "769192939482e70a2a40011596ca021fcfa88e87ceaa0610e48ddb71213ceb90",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/emqx/MQTTX/releases/download/v1.8.3/MQTTX-Setup-1.8.3-ia32.exe",
+          "host": "github.com",
+          "filename": "MQTTX-Setup-1.8.3-ia32.exe",
+          "sha256": "c69ded2b8d25990dcdafd8abe2475a79a3db19400d951a97189cd65a9198708e",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/emqx/MQTTX/releases/download/v1.8.3/MQTTX-Setup-1.8.3-x64.exe",
+          "host": "github.com",
+          "filename": "MQTTX-Setup-1.8.3-x64.exe",
+          "sha256": "6835dd971c86e26d1666a51b157813ae0245082d7fae220daee18cd8f55b585f",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.8.2",
+      "release_date": "2022-08-05",
+      "release_notes_url": "https://github.com/emqx/MQTTX/releases/tag/v1.8.2",
+      "manifest_version": "1.6.0",
+      "manifest_dir": "manifests/e/EMQ/MQTTX/1.8.2",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/emqx/MQTTX/releases/download/v1.8.2/MQTTX-Setup-1.8.2-arm64.exe",
+          "host": "github.com",
+          "filename": "MQTTX-Setup-1.8.2-arm64.exe",
+          "sha256": "f95b7766b18d7c1b6c80da4ab6be57caa2e3b127aea95a1c5ebad230ca2c4166",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/emqx/MQTTX/releases/download/v1.8.2/MQTTX-Setup-1.8.2-ia32.exe",
+          "host": "github.com",
+          "filename": "MQTTX-Setup-1.8.2-ia32.exe",
+          "sha256": "e5b10a77eecaeaa32175110a22862f610d0fd978b90b2200b4cc3da077958b85",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/emqx/MQTTX/releases/download/v1.8.2/MQTTX-Setup-1.8.2-x64.exe",
+          "host": "github.com",
+          "filename": "MQTTX-Setup-1.8.2-x64.exe",
+          "sha256": "561778d6815e16e5ca19a47d55be19c6239d89f611ad3aac0a901ca50fabaa78",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.7.3",
+      "manifest_version": "1.6.0",
+      "manifest_dir": "manifests/e/EMQ/MQTTX/1.7.3",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/emqx/MQTTX/releases/download/v1.7.3/MQTTX-Setup-1.7.3-x64.exe",
+          "host": "github.com",
+          "filename": "MQTTX-Setup-1.7.3-x64.exe",
+          "sha256": "be124d00c9d4ef78cf892936e20fc0a311db895e25d3ddd84525d0dd2ac5acb7",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/emqx/MQTTX/releases/download/v1.7.3/MQTTX-Setup-1.7.3-ia32.exe",
+          "host": "github.com",
+          "filename": "MQTTX-Setup-1.7.3-ia32.exe",
+          "sha256": "aa5a120f44ff090389305ae4ebbd8b50c5dd1b35bc9ce1ad28acf9b556a561d2",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/emqx/MQTTX/releases/download/v1.7.3/MQTTX-Setup-1.7.3-arm64.exe",
+          "host": "github.com",
+          "filename": "MQTTX-Setup-1.7.3-arm64.exe",
+          "sha256": "cc388027d3ce9a0da4528d654492398e1eec2f81cc929bd980d2786839db030a",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.7.2",
+      "manifest_version": "1.6.0",
+      "manifest_dir": "manifests/e/EMQ/MQTTX/1.7.2",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/emqx/MQTTX/releases/download/v1.7.2/MQTTX-Setup-1.7.2-x64.exe",
+          "host": "github.com",
+          "filename": "MQTTX-Setup-1.7.2-x64.exe",
+          "sha256": "a3f2c9092eba86df330cd8f52347cda86ccdcfa226f9cbf35c64f5d81338e078",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/emqx/MQTTX/releases/download/v1.7.2/MQTTX-Setup-1.7.2-ia32.exe",
+          "host": "github.com",
+          "filename": "MQTTX-Setup-1.7.2-ia32.exe",
+          "sha256": "948e6cd42455d962b782326412158fe51e7284a38614d7a4745c45c9a6a8f1e7",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/emqx/MQTTX/releases/download/v1.7.2/MQTTX-Setup-1.7.2-arm64.exe",
+          "host": "github.com",
+          "filename": "MQTTX-Setup-1.7.2-arm64.exe",
+          "sha256": "74feca8d1728c208915bbccde8b12a6b62cf2550ede7a016a4b163043ff52de7",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.7.1",
+      "manifest_version": "1.6.0",
+      "manifest_dir": "manifests/e/EMQ/MQTTX/1.7.1",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/emqx/MQTTX/releases/download/v1.7.1/MQTTX.Setup.1.7.1.exe",
+          "host": "github.com",
+          "filename": "MQTTX.Setup.1.7.1.exe",
+          "sha256": "87bde97dd87fc4902b41635f9868cf68e9eb822d2d78e5126cf9f1b91c65226f",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.7.0",
+      "manifest_version": "1.6.0",
+      "manifest_dir": "manifests/e/EMQ/MQTTX/1.7.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/emqx/MQTTX/releases/download/v1.7.0/MQTTX.Setup.1.7.0.exe",
+          "host": "github.com",
+          "filename": "MQTTX.Setup.1.7.0.exe",
+          "sha256": "6eaf6b1509e706cfc53602baceeccd0698ea6c269898c7ca1bbf6ecaaaf00850",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.6.2",
+      "manifest_version": "1.6.0",
+      "manifest_dir": "manifests/e/EMQ/MQTTX/1.6.2",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/emqx/MQTTX/releases/download/v1.6.2/MQTTX.Setup.1.6.2.exe",
+          "host": "github.com",
+          "filename": "MQTTX.Setup.1.6.2.exe",
+          "sha256": "3ab58975477ff8f929c563ec3e3f50b4cac68a353277103e876e88967ef59e84",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.6.0",
+      "manifest_version": "1.6.0",
+      "manifest_dir": "manifests/e/EMQ/MQTTX/1.6.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/emqx/MQTTX/releases/download/v1.6.0/MQTTX.Setup.1.6.0.exe",
+          "host": "github.com",
+          "filename": "MQTTX.Setup.1.6.0.exe",
+          "sha256": "3acb81a6536d9eec992ca00b86e450eb55103152c5fb89c0afb7e6fa4153968d",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.5.2",
+      "manifest_version": "1.6.0",
+      "manifest_dir": "manifests/e/EMQ/MQTTX/1.5.2",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/emqx/MQTTX/releases/download/v1.5.2/MQTTX.Setup.1.5.2.exe",
+          "host": "github.com",
+          "filename": "MQTTX.Setup.1.5.2.exe",
+          "sha256": "2b5d5e0d7cd1c66d8a7a6a6b0026dea0af1aad2a2d2ce71cade1201c18a9bb5e",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "macos",
+      "version": "1.13.3",
+      "installers": [
+        {
+          "platform": "macos",
+          "architecture": "x64",
+          "type": "dmg",
+          "url": "https://github.com/emqx/MQTTX/releases/download/v1.13.3/MQTTX-1.13.3.dmg",
+          "host": "github.com",
+          "filename": "MQTTX-1.13.3.dmg",
+          "sha256": "182339f7c8e3bdcf6e14fd2d39114980acec509bb4bb16d3a158bedb931f90bd",
+          "min_os_version": "12"
+        },
+        {
+          "platform": "macos",
+          "architecture": "arm64",
+          "type": "dmg",
+          "url": "https://github.com/emqx/MQTTX/releases/download/v1.13.3/MQTTX-1.13.3-arm64.dmg",
+          "host": "github.com",
+          "filename": "MQTTX-1.13.3-arm64.dmg",
+          "sha256": "1113d6f099665ac51b867444032be40f6dd14d3b7c6e7340c675238d36116ecc",
+          "min_os_version": "12"
+        }
+      ],
+      "cask": {
+        "apps": [
+          "MQTTX.app"
+        ],
+        "cleanup": {
+          "zap_paths": [
+            "~/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.electron.mqttx.sfl*",
+            "~/Library/Application Support/MQTTX",
+            "~/Library/Logs/MQTTX",
+            "~/Library/Preferences/com.electron.mqttx.plist",
+            "~/Library/Saved Application State/com.electron.mqttx.savedState"
+          ]
+        }
+      }
+    },
+    {
+      "platform": "linux",
+      "version": "1.13.3",
+      "release_date": "2026-11-04",
+      "release_notes_url": "https://github.com/emqx/MQTTX/releases/tag/v1.13.3",
+      "installers": [
+        {
+          "platform": "linux",
+          "architecture": "x64",
+          "type": "flatpak",
+          "url": "https://dl.flathub.org/repo/appstream/com.emqx.MQTTX.flatpakref",
+          "host": "dl.flathub.org",
+          "filename": "com.emqx.MQTTX.flatpakref",
+          "no_checksum": true
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "level": 0,
+    "label": "Hashes copied from upstream package manifests (winget-pkgs, Homebrew cask). Not independently re-computed; signatures not checked. Linux (Flatpak) installs come from Flathub, whose repository is signed; Flathub publishes no file checksum.",
+    "checks": {
+      "hash_in_manifest": true,
+      "hash_recomputed": false,
+      "signature_checked": false
+    }
+  },
+  "provenance": [
+    {
+      "source": "winget-pkgs",
+      "platform": "windows",
+      "repo": "https://github.com/microsoft/winget-pkgs",
+      "commit": "a3d30f9b8382fffacc3c974e547ae5f1d117971f",
+      "retrieved_at": "2026-12-18T20:22:22.137Z",
+      "path": "manifests/e/EMQ/MQTTX"
+    },
+    {
+      "source": "homebrew-cask",
+      "platform": "macos",
+      "repo": "https://github.com/Homebrew/homebrew-cask",
+      "commit": "4e639ba134702c7dd8c86d60e246a3b0bf103094",
+      "retrieved_at": "2026-12-18T20:22:22.137Z",
+      "path": "Casks/m/mqttx.rb",
+      "api_url": "https://formulae.brew.sh/api/cask/mqttx.json"
+    },
+    {
+      "source": "flathub",
+      "platform": "linux",
+      "repo": "https://github.com/flathub/com.emqx.MQTTX",
+      "retrieved_at": "2026-12-18T20:22:32.526Z",
+      "path": "api/v2/appstream/com.emqx.MQTTX",
+      "api_url": "https://flathub.org/api/v2/appstream/com.emqx.MQTTX",
+      "content_sha256": "78a394b9258a962277a9b7c067f139d0c2539d1d5b365587ceaf70c394de28ae"
+    }
+  ],
+  "flathub": {
+    "app_id": "com.emqx.MQTTX",
+    "page_url": "https://flathub.org/apps/com.emqx.MQTTX",
+    "repo_url": "https://github.com/flathub/com.emqx.MQTTX",
+    "install_command": "flatpak install flathub com.emqx.MQTTX",
+    "run_command": "flatpak run com.emqx.MQTTX",
+    "verified": false,
+    "license": "Apache-2.0",
+    "free_license": true,
+    "developer_name": "EMQ",
+    "categories": [
+      "Utility"
+    ],
+    "download_size": 135715538,
+    "installed_size": 375578624,
+    "arches": [
+      "x64"
+    ]
+  }
+}
