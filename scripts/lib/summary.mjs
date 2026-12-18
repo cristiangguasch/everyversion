@@ -180,7 +180,7 @@ export function summariseCask(version) {
 
 // ---------------------------------------------------------------- archives from a publisher's own feed (custom sources)
 
-const ARCHIVE_TYPE = { tar: 'Compressed tar archive (.tgz)', zip: 'ZIP archive', dmg: 'Disk image (.dmg)', exe: 'Setup program (.exe)', swu: 'Firmware update package (.swu)', sit: 'StuffIt archive (.sit)', hqx: 'BinHex archive (.hqx)' };
+const ARCHIVE_TYPE = { tar: 'Compressed tar archive (.tgz)', zip: 'ZIP archive', dmg: 'Disk image (.dmg)', exe: 'Setup program (.exe)', msi: 'Windows Installer package (.msi)', pkg: 'macOS installer package (.pkg)', swu: 'Firmware update package (.swu)', sit: 'StuffIt archive (.sit)', hqx: 'BinHex archive (.hqx)' };
 const ARCHIVE_ARCH = { ...ARCH_LABEL, universal: 'Apple silicon and Intel' };
 
 export function summariseArchive(version) {
@@ -193,6 +193,8 @@ export function summariseArchive(version) {
   if (has('zip', 'tar')) effect.push('Archives are unpacked by you, not run as an installer program, so the download changes nothing on your computer until you extract and run what is inside');
   if (has('dmg')) effect.push('A disk image opens in Finder; the download changes nothing on your Mac until you open it and run what is inside');
   if (has('exe')) effect.push('A setup program changes your computer when you run it, not when you download it');
+  if (has('msi')) effect.push('A Windows Installer package changes your computer when you run it, not when you download it');
+  if (has('pkg')) effect.push('An installer package changes your Mac when you open it and go through the installer, not when you download it');
   if (has('sit', 'hqx')) effect.push('StuffIt and BinHex files are classic Mac OS archives: they need an old Mac or a tool that can open them');
   if (has('swu')) effect.push('A firmware update package is installed on the device itself, not on your computer');
   if (effect.length) out.push(['What it changes', sentences(effect)]);

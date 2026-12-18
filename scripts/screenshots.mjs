@@ -12,6 +12,9 @@
 // Made once: data/screenshots.json keeps a hash of the Flathub image URLs per app, and an app is only fetched again when that list
 // changes (or with --force). Flathub's are pictures of the Linux version, which the page says, without naming Flathub.
 //
+// A custom-source app can name pictures from the publisher's own pages (app.screenshots in config/custom-sources.json); they may
+// show any system, so the page names none.
+//
 //   node scripts/screenshots.mjs                 every Flathub app that is new or changed
 //   node scripts/screenshots.mjs --only=vlc,gimp only these slugs
 //   node scripts/screenshots.mjs --force         fetch again even when nothing changed
@@ -63,9 +66,11 @@ async function get(url, as = 'json') {
 const STORE = Object.fromEntries(Object.entries(JSON.parse(readFileSync(join(ROOT, 'config', 'msstore.json'), 'utf8')).apps)
   .filter(([, e]) => typeof e === 'string' || e.screenshots !== false).map(([slug, e]) => [slug, typeof e === 'string' ? e : e.id]));
 const README_SHOTS = JSON.parse(readFileSync(join(ROOT, 'config', 'readme-screenshots.json'), 'utf8')).apps;
+const CUSTOM_SHOTS = Object.fromEntries(JSON.parse(readFileSync(join(ROOT, 'config', 'custom-sources.json'), 'utf8')).sources
+  .filter((s) => s.enabled !== false && s.app?.screenshots?.length).map((s) => [s.slug, { images: s.app.screenshots, page: s.app.urls.homepage }]));
 const apps = readdirSync(join(ROOT, 'data', 'apps')).filter((f) => f.endsWith('.json')).sort()
   .map((f) => JSON.parse(readFileSync(join(ROOT, 'data', 'apps', f), 'utf8')))
-  .filter((r) => (r.ids?.flathub || STORE[r.slug] || README_SHOTS[r.slug]) && (!only || only.has(r.slug)));
+  .filter((r) => (r.ids?.flathub || STORE[r.slug] || README_SHOTS[r.slug] || CUSTOM_SHOTS[r.slug]) && (!only || only.has(r.slug)));
 
 /** The Store's screenshots for one product, in its order: the widest size it lists, with the caption when there is one. */
 async function storeShots(id) {
@@ -92,6 +97,10 @@ try {
     if (!picks.length && README_SHOTS[rec.slug]) {
       picks = README_SHOTS[rec.slug].images.slice(0, MAX).map((src) => ({ size: { src }, caption: '' }));
       from = { source: 'github-readme', repo: README_SHOTS[rec.slug].repo, page: `https://github.com/${README_SHOTS[rec.slug].repo}` };
+    }
+    if (!picks.length && CUSTOM_SHOTS[rec.slug]) {
+      picks = CUSTOM_SHOTS[rec.slug].images.slice(0, MAX).map((s) => ({ size: { src: s.src }, caption: s.caption || '' }));
+      from = { source: 'publisher', page: CUSTOM_SHOTS[rec.slug].page };
     }
     if (!picks.length) { if (index[rec.slug]) delete index[rec.slug]; none++; continue; }
     const hash = createHash('sha256').update(picks.map((p) => p.size.src).join('\n')).digest('hex').slice(0, 16);
@@ -124,5 +133,5 @@ try {
   rmSync(work, { recursive: true, force: true });
   saveIndex();
 }
-console.log(`screenshots: ${fetched} app(s) fetched, ${kept} unchanged, ${none} with none on Flathub, the Store or a README, ${failed} failed`);
+console.log(`screenshots: ${fetched} app(s) fetched, ${kept} unchanged, ${none} with none on Flathub, the Store, a README or the publisher's pages, ${failed} failed`);
 if (failed) process.exitCode = 1;

@@ -77,7 +77,17 @@ function macSigner(file) {
 
 function signature(file, name) {
   const ext = kindOf(file, name);
-  if (ext === 'macho' || ext === 'dmg' || ext === 'pkg') {
+  if (ext === 'pkg') {
+    // An installer package keeps its signature in its own archive header, which codesign does not read (it calls every .pkg
+    // "not signed at all"). pkgutil does.
+    const r = spawnSync('pkgutil', ['--check-signature', file], { encoding: 'utf8' });
+    const out = r.stderr + r.stdout;
+    const state = /^\s*Status: (.+)$/m.exec(out)?.[1].trim() || '';
+    const who = /^\s*1\. (?:(?:Developer ID|3rd Party Mac Developer) Installer: )?(.+?)(?: \(([A-Z0-9]{10})\))?$/m.exec(out);
+    const status = /^no signature/i.test(state) ? 'unsigned' : r.status === 0 && /^signed (by|Apple)/i.test(state) && !/untrusted|expired|revoked|invalid/i.test(state) ? 'valid' : 'invalid';
+    return { tool: 'pkgutil', status, detail: state || out.trim().split('\n').slice(0, 2).join(' | '), ...(status === 'valid' && who ? { signer: who[1].trim(), ...(who[2] ? { team_id: who[2] } : {}) } : {}) };
+  }
+  if (ext === 'macho' || ext === 'dmg') {
     const r = spawnSync('codesign', ['--verify', '--strict', '-vv', file], { encoding: 'utf8' });
     const out = (r.stderr + r.stdout).trim().split('\n').slice(0, 2).join(' | ');
     const status = r.status === 0 ? 'valid' : /not signed/i.test(out) ? 'unsigned' : 'invalid';
@@ -111,6 +121,9 @@ async function sizeOf(url) {
   }
 }
 
+// Checks made before 2026-12-18 asked codesign about .pkg files and always got "not signed": never reuse those.
+const pkgByCodesign = (x) => x.signature?.tool === 'codesign' && /\.pkg$/i.test(x.filename || '');
+
 async function verifyApp(rec) {
   const targets = latestTargets(rec);
   // Decide before downloading anything: one oversized installer leaves the whole app unchecked.
@@ -128,7 +141,7 @@ async function verifyApp(rec) {
   const earlier = results[rec.slug];
   const fresh = earlier?.installers && !('recheck' in OPT) && (Date.parse(today) - Date.parse(earlier.checked_at)) / 86400000 <= 90;
   for (const { p, v, i } of targets) {
-    const old = fresh && earlier.installers.find((x) => x.platform === p && x.computed_sha256 && x.hash !== 'MISMATCH' && isCurrentCheck(x, v.version, i));
+    const old = fresh && earlier.installers.find((x) => x.platform === p && x.computed_sha256 && x.hash !== 'MISMATCH' && !pkgByCodesign(x) && isCurrentCheck(x, v.version, i));
     if (old) {
       console.log(`${rec.name} ${p} ${i.filename} ... reused earlier check (${old.hash} / ${old.signature.status})`);
       items.push(old);
@@ -140,6 +153,8 @@ async function verifyApp(rec) {
       const args = ['-fsSL', '--retry', '3', '--max-time', '1800', '-o', file];
       if (Number.isFinite(MAX_BYTES)) args.push('--max-filesize', String(MAX_BYTES));
       execFileSync('curl', [...args, i.url], { stdio: 'pipe' });
+      // A removed file sometimes redirects to the publisher's home page: that is a web page, not the installer.
+      if (/^HTML document/i.test(spawnSync('file', ['-b', file], { encoding: 'utf8' }).stdout)) throw new Error('the address returned a web page, not a file');
       item.computed_sha256 = await sha256(file);
       item.hash = !item.expected_sha256 ? 'no-upstream-hash' : item.computed_sha256 === item.expected_sha256.toLowerCase() ? 'match' : 'MISMATCH';
       item.signature = signature(file, i.filename);

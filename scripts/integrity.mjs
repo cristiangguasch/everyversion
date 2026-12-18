@@ -35,7 +35,8 @@ const norm = (s) => s.toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').replace(/\b(inc
 const sameSigner = (a, b) => { const x = norm(a), y = norm(b); return x === y || x.startsWith(y) || y.startsWith(x); };
 // A file's place in the download list, the same from one version to the next: its file name with the version numbers taken out.
 const slot = (i) => `${i.platform}|${String(i.filename || '').replace(/\d+([._-]\d+)*/g, '#').toLowerCase()}`;
-const sigState = (sig) => (['valid', 'unsigned', 'invalid'].includes(sig?.status) ? sig.status : null);
+// Until 2026-12-18 verify.mjs asked codesign about .pkg files, and codesign calls every .pkg unsigned; those results say nothing.
+const sigState = (sig, name) => (sig?.tool === 'codesign' && sig.status === 'unsigned' && /\.pkg$/i.test(name || '') ? null : ['valid', 'unsigned', 'invalid'].includes(sig?.status) ? sig.status : null);
 const sha = (s) => (s || '').toLowerCase() || null;
 
 const state = new Map(); // slug -> { signers: Map(platform -> {set, version}), urls: Map(url -> file), slots: Map(slot -> file) }
@@ -82,7 +83,7 @@ for (const snap of snapshots) {
     }
 
     for (const i of items) {
-      const now = { sha: sha(i.computed_sha256) || sha(i.expected_sha256), version: i.version, sig: sigState(i.signature), filename: i.filename };
+      const now = { sha: sha(i.computed_sha256) || sha(i.expected_sha256), version: i.version, sig: sigState(i.signature, i.filename), filename: i.filename };
       // The same version at the same address, but a different file: the publisher rebuilt or re-uploaded it.
       // (A fixed address that serves the next version is normal and is not recorded.)
       const was = st.urls.get(i.url);

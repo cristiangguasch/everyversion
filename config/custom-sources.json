@@ -1,5 +1,5 @@
 {
-  "_readme": "Custom sources: software that is not in winget-pkgs or Homebrew and is read straight from the publisher's own release feeds. Every run of `npm run ingest` / `npm run daily` re-checks each enabled source (scripts/custom.mjs). Each source has an adapter in scripts/sources/<adapter>.mjs that turns the feeds into versions and installers; the `app` block is what the feeds do not say (name, publisher, license, links). Anything in `app` is hand-written from the publisher's own pages. Nothing here is guessed. `app.icon_url` (optional) is the publisher's own icon, fetched by scripts/icons.mjs (PNG, JPEG, WebP, GIF or ICO, https only, 400 KB at most).",
+  "_readme": "Custom sources: software that is not in winget-pkgs or Homebrew and is read straight from the publisher's own release feeds. Every run of `npm run ingest` / `npm run daily` re-checks each enabled source (scripts/custom.mjs). Each source has an adapter in scripts/sources/<adapter>.mjs that turns the feeds into versions and installers; the `app` block is what the feeds do not say (name, publisher, license, links). Anything in `app` is hand-written from the publisher's own pages. Nothing here is guessed. `app.icon_url` (optional) is the publisher's own icon, fetched by scripts/icons.mjs (PNG, JPEG, WebP, GIF or ICO, https only, 400 KB at most). `app.screenshots` (optional) lists pictures of the app from the publisher's own pages ({ src, caption }), fetched by scripts/screenshots.mjs.",
   "sources": [
     {
       "id": "cockroachdb",
@@ -1122,6 +1122,146 @@
           "new_platforms": [
             "macos"
           ]
+        }
+      }
+    },
+    {
+      "id": "mercurial-tones-hub",
+      "enabled": true,
+      "adapter": "version-feed",
+      "slug": "mercurial-tones-hub",
+      "_note": "The feed is the one the Hub updates itself from (named inside the app). The download page links to software-center/latest/, which serves the same files as these per-version addresses.",
+      "feeds": {
+        "releases": "https://downloads.mercurialtones.com/hub/latest.json"
+      },
+      "version_path": [
+        "version"
+      ],
+      "notes_path": [
+        "notes"
+      ],
+      "date_path": [
+        "pub_date"
+      ],
+      "downloads": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "msi",
+          "url": "https://dl.mercurialtones.com/software-center/Mercurial-Tones-Hub-{version}-x64-en-US.msi",
+          "min_os_version": "10.0.0.0"
+        },
+        {
+          "platform": "macos",
+          "architecture": "universal",
+          "type": "dmg",
+          "url": "https://dl.mercurialtones.com/software-center/Mercurial-Tones-Hub-{version}-universal.dmg",
+          "min_os_version": "11"
+        }
+      ],
+      "max_versions": 50,
+      "verification_label": "Mercurial Tones publishes no checksums for these downloads. We download each file and compute its SHA-256 ourselves.",
+      "app": {
+        "name": "Mercurial Tones Hub",
+        "publisher": "Mercurial Tones AB",
+        "summary": "A free app that installs, activates and updates Mercurial Tones audio plug-ins, with a built-in store for samples, presets and MIDI.",
+        "tags": [
+          "audio-plugins",
+          "vst3",
+          "samples",
+          "presets",
+          "midi",
+          "music-production",
+          "plugin-manager"
+        ],
+        "pricing": "free-to-download",
+        "screenshots": [
+          {
+            "src": "https://cdn.shopify.com/s/files/1/1044/4803/3107/files/hub-0125-plugins-20261026-r2.jpg",
+            "caption": "The Plugins page, with trials and updates for each plug-in"
+          },
+          {
+            "src": "https://cdn.shopify.com/s/files/1/1044/4803/3107/files/hub-0125-home-20261026-r2.jpg",
+            "caption": "The Home page, with plug-ins and new sounds"
+          },
+          {
+            "src": "https://cdn.shopify.com/s/files/1/1044/4803/3107/files/hub-0125-samples-20261026-r2.jpg",
+            "caption": "The Sample Browser, with filters for key, BPM and genre"
+          }
+        ],
+        "license": {
+          "name": "Proprietary (Mercurial Tones End User License Agreement)",
+          "url": "https://shop.mercurialtones.com/policies/terms-of-service"
+        },
+        "urls": {
+          "homepage": "https://shop.mercurialtones.com/pages/mercurial-tones-hub",
+          "publisher": "https://www.mercurialtones.com/",
+          "support": "https://shop.mercurialtones.com/pages/contact",
+          "privacy": "https://shop.mercurialtones.com/policies/privacy-policy",
+          "purchase": "https://shop.mercurialtones.com/pages/hub-credits"
+        }
+      }
+    },
+    {
+      "id": "blink",
+      "enabled": true,
+      "adapter": "version-feed",
+      "slug": "blink",
+      "_note": "The feed is the Hub's list of current plug-in versions (named inside Blink). Blink has no per-version addresses, so only the current version is listed.",
+      "feeds": {
+        "releases": "https://downloads.mercurialtones.com/hub/plugin-updates.json"
+      },
+      "version_path": [
+        "products",
+        "blink",
+        "stable"
+      ],
+      "downloads": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "exe",
+          "url": "https://downloads.mercurialtones.com/blink/latest/Blink-Windows.exe",
+          "min_os_version": "10.0.0.0"
+        },
+        {
+          "platform": "macos",
+          "architecture": "universal",
+          "type": "pkg",
+          "url": "https://downloads.mercurialtones.com/blink/latest/Blink-macOS.pkg",
+          "min_os_version": "11"
+        }
+      ],
+      "verification_label": "Mercurial Tones publishes no checksums for these downloads. We download each file and compute its SHA-256 ourselves.",
+      "app": {
+        "name": "Blink",
+        "publisher": "Mercurial Tones AB",
+        "summary": "An audio-to-MIDI plug-in and standalone app that turns a recording or a full mix into editable notes.",
+        "tags": [
+          "audio-to-midi",
+          "midi",
+          "vst3",
+          "audio-unit",
+          "aax",
+          "transcription",
+          "music-production"
+        ],
+        "pricing": "paid",
+        "screenshots": [
+          {
+            "src": "https://cdn.shopify.com/s/files/1/1044/4803/3107/files/blink-result.jpg",
+            "caption": "Multi mode, with vocals, music and bass on separate MIDI lanes"
+          }
+        ],
+        "license": {
+          "name": "Proprietary"
+        },
+        "urls": {
+          "homepage": "https://shop.mercurialtones.com/products/blink",
+          "publisher": "https://www.mercurialtones.com/",
+          "support": "https://shop.mercurialtones.com/pages/contact",
+          "privacy": "https://shop.mercurialtones.com/policies/privacy-policy",
+          "purchase": "https://shop.mercurialtones.com/products/blink"
         }
       }
     }

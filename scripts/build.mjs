@@ -367,11 +367,11 @@ try {
 } catch {}
 const shotsOf = (rec) => (SHOTS[rec.slug]?.items || []).filter((it) => existsSync(join(ROOT, 'data', 'screenshots', rec.slug, it.file)));
 // Which build the screenshots show, and who to credit.
-// The page only says which system the screenshots show; the source (Flathub, the Microsoft Store or a README) is never named on
-// the site. README screenshots can show any system, so their line names none.
+// The page only says which system the screenshots show; the source (Flathub, the Microsoft Store or a README, the publisher) is never named on
+// the site. README and publisher screenshots can show any system, so their line names none.
 const shotFrom = (rec) => {
   const src = SHOTS[rec.slug]?.source;
-  const f = src === 'github-readme' ? {} : src === 'microsoft-store' ? { os: 'Windows', platform: 'windows' } : { os: 'Linux', platform: 'linux' };
+  const f = src === 'github-readme' || src === 'publisher' ? {} : src === 'microsoft-store' ? { os: 'Windows', platform: 'windows' } : { os: 'Linux', platform: 'linux' };
   return { ...f, line: f.os ? `Screenshots of the ${f.os} version.` : `Screenshots of ${rec.name}.` };
 };
 const shotUrl = (rec, it) => `/${rec.slug}/${it.file}?v=${SHOTS[rec.slug].hash.slice(0, 8)}`;

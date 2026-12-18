@@ -2,11 +2,12 @@
 // Link check for the Download buttons: finds download URLs that no longer exist so the build can disable their buttons.
 //
 //   node scripts/linkcheck.mjs                 check URLs that are new, were dead or unknown last time, and have no result yet
-//   node scripts/linkcheck.mjs --refresh       check every download URL again (about 8,000 requests; takes a while)
+//   node scripts/linkcheck.mjs --refresh       check every download URL again (about 18,600 requests; 15 minutes or so)
 //   node scripts/linkcheck.mjs --only=slug,..  just those apps
 //   --jobs=N (default 10)
 //
-// Results go to data/links.json as { "<url>": "<status>:<YYYY-MM-DD>" }. Only HTTP 404 and 410 count as dead; a timeout, a
+// Results go to data/links.json as { "<url>": "<status>:<YYYY-MM-DD>" }. Only HTTP 404 and 410 count as dead (a file that now
+// redirects to the site's home page is recorded as 404); a timeout, a
 // 403/429 (a host that dislikes automated requests) or a server error is "unknown" and leaves the button enabled.
 // The build (scripts/build.mjs) disables the button for every URL recorded as 404/410 here, and for any URL that
 // scripts/verify.mjs could not download because of a 404. A URL that comes back to life is enabled again on the next check.
@@ -47,6 +48,9 @@ const todo = [...urls.keys()].filter((u) => flags.refresh || !(u in cache) || [4
 // ---- requests
 async function probe(url, method, headers = {}) {
   const res = await fetch(url, { method, headers: { 'user-agent': UA, ...headers }, redirect: 'follow', signal: AbortSignal.timeout(25000) });
+  // A removed file that redirects to the site's home page answers 200 with a web page: the file is gone all the same.
+  const home = res.redirected && new URL(res.url).pathname === '/' && new URL(url).pathname !== '/' && /^text\/html/i.test(res.headers.get('content-type') || '');
+  if (home && res.ok) { await res.body?.cancel().catch(() => {}); return 404; }
   res.body?.cancel?.().catch(() => {});
   return res.status;
 }

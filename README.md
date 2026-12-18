@@ -213,6 +213,14 @@ For apps that ship only as files on a GitHub Releases page, with no winget manif
 - **Release notes:** the release's own text, with the Markdown markup stripped to plain text, plus its release page as the notes URL.
 - `node scripts/custom.mjs --only=<id>` re-reads one app.
 
+### Version feeds (Mercurial Tones Hub, Blink)
+
+For apps whose publisher has a small JSON feed that names only the current version. The `version-feed` adapter (`scripts/sources/version-feed.mjs`) reads the version from the feed and fills it into known download addresses.
+
+- **Config:** `feeds.releases` (the JSON feed), `version_path` (where the version is, e.g. `["products", "blink", "stable"]`), optional `notes_path` and `date_path`, and `downloads`, one entry per file, with `{version}` in `url` where the publisher's address has it. Without a date in the feed, the release date is the day the publisher uploaded the file (`Last-Modified`).
+- **Earlier versions** stay listed when every address has `{version}` (Mercurial Tones Hub). With a fixed "latest" address (Blink), only the current version is listed.
+- **Hashes:** the feeds have none, so verification computes them. A run fails, and the record stays as it is, when a download is missing.
+
 ### Supplement sources (JetBrains)
 
 winget-pkgs and Homebrew miss releases. winget can trail the publisher by a day or more and rarely carries updates to an older release line (JetBrains ships 2026.2.7 after 2026.3), and a Homebrew cask lists only the current release. A supplement source reads the publisher's own feed and adds the versions a winget/Homebrew record lacks, on the Windows and macOS platforms the record already has (or, when the source says so, on a platform the record lacks). It never makes its own app page.
@@ -328,9 +336,9 @@ node scripts/og.mjs --only=vlc --force       # remake one app's image
 node scripts/og.mjs --only=vlc --out=/tmp/og # preview without touching data/og
 ```
 
-### Screenshots (Flathub and Microsoft Store)
+### Screenshots (Flathub, Microsoft Store, README, publisher)
 
-Flathub and the Microsoft Store are the sources we use that publish screenshots. Flathub comes first, so most app pages show the Linux version's screenshots and say so. An app with none on Flathub but a Store listing in `config/msstore.json` shows the Windows version's screenshots from the Store's product feed; the page says they show the Windows version. Windows apps with neither can get screenshots picked by hand from their GitHub README (`config/readme-screenshots.json`: only pictures of the app, no logos, banners, video thumbnails or phone screenshots); those may show any system, so their line reads "Screenshots of <app>." Pages never name or link the source of screenshots. `"screenshots": false` on an app in that file keeps its Store icon but skips Store images that are adverts rather than the app.
+Flathub and the Microsoft Store are the sources we use that publish screenshots. Flathub comes first, so most app pages show the Linux version's screenshots and say so. An app with none on Flathub but a Store listing in `config/msstore.json` shows the Windows version's screenshots from the Store's product feed; the page says they show the Windows version. Windows apps with neither can get screenshots picked by hand from their GitHub README (`config/readme-screenshots.json`: only pictures of the app, no logos, banners, video thumbnails or phone screenshots); those may show any system, so their line reads "Screenshots of <app>." A custom source can list pictures from the publisher's own pages in `app.screenshots` (`src` and `caption`), with the same line. Pages never name or link the source of screenshots. `"screenshots": false` on an app in that file keeps its Store icon but skips Store images that are adverts rather than the app.
 
 - **Fetching:** `scripts/screenshots.mjs` takes up to 8 screenshots per app, in the source's own order.
 - **Storage:** each is saved as WebP (at most 1200px wide) in `data/screenshots/<slug>/`.
