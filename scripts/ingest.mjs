@@ -52,7 +52,7 @@ function readConfig() {
     const licenseUrlTok = rest.find((t) => t.startsWith('license_url='));
     out.push({
       id,
-      curatedPricing: rest.find((t) => !t.startsWith('slug=') && !t.startsWith('name=') && !t.startsWith('formerly=') && !t.startsWith('previous=') && !t.startsWith('cask=') && !t.startsWith('flathub=') && !t.startsWith('license=') && !t.startsWith('license_url=') && !t.startsWith('logo=') && !t.startsWith('logo_domain=') && !t.startsWith('url_fix=')) || null,
+      curatedPricing: rest.find((t) => !t.startsWith('slug=') && !t.startsWith('name=') && !t.startsWith('formerly=') && !t.startsWith('previous=') && !t.startsWith('cask=') && !t.startsWith('flathub=') && !t.startsWith('license=') && !t.startsWith('license_url=') && !t.startsWith('logo=') && !t.startsWith('logo_domain=') && !t.startsWith('favicon=') && !t.startsWith('favicon_domain=') && !t.startsWith('url_fix=')) || null,
       // url_fix=<old>|<new>: a literal piece of a winget installer URL to replace, for a manifest whose link is wrong (a typo in
       // the release tag, say) while its SHA-256 is right. The winget URL is kept as winget_url, and verification checks the file.
       urlFixes: rest.filter((t) => t.startsWith('url_fix=')).map((t) => t.slice(8).split('|')).filter((p) => p.length === 2 && p[0] && p[1]),

@@ -102,7 +102,7 @@ if (unknown.length) {
 step('Validate');
 run('validate.mjs');
 
-// ---- icons (new or re-read apps only: winget, custom source or Flathub icon, else the Mac app icon, else the Microsoft Store, else Logo.dev, else the generic GitHub mark, else none)
+// ---- icons (new or re-read apps only: winget, custom source or Flathub icon, else the Mac app icon, else the Microsoft Store, else Logo.dev, else the website's favicon, else the generic GitHub mark, else none)
 if (!flags['no-icons']) {
   const onlySet = new Set(String(flags.only || '').split(',').filter(Boolean));
   const iconSlugs = Object.entries(apps()).filter(([slug, r]) => !before.has(slug) || onlySet.has(r.ids.winget)).map(([slug]) => slug);
@@ -114,6 +114,8 @@ if (!flags['no-icons']) {
   if (iconSlugs.length) run('storeicons.mjs', ['--missing', ...iconSlugs], { allowFail: true });
   // Still nothing? The Logo.dev logo of the app's own domain (skips code hosts, shared domains and logo=none apps).
   if (iconSlugs.length && !flags['no-logodev']) run('logodevicons.mjs', ['--missing', ...iconSlugs], { allowFail: true });
+  // Still nothing? The favicon of the app's own website (skips code hosts and favicon=none apps).
+  if (iconSlugs.length) run('favicons.mjs', ['--missing', ...iconSlugs], { allowFail: true });
   if (!iconSlugs.length) console.log('  nothing new');
 }
 

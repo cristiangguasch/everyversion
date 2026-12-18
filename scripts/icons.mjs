@@ -150,7 +150,7 @@ for (const rec of recs) {
       console.log('kept publisher site icon');
       continue;
     }
-    const KEEP = { 'logo-dev': 'Logo.dev', producthunt: 'Product Hunt', 'microsoft-store': 'Microsoft Store' };
+    const KEEP = { 'logo-dev': 'Logo.dev', producthunt: 'Product Hunt', 'microsoft-store': 'Microsoft Store', favicon: 'website favicon' };
     if ((!hit || hit.source === 'github-project') && KEEP[index[rec.slug]?.source]) {
       console.log(`kept ${KEEP[index[rec.slug].source]} icon`);
       continue;

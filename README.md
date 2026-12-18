@@ -302,7 +302,8 @@ Each app page shows the app's own icon, kept in `data/icons/<slug>.<ext>`, with 
 4. the icon inside the Mac app, taken from the Homebrew cask download (`scripts/macicons.mjs`)
 5. the Microsoft Store icon, for apps listed in `config/msstore.json` (`scripts/storeicons.mjs`)
 6. the Logo.dev logo of the app's own website domain (`scripts/logodevicons.mjs`)
-7. for GitHub projects, one generic GitHub mark
+7. the favicon of the app's own website (`scripts/favicons.mjs`)
+8. for GitHub projects, one generic GitHub mark
 
 Nothing is generated: apps with none of these get no icon. SVG files are refused.
 
@@ -318,6 +319,13 @@ Logo.dev is a last resort, because its logos are brand logos. The script uses th
 ```bash
 node scripts/logodevicons.mjs --missing --dry-run   # what it would fetch, without saving
 node scripts/logodevicons.mjs --missing             # fetch for every app with no icon or only the GitHub mark
+```
+
+The favicon step asks Google's favicon endpoint (`google.com/s2/favicons?domain=<host>&sz=256`) once per app and stores the result, so pages never call Google. The endpoint is public but undocumented, so it may stop working. Code hosts, icons under 32 px and the grey placeholder globe are skipped. A favicon may be the maker's logo: that is accepted, since the alternative is no icon. In `config/apps.txt`, `favicon_domain=<host>` picks another site and `favicon=none` turns it off; `logo=none` only concerns Logo.dev.
+
+```bash
+node scripts/favicons.mjs --missing --dry-run   # what it would fetch, without saving
+node scripts/favicons.mjs --missing             # fetch for every app with no icon or only the GitHub mark
 ```
 
 ### Share images (og:image)
