@@ -28,7 +28,7 @@
     "support": "https://www.jetbrains.com/support/",
     "privacy": "https://www.jetbrains.com/legal/docs/privacy/privacy/",
     "purchase": "https://www.jetbrains.com/store/",
-    "release_notes": "https://youtrack.jetbrains.com/articles/DOTNET-A-450/ReSharper-Tools-2026.3.1-release-notes"
+    "release_notes": "https://youtrack.jetbrains.com/articles/DOTNET-A-458/ReSharper-Tools-2026.3.2-release-notes"
   },
   "license": {
     "name": "Proprietary",
@@ -40,13 +40,72 @@
     "source": "none"
   },
   "latest_versions": {
-    "windows": "2026.3.1"
+    "windows": "2026.3.2"
   },
-  "last_updated": "2026-12-07",
+  "last_updated": "2026-12-17",
   "versions_total": {
-    "windows": 226
+    "windows": 229
   },
   "versions": [
+    {
+      "platform": "windows",
+      "version": "2026.3.2",
+      "release_date": "2026-12-17",
+      "release_notes": "ReSharper 2026.3.2 is here!\nCopilot in Visual Studio now has the ReSharper refactoring skill\nIn this build, we integrated the ReSharper refactoring skill into Copilot in Visual Studio. According to our raw tests, Copilot with the skill gets correct results more reliably. It also costs less, writes less new text into its context, generates less output, and needs fewer model turns and less time.\nInstead of rewriting code itself, the agent calls real ReSharper refactorings:\n- rename\n- change signature\n- move type\n- reorganize namespaces\n- extract method\n- extract interface\n- extract base class\n- safe delete\nA blog post with the numbers will follow. Stay tuned!\nCode Analysis\nCode analysis is more reliable with C# 15 collection expressions.\n- The backend no longer crashes with a stack overflow in Solution-Wide Error Analysis after upgrading to C# 15, which was caused by a recursive type-resolution cycle involving collection expressions inside lambdas and overloaded calls (RSRP-505542).\n- The false error on ??= used with a valid collection expression, including the with(...) collection-builder syntax, is gone (RSRP-505490).\n- The \"Use collection expression\" quick-fix no longer removes ToHashSet(), ToImmutableSortedSet() or ToImmutableHashSet(), which could silently reintroduce duplicate elements (RSRP-504511).\nSolution-wide analysis is also much faster on generated code. For the inspectcode tool, it took over 2.5 hours instead of about 25 minutes on a solution with a System.Text.Json source-generated context that produced 238 partial files, because of quadratic cross-part processing. That processing was optimized (RSRP-505396).\nRefactorings in Out-of-Process Mode\nRename no longer fails with \"Changes detected\" when Visual Studio saves the edited file in the background (RSRP-505728). \"Move to a namespace\" no longer ends with \"Error while committing document changes\", a failure that could leave files, selections, and symbol resolution in a corrupted state until Visual Studio was restarted (RSRP-504162).\nUnit Testing\nVisual Studio no longer hangs due to a reentrant deadlock in the Unit Tests locks, which occurred when evaluating an aggregated test result on the UI thread while waiting for a read lock (RSRP-505640).\nIn out-of-process mode, Windows file paths and file:// URIs in the Unit Test Sessions output are again recognized as clickable hyperlinks, matching in-process behavior (RSRP-505681).\nAI Agents\nAgent workflows got more flexible and the inlay actions work out of process.\n- \"Document This\" and \"Implement This\" inlay hints no longer do nothing in OOP mode (RSRP-503732).\n- Junie ACP sessions can now start without the ReSharper MCP tools and skills when the integration is disabled (used to compare Junie against a clean baseline), and the enabled behavior is preserved (RSRP-505515).\n- In the agent chat, Markdown links to files outside the solution directory or to non-project files now show the full path as plain, non-clickable text, instead of showing nothing or doing nothing on click (RSRP-505776).\nUI\nFile Structure looks correct in the Visual Studio 2026 dark theme. The background, member text and selected rows now follow the active theme instead of a gray background and low-contrast text (RSRP-505581).\nNavigation\nPeek Usages works again with Ctrl + middle-click; previously, it opened with no results because the lookup used a 1-second timeout, which was too short for Find Usages to finish (RSRP-505671).\nEntity Framework\nThe Entity Framework analysis was aligned with EF Core 10 and 11, resulting in fewer false positives and missed warnings.\n- Queryable.FullJoin is now recognized as translatable to SQL with EF Core 11 (RSRP-505463), and methods that EF Core 10 and 11 translate are no longer reported as \"not convertible to SQL\", while the warning stays for older versions (RSRP-505465).\n- Azure Cosmos DB EF.Functions methods are handled by context: they are accepted inside queries and reported outside queries (RSRP-505464).\nTwo more false positives and one false negative were fixed.\n- N+1 and incomplete-data warnings now also appear after IgnoreQueryFilters is called with specific filter keys (RSRP-505466).\n- The \"unlimited string length\" warning is no longer reported on properties mapped to json/jsonb columns (RSRP-505468).\n- A ComplexProperty configuration such as Property(e => e.Complex.Prop) no longer leaks onto an entity property with the same name (RSRP-505469).\nFor the full list of updates included in this release, see the release notes.",
+      "release_notes_url": "https://youtrack.jetbrains.com/articles/DOTNET-A-458/ReSharper-Tools-2026.3.2-release-notes",
+      "manifest_version": "1.28.0",
+      "manifest_dir": "manifests/j/JetBrains/dotTrace/2026.3.2",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "exe",
+          "scope": "user",
+          "url": "https://download.jetbrains.com/resharper/dotUltimate.2026.3.2/JetBrains.dotTrace.2026.3.2.web.exe",
+          "host": "download.jetbrains.com",
+          "filename": "JetBrains.dotTrace.2026.3.2.web.exe",
+          "sha256": "953f5c395ca83d1fdc69c8e7731ab6915c45b1d4e6aec5c60e3cf2c86b4a9efb",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "silent": "/Silent=True",
+            "silent_with_progress": "/Silent=True",
+            "log": "/LogFile=\"<LOGPATH>\""
+          },
+          "file_extensions": [
+            "dtp",
+            "dtt"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "exe",
+          "scope": "machine",
+          "url": "https://download.jetbrains.com/resharper/dotUltimate.2026.3.2/JetBrains.dotTrace.2026.3.2.web.exe",
+          "host": "download.jetbrains.com",
+          "filename": "JetBrains.dotTrace.2026.3.2.web.exe",
+          "sha256": "953f5c395ca83d1fdc69c8e7731ab6915c45b1d4e6aec5c60e3cf2c86b4a9efb",
+          "elevation_requirement": "elevationRequired",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "silent": "/Silent=True",
+            "silent_with_progress": "/Silent=True",
+            "log": "/LogFile=\"<LOGPATH>\"",
+            "custom": "/PerMachine=True"
+          },
+          "file_extensions": [
+            "dtp",
+            "dtt"
+          ]
+        }
+      ]
+    },
     {
       "platform": "windows",
       "version": "2026.3.1",
@@ -280,6 +339,34 @@
             "dtp",
             "dtt"
           ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2026.2.6",
+      "source_version": "2026.2.6.65536",
+      "release_date": "2026-12-17",
+      "release_notes_url": "https://youtrack.jetbrains.com/articles/DOTNET-A-453/ReSharper-Tools-2026.2.6-release-notes",
+      "from_feed": "jetbrains",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "exe",
+          "url": "https://download.jetbrains.com/resharper/dotUltimate.2026.2.6/dotTrace64.2026.2.6.exe",
+          "host": "download.jetbrains.com",
+          "filename": "dotTrace64.2026.2.6.exe",
+          "sha256": "be67d6f4bf13e134d09b9a5089c262992f6111a883ad02754cd2cd8534e38e65"
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "exe",
+          "url": "https://download.jetbrains.com/resharper/dotUltimate.2026.2.6/dotTrace64a.2026.2.6.exe",
+          "host": "download.jetbrains.com",
+          "filename": "dotTrace64a.2026.2.6.exe",
+          "sha256": "d516803bc6a8dd87db0859cf7ab565cd6d62d0a063773581cf010714a277f6f4"
         }
       ]
     },
@@ -867,6 +954,34 @@
             "dtp",
             "dtt"
           ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2026.1.5.5",
+      "source_version": "2026.1.5.65541",
+      "release_date": "2026-12-17",
+      "release_notes_url": "https://youtrack.jetbrains.com/articles/DOTNET-A-452/ReSharper-Tools-2026.1.5.5-release-notes",
+      "from_feed": "jetbrains",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "exe",
+          "url": "https://download.jetbrains.com/resharper/dotUltimate.2026.1.5.5/dotTrace64.2026.1.5.5.exe",
+          "host": "download.jetbrains.com",
+          "filename": "dotTrace64.2026.1.5.5.exe",
+          "sha256": "078f3175ecbb6795c608dd5152b67c7d2576d01c99437aa2236f49479eba6dc1"
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "exe",
+          "url": "https://download.jetbrains.com/resharper/dotUltimate.2026.1.5.5/dotTrace64a.2026.1.5.5.exe",
+          "host": "download.jetbrains.com",
+          "filename": "dotTrace64a.2026.1.5.5.exe",
+          "sha256": "da722309b8899e0694ac06dff12e75cb197305c2b6000b9b8049ec4247ad1d2b"
         }
       ]
     },
@@ -3971,90 +4086,6 @@
           "sha256": "09fd0f231e109d5df3810aa07c79cf95a4d4ca2659917e0112fe95759e172f72"
         }
       ]
-    },
-    {
-      "platform": "windows",
-      "version": "2023.3",
-      "source_version": "2023.3.0.65536",
-      "release_date": "2023-12-06",
-      "release_notes_url": "https://youtrack.jetbrains.com/issues?q=project:%20ReSharper%20Available%20in:%202023.3*",
-      "from_feed": "jetbrains",
-      "installers": [
-        {
-          "platform": "windows",
-          "architecture": "x64",
-          "type": "exe",
-          "url": "https://download.jetbrains.com/resharper/dotUltimate.2023.3/dotTrace64.2023.3.exe",
-          "host": "download.jetbrains.com",
-          "filename": "dotTrace64.2023.3.exe",
-          "sha256": "57decc8e596ee5e01171aba0aa13fd2bd31bf57f591215ccbbf7e51b0a2f7aeb"
-        },
-        {
-          "platform": "windows",
-          "architecture": "arm64",
-          "type": "exe",
-          "url": "https://download.jetbrains.com/resharper/dotUltimate.2023.3/dotTrace64a.2023.3.exe",
-          "host": "download.jetbrains.com",
-          "filename": "dotTrace64a.2023.3.exe",
-          "sha256": "a67b3640240fd64f206ef24e3fac536e5372b4e0e8a8da53a805155c1e6d2b1f"
-        }
-      ]
-    },
-    {
-      "platform": "windows",
-      "version": "2023.2.5",
-      "source_version": "2023.2.5.65536",
-      "release_date": "2024-06-10",
-      "release_notes_url": "https://youtrack.jetbrains.com/issues/RSRP?q=available%20in:%202023.2.5*",
-      "from_feed": "jetbrains",
-      "installers": [
-        {
-          "platform": "windows",
-          "architecture": "x64",
-          "type": "exe",
-          "url": "https://download.jetbrains.com/resharper/dotUltimate.2023.2.5/dotTrace64.2023.2.5.exe",
-          "host": "download.jetbrains.com",
-          "filename": "dotTrace64.2023.2.5.exe",
-          "sha256": "95b0ef1b0f8c99b8a2b91c4a85e9b499994330b37ef9eec49fde691d34dad6c2"
-        },
-        {
-          "platform": "windows",
-          "architecture": "arm64",
-          "type": "exe",
-          "url": "https://download.jetbrains.com/resharper/dotUltimate.2023.2.5/dotTrace64a.2023.2.5.exe",
-          "host": "download.jetbrains.com",
-          "filename": "dotTrace64a.2023.2.5.exe",
-          "sha256": "7242cda1846953a9ad74a9c9ab0ea8aadced07932cd2b29874c9c06c203567af"
-        }
-      ]
-    },
-    {
-      "platform": "windows",
-      "version": "2023.2.4",
-      "source_version": "2023.2.4.65536",
-      "release_date": "2024-03-11",
-      "release_notes_url": "https://youtrack.jetbrains.com/issues/RSRP?q=available%20in:%202023.2.4*",
-      "from_feed": "jetbrains",
-      "installers": [
-        {
-          "platform": "windows",
-          "architecture": "x64",
-          "type": "exe",
-          "url": "https://download.jetbrains.com/resharper/dotUltimate.2023.2.4/dotTrace64.2023.2.4.exe",
-          "host": "download.jetbrains.com",
-          "filename": "dotTrace64.2023.2.4.exe",
-          "sha256": "64ca9ac91c316206c12a990c9ee661d2673af0bdfa2d4a70942fbf68335940dc"
-        },
-        {
-          "platform": "windows",
-          "architecture": "arm64",
-          "type": "exe",
-          "url": "https://download.jetbrains.com/resharper/dotUltimate.2023.2.4/dotTrace64a.2023.2.4.exe",
-          "host": "download.jetbrains.com",
-          "filename": "dotTrace64a.2023.2.4.exe",
-          "sha256": "502c3adbf457eee9bea5537644444e94b40532acff09ac5f93ff1ab1bf94851a"
-        }
-      ]
     }
   ],
   "verification": {
@@ -4071,8 +4102,8 @@
       "source": "winget-pkgs",
       "platform": "windows",
       "repo": "https://github.com/microsoft/winget-pkgs",
-      "commit": "b96bab8c1cd27cf0af558cbe83f961f9a6846a85",
-      "retrieved_at": "2026-12-09T15:14:24.025Z",
+      "commit": "a3d30f9b8382fffacc3c974e547ae5f1d117971f",
+      "retrieved_at": "2026-12-18T18:11:22.194Z",
       "path": "manifests/j/JetBrains/dotTrace"
     },
     {
@@ -4081,10 +4112,10 @@
       "supplement": true,
       "platform": "windows",
       "repo": "https://data.services.jetbrains.com/products/releases?code=DP&type=release",
-      "retrieved_at": "2026-12-09T15:14:57.294Z",
+      "retrieved_at": "2026-12-18T18:11:48.722Z",
       "path": "products/releases",
-      "content_sha256": "f70384b95c06b1d8cf8e913438fdd98ec6e554f7f781d186a250ea1180b5997b",
-      "added": 187
+      "content_sha256": "8153f26c76f16916b3ec6e07ade0744ee4c30329ebd98e0a2cb703c947849f58",
+      "added": 189
     }
   ]
 }

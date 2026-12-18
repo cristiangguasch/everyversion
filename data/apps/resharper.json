@@ -27,7 +27,7 @@
     "support": "https://www.jetbrains.com/support/",
     "privacy": "https://www.jetbrains.com/legal/docs/privacy/privacy/",
     "purchase": "https://www.jetbrains.com/store/",
-    "release_notes": "https://youtrack.jetbrains.com/articles/DOTNET-A-450/ReSharper-Tools-2026.3.1-release-notes"
+    "release_notes": "https://youtrack.jetbrains.com/articles/DOTNET-A-458/ReSharper-Tools-2026.3.2-release-notes"
   },
   "license": {
     "name": "Proprietary",
@@ -39,13 +39,66 @@
     "source": "none"
   },
   "latest_versions": {
-    "windows": "2026.3.1"
+    "windows": "2026.3.2"
   },
-  "last_updated": "2026-12-07",
+  "last_updated": "2026-12-17",
   "versions_total": {
-    "windows": 123
+    "windows": 124
   },
   "versions": [
+    {
+      "platform": "windows",
+      "version": "2026.3.2",
+      "release_date": "2026-12-17",
+      "release_notes": "ReSharper 2026.3.2 is here!\nCopilot in Visual Studio now has the ReSharper refactoring skill\nIn this build, we integrated the ReSharper refactoring skill into Copilot in Visual Studio. According to our raw tests, Copilot with the skill gets correct results more reliably. It also costs less, writes less new text into its context, generates less output, and needs fewer model turns and less time.\nInstead of rewriting code itself, the agent calls real ReSharper refactorings:\n- rename\n- change signature\n- move type\n- reorganize namespaces\n- extract method\n- extract interface\n- extract base class\n- safe delete\nA blog post with the numbers will follow. Stay tuned!\nCode Analysis\nCode analysis is more reliable with C# 15 collection expressions.\n- The backend no longer crashes with a stack overflow in Solution-Wide Error Analysis after upgrading to C# 15, which was caused by a recursive type-resolution cycle involving collection expressions inside lambdas and overloaded calls (RSRP-505542).\n- The false error on ??= used with a valid collection expression, including the with(...) collection-builder syntax, is gone (RSRP-505490).\n- The \"Use collection expression\" quick-fix no longer removes ToHashSet(), ToImmutableSortedSet() or ToImmutableHashSet(), which could silently reintroduce duplicate elements (RSRP-504511).\nSolution-wide analysis is also much faster on generated code. For the inspectcode tool, it took over 2.5 hours instead of about 25 minutes on a solution with a System.Text.Json source-generated context that produced 238 partial files, because of quadratic cross-part processing. That processing was optimized (RSRP-505396).\nRefactorings in Out-of-Process Mode\nRename no longer fails with \"Changes detected\" when Visual Studio saves the edited file in the background (RSRP-505728). \"Move to a namespace\" no longer ends with \"Error while committing document changes\", a failure that could leave files, selections, and symbol resolution in a corrupted state until Visual Studio was restarted (RSRP-504162).\nUnit Testing\nVisual Studio no longer hangs due to a reentrant deadlock in the Unit Tests locks, which occurred when evaluating an aggregated test result on the UI thread while waiting for a read lock (RSRP-505640).\nIn out-of-process mode, Windows file paths and file:// URIs in the Unit Test Sessions output are again recognized as clickable hyperlinks, matching in-process behavior (RSRP-505681).\nAI Agents\nAgent workflows got more flexible and the inlay actions work out of process.\n- \"Document This\" and \"Implement This\" inlay hints no longer do nothing in OOP mode (RSRP-503732).\n- Junie ACP sessions can now start without the ReSharper MCP tools and skills when the integration is disabled (used to compare Junie against a clean baseline), and the enabled behavior is preserved (RSRP-505515).\n- In the agent chat, Markdown links to files outside the solution directory or to non-project files now show the full path as plain, non-clickable text, instead of showing nothing or doing nothing on click (RSRP-505776).\nUI\nFile Structure looks correct in the Visual Studio 2026 dark theme. The background, member text and selected rows now follow the active theme instead of a gray background and low-contrast text (RSRP-505581).\nNavigation\nPeek Usages works again with Ctrl + middle-click; previously, it opened with no results because the lookup used a 1-second timeout, which was too short for Find Usages to finish (RSRP-505671).\nEntity Framework\nThe Entity Framework analysis was aligned with EF Core 10 and 11, resulting in fewer false positives and missed warnings.\n- Queryable.FullJoin is now recognized as translatable to SQL with EF Core 11 (RSRP-505463), and methods that EF Core 10 and 11 translate are no longer reported as \"not convertible to SQL\", while the warning stays for older versions (RSRP-505465).\n- Azure Cosmos DB EF.Functions methods are handled by context: they are accepted inside queries and reported outside queries (RSRP-505464).\nTwo more false positives and one false negative were fixed.\n- N+1 and incomplete-data warnings now also appear after IgnoreQueryFilters is called with specific filter keys (RSRP-505466).\n- The \"unlimited string length\" warning is no longer reported on properties mapped to json/jsonb columns (RSRP-505468).\n- A ComplexProperty configuration such as Property(e => e.Complex.Prop) no longer leaks onto an entity property with the same name (RSRP-505469).\nFor the full list of updates included in this release, see the release notes.",
+      "release_notes_url": "https://youtrack.jetbrains.com/articles/DOTNET-A-458/ReSharper-Tools-2026.3.2-release-notes",
+      "manifest_version": "1.28.0",
+      "manifest_dir": "manifests/j/JetBrains/ReSharper/2026.3.2",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "exe",
+          "scope": "user",
+          "url": "https://download.jetbrains.com/resharper/dotUltimate.2026.3.2/JetBrains.ReSharper.2026.3.2.web.exe",
+          "host": "download.jetbrains.com",
+          "filename": "JetBrains.ReSharper.2026.3.2.web.exe",
+          "sha256": "3c95a1adf1f8b5bd9b547c0c8fd51d4fb9e05966578adcb5ce70c9362378950d",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "silent": "/Silent=True",
+            "silent_with_progress": "/Silent=True",
+            "log": "/LogFile=\"<LOGPATH>\""
+          },
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "exe",
+          "scope": "machine",
+          "url": "https://download.jetbrains.com/resharper/dotUltimate.2026.3.2/JetBrains.ReSharper.2026.3.2.web.exe",
+          "host": "download.jetbrains.com",
+          "filename": "JetBrains.ReSharper.2026.3.2.web.exe",
+          "sha256": "3c95a1adf1f8b5bd9b547c0c8fd51d4fb9e05966578adcb5ce70c9362378950d",
+          "elevation_requirement": "elevationRequired",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "silent": "/Silent=True",
+            "silent_with_progress": "/Silent=True",
+            "log": "/LogFile=\"<LOGPATH>\"",
+            "custom": "/PerMachine=True"
+          },
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
     {
       "platform": "windows",
       "version": "2026.3.1",
@@ -4194,23 +4247,6 @@
           "sha256": "1e70e6451c7c5e6508c725cf86569d1cdb309528ef4ca58b34dc404be3e362c2"
         }
       ]
-    },
-    {
-      "platform": "windows",
-      "version": "8.2.1",
-      "release_date": "2014-05-19",
-      "from_feed": "jetbrains",
-      "installers": [
-        {
-          "platform": "windows",
-          "architecture": "x64",
-          "type": "exe",
-          "url": "https://download.jetbrains.com/resharper/ReSharperSetup.8.2.1000.4556.msi",
-          "host": "download.jetbrains.com",
-          "filename": "ReSharperSetup.8.2.1000.4556.msi",
-          "sha256": "80303d715e63580eb9643d8f06ed90b0e67f3812d7d992805ed6631efdcf4b2f"
-        }
-      ]
     }
   ],
   "verification": {
@@ -4227,8 +4263,8 @@
       "source": "winget-pkgs",
       "platform": "windows",
       "repo": "https://github.com/microsoft/winget-pkgs",
-      "commit": "b96bab8c1cd27cf0af558cbe83f961f9a6846a85",
-      "retrieved_at": "2026-12-09T15:14:24.025Z",
+      "commit": "a3d30f9b8382fffacc3c974e547ae5f1d117971f",
+      "retrieved_at": "2026-12-18T18:11:22.194Z",
       "path": "manifests/j/JetBrains/ReSharper"
     },
     {
@@ -4237,9 +4273,9 @@
       "supplement": true,
       "platform": "windows",
       "repo": "https://data.services.jetbrains.com/products/releases?code=RS&type=release",
-      "retrieved_at": "2026-12-09T15:14:57.294Z",
+      "retrieved_at": "2026-12-18T18:11:48.722Z",
       "path": "products/releases",
-      "content_sha256": "804ab69a8eda8098fde7322f6c1f07f233f53ad81068e02035fa35f67e595368",
+      "content_sha256": "b386b58ad4bea3dcf80b39b391c01b9d695fb8e8600dcf43ab7eb728ebe4fe9b",
       "added": 40
     }
   ]

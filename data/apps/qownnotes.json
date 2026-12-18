@@ -28,7 +28,7 @@
     "publisher": "https://github.com/pbek/QOwnNotes",
     "support": "https://github.com/pbek/QOwnNotes/issues",
     "bug_tracker": "https://github.com/pbek/QOwnNotes/issues",
-    "release_notes": "https://github.com/pbek/QOwnNotes/releases/tag/v26.12.9"
+    "release_notes": "https://github.com/pbek/QOwnNotes/releases/tag/v26.12.10"
   },
   "license": {
     "name": "GPL-2.0",
@@ -40,17 +40,57 @@
     "source": "derived-from-license"
   },
   "latest_versions": {
-    "windows": "26.12.9",
+    "windows": "26.12.10",
     "macos": "26.9.0",
-    "linux": "26.12.9"
+    "linux": "26.12.10"
   },
-  "last_updated": "2026-12-11",
+  "last_updated": "2026-12-17",
   "versions_total": {
-    "windows": 232,
+    "windows": 233,
     "macos": 1,
     "linux": 1
   },
   "versions": [
+    {
+      "platform": "windows",
+      "version": "26.12.10",
+      "release_date": "2026-12-17",
+      "release_notes": "26.12.10\n- Settings → General → Save inserted images as WebP converts images copied\n  into notes when you paste, drop, or insert them. It works with or without\n  image downscaling and preserves animated and vector images\n  (for #3899).\n- The Insert image dialog now lets you set an optional preview width,\n  height, or both in pixels. The values are saved as Markdown image attributes\n  and don't resize the image file\n  (follow-up to #2898).\n- Hold Ctrl (Cmd on macOS) over an embedded Markdown image link in the editor\n  to see a larger preview with the image's pixel dimensions, file size, and\n  MIME type. You can turn this off under\n  Settings → Editor → Show Markdown image previews on hover\n  (for #3898).\n- Added Fedora 45 support to the QOwnNotes Open Build Service packaging\n  (see the Fedora installation guide).\n- There was a new release of QOwnNotes for Android,\n  v26.12.1\n  - Share text from another app to create a note, or share a web link to create\n    a note or save a bookmark. The bookmark sheet fetches the page title,\n    suggests existing tags, and updates an existing bookmark for the same page.\n    You can also add bookmarks by typing or pasting an address\n  - Clear the Find in note search field with one tap\n  - Select multiple lines and tap Code to wrap them in a fenced Markdown\n    code block. Single-line selections still use inline code\nReleased files\n- QOwnNotes-x86_64.AppImage: Portable Linux AppImage build with Qt 6\n- QOwnNotes-x86_64.AppImage.zsync: Metadata for AppImage delta updates\n- QOwnNotes-x86_64.AppImage.sha256sum: SHA-256 checksum for the AppImage\n- QOwnNotes-amd64.snap: Linux Snap build with Qt 6\n- QOwnNotes-amd64.snap.sha256sum: SHA-256 checksum for the Qt 6 Snap package\n- QOwnNotes.zip: Windows ZIP package built with Qt 6\n- QOwnNotes.zip.sha256: SHA-256 checksum for the Qt 6 Windows ZIP package\n- QOwnNotes.zip.sha256sum: Alternative SHA-256 checksum file for the Qt 6 Windows ZIP package\n- QOwnNotes.msi: Windows installer built with Qt 6\n- QOwnNotes.msi.sha256sum: SHA-256 checksum for the Qt 6 Windows installer\n- QOwnNotes.dmg: macOS disk image built with Qt 6\n- QOwnNotesQt5.dmg: macOS disk image built with Qt 5 for older systems",
+      "release_notes_url": "https://github.com/pbek/QOwnNotes/releases/tag/v26.12.10",
+      "manifest_version": "1.28.0",
+      "manifest_dir": "manifests/p/pbek/QOwnNotes/26.12.10",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "nested_type": "portable",
+          "url": "https://github.com/pbek/QOwnNotes/releases/download/v26.12.10/QOwnNotes.msi",
+          "host": "github.com",
+          "filename": "QOwnNotes.msi",
+          "sha256": "2e2cd6ad84c159d357e1fc24d77176b5ac4e8b51961535af180818d93f8d6bdf",
+          "product_code": "{6AF1CA8B-FB24-4486-8BC6-B3F0352B6D64}",
+          "apps_and_features": [
+            {
+              "publisher": "Patrizio Bekerle",
+              "display_version": "26.12.10",
+              "product_code": "{6AF1CA8B-FB24-4486-8BC6-B3F0352B6D64}",
+              "upgrade_code": "{B54EFB98-5068-4979-BC71-57C1E0318C24}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "neutral",
+          "type": "zip",
+          "nested_type": "portable",
+          "url": "https://github.com/pbek/QOwnNotes/releases/download/v26.12.10/QOwnNotes.zip",
+          "host": "github.com",
+          "filename": "QOwnNotes.zip",
+          "sha256": "259d2050c098b798f3be70aabf8f35d42805f6a66c56eb9bd8b9e5bf1f2b0925"
+        }
+      ]
+    },
     {
       "platform": "windows",
       "version": "26.12.9",
@@ -2182,27 +2222,6 @@
       ]
     },
     {
-      "platform": "windows",
-      "version": "26.4.8",
-      "release_date": "2026-04-08",
-      "release_notes": "26.4.8\n- Fixed two possible shutdown crashes while quitting the application: on macOS\n  the app no longer re-enters Qt's commitDataRequest quit path during the Cocoa\n  termination flow, and on all platforms the log panel now stops appending rich\n  text once application teardown has started, avoiding late UI updates from Qt log\n  messages during shutdown (for #3546)\n- Updated the Launchpad snapcraft configuration in build-systems/snap/ to\n  build the Ubuntu Snap with Qt6 on core24, aligned with the working GitHub\n  Qt6 snap packaging so the Launchpad snap can ship the Qt6 build path as well\n  (for #3470)",
-      "release_notes_url": "https://github.com/pbek/QOwnNotes/releases/tag/v26.4.8",
-      "manifest_version": "1.12.0",
-      "manifest_dir": "manifests/p/pbek/QOwnNotes/26.4.8",
-      "installers": [
-        {
-          "platform": "windows",
-          "architecture": "neutral",
-          "type": "zip",
-          "nested_type": "portable",
-          "url": "https://github.com/pbek/QOwnNotes/releases/download/v26.4.8/QOwnNotes.zip",
-          "host": "github.com",
-          "filename": "QOwnNotes.zip",
-          "sha256": "8175fef6ff1a592588d7662ea45cdcdb49da432187ee8056d73d230239f7e1bf"
-        }
-      ]
-    },
-    {
       "platform": "macos",
       "version": "26.9.0",
       "installers": [
@@ -2235,9 +2254,9 @@
     },
     {
       "platform": "linux",
-      "version": "26.12.9",
-      "release_date": "2026-12-11",
-      "release_notes_url": "https://github.com/pbek/QOwnNotes/releases/tag/v26.12.9",
+      "version": "26.12.10",
+      "release_date": "2026-12-17",
+      "release_notes_url": "https://github.com/pbek/QOwnNotes/releases/tag/v26.12.10",
       "installers": [
         {
           "platform": "linux",
@@ -2278,8 +2297,8 @@
       "source": "winget-pkgs",
       "platform": "windows",
       "repo": "https://github.com/microsoft/winget-pkgs",
-      "commit": "c136da56d881b211f687e6ee02d067ee73b699bc",
-      "retrieved_at": "2026-12-15T19:10:38.138Z",
+      "commit": "a3d30f9b8382fffacc3c974e547ae5f1d117971f",
+      "retrieved_at": "2026-12-18T18:11:22.194Z",
       "path": "manifests/p/pbek/QOwnNotes"
     },
     {
@@ -2295,10 +2314,10 @@
       "source": "flathub",
       "platform": "linux",
       "repo": "https://github.com/flathub/org.qownnotes.QOwnNotes",
-      "retrieved_at": "2026-12-16T12:36:28.447Z",
+      "retrieved_at": "2026-12-18T18:11:57.695Z",
       "path": "api/v2/appstream/org.qownnotes.QOwnNotes",
       "api_url": "https://flathub.org/api/v2/appstream/org.qownnotes.QOwnNotes",
-      "content_sha256": "80dbaeb8a6bf8322a51f440036b46264183e66e5a2a3605aa182bd4d0d0220d1"
+      "content_sha256": "32f1893cabbc59c4090997aa3620ad943b9318b793513b8d921724961fe7c968"
     }
   ],
   "flathub": {
@@ -2320,8 +2339,8 @@
       "Utility",
       "TextEditor"
     ],
-    "download_size": 32728449,
-    "installed_size": 81742848,
+    "download_size": 32736419,
+    "installed_size": 81766912,
     "arches": [
       "arm64",
       "x64"

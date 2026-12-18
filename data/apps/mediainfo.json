@@ -48,17 +48,64 @@
     "source": "derived-from-license"
   },
   "latest_versions": {
-    "windows": "26.10",
-    "macos": "26.10",
-    "linux": "26.10"
+    "windows": "26.12",
+    "macos": "26.12",
+    "linux": "26.12"
   },
-  "last_updated": "2026-10-06",
+  "last_updated": "2026-12-17",
   "versions_total": {
-    "windows": 31,
+    "windows": 32,
     "macos": 1,
     "linux": 1
   },
   "versions": [
+    {
+      "platform": "windows",
+      "version": "26.12",
+      "release_date": "2026-12-17",
+      "release_notes": "WARNING: the content of some fields is different from previous versions (e.g. \"MP4\" or \"QuickTime\" instead of \"MPEG-4\" as format,\nwidth and height as displayed for rotated videos). If you parse the output of MediaInfo, see the details at\nhttps://github.com/MediaArea/MediaInfoLib/blob/master/Changes.txt\nThanks to cjee21, lucuma13, Rainbaby, Louis Sautier, almirus, majklvi and more for their work on this MediaInfo version!\n+ Output formats: all formats supported by MediaInfoLib are listed, including EBUCore+ and EBU QC Report\n+ All languages: missing translations added, plural forms, thanks to majklvi for the plural forms\n+ Update of Japanese translation, thanks to Lark8037\n+ Update of Turkish translation, thanks to umablognot\n+ Update of Russian translation, thanks to solokot\n+ Update of Portuguese (Brazil) translation, thanks to Fúlvio Alves\n+ Update of English texts, thanks to Alima\n+ Windows GUI: icons readable in dark mode, sharper small icons\n+ Windows GUI: faster start\n+ macOS GUI: configurable font size for the reports\n+ Option for showing the EBU QC cards in the HTML view\n+ Links of the HTML view are opened in the default browser\n+ Linux Qt GUI: installation of the desktop integration files, thanks to Jeremy Hansen\n+ JPEG XL: initial support, including animations, gain maps, ICC, Exif and XMP, thanks to cjee21\n+ MMT/TLV: initial support, thanks to Rainbaby\n+ VVC: parsing of the streams (profile, dimensions, bit depth, color...), not only of the container description\n+ EBUCore+ 2.0 (JSON-LD) output\n+ EBU QC Report output, conformance messages as EBU QC items\n+ Conformance checker: MXF structure (SMPTE ST 377-1, ST 378, ST 390), MCA labels (SMPTE ST 377-4, ST 377-41), ADM in MXF (SMPTE ST 2131)\n+ Conformance checker: IMF Track Files (SMPTE ST 2067-2, 2067-5, 2067-21, 2067-50, 2067-201, 2067-202, 2067-203, 2067-204)\n+ Conformance checker: IMF CPL, OPL, PKL and Asset Map, PKL hash values with full parsing\n+ Conformance checker: ARD_ZDF HDF, SDF, XDF-01 and XDF-02 (draft) MXF profiles\n+ Conformance checker: ADM profiles EBU Tech 3392 and EBU Tech 3393\n+ Conformance checker: SMPTE ST 337, Dolby Vision RPU and Dolby Vision XML metadata\n+ Conformance checker: one Profile option for all formats, consistent wording of the messages, optional structured XML and JSON output\n+ \"Compliant with\" field, listing the profiles the file is compliant with\n+ MPEG-4: format name from the brand (MP4, QuickTime, HEIF...)\n+ Rotation: same range for all formats, dimensions and aspect ratios as displayed, mirror\n+ I2447, I2468, I1482, Dolby Vision: RPU information (MEL/FEL, CM version, mastering and target displays, light levels...), thanks to cjee21 and MeeeetRain\n+ I2686, Dolby Vision: detection from the RPU when there is no configuration in the container\n+ I2726, Dolby Vision: support of XML metadata (MDF)\n+ Dolby Vision: detection of Dolby Vision 2, RPU in AVC and AV2\n+ HDR: support of SMPTE ST 2094-50 metadata (ITU-T T.35, PNG, ICC)\n+ AV1, AV2, Matroska, MP4, HEIF: support of ITU-T T.35 messages, including captions\n+ AV2: multilayer streams, 12-bit profile, ISOBMFF binding draft\n+ Matroska: content probed also in the middle of the file, for Dolby Atmos in TrueHD starting after an introduction\n+ Matroska: rotation from rectangular projections, thanks to snowyukitty\n+ Matroska: show disabled tracks\n+ TrueHD, AC-3, E-AC-3: more metadata, including Dolby Atmos (OAMD, JOC) details, thanks to cjee21\n+ E-AC-3: one audio stream per program\n+ ADM, IAB: number of beds and of dynamic objects\n+ Auro-3D: detection in 24-bit PCM, thanks to almirus\n+ LATM: support of audioMuxVersion 1, thanks to John Calhoun\n+ ADTS: duration of small files\n+ VC-2: own format name, support of version 3 and of high quality pictures, also in MXF\n+ MXF: Sony X-OCN, more Sony acquisition metadata, Sony camera as writing hardware, thanks to lucuma13\n+ MXF: more ARRI labels, thanks to lucuma13\n+ MXF: wrapping type (VANC, HANC...) of ancillary data\n+ MXF: content of Generic Streams\n+ MPEG-4: ARRI camera metadata stored as binary, Sony camera and lens models, thanks to lucuma13\n+ HEIF: grids shown as the reconstructed image, low-overhead image files, more brands\n+ HEIF, JPEG, PNG: display of ISO 21496-1 gain map metadata\n+ HEIF: hif file name extension, thanks to cjee21\n+ Exif: orientation shown as rotation and mirror, thanks to Thibault Saunier\n+ ICC: color primaries and transfer characteristics from the profile\n+ IPTC, XMP, Exif, PDF: more fields shown, same priority and comparison rules for the tags of all formats\n+ ID3v2: rating (Popularimeter)\n+ PDF: support of cross-reference streams, object streams and more filters\n+ BW64: support of the chunks of ITU-R BS.2088-2\n+ AIFF-C: support of more compression types\n+ HLS: renditions with their own playlist parsed\n+ P2, XDCAM: analysis of a card or of a disc given as a directory\n+ Static libraries (ar archives) and Debian packages: detection\n+ Windows: support of file names longer than 260 characters\n+ Standard input: file size, and what is computed from it, available when the input is read to its end\n+ Error message when a file is not found or can not be opened\n+ Plural forms of counts (streams, channels...) adapted to each language, thanks to majklvi\n+ Inform_HideEnvironment option, for reports without file names, dates and versions\n+ Performance improvement: trace, MXF, AVC, HEVC, HEIF with many tiles, files with thousands of streams, sequences of files\nx wxWidgets GUI: fix error in tree view with some files\nx macOS GUI: fix channel formats option of the graph view not applied\nx Fix of many crashes, endless loops and out-of-bounds reads with malformed files\nx I2783, MPEG-4: fix crash with some iods atoms (e.g. GoPro files)\nx I2704, MXF: fix additional \"Other\" stream with a dangling track reference\nx I1441, MPEG-4: fix trace of edit lists, thanks to Zhao Zhili\nx Fix opening of files with non-ASCII names when the locale is ASCII, thanks to Louis Sautier\nx HTTPS: fix certificate issue with some libcurl builds, thanks to Louis Sautier\nx M290, HLS, DASH: fix references with an absolute URL, thanks to Olly Levett\nx HLS, DASH: fix references with \"..\" in the URL not found with old libcurl versions\nx Blu-ray: fix 1000/1001 frame rates, thanks to Louis Sautier\nx DVD-Video: fix durations of 29.97 fps content\nx MXF: fix delay taken from another time code than the one of the first frame\nx MXF: fix time code and delay of files with a tape package (e.g. OP-Atom files of DaVinci Resolve)\nx MXF: fix captions not found or with a wrong time stamp in the middle of the file\nx MPEG-4: fix delay and minimum/maximum frame rates of streams with composition offsets\nx MPEG-4: fix files read many times with full parsing\nx MPEG-4: fix chapters with an empty title not shown\nx MPEG-TS: fix loss of sections ending in a packet where another one starts\nx MPEG-PS: fix DTS detected as subpictures when there is no DVD-Video header\nx Matroska: fix language priority (LanguageIETF) depending on the order of elements, thanks to maghuro\nx Matroska: fix tags of chapters, editions and attachments shown in the General part\nx Matroska: fix frame rate of files without default duration and with rounded time stamps (e.g. some WebM files)\nx HEVC: fix captions late, lost or missing\nx HEVC: fix parsing after an invalid or too small configuration record, thanks to YoungSoo Lee\nx AVC: fix High 4:4:4 profile shown as Multiview High\nx AVC: fix constant frame rate streams shown as variable frame rate (e.g. default output of x264)\nx AVC: fix GOP not shown when there is an extra I-frame in a GOP\nx AVC: fix captions lost when a picture has several caption messages\nx VC-1: fix frame rate divided by 2 in some streams\nx AVS, AVS3: fix frame rate divided by 2 with interlaced content\nx YUV4MPEG2: fix interlaced content shown as progressive\nx AC-4: fix channel layout and several metadata fields\nx AC-3: fix last frame of little-endian streams ignored\nx E-AC-3: fix parsing of mixing metadata\nx DTS:X: fix detection of some streams\nx DTS-UHD: fix several metadata and bit rate issues\nx TrueHD: fix front channels swapped in the channel positions\nx AAC: HE-AAC name only for streams based on AAC LC\nx PCM: fix sampling rate, bit rate and channel layout of some DVD-Video and Blu-ray streams\nx MPEG Audio: fix tags counted in the audio stream size, fewer false detections\nx IAB: fix parsing of several fields\nx Wave64: fix chunk padding\nx PMP: fix frame rate\nx BZip2: fix detection\nx JPEG: fix JFIF extension not recognized\nx ICC: fix rejection of profiles dated in December or on a 31st\nx Exif: fix sign of the altitude of the recorded location\nx ARIB STD-B24, EIA-708, DVB Subtitle: fix several parsing issues\nx N19: fix some language codes\nx Conformance checker: fix ADM profile requested by option being ignored\nx Conformance checker: fix false messages about signaling of USAC independent frames in MP4\nx JSON output: fix elements of the same name not in one array, the output was not valid JSON in some cases\nx XML and JSON outputs: elements with a number are in the order of their number\nx Duration with frame count: exact frame rate used, thanks to Varun Niraj Agarwal\nx Supported platforms: this is the last version compatible with Windows 7-8.1, macOS 10.10-10.11, Android 5-6, iOS 12-14",
+      "release_notes_url": "https://mediaarea.net/MediaInfo/ChangeLog",
+      "manifest_version": "1.28.0",
+      "manifest_dir": "manifests/m/MediaArea/MediaInfo/GUI/26.12",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://mediaarea.net/download/binary/mediainfo-gui/26.12/MediaInfo_GUI_26.12_Windows.exe",
+          "host": "mediaarea.net",
+          "filename": "MediaInfo_GUI_26.12_Windows.exe",
+          "sha256": "60ec6d14e3ccbf3cb87c89e606d44b278118732d4878e7f8c973910beed6ea2b",
+          "product_code": "MediaInfo",
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://mediaarea.net/download/binary/mediainfo-gui/26.12/MediaInfo_GUI_26.12_Windows.exe",
+          "host": "mediaarea.net",
+          "filename": "MediaInfo_GUI_26.12_Windows.exe",
+          "sha256": "60ec6d14e3ccbf3cb87c89e606d44b278118732d4878e7f8c973910beed6ea2b",
+          "product_code": "MediaInfo",
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://mediaarea.net/download/binary/mediainfo-gui/26.12/MediaInfo_GUI_26.12_Windows_ARM64.exe",
+          "host": "mediaarea.net",
+          "filename": "MediaInfo_GUI_26.12_Windows_ARM64.exe",
+          "sha256": "d259d9100ebac3bb06df37299b9796a346dea0788a732b23bf6c4f031aca7282",
+          "product_code": "MediaInfo",
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
     {
       "platform": "windows",
       "version": "26.10",
@@ -3539,16 +3586,16 @@
     },
     {
       "platform": "macos",
-      "version": "26.10",
+      "version": "26.12",
       "installers": [
         {
           "platform": "macos",
           "architecture": "universal",
           "type": "dmg",
-          "url": "https://mediaarea.net/download/binary/mediainfo-gui/26.10/MediaInfo_GUI_26.10_Mac.dmg",
+          "url": "https://mediaarea.net/download/binary/mediainfo-gui/26.12/MediaInfo_GUI_26.12_Mac.dmg",
           "host": "mediaarea.net",
-          "filename": "MediaInfo_GUI_26.10_Mac.dmg",
-          "sha256": "91b4d2018587fb5dece499c6d337549e954941247d0fdb034b2b333692d743d4"
+          "filename": "MediaInfo_GUI_26.12_Mac.dmg",
+          "sha256": "261fe4ede58830364f0b06c45256a11002e4c5265bea892682f87002c263a92f"
         }
       ],
       "cask": {
@@ -3566,8 +3613,8 @@
     },
     {
       "platform": "linux",
-      "version": "26.10",
-      "release_date": "2026-10-06",
+      "version": "26.12",
+      "release_date": "2026-12-17",
       "installers": [
         {
           "platform": "linux",
@@ -3604,16 +3651,16 @@
       "source": "winget-pkgs",
       "platform": "windows",
       "repo": "https://github.com/microsoft/winget-pkgs",
-      "commit": "0c448069751280f531a4210aa61a4ec6999abbe6",
-      "retrieved_at": "2026-11-27T23:43:59.111Z",
+      "commit": "a3d30f9b8382fffacc3c974e547ae5f1d117971f",
+      "retrieved_at": "2026-12-18T18:11:22.194Z",
       "path": "manifests/m/MediaArea/MediaInfo/GUI"
     },
     {
       "source": "homebrew-cask",
       "platform": "macos",
       "repo": "https://github.com/Homebrew/homebrew-cask",
-      "commit": "13c9a1d8f5010cb9c9191d729e13c645c8afb45f",
-      "retrieved_at": "2026-11-12T13:54:44.292Z",
+      "commit": "a2400b7d404a3db7e848484fb6220e29b9b736e4",
+      "retrieved_at": "2026-12-18T18:11:22.194Z",
       "path": "Casks/m/mediainfo.rb",
       "api_url": "https://formulae.brew.sh/api/cask/mediainfo.json"
     },
@@ -3621,10 +3668,10 @@
       "source": "flathub",
       "platform": "linux",
       "repo": "https://github.com/flathub/net.mediaarea.MediaInfo",
-      "retrieved_at": "2026-11-12T13:54:48.005Z",
+      "retrieved_at": "2026-12-18T18:11:57.695Z",
       "path": "api/v2/appstream/net.mediaarea.MediaInfo",
       "api_url": "https://flathub.org/api/v2/appstream/net.mediaarea.MediaInfo",
-      "content_sha256": "8383d970e9a6f09f5987b29468dcdb4b4ef78f0219253520ddc531a1e9d39f57"
+      "content_sha256": "3b79f796df7db5a31723639f8deea7fdf6d6f70bbcca0d0aefba001722697add"
     }
   ],
   "flathub": {
@@ -3646,8 +3693,8 @@
       "AudioVideo",
       "AudioVideoEditing"
     ],
-    "download_size": 140387736,
-    "installed_size": 326727168,
+    "download_size": 144359062,
+    "installed_size": 331887616,
     "arches": [
       "arm64",
       "x64"

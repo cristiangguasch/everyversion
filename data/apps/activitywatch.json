@@ -31,7 +31,7 @@
     "publisher": "https://github.com/ActivityWatch/activitywatch",
     "support": "https://github.com/ActivityWatch/activitywatch/issues",
     "bug_tracker": "https://github.com/ActivityWatch/activitywatch/issues",
-    "release_notes": "https://github.com/ActivityWatch/activitywatch/releases/tag/v0.14.3"
+    "release_notes": "https://github.com/ActivityWatch/activitywatch/releases/tag/v0.14.4"
   },
   "license": {
     "name": "MPL-2.0",
@@ -43,15 +43,82 @@
     "source": "derived-from-license"
   },
   "latest_versions": {
-    "windows": "0.14.3",
-    "macos": "0.14.3"
+    "windows": "0.14.4",
+    "macos": "0.14.4"
   },
-  "last_updated": "2026-11-15",
+  "last_updated": "2026-12-17",
   "versions_total": {
-    "windows": 10,
+    "windows": 11,
     "macos": 1
   },
   "versions": [
+    {
+      "platform": "windows",
+      "version": "0.14.4",
+      "release_date": "2026-12-17",
+      "release_notes": "These are the release notes for ActivityWatch version v0.14.4.\nNew to ActivityWatch? Check out the website and the README.\nInstallation\nSee the getting started guide in the documentation.\nDownloads\nClassic distribution\n- Windows (.exe installer)\n- macOS: Intel | Apple Silicon (.dmg)\n- Linux: .zip | .AppImage | .deb\nTauri distribution (experimental — native Wayland support on Linux)\n- Windows (.exe installer)\n- macOS: Intel | Apple Silicon (.dmg)\n- Linux: .AppImage | .zip\nSupport ActivityWatch\nActivityWatch is free and open source, with no feature gates. If it is useful to you, AW Pro is an optional subscription that funds ongoing development.\nContributors\nThanks to everyone who contributed to this release:\n@0xbrayo, @2e3s, @ErikBjare, @fanxing11, @nedulau, @NeilLee93, @orshih6, @someone1644, @TimeToBuildBob\nChangelog\nChanges since v0.14.3:\n📦 activitywatch\n✨ Features (1)\n- feat(e2e): load aw-watcher-web against the bundled server on Linux Tier 1 (#1601)\n🐛 Fixes (21)\nClick to expand\n- fix(changelog): skip the commit link on entries that already link their PR (#1632)\n- fix(changelog): skip every tag on the release commit when finding the previous release (#1631)\n- fix(changelog): count AW Pro clicks from release notes via /go/ (#1630)\n- fix(e2e): let a restart's watchers start before shutting it down (#1628)\n- fix(e2e): accept aw-server-rust's semver prerelease version on research tags (#1626)\n- fix(e2e): focus a warm-up window before the checked window focus rounds (75a6024)\n- fix(e2e): warm up aw-watcher-web before driving the measured pages (eb730a7)\n- fix(e2e): give the Linux ARM web UI check Playwright's headless shell (1fd783b)\n- fix(e2e): kill the AppImage's app in its own process group before a restart (db80150)\n- fix(e2e): identify the web UI Buckets page by its buckets, not the renamed heading (d1889fa)\n- fix(e2e): retry the web UI render once in a fresh browser profile (d597ae0)\n- fix(e2e): exercise Tier 1 on ci:full PR dress rehearsals (1fa47b5)\n- fix(deb): pre-releases sort below the final release; rebuilds drop stale files (#1573)\n- fix(packaging): fail-closed notarization, getversion-based macOS bundle version, re-runnable systemd symlinks (#1575) (#1597)\n- fix(abi-gate): fail closed when the scan inspected no ELF; install file(1) in manylinux (#1574)\n- fix(bump-submodules): end of input aborts instead of accepting every prompt (#1572)\n- fix(research): skip the v0.14.0 recovery probe of the default database (#1607)\n- fix(research): ship only aw-server-rust in Research Edition bundles (#1608)\n- fix(research): autostart aw-server-rust, the server with the export sanitizer (#1596)\n- fix(research-edition): patch both aw-qt port fallbacks (#1584)\n- fix(macos): bundle the Rust aw-notify binary in the .app (#1565)\n🔨 Misc (5)\n- test(e2e): expand an empty tier1 array safely under bash 3.2 (7b562e4)\n- test(e2e): restart the app and require the first run's events back (3171292)\n- test(e2e): boot the Windows Inno Setup installers and Linux .deb packages (#1600)\n- test: compare heartbeat ingestion across Python and Rust servers (#1569)\n- docs(security): add reporter guidance — what to include in a vulnerability report (#1556)\n(excluded 15 less relevant commits)\n📦 aw-server\n🐛 Fixes (9)\nClick to expand\n- fix(version): ignore Research Edition tags when detecting the version (#266)\n- fix(api): replace lone UTF-16 surrogates so strict JSON clients can sync (#262)\n- fix(build): drop bundle edition suffix before poetry version (#252)\n- fix(import): reject imports from cross-site origins (#232)\n- fix(deps): pin aw-core to upstream ActivityWatch master, not a fork commit (#229)\n- fix(import): keep bucket data and name from the export (#231)\n- fix(settings): store falsy values instead of deleting the key (#230)\n- fix(export): preserve legacy non-object event data in CSV (#208)\n- fix(query): cap events one query timeperiod may load (query_max_events) (#226)\n🔨 Misc (1)\n- perf: optimize heartbeat writes, queries, bucket listings, and exports (#173)\n(excluded 9 less relevant commits)\n📦 aw-server-rust\n🐛 Fixes (25)\nClick to expand\n- fix(transform): keep events nested in a longer event in filter_period_intersect (#930)\n- fix(transform): find_bucket picks the same prefix match regardless of bucket order (#939)\n- fix(transform): filter_period_intersect discards negative-duration events (#940)\n- fix(classify): limit delegated regex compilation size (#894)\n- fix(transform): sweep merge_subwatcher_fields windows instead of rescanning (#934)\n- fix(datastore): enforce foreign keys with system SQLite (#910)\n- fix(aw-server): stop a far-future event from poisoning write_lock (#904)\n- fix(query): don't cache queries that reassign TIMEINTERVAL (#901)\n- fix(hostcheck): validate the Host header on every loopback bind, not only 127.0.0.1 (#892)\n- fix(aw-sync): stop list-valued CLI flags from panicking (#876)\n- fix(datastore): commit an idle worker's open batch within the commit interval (#871)\n- fix(datastore): reject events whose id belongs to another bucket (#870)\n- fix(datastore): don't panic the worker on out-of-range CSV export bounds (#869)\n- fix(datastore): commit settings writes and deletes before acknowledgement (#828)\n- fix(models): out-of-range merged durations no longer panic (#902)\n- fix(query): make an unlexable character a parse error, not end of input (#898)\n- fix(aw-client): read host and port from aw-client.toml when the flags are absent (#896)\n- fix(query): errors instead of panics for non-finite numbers and function results; modulo by zero is a MathError (#881)\n- fix(api): reject negative-duration heartbeats and non-finite pulsetime (#885)\n- fix(server): close the read-only datastore handle on shutdown (#886)\n- fix(transform): prevent merge-key collisions between distinct groups (#880)\n- fix(query): don't cache results that miss a write made mid-request (#827)\n- fix(android): synchronize JNI logger initialization and declare greeting safety (#865)\n- fix(transform): skip contained zero markers without losing flood bridges (#858)\n- fix(aw-sync): retry a failed daemon sync cycle instead of exiting (#839)\n🔨 Misc (2)\n- test(api): guard heartbeat storage under concurrent callers (#867)\n- test(datastore): Close keeps every write acknowledged to racing writers (#840)\n(excluded 10 less relevant commits)\n📦 aw-webui\n✨ Features (14)\n- feat(activity): hide categories by default with a persisted exclude list (#1370)\n- feat(auth): prompt for the API key when the server returns 401 (#1369)\n- feat(footer): link 'ActivityWatch developers' to the contributors page (#1376)\n- feat(i18n): add Traditional Chinese (zh-TW) locale (#1357)\n- feat(activity): support host-attributed browser buckets in multidevice view (#1303)\n- feat(ui): explain tracking and present idle statuses in plain language (#1198)\n- feat(i18n): complete German translations for layout and language settings (#1306)\n- feat(stopwatch): store and edit per-event tag arrays (#1169)\n- feat(activity): make overlap priority visible and reorderable (#1196)\n- feat(notices): host non-urgent notices in one modal with a navbar bell (#1261)\n- feat(timeline): nest bucket rows under one collapsible row per host (#1291)\n- feat(calendar): render the canonical categorized stream, coloured by category (#1289)\n- feat(i18n): translate default category names in the categories sunburst (#1287)\n- feat(ui): rename timeline visualizations to Timebars and Timeline (#1299)\n🐛 Fixes (66)\nClick to expand\n- fix(categories): name the conflicting descendant when a subtree move is refused (#1437)\n- fix(categories): skip a category whose regex JS cannot compile instead of throwing (#1420)\n- fix(event-editor): block saving when the end is before the start (#1419)\n- fix(settings): retry settings reads cancelled by a view's shared-client abort (#1428)\n- fix(settings): serialize overlapping update() calls on any key (#1425)\n- fix(queries): apply multidevice category filter and hide after the host union (#1429)\n- fix(categories): validate the category edit modal's parent and name against the existing tree (#1422)\n- fix(query, activity): clear a stale run on saved-query load; give date pickers a working max (#1417)\n- fix(activity): reject \"default\" as a new view id (#1397)\n- fix(i18n): category picker placeholder says 'category', not 'tag' (#1432)\n- fix(activity): update date navigation across the reporting day boundary (#1395)\n- fix(auth): show a retry message after cancelling the API key prompt (#1394)\n- fix(i18n): translate the date picker's 'Selected date' screen-reader label (#1372)\n- fix(activity): name the fallback day in the heading for an unknown URL period (#1373)\n- fix(activity): avoid refreshes for unchanged device priority (#1361)\n- fix(categories): look up a category by its stored name before decoding (#1416)\n- fix(timeperiod): label weeks with the ISO week year and the week they mostly fall in (#1426)\n- fix(categorization): count each word and bigram once per event in findCommonPhrases (#1423)\n- fix(alerts): refuse a goal whose name is already in use (#1421)\n- fix(time): end a DST-gap day at the next day start in reports and Top Bucket Data (#1427)\n- fix(activity): refetch a period-usage period that was cached while still open (#1424)\n- fix(color): guard getTitleAttr against events missing url or file (#1418)\n- fix(categories): list Uncategorized once and translate the category filter (#1387)\n- fix(activity): fetch category history even when a load section fails (#1393)\n- fix(i18n): translate the Categorized row and watcher banner; keep the app locale after vis-timeline loads (#1346)\n- fix(activity): clear stale stopwatch/history and keep load sections independent (#1318)\n- fix(activity): don't call a past day 'today' in the uncategorized-time notice (#1371)\n- fix(categories): save typed scores as numbers and import numeric-string scores (#1355)\n- fix(categories): keep unsaved edits when using the embedded Category Builder (#1330)\n- fix(activity): end a DST-gap day where the next day starts (#1351)",
+      "release_notes_url": "https://github.com/ActivityWatch/activitywatch/releases/tag/v0.14.4",
+      "manifest_version": "1.28.0",
+      "manifest_dir": "manifests/a/ActivityWatch/ActivityWatch/0.14.4",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "inno",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.4/activitywatch-v0.14.4-windows-x86_64-setup.exe",
+          "host": "github.com",
+          "filename": "activitywatch-v0.14.4-windows-x86_64-setup.exe",
+          "sha256": "eb1437b1876fbb72907eec74abc4383c22ba64127a1f9cef422e0c0ec3a77cfa",
+          "product_code": "{F226B8F4-3244-46E6-901D-0CE8035423E4}_is1",
+          "elevation_requirement": "elevatesSelf",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "custom": "/CURRENTUSER"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_version": "0.14.4",
+              "product_code": "{F226B8F4-3244-46E6-901D-0CE8035423E4}_is1"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "inno",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.4/activitywatch-v0.14.4-windows-x86_64-setup.exe",
+          "host": "github.com",
+          "filename": "activitywatch-v0.14.4-windows-x86_64-setup.exe",
+          "sha256": "eb1437b1876fbb72907eec74abc4383c22ba64127a1f9cef422e0c0ec3a77cfa",
+          "product_code": "{F226B8F4-3244-46E6-901D-0CE8035423E4}_is1",
+          "elevation_requirement": "elevatesSelf",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "custom": "/ALLUSERS"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_version": "0.14.4",
+              "product_code": "{F226B8F4-3244-46E6-901D-0CE8035423E4}_is1"
+            }
+          ]
+        }
+      ]
+    },
     {
       "platform": "windows",
       "version": "0.14.3",
@@ -650,25 +717,25 @@
     },
     {
       "platform": "macos",
-      "version": "0.14.3",
+      "version": "0.14.4",
       "installers": [
         {
           "platform": "macos",
           "architecture": "x64",
           "type": "dmg",
-          "url": "https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.3/activitywatch-v0.14.3-macos-x86_64.dmg",
+          "url": "https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.4/activitywatch-v0.14.4-macos-x86_64.dmg",
           "host": "github.com",
-          "filename": "activitywatch-v0.14.3-macos-x86_64.dmg",
-          "sha256": "6560ab224e21f004cc8b1b9cf0db523810cf00477a04aab9d5baf831076d18fe"
+          "filename": "activitywatch-v0.14.4-macos-x86_64.dmg",
+          "sha256": "45864bb326398e1f8c544c9279c48c2923927458cf3b196cadc06c31b0588980"
         },
         {
           "platform": "macos",
           "architecture": "arm64",
           "type": "dmg",
-          "url": "https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.3/activitywatch-v0.14.3-macos-arm64.dmg",
+          "url": "https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.4/activitywatch-v0.14.4-macos-arm64.dmg",
           "host": "github.com",
-          "filename": "activitywatch-v0.14.3-macos-arm64.dmg",
-          "sha256": "5462f3b90f9e1c0352061888d5f041029abb2ccfbe05e42c6dc63d91ff26bd4a"
+          "filename": "activitywatch-v0.14.4-macos-arm64.dmg",
+          "sha256": "a155559a68db6d696f3f0c0969802d276713413959d445985e383ffabe923f4e"
         }
       ],
       "cask": {
@@ -702,16 +769,16 @@
       "source": "winget-pkgs",
       "platform": "windows",
       "repo": "https://github.com/microsoft/winget-pkgs",
-      "commit": "b7b8eee446e98255ff01080cede5642c71c8ef93",
-      "retrieved_at": "2026-11-20T13:21:47.759Z",
+      "commit": "a3d30f9b8382fffacc3c974e547ae5f1d117971f",
+      "retrieved_at": "2026-12-18T18:11:22.194Z",
       "path": "manifests/a/ActivityWatch/ActivityWatch"
     },
     {
       "source": "homebrew-cask",
       "platform": "macos",
       "repo": "https://github.com/Homebrew/homebrew-cask",
-      "commit": "eb30e54fc76f3b6d6b6cb026df6fef44718ed7f7",
-      "retrieved_at": "2026-11-20T13:21:47.759Z",
+      "commit": "a2400b7d404a3db7e848484fb6220e29b9b736e4",
+      "retrieved_at": "2026-12-18T18:11:22.194Z",
       "path": "Casks/a/activitywatch.rb",
       "api_url": "https://formulae.brew.sh/api/cask/activitywatch.json"
     }
