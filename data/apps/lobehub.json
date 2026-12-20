@@ -38,7 +38,7 @@
     "support": "https://github.com/lobehub/lobe-chat/issues",
     "bug_tracker": "https://github.com/lobehub/lobe-chat/issues",
     "privacy": "https://lobehub.com/privacy",
-    "release_notes": "https://github.com/lobehub/lobehub/releases/tag/v2.3.9",
+    "release_notes": "https://github.com/lobehub/lobehub/releases/tag/v2.3.11",
     "documentation": [
       {
         "label": "Docs",
@@ -58,15 +58,58 @@
     "source": "curated"
   },
   "latest_versions": {
-    "windows": "2.3.9",
-    "macos": "2.3.9"
+    "windows": "2.3.11",
+    "macos": "2.3.11"
   },
-  "last_updated": "2026-12-10",
+  "last_updated": "2026-12-20",
   "versions_total": {
-    "windows": 290,
+    "windows": 291,
     "macos": 1
   },
   "versions": [
+    {
+      "platform": "windows",
+      "version": "2.3.11",
+      "release_date": "2026-12-20",
+      "release_notes": "From PR #25401: https://github.com/lobehub/lobehub/pull/25401\n🚀 LobeHub Release (20261219)\nHotfix Scope: Desktop installers for the undelivered v2.3.10\nv2.3.10 shipped web and Docker, but Release Desktop Stable failed on all four platforms, so no desktop installers, S3 or Sparkle updates went out. This hotfix rebuilds the same product sources with a corrected Cloud pin.\n🐛 What's Fixed\n- Desktop Stable build — The Cloud commit v2.3.10 paired with (ee88b002) required every Sentry renderer entry in every renderer build pass. v2.3.10 builds the stream viewer in its own pass, so that pass failed with Sentry entry injection missed. The recovery pins Cloud 725347a8: ee88b002 plus only the cherry-picked fix that checks Sentry entries per build pass.\n⚙️ Upgrade\n- Desktop: Stable users receive the update through the normal updater once this release publishes.\n- Self-hosted: no schema or env changes. This commit is empty; the product sources match v2.3.10.\n👥 Owner\n@Innei\nSummary\nContribution source: AI-assisted\nRecovery path from .agents/skills/version-release/references/desktop-stable-sources.md (\"Recover an undelivered version as a new hotfix\"). The v2.3.10 source record is immutable and locked to ee88b002, so a rebuild of v2.3.10 can't take a new Cloud pin. The empty commit carries the recovery intent below (base = current main a138de54).\nHeads-up: merge with Merge or Squash, not rebase, so the merge's first parent stays a138de54. If main moves before merge, the recovery intent has to be regenerated.\nTest\n- \n  Tested locally\n- \n  Added/updated tests\n- \n  No tests needed\n- Reproduced the failure by driving the Cloud desktop Vite extension with the v2.3.10 stream-pass config (input: { stream }, command: build): at ee88b002, buildEnd throws Sentry entry injection missed for the desktop/popup/overlay entries, the same error as the failed run. At 725347a8, the stream entry is injected and buildEnd passes; the main renderer pass (main/overlay/popup) passes on both.\n- The cherry-pick applies cleanly and touches only scripts/cloud-desktop/vite.config.mts and its test.\n- Not run locally: the full packaged desktop build. The Desktop Release Sources check and Stable's overlay type check run on this PR and the release.\n- Acceptance: Not needed: release-pipeline recovery with no product source change (empty commit; product sources are identical to v2.3.10).\n🔗 Related Issue\nRelease Desktop Stable run 50318622994 (v2.3.10).",
+      "release_notes_url": "https://github.com/lobehub/lobehub/releases/tag/v2.3.11",
+      "manifest_version": "1.28.0",
+      "manifest_dir": "manifests/l/LobeHub/LobeHub/2.3.11",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "url": "https://github.com/lobehub/lobehub/releases/download/v2.3.11/LobeHub-2.3.11-setup.exe",
+          "host": "github.com",
+          "filename": "LobeHub-2.3.11-setup.exe",
+          "sha256": "5fef3ec0f4dd0853f52307f17ffcc5f89518555d18127e1bf31731acd58d98cb",
+          "product_code": "42d05a3d-6aaa-5911-87a9-5bf650cf7199",
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/currentuser"
+          },
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://github.com/lobehub/lobehub/releases/download/v2.3.11/LobeHub-2.3.11-setup.exe",
+          "host": "github.com",
+          "filename": "LobeHub-2.3.11-setup.exe",
+          "sha256": "5fef3ec0f4dd0853f52307f17ffcc5f89518555d18127e1bf31731acd58d98cb",
+          "product_code": "42d05a3d-6aaa-5911-87a9-5bf650cf7199",
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/allusers"
+          },
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
     {
       "platform": "windows",
       "version": "2.3.9",
@@ -4320,70 +4363,27 @@
       ]
     },
     {
-      "platform": "windows",
-      "version": "1.138.3",
-      "release_date": "2025-10-18",
-      "release_notes": "Released on 2025-10-18\n🐛 Bug Fixes\n- misc: Fix topic fetch not correct in custom agent.",
-      "release_notes_url": "https://github.com/lobehub/lobe-chat/releases/tag/v1.138.3",
-      "manifest_version": "1.10.0",
-      "manifest_dir": "manifests/l/LobeHub/LobeHub/1.138.3",
-      "installers": [
-        {
-          "platform": "windows",
-          "architecture": "x64",
-          "type": "nullsoft",
-          "scope": "user",
-          "url": "https://github.com/lobehub/lobe-chat/releases/download/v1.138.3/LobeHub-Beta-1.138.3-setup.exe",
-          "host": "github.com",
-          "filename": "LobeHub-Beta-1.138.3-setup.exe",
-          "sha256": "22085eb50f72a58d39e4ff60a82ea99ab3102e174f3258bbea238050d05e073d",
-          "product_code": "2076975c-e569-5439-b1ad-ecff760e8dd0",
-          "switches": {
-            "upgrade": "--updated",
-            "custom": "/currentuser"
-          },
-          "upgrade_behavior": "install"
-        },
-        {
-          "platform": "windows",
-          "architecture": "x64",
-          "type": "nullsoft",
-          "scope": "machine",
-          "url": "https://github.com/lobehub/lobe-chat/releases/download/v1.138.3/LobeHub-Beta-1.138.3-setup.exe",
-          "host": "github.com",
-          "filename": "LobeHub-Beta-1.138.3-setup.exe",
-          "sha256": "22085eb50f72a58d39e4ff60a82ea99ab3102e174f3258bbea238050d05e073d",
-          "product_code": "2076975c-e569-5439-b1ad-ecff760e8dd0",
-          "switches": {
-            "upgrade": "--updated",
-            "custom": "/allusers"
-          },
-          "upgrade_behavior": "install"
-        }
-      ]
-    },
-    {
       "platform": "macos",
-      "version": "2.3.9",
+      "version": "2.3.11",
       "installers": [
         {
           "platform": "macos",
           "architecture": "x64",
           "type": "zip",
-          "url": "https://github.com/lobehub/lobe-chat/releases/download/v2.3.9/LobeHub-2.3.9-mac.zip",
+          "url": "https://github.com/lobehub/lobe-chat/releases/download/v2.3.11/LobeHub-2.3.11-mac.zip",
           "host": "github.com",
-          "filename": "LobeHub-2.3.9-mac.zip",
-          "sha256": "04c1aa6ff12d654a997bff2763a092b37e586129b067827de3249949b2d45378",
+          "filename": "LobeHub-2.3.11-mac.zip",
+          "sha256": "b07a5dff680349712eb63fcc10ff90cf7941f6f9e37f0d71bff13491ac897e33",
           "min_os_version": "13"
         },
         {
           "platform": "macos",
           "architecture": "arm64",
           "type": "zip",
-          "url": "https://github.com/lobehub/lobe-chat/releases/download/v2.3.9/LobeHub-2.3.9-arm64-mac.zip",
+          "url": "https://github.com/lobehub/lobe-chat/releases/download/v2.3.11/LobeHub-2.3.11-arm64-mac.zip",
           "host": "github.com",
-          "filename": "LobeHub-2.3.9-arm64-mac.zip",
-          "sha256": "b5b53828b19758cbc5d01e57a9907b23c68c1d2d7ccbd13ef80c805d8ce2f619",
+          "filename": "LobeHub-2.3.11-arm64-mac.zip",
+          "sha256": "55e19aba8057d74503ad2c20bc0ab09bbf9b49ef5805127f3527082955698fbb",
           "min_os_version": "13"
         }
       ],
@@ -4422,16 +4422,16 @@
       "source": "winget-pkgs",
       "platform": "windows",
       "repo": "https://github.com/microsoft/winget-pkgs",
-      "commit": "484ad57ecd7111d0c83cb684590849409fe26304",
-      "retrieved_at": "2026-12-13T22:02:58.721Z",
+      "commit": "0e9d4377e0765a2f2380a90278df177d12809db1",
+      "retrieved_at": "2026-12-20T16:06:13.624Z",
       "path": "manifests/l/LobeHub/LobeHub"
     },
     {
       "source": "homebrew-cask",
       "platform": "macos",
       "repo": "https://github.com/Homebrew/homebrew-cask",
-      "commit": "599c9c7f4888cbb4b092fa4d8eb4c72bd2e590fb",
-      "retrieved_at": "2026-12-13T20:41:54.888Z",
+      "commit": "0c7c68f95b5977776b065f9796b58ecb1caf26b2",
+      "retrieved_at": "2026-12-20T16:06:13.624Z",
       "path": "Casks/l/lobehub.rb",
       "api_url": "https://formulae.brew.sh/api/cask/lobehub.json"
     }

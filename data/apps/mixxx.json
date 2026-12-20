@@ -24,7 +24,7 @@
     "publisher": "https://mixxx.org/",
     "support": "https://mixxx.org/support/",
     "privacy": "https://mixxx.org/privacy-policy/",
-    "release_notes": "https://mixxx.org/news/2026-03-27-mixxx-2_5_6-released",
+    "release_notes": "https://github.com/mixxxdj/mixxx/blob/HEAD/CHANGELOG.md#257-unreleased",
     "documentation": [
       {
         "label": "Manual",
@@ -47,15 +47,46 @@
     "source": "derived-from-license"
   },
   "latest_versions": {
-    "windows": "2.5.6",
-    "macos": "2.5.6"
+    "windows": "2.5.7",
+    "macos": "2.5.7"
   },
-  "last_updated": "2026-03-25",
+  "last_updated": "2026-12-19",
   "versions_total": {
-    "windows": 7,
+    "windows": 8,
     "macos": 1
   },
   "versions": [
+    {
+      "platform": "windows",
+      "version": "2.5.7",
+      "release_date": "2026-12-19",
+      "release_notes": "Controller Mappings\n- Allen & Heath Xone K3: Update midi mappings (backport #16453) #16496\n- Hercules DJControl Inpulse 500: fix Vinyl button, deck B Shift+Play and beat-align LED #17082\n- Numark DJ2GO2 Touch: fix bug with preview deck #16844\n- Numark Mixtrack 3: fix settings bool evaluation #16708\n- Pioneer DDJ-400: unmap headphones mixing knob #17121\n- Pioneer DDJ-SX: fix isuue with 2-deck skins #17477\n- Reloop Beatpad: Fix typo in group tags for ShiftBtn #17455\n- Vestax VCI-400: fix VU meters, midi.sendShortMsg() #16180\nController Backend\n- Fix brake in reverse playback #17295\n- Clear focus on the effect unit being switched away from #17071 #17070\nLibrary\n- Fix color column sorting for dirty tracks #16662\n- Fix relocate directory: remove old dir if new is child of a root dir #16203\n- Fix library scanner: allow resuming canceled scan by clearing hashes of unfinished dirs #16300 #16198\n- Fix missing tracks showing up in Hidden, Missing empty #16419\n- Adjust FocusWidget: GoToItem emulates Space key in WSearchRelatedTracksMenu #13282\n- Fixing last played time being wiped on history deletion #16178 #14427 #16911\n- Fix false-positive missing tracks #16685 #13533\n- Search: stop re-search when entering the search box #17471\n- Rekordbox: detect databases in hidden .PIONEER directory #16895 #16894\n- Rekordbox: fix empty USB device and first-open crash in the macOS sandbox #17441 #13624\n- Rekordbox: fix shade of red track color #17576\n- Rekordbox: fix importing loop cues #17578 #16986\n- Recordbox and Serato: fix empty library when sorting for key #17484 #17535\n- Track table header: throw warning when storing the state fails #17072\n- Row colors: fix missing opacity of track colors #17043 #17037 #17251\n- Row colors: fix missing library feedback when resetting the color of tracks #17170 #10241 #12758\n- Tracks view: enforce selection on cursor move with just one row and no selection #17273\n- Skip beat grid creation when importing a BPM without a valid sample rate #17282 16846\n- Track menu > Crates: Enter toggles checkbox #17320\n- Track header menu: fix Enter keypress behavior #17324\n- Fix hiding tracks when removing a music directory #17457 #14790\n- Don't lose the library directory when relinking it into itself #17561 #17560\n- Don't temporary hide the track rows when hiding is cancelled #17642 #17635\nEngine\n- EngineBuffer: Reset sample counter after indicator update #16245\n- Avoid spurious play control update #16912 #16910\n- Respect repeat in slip mode when enabled before slip, like looping #16982\n- Mixdown headphone and booth outputs in mono mode #17013 #16942\n- Clear Booth buffer if it is not used, to fix audible artefacts after disabling #17028\n- Don't reset beatloop_size to 1/32 when loop doesn't match any of the pre-defined sizes #16881 #16880\n- Fix Hotcue 350 hours before song start, caused by a race condition with quantize control #16743 #16320\nPreferences\n- Fix warning/violated debug assertion when opening Preferences (backport #16257) #16274\n- Color Preferences: avoid crash when saving palette after color row drag'n'drop #17228\n- DlgPrefWaveform: fix stray colon in OpenGL status #17409\nTarget support\n- Support Ubuntu Stonking 26.10 #16507 #16619 #16614\n- Retire Ubuntu Questing 25.10 #16780\n- Support Windows 11 25H2 #16401\n- Add Arch Linux build environment script #16594\n- Fix race condition in fonts-ubuntu check in Debian environment script #16575\n- Fix various warnings when using recent build environments #16537 #16514 #16592 #16368\n- Flatpak: fix building with Soundtouch, update to 2.4.1 #16720\n- Flatpak: prevent branches to delete each other #16779 #16810\n- Flatpak: generate public key from Github secrets. #17239 #17257\n- Ubuntu: fix upload to PPA #16990 #16981 #17107 #17124\n- Fix Linux X11 dock integration #17422 #16090\nMiscellaneous\n- macOS: fix system theme in preferences after switch rendering and icons #16661 #13643\n- macOS: request security scoped bookmark for files in imported playlists #16369\n- macOS: Discover both Effect and MusicEffect AudioUnits in one pass #16287\n- Fix killing Analysis worker threads during shutdown, possible data loss. #16064\n- MIDI: guard against null script engine in makeInputHandler #16003\n- FFmpeg: fix of gap bug fix #16439 #10464\n- FFmpeg: fix DEBUG_ASSERT when reading past the end #17096\n- FFmpeg: use the default AAC decoder and warn about known seeking issues. #17218\n- Fix flaky unittests test #16275 #17375 #12554 #16332 #16290 #16162 #16693 #17003 #17260 #17337 #17496 #10441\n- Run all tests #17058\n- Skins: Fix tiny battery icons #16801\n- Fix broadcasting using libshout-idjc >= 2.4.6, by using the correct usage flag #16816 #16783 #16592\n- Fix SoundSourceProxyTest.openEmptyFile on Qt 6.11.1 #17116\n- Speed up CI #17152 #17145 #17147 #17137 #17224 #17259 #17258 #17226\n- Fix warning when parsing macOs music xml #17084\n- Vinyl Control: fix reverse decoder for SWITCH_POLARITY timecodes #17242 #16259\n- Vinyl Control: fix vinyl control startup sample rate #17188\n- Fix MIDI learning wizard not showing up #17343 #17155\n- AnalyzerKey: only weight the global key over the analyzed part in fast analysis #17654 #17653",
+      "release_notes_url": "https://github.com/mixxxdj/mixxx/blob/HEAD/CHANGELOG.md#257-unreleased",
+      "manifest_version": "1.28.0",
+      "manifest_dir": "manifests/m/Mixxx/Mixxx/2.5.7",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://downloads.mixxx.org/releases/2.5.7/mixxx-2.5.7-win64.msi",
+          "host": "downloads.mixxx.org",
+          "filename": "mixxx-2.5.7-win64.msi",
+          "sha256": "48c27cc2724134e52f76384afb50daa69c91cdc0c27668b3b7e222cb5ce0fe26",
+          "product_code": "{E1AA3144-1885-4DFC-814D-18AA4DDE6236}",
+          "switches": {
+            "install_location": "INSTALL_ROOT=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "upgrade_code": "{921DC99C-4DCF-478D-B950-50685CB9E6BE}"
+            }
+          ]
+        }
+      ]
+    },
     {
       "platform": "windows",
       "version": "2.5.6",
@@ -282,25 +313,25 @@
     },
     {
       "platform": "macos",
-      "version": "2.5.6",
+      "version": "2.5.7",
       "installers": [
         {
           "platform": "macos",
           "architecture": "x64",
           "type": "dmg",
-          "url": "https://downloads.mixxx.org/releases/2.5.6/mixxx-2.5.6-macosintel.dmg",
+          "url": "https://downloads.mixxx.org/releases/2.5.7/mixxx-2.5.7-macosintel.dmg",
           "host": "downloads.mixxx.org",
-          "filename": "mixxx-2.5.6-macosintel.dmg",
-          "sha256": "2a4bfc0c5813edd6acdf042b519a8d81f414e44b03490e5a5faee2e28bcaa450"
+          "filename": "mixxx-2.5.7-macosintel.dmg",
+          "sha256": "346cb801278c51608ac53f379ca5decb3dd3422db03e24077e03809322bcd6d0"
         },
         {
           "platform": "macos",
           "architecture": "arm64",
           "type": "dmg",
-          "url": "https://downloads.mixxx.org/releases/2.5.6/mixxx-2.5.6-macosarm.dmg",
+          "url": "https://downloads.mixxx.org/releases/2.5.7/mixxx-2.5.7-macosarm.dmg",
           "host": "downloads.mixxx.org",
-          "filename": "mixxx-2.5.6-macosarm.dmg",
-          "sha256": "f724cd8b0048a60963f11694acbffb2438a89c1cf732117559ac3031f8486e27"
+          "filename": "mixxx-2.5.7-macosarm.dmg",
+          "sha256": "1b29d72d7cce0848c39291ecd492e26a24dbeabe658d7e04caabdad2aef8fd59"
         }
       ],
       "cask": {
@@ -331,16 +362,16 @@
       "source": "winget-pkgs",
       "platform": "windows",
       "repo": "https://github.com/microsoft/winget-pkgs",
-      "commit": "cfb57c8683c26a093b5e5463176d73278d64bf0b",
-      "retrieved_at": "2026-11-06T23:18:56.450Z",
+      "commit": "0e9d4377e0765a2f2380a90278df177d12809db1",
+      "retrieved_at": "2026-12-20T16:06:13.624Z",
       "path": "manifests/m/Mixxx/Mixxx"
     },
     {
       "source": "homebrew-cask",
       "platform": "macos",
       "repo": "https://github.com/Homebrew/homebrew-cask",
-      "commit": "dcaa56add9b3eb423fe6a1037d47d207d248cc23",
-      "retrieved_at": "2026-11-06T23:18:56.450Z",
+      "commit": "0c7c68f95b5977776b065f9796b58ecb1caf26b2",
+      "retrieved_at": "2026-12-20T16:06:13.624Z",
       "path": "Casks/m/mixxx.rb",
       "api_url": "https://formulae.brew.sh/api/cask/mixxx.json"
     }

@@ -49,17 +49,90 @@
     "source": "derived-from-license"
   },
   "latest_versions": {
-    "windows": "9.20.0",
+    "windows": "9.21.0",
     "macos": "9.21.0",
     "linux": "9.20.0"
   },
-  "last_updated": "2026-12-04",
+  "last_updated": "2026-12-18",
   "versions_total": {
-    "windows": 113,
+    "windows": 114,
     "macos": 1,
     "linux": 1
   },
   "versions": [
+    {
+      "platform": "windows",
+      "version": "9.21.0",
+      "release_date": "2026-12-18",
+      "release_notes": "New features\n- calibre now has native builds for Windows on ARM64\n- Cover grid: Add an option to render covers so they look more book like with a spine rounding and shadows in Preferences->Look & feel->Cover grid\n- Allow choosing the separator between the levels of hierarchical categories, for example \" / \" for values such as BISAC subject headings\n  Closes tickets: 2190925\n  The separator can be chosen per category in Preferences->Look & feel->Tag browser->Hierarchy and searching.\n- E-book viewer: Re-anchor highlights whose text has moved after the book was edited, and flag highlights whose text can no longer be found\n  Closes tickets: 1986618\n- Bulk metadata edit: Search & replace: Allow running a sequence of saved search/replaces in one go, with a preview\n  Closes tickets: 1859313\n- DjVu: Read covers from DjVu files, without needing any external tools. DJVU Input now joins paragraphs split by page breaks and hyphenated words\n- Content server: Virtual libraries in the sidebar now act as real virtual libraries, so the Tag browser and searching stay restricted to them\n  Closes tickets: 2191512\n- Comments editor and Book details popup: Add a find bar\n  Closes tickets: 2190831\n- AI: Add a backend for the free NVIDIA hosted models API\n- PDF Input: Put headings found by the reflow into the Table of Contents and do not put page breaks between adjacent headings\n- FB2 Output: Convert internal links, such as links to footnotes, and tables, instead of dropping them\n  Closes tickets: 1049878\n- DOCX Input: Support restarting footnote numbering in every section and number endnotes independently of footnotes\n  Closes tickets: 2051304\n- Edit book: Compare books: Add an option to ignore whitespace differences\n  Closes tickets: 2191718\n- Add a tweak to sort and group authors by name in the Tag browser\n  Closes tickets: 2191722\n- Cover generation: Shrink the text to fit\n  Closes tickets: 1982653\n- Match books dialog: Search the whole library instead of only the current Virtual library\n  Closes tickets: 1902971\n- Book list: When editing a date cell, Tab and Shift+Tab move between the parts of the date\n  Closes tickets: 1965788\n- Content server: Keep cover thumbnails across server restarts and generate them concurrently for faster browsing\n- Get books: Add the Fireside Folio store\n- macOS: calibre now requires macOS 15 (Sequoia) or newer\nBug fixes\n- Fix several path traversal vulnerabilities, including DOCX files with linked images being able to read arbitrary files\n- E-book viewer: Read aloud: Recover when the audio device is lost, for example when a Bluetooth headset goes to sleep, and fix some Piper voices being mispronounced\n- macOS: Fix the font selection dialog being broken on macOS 27\n- E-book viewer: Fix long taps not working on some touchscreens\n- Embedding metadata: Remove fields that were cleared in calibre from the book file for DOCX, ODT, MOBI, RTF, PDF, HTMLZ and TXTZ files\n- Edit book: Many fixes for the Compress images, Remove unused CSS, Manage fonts, Check spelling and Accessibility tools\n- Edit book: Update links in media overlays and srcset attributes when renaming files\n- Conversion: Fix EXIF orientation of JPEG images being lost when rescaling them and animated images losing their animation when resized\n- EPUB Output: Keep the original format of images when rescaling them, fixing WebP images being saved as JPEG\n- Kobo driver: Show a helpful error when the device database is corrupted instead of a UnicodeDecodeError\n  Closes tickets: 1936010\n- MTP driver: Delete the .sdr sidecar folder when deleting books from Kindles\n- Tag mapper: Fix rules not being applied to some of the tags produced by Split or Replace rules\n- Searching: Fix various issues with searches for values containing quotes, regular expressions and identifiers\n- News download: Fix a repeated or duplicate article causing all later articles in a section to be dropped\n- Template language: Fix various bugs in template functions\n- calibredb: Fix various bugs and improve validation of input in many commands\n- CHM Input: Use a new pure Python CHM reader instead of the unmaintained chmlib\nImproved news sources\n- The Hindu",
+      "manifest_version": "1.28.0",
+      "manifest_dir": "manifests/c/calibre/calibre/9.21.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://download.calibre-ebook.com/9.21.0/calibre-64bit-9.21.0.msi",
+          "host": "download.calibre-ebook.com",
+          "filename": "calibre-64bit-9.21.0.msi",
+          "sha256": "7cf0b104dc427adebd89284b6d3324da687be29a14a956ec734c14557d9d682c",
+          "product_code": "{90632ABF-5B58-497B-AC5D-C2B3A825672B}",
+          "switches": {
+            "install_location": "APPLICATIONFOLDER=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "calibre"
+          ],
+          "file_extensions": [
+            "azw",
+            "azw1",
+            "azw3",
+            "book",
+            "cb7",
+            "cbc",
+            "cbr",
+            "cbz",
+            "chm",
+            "djv",
+            "djvu",
+            "doc",
+            "docm",
+            "docx",
+            "epub",
+            "fb2",
+            "ibook",
+            "ibooks",
+            "imp",
+            "lrf",
+            "lrx",
+            "markdown",
+            "md",
+            "mobi",
+            "odt",
+            "opf",
+            "pdb",
+            "pml",
+            "pobi",
+            "prc",
+            "ps",
+            "rtf",
+            "shtml",
+            "text",
+            "tpz",
+            "txt",
+            "xhtml",
+            "xps"
+          ],
+          "apps_and_features": [
+            {
+              "upgrade_code": "{5DD881FF-756B-4097-9D82-8C0F11D521EA}"
+            }
+          ]
+        }
+      ]
+    },
     {
       "platform": "windows",
       "version": "9.20.0",
@@ -6689,51 +6762,6 @@
       ]
     },
     {
-      "platform": "windows",
-      "version": "6.9.0",
-      "release_date": "2022-11-25",
-      "release_notes_url": "https://calibre-ebook.com/whats-new",
-      "manifest_version": "1.2.0",
-      "manifest_dir": "manifests/c/calibre/calibre/6.9.0",
-      "installers": [
-        {
-          "platform": "windows",
-          "architecture": "x64",
-          "type": "wix",
-          "scope": "machine",
-          "url": "https://download.calibre-ebook.com/6.9.0/calibre-64bit-6.9.0.msi",
-          "host": "download.calibre-ebook.com",
-          "filename": "calibre-64bit-6.9.0.msi",
-          "sha256": "be9b029370e9ce75557a240e8e5375be04e1bbeffdf26a261f3527e3410aa163",
-          "product_code": "{FD4283DA-1E54-490D-B836-DD06AA5AB5DC}",
-          "min_os_version": "10.0.0.0",
-          "install_modes": [
-            "interactive",
-            "silent",
-            "silentWithProgress"
-          ],
-          "upgrade_behavior": "install",
-          "file_extensions": [
-            "azw",
-            "azw3",
-            "docx",
-            "epub",
-            "fb2",
-            "fbz",
-            "html",
-            "lit",
-            "mobi",
-            "odt",
-            "pdb",
-            "pdf",
-            "prc",
-            "rtf",
-            "txt"
-          ]
-        }
-      ]
-    },
-    {
       "platform": "macos",
       "version": "9.21.0",
       "installers": [
@@ -6826,8 +6854,8 @@
       "source": "winget-pkgs",
       "platform": "windows",
       "repo": "https://github.com/microsoft/winget-pkgs",
-      "commit": "02fb6a73cce437c8c5a035d6bd28b2615dae72d3",
-      "retrieved_at": "2026-12-04T20:38:22.976Z",
+      "commit": "0e9d4377e0765a2f2380a90278df177d12809db1",
+      "retrieved_at": "2026-12-20T16:06:13.624Z",
       "path": "manifests/c/calibre/calibre"
     },
     {

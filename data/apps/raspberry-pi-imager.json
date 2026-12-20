@@ -29,7 +29,7 @@
     "publisher": "https://github.com/raspberrypi",
     "support": "https://github.com/raspberrypi/rpi-imager/issues",
     "bug_tracker": "https://github.com/raspberrypi/rpi-imager/issues",
-    "release_notes": "https://github.com/raspberrypi/rpi-imager/releases/tag/v2.0.8",
+    "release_notes": "https://github.com/raspberrypi/rpi-imager/releases/tag/v2.1.0",
     "documentation": [
       {
         "label": "Raspberry Pi Documentation",
@@ -49,17 +49,49 @@
     "source": "derived-from-license"
   },
   "latest_versions": {
-    "windows": "2.0.8",
+    "windows": "2.1.0",
     "macos": "2.1.0",
     "linux": "2.1.0"
   },
-  "last_updated": "2026-04-08",
+  "last_updated": "2026-12-14",
   "versions_total": {
-    "windows": 26,
+    "windows": 27,
     "macos": 1,
     "linux": 1
   },
   "versions": [
+    {
+      "platform": "windows",
+      "version": "2.1.0",
+      "release_date": "2026-12-14",
+      "release_notes": "Privilege separation:\n- Imager now runs without administrator or root privileges, using a dedicated privileged helper for device I/O.\n- Elevation is requested only when required for writing.\n- Improved authentication and security between the application and privileged helper.\n- Improved write performance through shared memory and pipelined I/O.\n- Added CLI options for benchmarking and testing the privileged helper.\n\nWi-Fi:\n- Added WPA3 Personal (WPA3-only) network support.\n- Automatic detection of the connected network's security configuration.\n- Improved accessibility of Wi-Fi security selection.\n\nOS list and wizard:\n- Added support for operating system licence agreements.\n- Added support for operating systems requiring user account customisation.\n- Improved keyboard navigation and screen reader accessibility.\n- Improved storage selection, wizard navigation and customisation handling.\n- Release candidates now receive update notifications for final releases.\n\nWindows:\n- Automatic USB boot driver installation prompt when a compatible device is connected.\n- Silent installations skip USB driver installation to support unattended deployment (#1804).\n- Added /USBDRIVER=1 to explicitly enable driver installation during silent installations.\n- The installer launches Imager without elevated privileges.\n- Improved handling of removable drive volumes during writing.\n- Saved credentials are protected using Windows DPAPI.\n- Fixed registry-backed settings creating an unwanted directory.\n- Fixed access to custom images on domain-joined computers.\n- Restored Controlled Folder Access, access-denied and write-protection guidance.\n- Added Simplified Chinese installer and completed Traditional Chinese translation.\n\nBug fixes:\n- Corrected handling of drives with 4K logical sectors.\n- Corrected image padding and SHA-256 verification.\n- Fixed cache verification race conditions.\n- Improved drive access error reporting.\n- Improved detection of drive letter and mount point changes.\n- Improved Fastboot image writing and verification.\n\nCLI:\n- The --disable-eject option now applies only to the current session.\n- Improved ownership handling of settings files.\n\nBuild and dependencies:\n- Updated Qt to 6.12.0.\n- Updated curl to 8.23.0, libarchive to 3.8.11, zlib to 1.4 and protobuf to 36.2.\n- Added SPDX and CycloneDX software bills of materials (SBOMs).\n- Standardised release artefact filenames.\n- Removed unused Qt components.\n- Expanded automated security and privileged helper testing.",
+      "release_notes_url": "https://github.com/raspberrypi/rpi-imager/releases/tag/v2.1.0",
+      "manifest_version": "1.28.0",
+      "manifest_dir": "manifests/r/RaspberryPiFoundation/RaspberryPiImager/2.1.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "inno",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/raspberrypi/rpi-imager/releases/download/v2.1.0/imager_2.1.0.exe",
+          "host": "github.com",
+          "filename": "imager_2.1.0.exe",
+          "sha256": "4833209595c89ef260ab20b2d5d61a5d06db97c6da20b1bded893318f80bdf95",
+          "product_code": "{46C75BF3-E267-4834-AE1D-BEB77E05BFA1}_is1",
+          "elevation_requirement": "elevatesSelf",
+          "file_extensions": [
+            "img"
+          ],
+          "apps_and_features": [
+            {
+              "product_code": "{46C75BF3-E267-4834-AE1D-BEB77E05BFA1}_is1"
+            }
+          ]
+        }
+      ]
+    },
     {
       "platform": "windows",
       "version": "2.0.8",
@@ -813,8 +845,8 @@
       "source": "winget-pkgs",
       "platform": "windows",
       "repo": "https://github.com/microsoft/winget-pkgs",
-      "commit": "4fb5e09afe5262757b4b07ad5dd795814872e2e3",
-      "retrieved_at": "2026-11-11T13:29:00.282Z",
+      "commit": "0e9d4377e0765a2f2380a90278df177d12809db1",
+      "retrieved_at": "2026-12-20T16:06:13.624Z",
       "path": "manifests/r/RaspberryPiFoundation/RaspberryPiImager"
     },
     {
