@@ -213,12 +213,13 @@ For apps that ship only as files on a GitHub Releases page, with no winget manif
 - **Release notes:** the release's own text, with the Markdown markup stripped to plain text, plus its release page as the notes URL.
 - `node scripts/custom.mjs --only=<id>` re-reads one app.
 
-### Version feeds (Mercurial Tones Hub, Blink)
+### Version feeds (Mercurial Tones Hub, Blink, QueryOS)
 
 For apps whose publisher has a small JSON feed that names only the current version. The `version-feed` adapter (`scripts/sources/version-feed.mjs`) reads the version from the feed and fills it into known download addresses.
 
 - **Config:** `feeds.releases` (the JSON feed), `version_path` (where the version is, e.g. `["products", "blink", "stable"]`), optional `notes_path` and `date_path`, and `downloads`, one entry per file, with `{version}` in `url` where the publisher's address has it. Without a date in the feed, the release date is the day the publisher uploaded the file (`Last-Modified`).
 - **Earlier versions** stay listed when every address has `{version}` (Mercurial Tones Hub). With a fixed "latest" address (Blink), only the current version is listed.
+- **No feed at all (QueryOS):** `version_pattern` replaces `version_path`. `feeds.releases` is then a web page, and the pattern's first group is the version. When the download address does not end in the file's name, `filename` gives it (`{version}` is filled in), and the run fails if the server names a different file, for example because the page and the download are on different versions.
 - **Hashes:** the feeds have none, so verification computes them. A run fails, and the record stays as it is, when a download is missing.
 
 ### Supplement sources (JetBrains)

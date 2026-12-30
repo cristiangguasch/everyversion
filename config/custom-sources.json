@@ -1264,6 +1264,65 @@
           "purchase": "https://shop.mercurialtones.com/products/blink"
         }
       }
+    },
+    {
+      "id": "queryos",
+      "enabled": true,
+      "adapter": "version-feed",
+      "slug": "queryos",
+      "_note": "QueryOS has no release feed: the About page names the current version, and and queryos.co links to download/free on the publisher's workers.dev host, which serves the newest file. The same address with the version added serves that exact version (found by trying it, 2026-12-30; not documented by the publisher). 2026.12.3 was the only version it had then: 2026.12.0 to 2026.12.2 and every 2026.10 and 2026.11 number tried answered 404. The file name the server gives must carry the same version, or the run fails.",
+      "feeds": {
+        "releases": "https://queryos.co/about/"
+      },
+      "version_pattern": "Current version:\\s*(?:<[^>]+>\\s*)*(\\d+(?:\\.\\d+)+)",
+      "downloads": [
+        {
+          "platform": "macos",
+          "architecture": "universal",
+          "type": "dmg",
+          "url": "https://queryos-licensing.byadagi-shreyank.workers.dev/download/free/{version}",
+          "filename": "QueryOS-Free-{version}-universal.dmg",
+          "min_os_version": "12"
+        }
+      ],
+      "verification_label": "QueryOS publishes no checksums for its downloads. We download the file and compute its SHA-256 ourselves.",
+      "app": {
+        "name": "QueryOS",
+        "publisher": "Anantara Holding Private Limited",
+        "summary": "A database client and SQL editor for the Mac that connects to 23 SQL and NoSQL databases.",
+        "tags": [
+          "database",
+          "sql",
+          "database-client",
+          "sql-editor",
+          "postgresql",
+          "mysql",
+          "mongodb",
+          "redis"
+        ],
+        "pricing": "free-to-download",
+        "screenshots": [
+          {
+            "src": "https://queryos.co/assets/screens/grid.webp",
+            "caption": "The data grid, with a table open on a connection marked as production"
+          },
+          {
+            "src": "https://queryos.co/assets/screens/engines.webp",
+            "caption": "The New connection screen, with the databases QueryOS supports"
+          }
+        ],
+        "license": {
+          "name": "Proprietary (QueryOS Terms of Service)",
+          "url": "https://queryos.co/terms/"
+        },
+        "urls": {
+          "homepage": "https://queryos.co/",
+          "publisher": "https://queryos.co/about/",
+          "support": "https://queryos.co/contact/",
+          "privacy": "https://queryos.co/privacy/",
+          "purchase": "https://queryos.co/#pricing"
+        }
+      }
     }
   ]
 }

@@ -5,9 +5,13 @@
 // Config (config/custom-sources.json):
 //   "feeds": { "releases": "https://…/latest.json" }
 //   "version_path": ["version"]           where the version is in the feed
+//   "version_pattern": "\"v\": \"([\\d.]+)\""   instead of version_path, for a publisher without a feed: feeds.releases is then a web page,
+//                                         and the first group of this pattern is the version (QueryOS)
 //   "notes_path": ["notes"]               optional: release notes text
 //   "date_path": ["pub_date"]             optional: release date; without it, the day the publisher uploaded the file (Last-Modified)
-//   "downloads": [ { "platform", "architecture", "type", "url", "min_os_version"?, "variant"? } ]   "{version}" in a url is filled in
+//   "downloads": [ { "platform", "architecture", "type", "url", "min_os_version"?, "variant"?, "filename"? } ]   "{version}" in a url or filename is filled in.
+//                                         "filename" is for an address that does not end in the file's name; the name the server gives
+//                                         must then be the same, so a page and a download that disagree on the version fail the run
 //   "max_versions": 50
 //
 // Earlier versions: when every url has "{version}", each release keeps its own file, so the versions already in our record stay
@@ -43,9 +47,10 @@ async function head(url) {
 
 export async function fetchSource(cfg, ctx) {
   if (!Array.isArray(cfg.downloads) || !cfg.downloads.length) throw new Error('"downloads" needs at least one entry');
-  const feed = await ctx.getJson(cfg.feeds.releases);
-  const version = at(feed, cfg.version_path);
-  if (typeof version !== 'string' || !/^\d+(\.\d+)+([-+][\w.]+)?$/.test(version)) throw new Error(`no usable version at ${(cfg.version_path || []).join('.')} in the feed`);
+  const page = cfg.version_pattern ? await ctx.getText(cfg.feeds.releases) : null;
+  const feed = page === null ? await ctx.getJson(cfg.feeds.releases) : {};
+  const version = page === null ? at(feed, cfg.version_path) : new RegExp(cfg.version_pattern).exec(page)?.[1];
+  if (typeof version !== 'string' || !/^\d+(\.\d+)+([-+][\w.]+)?$/.test(version)) throw new Error(page === null ? `no usable version at ${(cfg.version_path || []).join('.')} in the feed` : `no usable version on ${cfg.feeds.releases} (version_pattern)`);
   const notes = at(feed, cfg.notes_path);
   const permanent = cfg.downloads.every((d) => d.url.includes('{version}'));
 
@@ -60,14 +65,18 @@ export async function fetchSource(cfg, ctx) {
     const installers = [];
     for (const d of rules) {
       const url = d.url.replaceAll('{version}', version);
-      uploaded.push(day((await head(url)).get('last-modified')));
+      const headers = await head(url);
+      const filename = d.filename?.replaceAll('{version}', version);
+      const served = /filename="?([^";]+)"?/i.exec(headers.get('content-disposition') || '')?.[1];
+      if (filename && served !== filename) throw new Error(`${url} serves ${served || 'a file without a name'}, expected ${filename}`);
+      uploaded.push(day(headers.get('last-modified')));
       installers.push({
         platform,
         architecture: d.architecture,
         type: d.type,
         url,
         host: new URL(url).hostname,
-        filename: new URL(url).pathname.split('/').pop(),
+        filename: filename || new URL(url).pathname.split('/').pop(),
         no_checksum: true,
         ...(d.min_os_version ? { min_os_version: String(d.min_os_version) } : {}),
         ...(d.variant ? { variant: d.variant } : {}),

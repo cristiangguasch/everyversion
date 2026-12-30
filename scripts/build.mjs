@@ -1762,7 +1762,7 @@ ${body.slice(body.indexOf('<script>\ndocument.addEventListener'))}`;
     '',
     `- Canonical page: ${canonical}`,
     `- Publisher: ${rec.publisher}`,
-    `- Latest: ${latestText}${rec.last_updated ? ` (Windows build released ${rec.last_updated})` : ''}`,
+    `- Latest: ${latestText}${rec.last_updated ? ` (${rec.platforms.includes('windows') ? 'Windows' : PLATFORM[rec.platforms[0]]} build released ${rec.last_updated})` : ''}`,
     `- Platforms: ${plats.map((p) => OS_NAME[p]).join(', ')}`,
     `- License: ${rec.license.name}${rec.license.url ? ` (${rec.license.url})` : ''}`,
     rec.pricing.status !== 'unknown' ? `- Price: ${PRICE_LABEL[rec.pricing.status]}` : '',
