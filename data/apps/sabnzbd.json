@@ -1,0 +1,1338 @@
+{
+  "schema_version": 2,
+  "slug": "sabnzbd",
+  "name": "SABnzbd",
+  "publisher": "The SABnzbd Team",
+  "author": "The SABnzbd Team",
+  "ids": {
+    "winget": "SABnzbdTeam.SABnzbd",
+    "homebrew_cask": "sabnzbd",
+    "flathub": "org.sabnzbd.sabnzbd"
+  },
+  "platforms": [
+    "windows",
+    "macos",
+    "linux"
+  ],
+  "summary": "SABnzbd is an Open Source Binary Newsreader written in Python.",
+  "tags": [
+    "binary-newsreader",
+    "python",
+    "usenet"
+  ],
+  "locale": "en-US",
+  "urls": {
+    "homepage": "https://sabnzbd.org/",
+    "publisher": "https://github.com/sabnzbd/sabnzbd",
+    "support": "https://github.com/sabnzbd/sabnzbd/issues",
+    "bug_tracker": "https://github.com/sabnzbd/sabnzbd/issues",
+    "release_notes": "https://github.com/sabnzbd/sabnzbd/releases/tag/5.2.0"
+  },
+  "license": {
+    "name": "GPL-2.0-or-later",
+    "url": "https://github.com/sabnzbd/sabnzbd/blob/HEAD/LICENSE.txt",
+    "spdx": "GPL-2.0-or-later",
+    "copyright": "(c) Copyright 2007-2021 by \"The SABnzbd-team\" <team@sabnzbd.org>",
+    "copyright_url": "https://github.com/sabnzbd/sabnzbd/blob/develop/LICENSE.txt"
+  },
+  "pricing": {
+    "status": "open-source",
+    "source": "derived-from-license"
+  },
+  "latest_versions": {
+    "windows": "5.2.0",
+    "macos": "5.2.1",
+    "linux": "5.2.1"
+  },
+  "last_updated": "2026-12-14",
+  "versions_total": {
+    "windows": 40,
+    "macos": 1,
+    "linux": 1
+  },
+  "versions": [
+    {
+      "platform": "windows",
+      "version": "5.2.0",
+      "release_date": "2026-12-14",
+      "release_notes": "Release Notes - SABnzbd 5.2.0\nThis release of SABnzbd contains several major improvements to the\ncore download and post-processing handling.\nAdditionally, several vulnerabilities were fixed. This also required extra\nrestrictions and the removal of some functionality for security reasons.\nNew features in 5.2.0\n- Downloaded data will be written directly to disk (if your hardware supports it),\n  which greatly reduces memory and CPU usage on systems with SSDs.\n  Additionally, several other download performance improvements were made.\n- par2cmdline is now incorporated in SABnzbd, resulting in several improvements:\n  - Files are checked against par2 while they download, so verification\n    no longer has to read them back from disk.\n  - Damaged files are repaired in place instead of writing a repaired copy.\n  - Multi-threading and memory usage are directly controlled by user limits.\n  - Improved support for Unicode filenames.\n- Search your indexers and add downloads directly from within SABnzbd.\n- Post-Processing, Pre-Queue and Notification Scripts no longer receive\n  command-line arguments. Use the SAB_* environment variables instead.\n  This prevents attackers from easily gaining remote code execution.\n- Download directories can no longer be inside the program directory.\n  This also prevents attackers from easily gaining remote code execution.\n- Unwanted Extension check now also runs on completed downloads.\n- Changed the internal web framework from CherryPy to Starlette.\n- Overview of Active Sessions is available when username and password are enabled.\n- Support single-number par2 files such as file.vol-01.par.\n- Updated the RSS overview page and added an option to download duplicate feed items,\n  for RSS feeds (like indexer carts) that only remove items once they are fetched.\n- Proxied requests are only allowed from hosts configured in xff_trusted_hosts.\n  This prevents requests through a reverse proxy from being trusted as local.\n- Template folder can no longer be configured manually, preventing abuse.\n- Several settings no longer require a restart after changing them.\n- Removed unused fields completeness, meta, series, id, and\n  script_log from the history API response. The script_log of a completed\n  download is now only available through the scriptlog API call.\n- Cached Public IPv4 address for 10 minutes to prevent abuse.\n- Windows/macOS: Updated Python to 3.15.2 and 7-Zip to 26.06.\n- Snap: Several build and runtime improvements.\nBug fixes in 5.2.0\n- Downloads with Repair priority would not always be at the top of the queue.\n- Failure to read one RSS URL would stop the whole readout instead of continuing to the next.\n- Prevent potential XSS in the History from malicious Script output (GHSA-rpwc-qfxm-7h2v)\n  or malicious NNTP responses (GHSA-c5x2-896f-g5g8).\n- Download names that look like URLs could escape the Download folder (GHSA-73q2-vw82-jr46).\n- Sorting allowed writing outside the Complete Directory through malicious metadata (GHSA-727m-c877-c8gf).\n- Correct articles_success to articles_failed in Server statistics API call.\n- Downloads could stall in case of unexpected server responses.\n- Remove empty folders left behind by deleted samples.\n- Stalled Unrar could freeze the post-processing queue.\n- Server charts could show data from the previous day.\n- File handles could remain open after a download completed.\n- Correctly handle HEAD responses during availability checks.\n- Deobfuscation of some sets of RAR files would be skipped.\n- Quota exceeded responses from news servers would be misinterpreted.\n- Downloads with missing articles and no par2 would not be marked as failed.\n- Removed optional orjson package due to lack of response on recent CVE.\n- macOS: Tray icon would not show on macOS 27.\n- macOS: Downloads could be unpacked twice due to different Unicode handling.\nUpgrade notices\n- Python 3.10 support will be dropped in SABnzbd 5.3.\n- You can directly upgrade from version 3.0.0 and newer.\n- Upgrading from older versions will require performing a Queue repair.\nCode Signing Policy\nWindows code signing is provided by SignPath.io using a SignPath Foundation certificate.\nAbout\nSABnzbd is an open-source cross-platform binary newsreader.\nIt simplifies the process of downloading from Usenet dramatically, thanks to its web-based\nuser interface and advanced built-in post-processing options that automatically verify, repair,\nextract and clean up posts downloaded from Usenet.\n(c) Copyright 2007-2026 by The SABnzbd-Team (sabnzbd.org)",
+      "release_notes_url": "https://github.com/sabnzbd/sabnzbd/releases/tag/5.2.0",
+      "manifest_version": "1.28.0",
+      "manifest_dir": "manifests/s/SABnzbdTeam/SABnzbd/5.2.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://github.com/sabnzbd/sabnzbd/releases/download/5.2.0/SABnzbd-5.2.0-win-setup.exe",
+          "host": "github.com",
+          "filename": "SABnzbd-5.2.0-win-setup.exe",
+          "sha256": "e7a633c4bf774aa615a8ae402d7f9d8928ef0efa6913e7090dcb9fae332668a7",
+          "product_code": "SABnzbd",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "publisher": "The SABnzbd-Team",
+              "product_code": "SABnzbd"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "zip",
+          "nested_type": "portable",
+          "url": "https://github.com/sabnzbd/sabnzbd/releases/download/5.2.0/SABnzbd-5.2.0-win64-bin.zip",
+          "host": "github.com",
+          "filename": "SABnzbd-5.2.0-win64-bin.zip",
+          "sha256": "04600154ed1e6ac54caf6cda5167a2c559b5464325881a1ee7b27e305bbc908f",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "zip",
+          "nested_type": "portable",
+          "url": "https://github.com/sabnzbd/sabnzbd/releases/download/5.2.0/SABnzbd-5.2.0-win-arm64-bin.zip",
+          "host": "github.com",
+          "filename": "SABnzbd-5.2.0-win-arm64-bin.zip",
+          "sha256": "946a628aac5439c6e61b68713cc71d17b879911574d6ac84b414584aec141e89",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "5.1.3",
+      "release_date": "2026-09-08",
+      "release_notes_url": "https://github.com/sabnzbd/sabnzbd/releases/tag/5.1.3",
+      "manifest_version": "1.28.0",
+      "manifest_dir": "manifests/s/SABnzbdTeam/SABnzbd/5.1.3",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://github.com/sabnzbd/sabnzbd/releases/download/5.1.3/SABnzbd-5.1.3-win-setup.exe",
+          "host": "github.com",
+          "filename": "SABnzbd-5.1.3-win-setup.exe",
+          "sha256": "136d8ef811677a1c65917f9e71afcc16f6b3d60f7294e426dac6210d4d186dc6",
+          "product_code": "SABnzbd",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "publisher": "The SABnzbd-Team",
+              "product_code": "SABnzbd"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "zip",
+          "nested_type": "portable",
+          "url": "https://github.com/sabnzbd/sabnzbd/releases/download/5.1.3/SABnzbd-5.1.3-win64-bin.zip",
+          "host": "github.com",
+          "filename": "SABnzbd-5.1.3-win64-bin.zip",
+          "sha256": "62733e427534a1afec6a64b89dd06253f1a3cf51cb189d980f4e759c04f8d7eb",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "zip",
+          "nested_type": "portable",
+          "url": "https://github.com/sabnzbd/sabnzbd/releases/download/5.1.3/SABnzbd-5.1.3-win-arm64-bin.zip",
+          "host": "github.com",
+          "filename": "SABnzbd-5.1.3-win-arm64-bin.zip",
+          "sha256": "22a738b294ea952fba8dde210eada5a57e6c16965a5d6a1fb1e29918a642af23",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "5.1.2",
+      "release_date": "2026-08-25",
+      "release_notes": "Release Notes - SABnzbd 5.1.2\nSABnzbd 5.1.1 and 5.1.2 resolved 3 serious vulnerabilities.\n\nCritical remote code execution vulnerability resolved in 5.1.2 (GHSA-rgqj-28c2-gxwp)\nYou are only affected if an untrusted party can reach the web interface.\nBy default, SABnzbd is only accessible from your own device and External internet access\nis set to No access. If either of those is still at its default, or if you use a proxy\nservice for authentication, you are not affected.\nIn version 5.1.1 and earlier, an attacker who can reach the web interface could bypass\nauthentication on configuration endpoints, even when SABnzbd is protected with a username\nand password. By changing SABnzbd's settings this way, an attacker could ultimately execute\narbitrary commands on the system running SABnzbd, with the same permissions as SABnzbd itself.\nThis also means that all information in SABnzbd would be exposed.\nSee GHSA-xrfq-jhgh-wqch below for actions and mitigations.\nMore information: https://sabnzbd.org/5-1-vulnerabilities\n\nHigh-severity path traversal vulnerability resolved in 5.1.2 (GHSA-75g3-96fr-7p2r)\nYou are affected if SABnzbd processes NZBs or downloads from a source you do not fully\ntrust, such as a public indexer.\nIn version 5.1.1 and earlier, a maliciously crafted PAR2 or SFV file inside a download\ncould cause SABnzbd to move downloaded content outside of the job's own folder during\npost-processing. By using this to plant a file in another job's internal administration,\nan attacker could ultimately execute arbitrary commands on the system running SABnzbd,\nwith the same permissions as SABnzbd itself.\nThe only mitigation is to update, there is no configuration change that prevents this.\nMore information: https://sabnzbd.org/5-1-vulnerabilities\n\nCritical authentication vulnerability resolved in 5.1.1 (GHSA-xrfq-jhgh-wqch)\nYou are only affected if an untrusted party can reach the web interface.\nBy default, SABnzbd is only accessible from your own device and External internet access\nis set to No access. If either of those is still at its default, or if you use a proxy\nservice for authentication, you are not affected.\nIf the SABnzbd login page is reachable from outside your network, an attacker could\nobtain a valid session in version 5.1.0 and earlier, even when SABnzbd is protected with\na username and password. This means that all information in SABnzbd would be exposed.\nIf you rely on the SABnzbd username and password to keep out other users on your\nnetwork or the internet, it is recommended that you change the following\nsensitive information after applying the update:\n- SABnzbd username and password.\n- SABnzbd API-key.\n- Usenet server passwords.\n- API-keys from indexers used within RSS-feeds.\n- Authentication information for notification services.\nIf you cannot update right away, the only mitigations are to ensure the web interface is not\nreachable by untrusted parties, or to lower External internet access to Full API or below.\nMore information: https://sabnzbd.org/5-1-vulnerabilities\n\nOther bug fixes in 5.1.2\n- RSS filters were not applied directly.\n\nOther bug fixes in 5.1.1\n- Styling cache issues could occur after updating.\n- RSS items were removed too eagerly from RSS-history after download.\n- The RSS-feed Clear Downloaded button did not do anything.\n\nChangelog 5.1.0\nThis release brings a fundamental improvement to \"Retry\": instead of\nre-downloading any files with missing data, only the articles that were actually\nmissing are fetched again. RSS got an overhaul under the hood, the interface is\nrefreshed, and we added quite a long list of long-requested features and bugfixes.\n\nNew features in 5.1.0\n- Refreshed the interface.\n- When Retrying a job, only the actually missing articles are tried again.\n  This only works for jobs downloaded in 5.1.0 (or newer).\n- RSS items are now stored in the database instead of on disk.\n- New RSS Age rule to filter jobs based on their age.\n- Downloaded RSS items are cleared from the RSS database after 3 days.\n- Added support for filename and path pattern matching to the Cleanup List.\n- Unwanted extensions will also be removed after unpacking.\n- Allow job setting changes directly from Extra queue columns.\n- Added support for unpacking .tar files during post-processing.\n- Improved anonymization of the logs when using Show Logging.\n- Added SAB_FILES environment variable to Post-processing scripts,\n  listing all files that resulted from the job.\n- New Servers will default to 16 connections instead of 8.\n- Use media duration as part of Ignore Samples detection.\n- Added option to (auto) sort the queue by Remaining Percentage.\n- Improved support for screen readers.\n- Parsing of header-encrypted RARs will use significantly fewer resources.\n- Add Ayatana AppIndicator tray support on GNOME.\n- Removed redundant INSTALL.txt file.\n- Dropped support for Python 3.9.\n- Windows and macOS: Updated Python to 3.14.6, Unrar to 7.23 and 7zip to 26.02.\n\nBug fixes in 5.1.0\n- Prevent incorrect warnings about non-writeable directories.\n- Files unrelated to job could get removed by the Cleanup List logic.\n- Prevent path traversal in orphaned job APIs.\n- Disk Full errors from unrar were not handled gracefully during unpacking.\n- Memory leak could occur during article decoding.\n- In containers (like Docker), the Article Cache could exceed the memory limit.\n- Diskspace checks would be too strict when unpacking to different disk.\n- Prevent deadlock when a second signal arrives during shutdown procedure.\n- Verification using SFV-checks could fail, even though files were correct.\n- Don't log Warning during clean shutdowns.\n- Windows: Uninstall would not remove Settings or Windows Service.\n- Windows: Warn for OS-limit if more than 1024 connections are configured.\n- macOS: AppleDouble files could result in failures in Moving stage.\n- macOS: Restarting the application resulted in Terminal window.\n- macOS: Included par2cmdline-turbo will now use all available CPU-features.\n\nUpgrade notices\n- You can directly upgrade from version 3.0.0 and newer.\n- Upgrading from older versions will require performing a Queue repair.\n\nKnown problems and solutions\n- Read ISSUES.txt or https://sabnzbd.org/wiki/introduction/known-issues\n\nCode Signing Policy\nWindows code signing is provided by SignPath.io using a SignPath Foundation certificate.\n\nAbout\nSABnzbd is an open-source cross-platform binary newsreader.\nIt simplifies the process of downloading from Usenet dramatically, thanks to its web-based\nuser interface and advanced built-in post-processing options that automatically verify, repair,\nextract and clean up posts downloaded from Usenet.\n(c) Copyright 2007-2026 by The SABnzbd-Team (sabnzbd.org)",
+      "release_notes_url": "https://github.com/sabnzbd/sabnzbd/releases/tag/5.1.2",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/s/SABnzbdTeam/SABnzbd/5.1.2",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://github.com/sabnzbd/sabnzbd/releases/download/5.1.2/SABnzbd-5.1.2-win-setup.exe",
+          "host": "github.com",
+          "filename": "SABnzbd-5.1.2-win-setup.exe",
+          "sha256": "fce78f1e9d2018c78467420840c7e218b0f5163c8681744ec626072383afaa4c",
+          "product_code": "SABnzbd",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "publisher": "The SABnzbd-Team",
+              "product_code": "SABnzbd"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "zip",
+          "nested_type": "portable",
+          "url": "https://github.com/sabnzbd/sabnzbd/releases/download/5.1.2/SABnzbd-5.1.2-win64-bin.zip",
+          "host": "github.com",
+          "filename": "SABnzbd-5.1.2-win64-bin.zip",
+          "sha256": "0a48cc87023f054130758a114158e0f17f32152e8ff9158eef49cf73be04be46",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "zip",
+          "nested_type": "portable",
+          "url": "https://github.com/sabnzbd/sabnzbd/releases/download/5.1.2/SABnzbd-5.1.2-win-arm64-bin.zip",
+          "host": "github.com",
+          "filename": "SABnzbd-5.1.2-win-arm64-bin.zip",
+          "sha256": "d4e97523efaae00f8c51ff2098eeb947ccf017616b7fac499c1ff60ff6894bc2",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "5.0.4",
+      "release_date": "2026-06-11",
+      "release_notes": "Release Notes - SABnzbd 5.0.4\nIn this fifth major release of SABnzbd, we included:\n- Smarter (and potentially faster) downloads with NNTP Pipelining and Direct Write.\n- Reliability gains from a reworked cache and safer processing.\n- A significant number of bug fixes and platform updates.\nFeatures and bug fixes in 5.0.4\n- RSS feed modifications no longe require clicking Apply Filters.\n- Fixed RSS priority handling.\n- Server Test could block the queue.\n- Use reduced progress bar width in Compact layout.\n- Replaced unreliable directory access check.\n- Prevent crash in idle-jobs check.\n- Jobs with invalid date would show as Fetching.\n- Windows and macOS: Updated Python to 3.14.5 and Unrar to 7.22.\nFeatures and bug fixes in 5.0.1, 5.0.2 and 5.0.3\n- Fetching NZB's failed on new installations.\n- Queue entries from older versions now load correctly after upgrading.\n- nzo_id now uses GUIDs to prevent duplicates.\n- Updating to 5.0 now succeeds even when duplicate nzo_id values exist.\n- URL fetching no longer crashes when duplicate jobs are present.\n- Default RSS priority is now applied correctly.\n- Duplicate filenames no longer cause queue stalls.\n- IPv6 binding now works correctly for the Web interface.\n- The On queue finish action now executes reliably.\n- Saving the post-processing queue no longer throws errors.\n- Directory creation now handles existing directories gracefully.\n- Windows and macOS: Updated Unrar to 7.21 and 7zip to 26.01.\nNew features in 5.0.0\n- Added support for NNTP Pipelining which eliminates idle waiting between\n  requests, significantly improving speeds on high-latency connections.\n  Read more here: https://sabnzbd.org/wiki/advanced/nntp-pipelining\n  New servers will have Articles per request set to 2 by default.\n  Existing servers need to be manually changed to use NNTP Pipelining.\n- Implemented Direct Write to optimize assembly of downloaded files.\n  Read more here: https://sabnzbd.org/wiki/advanced/direct-write\n- Post-processing scripts will always be executed, even for failed jobs.\n  Make sure to check the status of the job in your scripts!\n- Removed Special setting empty_postproc as it is no longer needed.\n- Complete redesign of article cache.\n- Improved disk speed measurement in Status window.\n- Reduced delays between jobs during post-processing.\n- Improved handling of disks getting full.\n- Diskspace check will now include Category-specific folders.\n- If a download only contains .nzb files, the new downloads\n  will include the name of the original download.\n- No longer show tracebacks in the browser, only in the logs.\n- Dropped support for Python 3.8.\n- Windows: Added Windows ARM (portable) release.\n- Windows and macOS: Added HTML version of the Release Notes.\n- Windows and macOS: Updated Python to 3.14.4, Unrar to 7.20,\n  par2cmdline-turbo to 1.4 and 7zip to 26.00.\nBug fixes in 5.0.0\n- Check before download could get stuck or fail to reject.\n- Several stability changes for the core download process.\n- If only par2 files were missing, jobs could get incorrectly aborted.\n- No error was shown in case NZB upload failed.\n- Correct mobile layout if Full Width is enabled.\n- Handle passwords that exceed Unrar's password limit.\n- Aborted Direct Unpack could result in no files being unpacked.\n- Encrypted RAR detection could sometimes fail.\n- Unwanted extension check was unreliable on passworded downloads.\n- No longer exclusively lock all directory operations.\n- Improved handling of non-NFC unicode filenames.\n- Sorting of files inside jobs was inconsistent.\n- Linux: No longer break test-data in the release package.\n- Windows: Tray icon disappears after Explorer restart.\n- macOS: Slow to start on some network setups.\nChanges to default settings for new installations in 5.0.0\n- Default Minimum Free Space for Temporary Download Folder set to 500M.\n- Enabled verify_xff_header setting by default.\nUpgrade notices\n- You can directly upgrade from version 3.0.0 and newer.\n- Upgrading from older versions will require performing a Queue repair.\n- Downgrading from version 4.2.0 or newer to 3.7.2 or older will require\n  performing a Queue repair due to changes in the internal data format.\nKnown problems and solutions\n- Read ISSUES.txt or https://sabnzbd.org/wiki/introduction/known-issues\nCode Signing Policy\nWindows code signing is provided by SignPath.io using a SignPath Foundation certificate.\nAbout\nSABnzbd is an open-source cross-platform binary newsreader.\nIt simplifies the process of downloading from Usenet dramatically, thanks to its web-based\nuser interface and advanced built-in post-processing options that automatically verify, repair,\nextract and clean up posts downloaded from Usenet.\n(c) Copyright 2007-2026 by The SABnzbd-Team (sabnzbd.org)",
+      "release_notes_url": "https://github.com/sabnzbd/sabnzbd/releases/tag/5.0.4",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/s/SABnzbdTeam/SABnzbd/5.0.4",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/sabnzbd/sabnzbd/releases/download/5.0.4/SABnzbd-5.0.4-win-setup.exe",
+          "host": "github.com",
+          "filename": "SABnzbd-5.0.4-win-setup.exe",
+          "sha256": "76b214fe1c2a65eeadb01e97a2afaca00bc52bdb6abf49e0f7a643451bfb2ad1",
+          "product_code": "SABnzbd",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "publisher": "The SABnzbd-Team",
+              "product_code": "SABnzbd"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "5.0.3",
+      "release_date": "2026-05-15",
+      "release_notes": "Release Notes - SABnzbd 5.0.3\nIn this fifth major release of SABnzbd, we included:\n- Smarter (and potentially faster) downloads with NNTP Pipelining and Direct Write.\n- Reliability gains from a reworked cache and safer processing.\n- A significant number of bug fixes and platform updates.\nFeatures and bug fixes in 5.0.1, 5.0.2 and 5.0.3\n- Fetching NZB's failed on new installations.\n- Queue entries from older versions now load correctly after upgrading.\n- nzo_id now uses GUIDs to prevent duplicates.\n- Updating to 5.0 now succeeds even when duplicate nzo_id values exist.\n- URL fetching no longer crashes when duplicate jobs are present.\n- Default RSS priority is now applied correctly.\n- Duplicate filenames no longer cause queue stalls.\n- IPv6 binding now works correctly for the Web interface.\n- The On queue finish action now executes reliably.\n- Saving the post-processing queue no longer throws errors.\n- Directory creation now handles existing directories gracefully.\n- Windows and macOS: Updated Unrar to 7.21 and 7zip to 26.01.\nNew features in 5.0.0\n- Added support for NNTP Pipelining which eliminates idle waiting between\n  requests, significantly improving speeds on high-latency connections.\n  Read more here: https://sabnzbd.org/wiki/advanced/nntp-pipelining\n  New servers will have Articles per request set to 2 by default.\n  Existing servers need to be manually changed to use NNTP Pipelining.\n- Implemented Direct Write to optimize assembly of downloaded files.\n  Read more here: https://sabnzbd.org/wiki/advanced/direct-write\n- Post-processing scripts will always be executed, even for failed jobs.\n  Make sure to check the status of the job in your scripts!\n- Removed Special setting empty_postproc as it is no longer needed.\n- Complete redesign of article cache.\n- Improved disk speed measurement in Status window.\n- Reduced delays between jobs during post-processing.\n- Improved handling of disks getting full.\n- Diskspace check will now include Category-specific folders.\n- If a download only contains .nzb files, the new downloads\n  will include the name of the original download.\n- No longer show tracebacks in the browser, only in the logs.\n- Dropped support for Python 3.8.\n- Windows: Added Windows ARM (portable) release.\n- Windows and macOS: Added HTML version of the Release Notes.\n- Windows and macOS: Updated Python to 3.14.4, Unrar to 7.20,\n  par2cmdline-turbo to 1.4 and 7zip to 26.00.\nBug fixes in 5.0.0\n- Check before download could get stuck or fail to reject.\n- Several stability changes for the core download process.\n- If only par2 files were missing, jobs could get incorrectly aborted.\n- No error was shown in case NZB upload failed.\n- Correct mobile layout if Full Width is enabled.\n- Handle passwords that exceed Unrar's password limit.\n- Aborted Direct Unpack could result in no files being unpacked.\n- Encrypted RAR detection could sometimes fail.\n- Unwanted extension check was unreliable on passworded downloads.\n- No longer exclusively lock all directory operations.\n- Improved handling of non-NFC unicode filenames.\n- Sorting of files inside jobs was inconsistent.\n- Linux: No longer break test-data in the release package.\n- Windows: Tray icon disappears after Explorer restart.\n- macOS: Slow to start on some network setups.\nChanges to default settings for new installations in 5.0.0\n- Default Minimum Free Space for Temporary Download Folder set to 500M.\n- Enabled verify_xff_header setting by default.\nUpgrade notices\n- You can directly upgrade from version 3.0.0 and newer.\n- Upgrading from older versions will require performing a Queue repair.\n- Downgrading from version 4.2.0 or newer to 3.7.2 or older will require\n  performing a Queue repair due to changes in the internal data format.\nKnown problems and solutions\n- Read ISSUES.txt or https://sabnzbd.org/wiki/introduction/known-issues\nCode Signing Policy\nWindows code signing is provided by SignPath.io using a SignPath Foundation certificate.\nAbout\nSABnzbd is an open-source cross-platform binary newsreader.\nIt simplifies the process of downloading from Usenet dramatically, thanks to its web-based\nuser interface and advanced built-in post-processing options that automatically verify, repair,\nextract and clean up posts downloaded from Usenet.\n(c) Copyright 2007-2026 by The SABnzbd-Team (sabnzbd.org)",
+      "release_notes_url": "https://github.com/sabnzbd/sabnzbd/releases/tag/5.0.3",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/s/SABnzbdTeam/SABnzbd/5.0.3",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/sabnzbd/sabnzbd/releases/download/5.0.3/SABnzbd-5.0.3-win-setup.exe",
+          "host": "github.com",
+          "filename": "SABnzbd-5.0.3-win-setup.exe",
+          "sha256": "fd865911eb87ebae89127cafb099ca0b636bc11213d248fc94843eff5c8deea1",
+          "product_code": "SABnzbd",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "publisher": "The SABnzbd-Team",
+              "product_code": "SABnzbd"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "4.5.5",
+      "release_date": "2025-10-24",
+      "release_notes": "Release Notes - SABnzbd 4.5.5\nBug fixes and changes in 4.5.5\n- macOS: Failed to start on versions of macOS older than 11.\n  Python 3.14 dropped support for macOS 10.13 and 10.14.\n  Because of that macOS 10.15 is required to run 4.5.5.\nBug fixes and changes in 4.5.4\nNew Features\n- History details now includes option to mark job as Completed.\n- Quota notifications available for all notification services.\n  - Sends alerts at 75%, 90%, and 100% quota usage.\n- Multi-Operations now supports Move to Top/Bottom.\n- New outgoing_nntp_ip option to bind outgoing NNTP connections to specific IP address.\nImprovements\n- Setup wizard now requires successful Server Test before proceeding.\n- Anime episode notation S04 - 10 now supported for Sorting and Duplicate Detection.\n- Multi-Operations: Play/Resume button unselects on second click for better usability.\n- Unrar now handles renaming of invalid characters on Windows filesystem.\n- Switched from vendored sabnzbd.rarfile module to rarfile>=4.2.\n- Warning displayed when removing all Orphaned jobs (clears Temporary Download folder).\nBug Fixes\n- Active connections counter in Status window now updates correctly.\n- Job setting changes during URL-grabbing no longer ignored.\n- Incomplete .par2 file parsing no longer leaves files behind.\n- Local IPv4 address now detectable when using Socks5 proxy.\n- Server configuration changes no longer show Failure message during page reload.\nPlatform-Specific\n- Linux: Make Windows compatible automatically enabled when needed.\n- Windows: Executables are now signed using SignPath Foundation certificate.\n- Windows: Can now start SABnzbd directly from installer.\n- Windows and macOS: Binaries now use Python 3.14.\nBug fixes and changes in 4.5.3\n- Remember if Permanently delete was previously checked.\n- All available IP-addresses will be included when selecting the fastest.\n- Pre-queue script rejected NZBs were sometimes reported as URL Fetching failed.\n- RSS Next scan time was not adjusted after manual Read All Feeds Now.\n- Prevent renaming of .cbr files during verification.\n- If --disable-file-log was enabled, Show Logging would crash.\n- API: Added time_added, timestamp of when the job was added to the queue.\n- API: History output could contain duplicate items.\n- Snap: Updated packages and changed build process for reliability.\n- macOS: Repair would fail on macOS 10.13 High Sierra.\n- Windows: Unable to start on Windows 8.\n- Windows: Updated Unrar to 7.13, which resolves CVE-2025-8088.\nBug fixes and changes in 4.5.2\n- Added Tab and Shift+Tab navigation to move between rename fields in queue.\n- Invalid cookies of other services could result in errors.\n- Internet Bandwidth test could be stuck in infinite loop.\n- RSS readout did not ignore torrent alternatives.\n- Prowl and Pushover settings did not load correctly.\n- Renamed osx to macos internally.\n- API: Removed B post-fix from quota and left_quota fields in queue.\n- Windows: Support more languages in the installer.\n- Windows and macOS: Updated par2cmdline-turbo to 1.3.0 and Unrar to 7.12.\nBug fixes and changes in 4.5.1\n- Correct platform detection on Linux.\n- The From SxxEyy RSS filters did not always work.\n- Windows and macOS: Update Unrar to 7.11.\nNew features in 4.5.0\n- Improved failure detection by downloading additional par2 files right away.\n- Added more diagnostic information about the system.\n- Use XFF headers for login validation if verify_xff_header is enabled.\n- Added Turkish translation (by @cardpuncher).\n- Added unrar_parameters option to supply custom Unrar parameters.\n- Windows: Removed MultiPar support.\n- Windows and macOS: Updated Python to 3.13.2, 7zip to 24.09,\n  Unrar to 7.10 and par2cmdline-turbo to 1.2.0.\nBug fixes since 4.4.0\n- Handle filenames that exceed maximum filesystem lengths.\n- Directly decompress gzip responses when retrieving NZB's.\nUpgrade notices\n- Direct upgrade supported from version 3.0.0 and newer.\n- Older versions require performing a Queue repair after upgrading.\nKnown problems and solutions\n- Read ISSUES.txt or https://sabnzbd.org/wiki/introduction/known-issues\nCode Signing Policy\nWindows code signing is provided by SignPath.io using a SignPath Foundation certificate.\nAbout\nSABnzbd is an open-source cross-platform binary newsreader.\nIt simplifies the process of downloading from Usenet dramatically, thanks to its web-based\nuser interface and advanced built-in post-processing options that automatically verify, repair,\nextract and clean up posts downloaded from Usenet.\n(c) Copyright 2007-2025 by The SABnzbd-Team (sabnzbd.org)",
+      "release_notes_url": "https://github.com/sabnzbd/sabnzbd/releases/tag/4.5.5",
+      "manifest_version": "1.10.0",
+      "manifest_dir": "manifests/s/SABnzbdTeam/SABnzbd/4.5.5",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/sabnzbd/sabnzbd/releases/download/4.5.5/SABnzbd-4.5.5-win-setup.exe",
+          "host": "github.com",
+          "filename": "SABnzbd-4.5.5-win-setup.exe",
+          "sha256": "e4647b560c4da581f4bb9275891a26f927601f424061738b0de51f1e52da1e0d",
+          "product_code": "SABnzbd",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "SABnzbd 4.5.5",
+              "publisher": "The SABnzbd-Team",
+              "product_code": "SABnzbd"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "4.5.4",
+      "release_date": "2025-10-22",
+      "release_notes": "Release Notes - SABnzbd 4.5.4\nBug fixes and changes in 4.5.4\nNew Features\n- History details now includes option to mark job as Completed.\n- Quota notifications available for all notification services.\n  - Sends alerts at 75%, 90%, and 100% quota usage.\n- Multi-Operations now supports Move to Top/Bottom.\n- New outgoing_nntp_ip option to bind outgoing NNTP connections to specific IP address.\nImprovements\n- Setup wizard now requires successful Server Test before proceeding.\n- Anime episode notation S04 - 10 now supported for Sorting and Duplicate Detection.\n- Multi-Operations: Play/Resume button unselects on second click for better usability.\n- Unrar now handles renaming of invalid characters on Windows filesystem.\n- Switched from vendored sabnzbd.rarfile module to rarfile>=4.2.\n- Warning displayed when removing all Orphaned jobs (clears Temporary Download folder).\nBug Fixes\n- Active connections counter in Status window now updates correctly.\n- Job setting changes during URL-grabbing no longer ignored.\n- Incomplete .par2 file parsing no longer leaves files behind.\n- Local IPv4 address now detectable when using Socks5 proxy.\n- Server configuration changes no longer show Failure message during page reload.\nPlatform-Specific\n- Linux: Make Windows compatible automatically enabled when needed.\n- Windows: Executables are now signed using SignPath Foundation certificate.\n- Windows: Can now start SABnzbd directly from installer.\n- Windows and macOS: Binaries now use Python 3.14.\nBug fixes and changes in 4.5.3\n- Remember if Permanently delete was previously checked.\n- All available IP-addresses will be included when selecting the fastest.\n- Pre-queue script rejected NZBs were sometimes reported as URL Fetching failed.\n- RSS Next scan time was not adjusted after manual Read All Feeds Now.\n- Prevent renaming of .cbr files during verification.\n- If --disable-file-log was enabled, Show Logging would crash.\n- API: Added time_added, timestamp of when the job was added to the queue.\n- API: History output could contain duplicate items.\n- Snap: Updated packages and changed build process for reliability.\n- macOS: Repair would fail on macOS 10.13 High Sierra.\n- Windows: Unable to start on Windows 8.\n- Windows: Updated Unrar to 7.13, which resolves CVE-2025-8088.\nBug fixes and changes in 4.5.2\n- Added Tab and Shift+Tab navigation to move between rename fields in queue.\n- Invalid cookies of other services could result in errors.\n- Internet Bandwidth test could be stuck in infinite loop.\n- RSS readout did not ignore torrent alternatives.\n- Prowl and Pushover settings did not load correctly.\n- Renamed osx to macos internally.\n- API: Removed B post-fix from quota and left_quota fields in queue.\n- Windows: Support more languages in the installer.\n- Windows and macOS: Updated par2cmdline-turbo to 1.3.0 and Unrar to 7.12.\nBug fixes and changes in 4.5.1\n- Correct platform detection on Linux.\n- The From SxxEyy RSS filters did not always work.\n- Windows and macOS: Update Unrar to 7.11.\nNew features in 4.5.0\n- Improved failure detection by downloading additional par2 files right away.\n- Added more diagnostic information about the system.\n- Use XFF headers for login validation if verify_xff_header is enabled.\n- Added Turkish translation (by @cardpuncher).\n- Added unrar_parameters option to supply custom Unrar parameters.\n- Windows: Removed MultiPar support.\n- Windows and macOS: Updated Python to 3.13.2, 7zip to 24.09,\n  Unrar to 7.10 and par2cmdline-turbo to 1.2.0.\nBug fixes since 4.4.0\n- Handle filenames that exceed maximum filesystem lengths.\n- Directly decompress gzip responses when retrieving NZB's.\nUpgrade notices\n- Direct upgrade supported from version 3.0.0 and newer.\n- Older versions require performing a Queue repair after upgrading.\nKnown problems and solutions\n- Read ISSUES.txt or https://sabnzbd.org/wiki/introduction/known-issues\nCode Signing Policy\nWindows code signing is provided by SignPath.io using a SignPath Foundation certificate.\nAbout\nSABnzbd is an open-source cross-platform binary newsreader.\nIt simplifies the process of downloading from Usenet dramatically, thanks to its web-based\nuser interface and advanced built-in post-processing options that automatically verify, repair,\nextract and clean up posts downloaded from Usenet.\n(c) Copyright 2007-2025 by The SABnzbd-Team (sabnzbd.org)",
+      "release_notes_url": "https://github.com/sabnzbd/sabnzbd/releases/tag/4.5.4",
+      "manifest_version": "1.10.0",
+      "manifest_dir": "manifests/s/SABnzbdTeam/SABnzbd/4.5.4",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/sabnzbd/sabnzbd/releases/download/4.5.4/SABnzbd-4.5.4-win-setup.exe",
+          "host": "github.com",
+          "filename": "SABnzbd-4.5.4-win-setup.exe",
+          "sha256": "e6af7bf76a2d6de84d92ceab9e0f94e2715b1e729201c79ac9e14f1246b7c605",
+          "product_code": "SABnzbd",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "SABnzbd 4.5.4",
+              "publisher": "The SABnzbd-Team",
+              "product_code": "SABnzbd"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "4.5.3",
+      "release_date": "2025-08-25",
+      "release_notes_url": "https://github.com/sabnzbd/sabnzbd/releases/tag/4.5.3",
+      "manifest_version": "1.10.0",
+      "manifest_dir": "manifests/s/SABnzbdTeam/SABnzbd/4.5.3",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/sabnzbd/sabnzbd/releases/download/4.5.3/SABnzbd-4.5.3-win-setup.exe",
+          "host": "github.com",
+          "filename": "SABnzbd-4.5.3-win-setup.exe",
+          "sha256": "af2a6f07e5c2a11e07ed2b408eb6a384aea8deead3194f90830b0fe72aa7168f",
+          "product_code": "SABnzbd",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "publisher": "The SABnzbd-Team",
+              "product_code": "SABnzbd"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "4.5.2",
+      "release_date": "2025-07-09",
+      "release_notes_url": "https://github.com/sabnzbd/sabnzbd/releases/tag/4.5.2",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/s/SABnzbdTeam/SABnzbd/4.5.2",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/sabnzbd/sabnzbd/releases/download/4.5.2/SABnzbd-4.5.2-win-setup.exe",
+          "host": "github.com",
+          "filename": "SABnzbd-4.5.2-win-setup.exe",
+          "sha256": "099310e378371e9053312056320a785e9996fd19f05aaa1565c6ca556363374f",
+          "product_code": "SABnzbd",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "publisher": "The SABnzbd-Team",
+              "product_code": "SABnzbd"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "4.5.1",
+      "release_date": "2025-04-11",
+      "release_notes": "Release Notes - SABnzbd 4.5.1\nBug fixes and changes in 4.5.1\n- Correct platform detection on Linux.\n- The From SxxEyy RSS filters did not always work.\n- Windows and macOS: Update Unrar to 7.11.\nNew features in 4.5.0\n- Improved failure detection by downloading additional par2 files right away.\n- Added more diagnostic information about the system.\n- Use XFF headers for login validation if verify_xff_header is enabled.\n- Added Turkish translation (by @cardpuncher).\n- Added unrar_parameters option to supply custom Unrar parameters.\n- Windows: Removed MultiPar support.\n- Windows and macOS: Updated Python to 3.13.2, 7zip to 24.09,\n  Unrar to 7.10 and par2cmdline-turbo to 1.2.0.\nBug fixes since 4.4.0\n- Handle filenames that exceed maximum filesystem lengths.\n- Directly decompress gzip responses when retrieving NZB's.\nUpgrade notices\n- You can directly upgrade from version 3.0.0 and newer.\n- Upgrading from older versions will require performing a Queue repair.\n- Downgrading from version 4.2.0 or newer to 3.7.2 or older will require\n  performing a Queue repair due to changes in the internal data format.\nKnown problems and solutions\n- Read ISSUES.txt or https://sabnzbd.org/wiki/introduction/known-issues\nAbout\nSABnzbd is an open-source cross-platform binary newsreader.\nIt simplifies the process of downloading from Usenet dramatically, thanks to its web-based\nuser interface and advanced built-in post-processing options that automatically verify, repair,\nextract and clean up posts downloaded from Usenet.\n(c) Copyright 2007-2025 by The SABnzbd-Team (sabnzbd.org)",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/s/SABnzbdTeam/SABnzbd/4.5.1",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/sabnzbd/sabnzbd/releases/download/4.5.1/SABnzbd-4.5.1-win-setup.exe",
+          "host": "github.com",
+          "filename": "SABnzbd-4.5.1-win-setup.exe",
+          "sha256": "f8959682d25d6f3d208148e1512159956e74922b4ce892b2cb2cdab9d0dd06b6",
+          "product_code": "SABnzbd",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "publisher": "The SABnzbd-Team",
+              "product_code": "SABnzbd"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "4.5.0",
+      "release_date": "2025-03-30",
+      "release_notes_url": "https://github.com/sabnzbd/sabnzbd/releases/tag/4.5.0",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/s/SABnzbdTeam/SABnzbd/4.5.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://github.com/sabnzbd/sabnzbd/releases/download/4.5.0/SABnzbd-4.5.0-win-setup.exe",
+          "host": "github.com",
+          "filename": "SABnzbd-4.5.0-win-setup.exe",
+          "sha256": "62f121480e898fbda7d6a35439d5c4b68a776797e55da0c1aa4a7686993e3a9d",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "4.4.1",
+      "release_date": "2024-12-20",
+      "release_notes_url": "https://github.com/sabnzbd/sabnzbd/releases/tag/4.4.1",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/s/SABnzbdTeam/SABnzbd/4.4.1",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://github.com/sabnzbd/sabnzbd/releases/download/4.4.1/SABnzbd-4.4.1-win-setup.exe",
+          "host": "github.com",
+          "filename": "SABnzbd-4.4.1-win-setup.exe",
+          "sha256": "cd4868a22158f03366da4436d461498bcc1085ec779346459dbc20cb56039a3b",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "4.4.0",
+      "release_date": "2024-12-09",
+      "release_notes_url": "https://github.com/sabnzbd/sabnzbd/releases/tag/4.4.0",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/s/SABnzbdTeam/SABnzbd/4.4.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://github.com/sabnzbd/sabnzbd/releases/download/4.4.0/SABnzbd-4.4.0-win-setup.exe",
+          "host": "github.com",
+          "filename": "SABnzbd-4.4.0-win-setup.exe",
+          "sha256": "808b66b524df6a99ef2808591702ed0245d0ec175b8d02acc9a6a7d136bd7f86",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "4.3.3",
+      "release_date": "2024-08-21",
+      "release_notes": "Release Notes - SABnzbd 4.3.3\nThis is the third bug fix release of SABnzbd 4.3.0.Bug fixes and changes since 4.3.2\n- Reduced chance of jobs getting stuck at 99%.\n- Prevent crash in case of invalid articles.\n- Correct handling of empty or Default category when adding a job.\n- History API-output could contain inconsistent variable types.\n- Skip external IPv6 check if only link local addresses are available.\n- Shortened timeouts when resolving addresses during checks.\n- Windows: Could not repair or extract on ARM platforms.\n- Windows: Add file version information to installer.\nBug fixes and changes since 4.3.1\n- Added Special option disable_archive for jobs to always be permanently deleted.\n- Specific AppRise notifications could fail to send.\n- Update of the article decoder core (rapidyenc).\n- Windows: After some time the interface would no longer load.\n- Windows: Custom shortcuts would be removed by the installer.\n- Windows/macOS: Updated Unrar to 7.01 and 7zip to 24.05.\nKey changes since 4.2.0\n- Archive:\n    - When jobs are removed from the History, they are moved to the Archive.\n    - Keep your History clean and still be able to reliably use Duplicate Detection.\n- Apprise Integrated:\n    - Send notifications using Apprise to almost any notification service.\n    - Supported notifications: \n    - Notification Script SABnzbd-notify.py is no longer needed.\n- Added IPv6-staging option:\n    - Enable ipv6_staging in Config - Specials to get additional IPv6 features:\n        - Add IPv6 hostnames during address selection.\n        - Internet Bandwidth is measured separately for IPv4 and IPv6.\n- Other:\n    - The text output format is removed from the API, json is the default.\n    - Handling of multiple inputs to several API methods was improved.\n    - File browser dialog is available to select file paths in the Config.\n    - Users will be warned if they configure an Indexer as a Server.\n    - Added SAB_API_KEY and SAB_API_URL to script environment variables.\n    - Windows/macOS: Updated Python to 3.12.3, Multipar to v1.3.3.2,\nUnrar to 7.00 and 7zip to 24.03.\nBug fixes since 4.2.0\n- Incorrect warnings of unknown status codes could be thrown.\n- Watched Folder would not work if Socks5 proxy was active.\n- Prevent crash on invalid Server Expiration Date.\n- Windows: Installer could create duplicate shortcuts.\nUpgrade notices\n- You can directly upgrade from version 3.0.0 and newer.\n- Upgrading from older versions will require performing a Queue repair.\n- Downgrading from version 4.2.0 or newer to 3.7.2 or older will require\nperforming a Queue repair due to changes in the internal data format.\nKnown problems and solutions\n- Read ISSUES.txt or https://sabnzbd.org/wiki/introduction/known-issues\nAbout\nSABnzbd is an open-source cross-platform binary newsreader.\nIt simplifies the process of downloading from Usenet dramatically, thanks to its web-based\nuser interface and advanced built-in post-processing options that automatically verify, repair,\nextract and clean up posts downloaded from Usenet.(c) Copyright 2007-2024 by The SABnzbd-Team (sabnzbd.org)",
+      "release_notes_url": "https://github.com/sabnzbd/sabnzbd/releases/tag/4.3.3",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/s/SABnzbdTeam/SABnzbd/4.3.3",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://github.com/sabnzbd/sabnzbd/releases/download/4.3.3/SABnzbd-4.3.3-win-setup.exe",
+          "host": "github.com",
+          "filename": "SABnzbd-4.3.3-win-setup.exe",
+          "sha256": "018aedb8f5e11bc72cac27e1ad967cebdc2824c57d78becc00c4b67af9fdd104",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "4.3.2",
+      "release_date": "2024-05-29",
+      "release_notes": "Release Notes - SABnzbd 4.3.2\nThis is the second bug fix release of SABnzbd 4.3.0.Bug fixes and changes since 4.3.1\n- Added Special option disable_archive for jobs to always be permanently deleted.\n- Specific AppRise notifications could fail to send.\n- Update of the article decoder core (rapidyenc).\n- Windows: After some time the interface would no longer load.\n- Windows: Custom shortcuts would be removed by the installer.\n- Windows/macOS: Updated Unrar to 7.01 and 7zip to 24.05.\nKey changes since 4.2.0\n- Archive:\n    - When jobs are removed from the History, they are moved to the Archive.\n    - Keep your History clean and still be able to reliably use Duplicate Detection.\n- Apprise Integrated:\n    - Send notifications using Apprise to almost any notification service.\n    - Supported notifications: \n    - Notification Script SABnzbd-notify.py is no longer needed.\n- Added IPv6-staging option:\n    - Enable ipv6_staging in Config - Specials to get additional IPv6 features:\n        - Add IPv6 hostnames during address selection.\n        - Internet Bandwidth is measured separately for IPv4 and IPv6.\n- Other:\n    - The text output format is removed from the API, json is the default.\n    - Handling of multiple inputs to several API methods was improved.\n    - File browser dialog is available to select file paths in the Config.\n    - Users will be warned if they configure an Indexer as a Server.\n    - Added SAB_API_KEY and SAB_API_URL to script environment variables.\n    - Windows/macOS: Updated Python to 3.12.3, Multipar to v1.3.3.2,\nUnrar to 7.00 and 7zip to 24.03.\nBug fixes since 4.2.0\n- Incorrect warnings of unknown status codes could be thrown.\n- Watched Folder would not work if Socks5 proxy was active.\n- Prevent crash on invalid Server Expiration Date.\n- Windows: Installer could create duplicate shortcuts.\nUpgrade notices\n- You can directly upgrade from version 3.0.0 and newer.\n- Upgrading from older versions will require performing a Queue repair.\n- Downgrading from version 4.2.0 or newer to 3.7.2 or older will require\nperforming a Queue repair due to changes in the internal data format.\nKnown problems and solutions\n- Read ISSUES.txt or https://sabnzbd.org/wiki/introduction/known-issues\nAbout\nSABnzbd is an open-source cross-platform binary newsreader.\nIt simplifies the process of downloading from Usenet dramatically, thanks to its web-based\nuser interface and advanced built-in post-processing options that automatically verify, repair,\nextract and clean up posts downloaded from Usenet.(c) Copyright 2007-2024 by The SABnzbd-Team (sabnzbd.org)",
+      "release_notes_url": "https://github.com/sabnzbd/sabnzbd/releases/tag/4.3.2",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/s/SABnzbdTeam/SABnzbd/4.3.2",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://github.com/sabnzbd/sabnzbd/releases/download/4.3.2/SABnzbd-4.3.2-win-setup.exe",
+          "host": "github.com",
+          "filename": "SABnzbd-4.3.2-win-setup.exe",
+          "sha256": "f8a5b05d797de72d3a39ddf8db9df0a55f6775aa1647178bc0561776d16d5026",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "4.3.1",
+      "release_date": "2024-05-04",
+      "release_notes": "Release Notes - SABnzbd 4.3.1\nThis is the first bug fix release of SABnzbd 4.3.0.Key changes since 4.2.0\n- Archive:\n    - When jobs are removed from the History, they are moved to the Archive.\n    - Keep your History clean and still be able to reliably use Duplicate Detection.\n- Apprise Integrated:\n    - Send notifications using Apprise to almost any notification service.\n    - Supported notifications: \n    - Notification Script SABnzbd-notify.py is no longer needed.\n- Added IPv6-staging option:\n    - Enable ipv6_staging in Config - Specials to get additional IPv6 features:\n        - Add IPv6 hostnames during address selection.\n        - Internet Bandwidth is measured separately for IPv4 and IPv6.\n- Other:\n    - The text output format is removed from the API, json is the default.\n    - Handling of multiple inputs to several API methods was improved.\n    - File browser dialog is available to select file paths in the Config.\n    - Users will be warned if they configure an Indexer as a Server.\n    - Added SAB_API_KEY and SAB_API_URL to script environment variables.\n    - Windows/macOS: Updated Python to 3.12.3, Multipar to v1.3.3.2,\nUnrar to 7.00 and 7zip to 24.03.\nBug fixes since 4.2.0\n- Incorrect warnings of unknown status codes could be thrown.\n- Watched Folder would not work if Socks5 proxy was active.\n- Prevent crash on invalid Server Expiration Date.\n- Windows: Installer could create duplicate shortcuts.\nUpgrade notices\n- You can directly upgrade from version 3.0.0 and newer.\n- Upgrading from older versions will require performing a Queue repair.\n- Downgrading from version 4.2.0 or newer to 3.7.2 or older will require\nperforming a Queue repair due to changes in the internal data format.\nKnown problems and solutions\n- Read ISSUES.txt or https://sabnzbd.org/wiki/introduction/known-issues\nAbout\nSABnzbd is an open-source cross-platform binary newsreader.\nIt simplifies the process of downloading from Usenet dramatically, thanks to its web-based\nuser interface and advanced built-in post-processing options that automatically verify, repair,\nextract and clean up posts downloaded from Usenet.(c) Copyright 2007-2024 by The SABnzbd-Team (sabnzbd.org)",
+      "release_notes_url": "https://github.com/sabnzbd/sabnzbd/releases/tag/4.3.1",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/s/SABnzbdTeam/SABnzbd/4.3.1",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://github.com/sabnzbd/sabnzbd/releases/download/4.3.1/SABnzbd-4.3.1-win-setup.exe",
+          "host": "github.com",
+          "filename": "SABnzbd-4.3.1-win-setup.exe",
+          "sha256": "c6e04e8a527911dfa637cbc514fd8de8631f2731383b5f252c1f86528be48e0c",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "4.3.0",
+      "release_date": "2024-05-01",
+      "release_notes": "Release Notes - SABnzbd 4.3.0\nKey changes since 4.2.0\n- Archive:\n    - When jobs are removed from the History, they are moved to the Archive.\n    - Keep your History clean and still be able to reliably use Duplicate Detection.\n- Apprise Integrated:\n    - Send notifications using Apprise to almost any notification service.\n    - Supported notifications: \n    - Notification Script SABnzbd-notify.py is no longer needed.\n- Added IPv6-staging option:\n    - Enable ipv6_staging in Config - Specials to get additional IPv6 features:\n        - Add IPv6 hostnames during address selection.\n        - Internet Bandwidth is measured separately for IPv4 and IPv6.\n- Other:\n    - The text output format is removed from the API, json is the default.\n    - Handling of multiple inputs to several API methods was improved.\n    - File browser dialog is available to select file paths in the Config.\n    - Users will be warned if they configure an Indexer as a Server.\n    - Added SAB_API_KEY and SAB_API_URL to script environment variables.\n    - Windows/macOS: Updated Python to 3.12.3, Multipar to v1.3.3.2,\nUnrar to 7.00 and 7zip to 24.03.\nBug fixes since 4.2.0\n- Incorrect warnings of unknown status codes could be thrown.\n- Watched Folder would not work if Socks5 proxy was active.\n- Prevent crash on invalid Server Expiration Date.\n- Windows: Installer could create duplicate shortcuts.\nUpgrade notices\n- You can directly upgrade from version 3.0.0 and newer.\n- Upgrading from older versions will require performing a Queue repair.\n- Downgrading from version 4.2.0 or newer to 3.7.2 or older will require\nperforming a Queue repair due to changes in the internal data format.\nKnown problems and solutions\n- Read ISSUES.txt or https://sabnzbd.org/wiki/introduction/known-issues\nAbout\nSABnzbd is an open-source cross-platform binary newsreader.\nIt simplifies the process of downloading from Usenet dramatically, thanks to its web-based\nuser interface and advanced built-in post-processing options that automatically verify, repair,\nextract and clean up posts downloaded from Usenet.(c) Copyright 2007-2024 by The SABnzbd-Team (sabnzbd.org)",
+      "release_notes_url": "https://github.com/sabnzbd/sabnzbd/releases/tag/4.3.0",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/s/SABnzbdTeam/SABnzbd/4.3.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://github.com/sabnzbd/sabnzbd/releases/download/4.3.0/SABnzbd-4.3.0-win-setup.exe",
+          "host": "github.com",
+          "filename": "SABnzbd-4.3.0-win-setup.exe",
+          "sha256": "c563b5f1daedababf34ab4a47d381be0066de751f4d997cd520522b400c218c9",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "4.2.3",
+      "release_date": "2024-03-11",
+      "release_notes": "Release Notes - SABnzbd 4.2.3\nThis is the third bug-fix release of SABnzbd 4.2.0.Bug-fixes and changes since 4.2.2:\n- Bug-fixes:\n    - Handle new status code for missing articles, which would result in timeouts.\nThis specifically affects Giganews and its resellers.\n    - Retry of failed job would not use the password provided.\n    - Optimize database handling in order to prevent locking errors.\n    - macOS: System standby after finishing the queue would not always work.\n- Changes:\n    - Remove Send Group option for Servers.\nBug-fixes and changes since 4.2.1:\n- Bug-fixes:\n    - RSS readout could result in a crash if Duplicate Detection was enabled.\n    - Passwords were not always correctly parsed.\n    - Warnings could show even if helpful_warnings was disabled.\n    - Duplicate Detection would trigger again on URLs if they were resumed.\n    - Windows: Fatal crash could occur if ran as Service or on older Windows versions.\n- Changes:\n    - Parsing of filenames from the NZB was extended to allow more exotic formatting.\n    - Windows: Installer will automatically shutdown SABnzbd if it is running.\nBug-fixes and changes since 4.2.0:\n- Bug-fixes:\n    - New downloads did not appear in the History after the update to 4.2.0.\n- Changes:\n    - The external IPv6-address is shown, instead of the internal address.\n    - Windows: Network drives as Download Folder are no longer blocked, only warned against.\nKey changes since 4.1.0\n- Duplicate detection workflow overhaul:\n    - Series Duplicate Detection was replaced by Smart Duplicate Detection\nthat can also detect Movie and Daily Show duplicates.\n    - Additionally, duplicates will also be detected if they are still in the queue.\n    - More information: https://sabnzbd.org/wiki/duplicate-detection\n- Interface changes:\n    - Added ability to filter the Queue and History by status.\n    - RSS-feed that provided the download is shown in History details.\n    - macOS/Windows 10 & 11: Added Open Folder button to Job/Queue finished notifications.\nClicking any type of notification will now open a browser with SABnzbd.\n- Performance and usability improvements:\n    - Numerous smaller performance improvements were made.\n    - Server IP-address selection was optimized.\n    - The Internet Bandwidth test was made more reliable.\n    - macOS/Windows: Updated to Python 3.12 and par2cmdline-turbo v1.1.1.\n- Configuration changes:\n    - The On queue finish script is now set in Switches.\n    - Reduced recursive unpacking to 2 levels, instead of 5.\n    - Duplicate detection related Pre-queue script input parameters were removed.\nYou will need to update your Pre-queue script.\nMore information: https://sabnzbd.org/wiki/configuration/4.2/scripts/pre-queue-scripts\n    - Stricter check if Complete Folder is inside Download Folder.\n    - Windows: Prevent use of network drive as Download Folder.\nBug fixes since 4.1.0\n- Fixed an issue where the multi-select option in the queue was not working for some users.\n- Prevented a crash that would occur during the saving of configuration settings.\n- Jobs with larger articles could stall the queue for several minutes.\n- Ensured that server warnings are always displayed to users.\n- If weblogging was enabled, output was also written to regular log.\n- Fixed an issue where removing a failed download from the History could break active downloads.\nUpgrade notices\n- You can directly upgrade from version 3.0.0 and newer.\n- Upgrading from older versions will require performing a Queue repair.\n- Downgrading from version 4.2.0 or newer to 3.7.2 or older will require\nperforming a Queue repair due to changes in the internal data format.\nKnown problems and solutions\n- Read ISSUES.txt or https://sabnzbd.org/wiki/introduction/known-issues\nAbout\nSABnzbd is an open-source cross-platform binary newsreader.\nIt simplifies the process of downloading from Usenet dramatically, thanks to its web-based\nuser interface and advanced built-in post-processing options that automatically verify, repair,\nextract and clean up posts downloaded from Usenet.(c) Copyright 2007-2024 by The SABnzbd-Team (sabnzbd.org)",
+      "release_notes_url": "https://github.com/sabnzbd/sabnzbd/releases/tag/4.2.3",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/s/SABnzbdTeam/SABnzbd/4.2.3",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://github.com/sabnzbd/sabnzbd/releases/download/4.2.3/SABnzbd-4.2.3-win-setup.exe",
+          "host": "github.com",
+          "filename": "SABnzbd-4.2.3-win-setup.exe",
+          "sha256": "a3da78df09a34a1758e67e4c5d9ca5563da6826762c504c654c15cb0b978167b",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "4.2.2",
+      "release_date": "2024-01-31",
+      "release_notes": "Release Notes - SABnzbd 4.2.2\nThis is the second bug-fix release of SABnzbd 4.2.0.Bug-fixes and changes since 4.2.1:\n- Bug-fixes:\n    - RSS readout could result in a crash if Duplicate Detection was enabled.\n    - Passwords were not always correctly parsed.\n    - Warnings could show even if helpful_warnings was disabled.\n    - Duplicate Detection would trigger again on URLs if they were resumed.\n    - Windows: Fatal crash could occur if ran as Service or on older Windows versions.\n- Changes:\n    - Parsing of filenames from the NZB was extended to allow more exotic formatting.\n    - Windows: Installer will automatically shutdown SABnzbd if it is running.\nBug-fixes and changes since 4.2.0:\n- Bug-fixes:\n    - New downloads did not appear in the History after the update to 4.2.0.\n- Changes:\n    - The external IPv6-address is shown, instead of the internal address.\n    - Windows: Network drives as Download Folder are no longer blocked, only warned against.\nKey changes since 4.1.0\n- Duplicate detection workflow overhaul:\n    - Series Duplicate Detection was replaced by Smart Duplicate Detection\nthat can also detect Movie and Daily Show duplicates.\n    - Additionally, duplicates will also be detected if they are still in the queue.\n    - More information: https://sabnzbd.org/wiki/duplicate-detection\n- Interface changes:\n    - Added ability to filter the Queue and History by status.\n    - RSS-feed that provided the download is shown in History details.\n    - macOS/Windows 10 & 11: Added Open Folder button to Job/Queue finished notifications.\nClicking any type of notification will now open a browser with SABnzbd.\n- Performance and usability improvements:\n    - Numerous smaller performance improvements were made.\n    - Server IP-address selection was optimized.\n    - The Internet Bandwidth test was made more reliable.\n    - macOS/Windows: Updated to Python 3.12 and par2cmdline-turbo v1.1.1.\n- Configuration changes:\n    - The On queue finish script is now set in Switches.\n    - Reduced recursive unpacking to 2 levels, instead of 5.\n    - Duplicate detection related Pre-queue script input parameters were removed.\nYou will need to update your Pre-queue script.\nMore information: https://sabnzbd.org/wiki/configuration/4.2/scripts/pre-queue-scripts\n    - Stricter check if Complete Folder is inside Download Folder.\n    - Windows: Prevent use of network drive as Download Folder.\nBug fixes since 4.1.0\n- Fixed an issue where the multi-select option in the queue was not working for some users.\n- Prevented a crash that would occur during the saving of configuration settings.\n- Jobs with larger articles could stall the queue for several minutes.\n- Ensured that server warnings are always displayed to users.\n- If weblogging was enabled, output was also written to regular log.\n- Fixed an issue where removing a failed download from the History could break active downloads.\nUpgrade notices\n- You can directly upgrade from version 3.0.0 and newer.\n- Upgrading from older versions will require performing a Queue repair.\n- Downgrading from version 4.2.0 or newer to 3.7.2 or older will require\nperforming a Queue repair due to changes in the internal data format.\nKnown problems and solutions\n- Read ISSUES.txt or https://sabnzbd.org/wiki/introduction/known-issues\nAbout\nSABnzbd is an open-source cross-platform binary newsreader.\nIt simplifies the process of downloading from Usenet dramatically, thanks to its web-based\nuser interface and advanced built-in post-processing options that automatically verify, repair,\nextract and clean up posts downloaded from Usenet.(c) Copyright 2007-2024 by The SABnzbd-Team (sabnzbd.org)",
+      "release_notes_url": "https://github.com/sabnzbd/sabnzbd/releases/tag/4.2.2",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/s/SABnzbdTeam/SABnzbd/4.2.2",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://github.com/sabnzbd/sabnzbd/releases/download/4.2.2/SABnzbd-4.2.2-win-setup.exe",
+          "host": "github.com",
+          "filename": "SABnzbd-4.2.2-win-setup.exe",
+          "sha256": "fde5cceddff38446db9ae461a3549ee2780f4ba36abfeb428b19e78aab154387",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "4.2.1",
+      "release_date": "2024-01-06",
+      "release_notes": "Release Notes - SABnzbd 4.2.1\nThis is a bug-fix release of SABnzbd 4.2.0.Bug-fixes and changes since 4.2.0:\n- Bug-fixes:\n    - New downloads did not appear in the History after the update to 4.2.0.\n- Changes:\n    - The external IPv6-address is shown, instead of the internal address.\n    - Windows: Network drives as Download Folder are no longer blocked, only warned against.\nKey changes since 4.1.0\n- Duplicate detection workflow overhaul:\n    - Series Duplicate Detection was replaced by Smart Duplicate Detection\nthat can also detect Movie and Daily Show duplicates.\n    - Additionally, duplicates will also be detected if they are still in the queue.\n    - More information: https://sabnzbd.org/wiki/duplicate-detection\n- Interface changes:\n    - Added ability to filter the Queue and History by status.\n    - RSS-feed that provided the download is shown in History details.\n    - macOS/Windows 10 & 11: Added Open Folder button to Job/Queue finished notifications.\nClicking any type of notification will now open a browser with SABnzbd.\n- Performance and usability improvements:\n    - Numerous smaller performance improvements were made.\n    - Server IP-address selection was optimized.\n    - The Internet Bandwidth test was made more reliable.\n    - macOS/Windows: Updated to Python 3.12 and par2cmdline-turbo v1.1.1.\n- Configuration changes:\n    - The On queue finish script is now set in Switches.\n    - Reduced recursive unpacking to 2 levels, instead of 5.\n    - Duplicate detection related Pre-queue script input parameters were removed.\nYou will need to update your Pre-queue script.\nMore information: https://sabnzbd.org/wiki/configuration/4.2/scripts/pre-queue-scripts\n    - Stricter check if Complete Folder is inside Download Folder.\n    - Windows: Prevent use of network drive as Download Folder.\nBug fixes since 4.1.0\n- Fixed an issue where the multi-select option in the queue was not working for some users.\n- Prevented a crash that would occur during the saving of configuration settings.\n- Jobs with larger articles could stall the queue for several minutes.\n- Ensured that server warnings are always displayed to users.\n- If weblogging was enabled, output was also written to regular log.\n- Fixed an issue where removing a failed download from the History could break active downloads.\nUpgrade notices\n- You can directly upgrade from version 3.0.0 and newer.\n- Upgrading from older versions will require performing a Queue repair.\n- Downgrading from version 4.2.0 or newer to 3.7.2 or older will require\nperforming a Queue repair due to changes in the internal data format.\nKnown problems and solutions\n- Read ISSUES.txt or https://sabnzbd.org/wiki/introduction/known-issues\nAbout\nSABnzbd is an open-source cross-platform binary newsreader.\nIt simplifies the process of downloading from Usenet dramatically, thanks to its web-based\nuser interface and advanced built-in post-processing options that automatically verify, repair,\nextract and clean up posts downloaded from Usenet.(c) Copyright 2007-2024 by The SABnzbd-Team (sabnzbd.org)",
+      "release_notes_url": "https://github.com/sabnzbd/sabnzbd/releases/tag/4.2.1",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/s/SABnzbdTeam/SABnzbd/4.2.1",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://github.com/sabnzbd/sabnzbd/releases/download/4.2.1/SABnzbd-4.2.1-win-setup.exe",
+          "host": "github.com",
+          "filename": "SABnzbd-4.2.1-win-setup.exe",
+          "sha256": "b3a9075f7ec5d9163534289a6f1b2580ef6e0d5193a56c1026a53979617cc224",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "4.2.0",
+      "release_date": "2024-01-03",
+      "release_notes": "Release Notes - SABnzbd 4.2.0\nThis is the latest stable SABnzbd release, version 4.2.0, which includes several new features and bug fixes.Key changes since 4.1.0\n- Duplicate detection workflow overhaul:\n    - Series Duplicate Detection was replaced by Smart Duplicate Detection\nthat can also detect Movie and Daily Show duplicates.\n    - Additionally, duplicates will also be detected if they are still in the queue.\n    - More information: https://sabnzbd.org/wiki/duplicate-detection\n- Interface changes:\n    - Added ability to filter the Queue and History by status.\n    - RSS-feed that provided the download is shown in History details.\n    - macOS/Windows 10 & 11: Added Open Folder button to Job/Queue finished notifications.\nClicking any type of notification will now open a browser with SABnzbd.\n- Performance and usability improvements:\n    - Numerous smaller performance improvements were made.\n    - Server IP-address selection was optimized.\n    - The Internet Bandwidth test was made more reliable.\n    - macOS/Windows: Updated to Python 3.12 and par2cmdline-turbo v1.1.1.\n- Configuration changes:\n    - The On queue finish script is now set in Switches.\n    - Reduced recursive unpacking to 2 levels, instead of 5.\n    - Duplicate detection related Pre-queue script input parameters were removed.\nYou will need to update your Pre-queue script.\nMore information: https://sabnzbd.org/wiki/configuration/4.2/scripts/pre-queue-scripts\n    - Stricter check if Complete Folder is inside Download Folder.\n    - Windows: Prevent use of network drive as Download Folder.\nBug fixes since 4.1.0\n- Fixed an issue where the multi-select option in the queue was not working for some users.\n- Prevented a crash that would occur during the saving of configuration settings.\n- Jobs with larger articles could stall the queue for several minutes.\n- Ensured that server warnings are always displayed to users.\n- If weblogging was enabled, output was also written to regular log.\n- Fixed an issue where removing a failed download from the History could break active downloads.\nUpgrade notices\n- You can directly upgrade from version 3.0.0 and newer.\n- Upgrading from older versions will require performing a Queue repair.\n- Downgrading from version 4.2.0 or newer to 3.7.2 or older will require\nperforming a Queue repair due to changes in the internal data format.\nKnown problems and solutions\n- Read ISSUES.txt or https://sabnzbd.org/wiki/introduction/known-issues\nAbout\nSABnzbd is an open-source cross-platform binary newsreader.\nIt simplifies the process of downloading from Usenet dramatically, thanks to its web-based\nuser interface and advanced built-in post-processing options that automatically verify, repair,\nextract and clean up posts downloaded from Usenet.(c) Copyright 2007-2024 by The SABnzbd-Team (sabnzbd.org)",
+      "release_notes_url": "https://github.com/sabnzbd/sabnzbd/releases/tag/4.2.0",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/s/SABnzbdTeam/SABnzbd/4.2.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://github.com/sabnzbd/sabnzbd/releases/download/4.2.0/SABnzbd-4.2.0-win-setup.exe",
+          "host": "github.com",
+          "filename": "SABnzbd-4.2.0-win-setup.exe",
+          "sha256": "fcffa5b842fdb3f30113ecc19f2c58054034d193c18348598fab15ecf75bc8ca",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "4.1.0",
+      "release_date": "2023-09-26",
+      "release_notes": "Changes since 4.0.3\n- Added a dark mode for the Config, Login, and Wizard pages.\n- Added multi-select to the History.\n- Show the number of items in post-processing when in Tabbed mode.\n- Added option verify_xff_header to include X-Forwarded-For when\n- Added option to purge log files from the Folders Config page.\n- Moved Server IP address selection and On failure, try\n- Special setting ipv6_servers changed to on/off.\n- Only use 7zip to unpack .zip files.\n- Windows: Added option enable_multipar to use par2cmdline-turbo\n- macOS: Switched to par2cmdline-turbo for verification and repair.\n- Linux: Detect more recent versions of 7zip.\n- Windows: Use All Users locations during installation of shortcuts.\n- Windows/macOS: Updated Python to 3.11.5, 7Zip to 23.01 and\nBugfixes since 4.0.3\n- Series duplicate detection did not detect duplicates.\n- Sorting would append .1 to some filenames.\n- If a paused queue contained items with Force priority,\n- Not all API-keys were removed during log-sanitization.\n- In certain situations, not all data would be written to disk.\n- Folder names could be sanitized too eagerly.\n- Some articles would fail to decode.\n- QuickCheck could wrongly rename files with identical content.\n- Warning about Scripts Folder location was triggered incorrectly.\nKnown problems and solutions\n- Read the file \"ISSUES.txt\"",
+      "release_notes_url": "https://github.com/sabnzbd/sabnzbd/releases/tag/4.1.0",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/s/SABnzbdTeam/SABnzbd/4.1.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://github.com/sabnzbd/sabnzbd/releases/download/4.1.0/SABnzbd-4.1.0-win-setup.exe",
+          "host": "github.com",
+          "filename": "SABnzbd-4.1.0-win-setup.exe",
+          "sha256": "1264adc5d61c8b4b4ad48bc9c8ae87797d1b7e55dbebe10e383c22a691392c23",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "4.0.3",
+      "release_date": "2023-07-10",
+      "release_notes": "Bugfixes and changes since 4.0.2\n- Direct Unpack could get stuck.\n- Sorters could not be modified.\n- Season Sorting did not respect desired capitalization.\n- Crashes could occur in the Downloader on timeouts.\n- Prevent extra job directory in case of folder-only Sorting.\n- UUencoded articles could fail to decode.\n- Windows: Windows Service would fail to start on legacy release.\n- macOS: Failed to launch on macOS Sonoma Beta.\nBreaking change in 4.0.1\n- The Parameters setting of a Notification Script is now passed as\nBugfixes and changes since 4.0.1\n- Disabling a server during download did not stop it from downloading.\n- Show last line of post-processing script output even if it failed.\n- Prevent crash during Deobfuscate on non-unique paths.\n- Files that could not be parsed were removed from the Watched Folder.\n- Warn if the file system does not support unicode or long filenames.\n- Warn if Scripts Folder is inside the application directory.\n- Prevent output buffering of Python post-processing scripts.\n- The PKG-INFO file was removed from the src release.\n- Correctly decode partially malformed UUencoded posts.\n- macOS: Tray icon could not be disabled.\nChanges since 3.7.2\n- In this major update we optimized a core part of the SSL handling.\n- There are multiple settings that can tweak performance, see:\n- When adding a new news server, SSL is enabled by default.\n- File assembly performance significantly improved by relying on the\n- Slow down more gracefully when the cache fills up.\n- Replaced separate Series/Movie/Date Sorting with general Sorter.\n- HTTPS files are included in the Backup.\n- Improved Watched Folder scanning and processing.\n- Ignore resource fork files created by macOS.\n- Deobfuscate final filenames is enabled for new installations.\n- Dropped support for Python 3.7.\nBugfixes since 3.7.2\n- Restore applying History Retention setting at startup.\n- Windows: Not all invalid characters were removed from filenames.\n- Windows: Firewall rules were not removed by uninstaller.\nUpgrade notices\n- The download statistics file totals10.sab is updated in 3.2.x\nKnown problems and solutions\n- Read the file \"ISSUES.txt\"",
+      "release_notes_url": "https://github.com/sabnzbd/sabnzbd/releases/tag/4.0.3",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/s/SABnzbdTeam/SABnzbd/4.0.3",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://github.com/sabnzbd/sabnzbd/releases/download/4.0.3/SABnzbd-4.0.3-win-setup.exe",
+          "host": "github.com",
+          "filename": "SABnzbd-4.0.3-win-setup.exe",
+          "sha256": "c8b064c8da7782625ae8c95f2ff23a150a9303a510a501bbb877070f37cb6a68",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "4.0.2",
+      "release_date": "2023-06-07",
+      "release_notes": "Breaking change\n- The Parameters setting of a Notification Script is now passed as\nBugfixes and changes since 4.0.1\n- Disabling a server during download did not stop it from downloading.\n- Show last line of post-processing script output even if it failed.\n- Prevent crash during Deobfuscate on non-unique paths.\n- Files that could not be parsed were removed from the Watched Folder.\n- Warn if the file system does not support unicode or long filenames.\n- Warn if Scripts Folder is inside the application directory.\n- Prevent output buffering of Python post-processing scripts.\n- The PKG-INFO file was removed from the src release.\n- Correctly decode partially malformed UUencoded posts.\n- macOS: Tray icon could not be disabled.\nChanges since 3.7.2\n- In this major update we optimized a core part of the SSL handling.\n- There are multiple settings that can tweak performance, see:\n- When adding a new news server, SSL is enabled by default.\n- File assembly performance significantly improved by relying on the\n- Slow down more gracefully when the cache fills up.\n- Replaced separate Series/Movie/Date Sorting with general Sorter.\n- HTTPS files are included in the Backup.\n- Improved Watched Folder scanning and processing.\n- Ignore resource fork files created by macOS.\n- Deobfuscate final filenames is enabled for new installations.\n- Dropped support for Python 3.7.\nBugfixes since 3.7.2\n- Restore applying History Retention setting at startup.\n- Windows: Not all invalid characters were removed from filenames.\n- Windows: Firewall rules were not removed by uninstaller.\nUpgrade notices\n- The download statistics file totals10.sab is updated in 3.2.x\nKnown problems and solutions\n- Read the file \"ISSUES.txt\"",
+      "release_notes_url": "https://github.com/sabnzbd/sabnzbd/releases/tag/4.0.2",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/s/SABnzbdTeam/SABnzbd/4.0.2",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://github.com/sabnzbd/sabnzbd/releases/download/4.0.2/SABnzbd-4.0.2-win-setup.exe",
+          "host": "github.com",
+          "filename": "SABnzbd-4.0.2-win-setup.exe",
+          "sha256": "89f1f7855d9712363d29b1ce476b2f628df7beaa0a9c9a67c0976634236387b8",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "4.0.1",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/s/SABnzbdTeam/SABnzbd/4.0.1",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://github.com/sabnzbd/sabnzbd/releases/download/4.0.1/SABnzbd-4.0.1-win-setup.exe",
+          "host": "github.com",
+          "filename": "SABnzbd-4.0.1-win-setup.exe",
+          "sha256": "1dddba75396c9a4d0bd6a0d122784604edfa63267adcbf82fcdfe7a14ef5b1d5",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "4.0.0",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/s/SABnzbdTeam/SABnzbd/4.0.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://github.com/sabnzbd/sabnzbd/releases/download/4.0.0/SABnzbd-4.0.0-win-setup.exe",
+          "host": "github.com",
+          "filename": "SABnzbd-4.0.0-win-setup.exe",
+          "sha256": "1a474d6396e8db609616dd0dcca0763c48c78e401447f3356f71f12538d5e47e",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "3.7.2",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/s/SABnzbdTeam/SABnzbd/3.7.2",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://github.com/sabnzbd/sabnzbd/releases/download/3.7.2/SABnzbd-3.7.2-win-setup.exe",
+          "host": "github.com",
+          "filename": "SABnzbd-3.7.2-win-setup.exe",
+          "sha256": "14df6d790e2f1c51a1197f2764f494d02c77d4ce824789d86ae933a26072c06c",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "3.7.1",
+      "release_date": "2022-12-17",
+      "release_notes_url": "https://github.com/sabnzbd/sabnzbd/releases/tag/3.7.1",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/s/SABnzbdTeam/SABnzbd/3.7.1",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://github.com/sabnzbd/sabnzbd/releases/download/3.7.1/SABnzbd-3.7.1-win-setup.exe",
+          "host": "github.com",
+          "filename": "SABnzbd-3.7.1-win-setup.exe",
+          "sha256": "d7d62f2130dd0b65cf48c9dd7301cf5c86f178ba672a8ba0cf4ec012be5b6985",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "3.7.0",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/s/SABnzbdTeam/SABnzbd/3.7.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://github.com/sabnzbd/sabnzbd/releases/download/3.7.0/SABnzbd-3.7.0-win-setup.exe",
+          "host": "github.com",
+          "filename": "SABnzbd-3.7.0-win-setup.exe",
+          "sha256": "380c775c6fd6a65d1c84b4f49fba04bd7fbfe23bcbe7881f64e72e8b4a68473b",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "3.6.1",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/s/SABnzbdTeam/SABnzbd/3.6.1",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://github.com/sabnzbd/sabnzbd/releases/download/3.6.1/SABnzbd-3.6.1-win-setup.exe",
+          "host": "github.com",
+          "filename": "SABnzbd-3.6.1-win-setup.exe",
+          "sha256": "bd79741ae57bfcc048224d4d137c778bd3c84d969b9c5c5671ebeae7f6b65da1",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "3.6.0",
+      "release_date": "2022-06-07",
+      "release_notes_url": "https://github.com/sabnzbd/sabnzbd/releases/tag/3.6.0",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/s/SABnzbdTeam/SABnzbd/3.6.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://github.com/sabnzbd/sabnzbd/releases/download/3.6.0/SABnzbd-3.6.0-win-setup.exe",
+          "host": "github.com",
+          "filename": "SABnzbd-3.6.0-win-setup.exe",
+          "sha256": "ab8a5d1e135fbb3372795f089e60d6428a9a2095633bf3bfc67b5d2bc6879736",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "3.5.3",
+      "release_date": "2022-03-17",
+      "release_notes_url": "https://github.com/sabnzbd/sabnzbd/releases/tag/3.5.3",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/s/SABnzbdTeam/SABnzbd/3.5.3",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://github.com/sabnzbd/sabnzbd/releases/download/3.5.3/SABnzbd-3.5.3-win-setup.exe",
+          "host": "github.com",
+          "filename": "SABnzbd-3.5.3-win-setup.exe",
+          "sha256": "c2e0ea3b22bb9f61cda24428258e1c402de19a3fa111a926472dfe30d87405f0",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "3.5.2",
+      "release_date": "2022-03-09",
+      "release_notes_url": "https://github.com/sabnzbd/sabnzbd/releases/tag/3.5.2",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/s/SABnzbdTeam/SABnzbd/3.5.2",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://github.com/sabnzbd/sabnzbd/releases/download/3.5.2/SABnzbd-3.5.2-win-setup.exe",
+          "host": "github.com",
+          "filename": "SABnzbd-3.5.2-win-setup.exe",
+          "sha256": "2ffc07fc8a42c5e15cf43849c2d01aa7c57cde9111bd1cd201949a160976f8f6",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "3.5.1",
+      "release_date": "2022-02-20",
+      "release_notes_url": "https://github.com/sabnzbd/sabnzbd/releases/tag/3.5.1",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/s/SABnzbdTeam/SABnzbd/3.5.1",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://github.com/sabnzbd/sabnzbd/releases/download/3.5.1/SABnzbd-3.5.1-win-setup.exe",
+          "host": "github.com",
+          "filename": "SABnzbd-3.5.1-win-setup.exe",
+          "sha256": "6512cb8a7bc8b162b0293ad3b976a358f4101b2da34c01a652bbe7166724de97",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "3.5.0",
+      "release_date": "2022-01-28",
+      "release_notes": "Changes since 3.4.2\n• Removed Python 3.6 support.\n• SOCKS5 proxy support for all outgoing connections.\n• Restored support for UUencoded jobs.\n• Required server option: in case of connection failures, the queue will be paused for a few minutes instead of skipping the server.\n• Added Special option to preserve paused state after a restart.\n• Show an estimated time-left indicator for repair and unpacking.\n• Require TLS version 1.2 or higher for SSL news server connections.\n• Setting custom ciphers forces the maximum TLS version to 1.2.\n• Reduced memory usage during and after parsing .nzb files.\n• Handle multiple passwords stored in NZB-file.\n• macOS/Linux: Permissions are only applied if any are set.\n• macOS/Windows: updated to Python 3.10.2.\n• macOS: run native on M1 systems. However, included tools (par2, unrar and 7za) still require Rosetta emulation.\n• Snap: updated to core20 base and restore 7zip support.\n\nBugfixes since 3.4.2\n• Global interface settings would not always be applied correctly.\n• Email notification setting was not shown correctly.\n• Improvements and fixes for Defobfuscate final filenames.\n• Post-Process Only Verified Jobs would not always work as intended.\n• Correctly detect too little disk space when unpacking 7zip's.\n• Improvements to handling of repair by MultiPar and par2cmdline.\n• HTML characters in configuration fields were shown incorrectly.\n• On Retry the number of downloaded bytes could exceed the total bytes.\n• unrar logging of Direct Unpack was not logged if it was aborted.\n• Windows: portable.cmd was not included in the release.\n• Windows: print low-level Windows error on IOError.\n\nUpgrade notices\n• The download statistics file totals10.sab is updated in 3.2.x\n  version. If you downgrade to 3.1.x or lower, all detailed download\n  statistics will be lost.\n\nKnown problems and solutions\n• Read the file \"ISSUES.txt\"",
+      "release_notes_url": "https://github.com/sabnzbd/sabnzbd/releases/tag/3.5.0",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/s/SABnzbdTeam/SABnzbd/3.5.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://github.com/sabnzbd/sabnzbd/releases/download/3.5.0/SABnzbd-3.5.0-win-setup.exe",
+          "host": "github.com",
+          "filename": "SABnzbd-3.5.0-win-setup.exe",
+          "sha256": "8b2bde4844546cb2878ee88a472e383f5bcdcbf9905053d4b7325bf549f21fb3",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "3.4.2",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/s/SABnzbdTeam/SABnzbd/3.4.2",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://github.com/sabnzbd/sabnzbd/releases/download/3.4.2/SABnzbd-3.4.2-win-setup.exe",
+          "host": "github.com",
+          "filename": "SABnzbd-3.4.2-win-setup.exe",
+          "sha256": "cfdb760e83b1e5c2f545b43a6a41f385af46d168a4c12169135e99039aaf2dd7",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "3.4.1",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/s/SABnzbdTeam/SABnzbd/3.4.1",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://github.com/sabnzbd/sabnzbd/releases/download/3.4.1/SABnzbd-3.4.1-win-setup.exe",
+          "host": "github.com",
+          "filename": "SABnzbd-3.4.1-win-setup.exe",
+          "sha256": "3b549a93ae1bfcd7e269cce70ec98b595b03df9a666277dd11d2d6d334aef2ac",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "3.4.0",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/s/SABnzbdTeam/SABnzbd/3.4.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://github.com/sabnzbd/sabnzbd/releases/download/3.4.0/SABnzbd-3.4.0-win-setup.exe",
+          "host": "github.com",
+          "filename": "SABnzbd-3.4.0-win-setup.exe",
+          "sha256": "c9955d6f3787948c08d555d49750a236748ef3dd99c7fde6c48500016fecd72b",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "3.3.1",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/s/SABnzbdTeam/SABnzbd/3.3.1",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "url": "https://github.com/sabnzbd/sabnzbd/releases/download/3.3.1/SABnzbd-3.3.1-win-setup.exe",
+          "host": "github.com",
+          "filename": "SABnzbd-3.3.1-win-setup.exe",
+          "sha256": "20c5272572f1ca21dfa4383c9c1370c3d98fc9e6e1cc9df0c3857be82c0f7d07"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "3.3.0",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/s/SABnzbdTeam/SABnzbd/3.3.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "url": "https://github.com/sabnzbd/sabnzbd/releases/download/3.3.0/SABnzbd-3.3.0-win-setup.exe",
+          "host": "github.com",
+          "filename": "SABnzbd-3.3.0-win-setup.exe",
+          "sha256": "0ae732e438389280a8bc274327a3d00b77e83de148fb1e8c1e98742945fa9167"
+        }
+      ]
+    },
+    {
+      "platform": "macos",
+      "version": "5.2.1",
+      "installers": [
+        {
+          "platform": "macos",
+          "architecture": "universal",
+          "type": "dmg",
+          "url": "https://github.com/sabnzbd/sabnzbd/releases/download/5.2.1/SABnzbd-5.2.1-macos.dmg",
+          "host": "github.com",
+          "filename": "SABnzbd-5.2.1-macos.dmg",
+          "sha256": "c22de1826671446ce0e2d87f859182ebcc8fe0da64105aa10a7713abb080fe60"
+        }
+      ],
+      "cask": {
+        "apps": [
+          "SABnzbd.app"
+        ],
+        "cleanup": {
+          "zap_paths": [
+            "~/Library/Application Support/SABnzbd"
+          ]
+        }
+      }
+    },
+    {
+      "platform": "linux",
+      "version": "5.2.1",
+      "release_date": "2026-12-30",
+      "release_notes_url": "https://github.com/sabnzbd/sabnzbd/releases/tag/5.2.1",
+      "installers": [
+        {
+          "platform": "linux",
+          "architecture": "arm64",
+          "type": "flatpak",
+          "url": "https://dl.flathub.org/repo/appstream/org.sabnzbd.sabnzbd.flatpakref",
+          "host": "dl.flathub.org",
+          "filename": "org.sabnzbd.sabnzbd.flatpakref",
+          "no_checksum": true
+        },
+        {
+          "platform": "linux",
+          "architecture": "x64",
+          "type": "flatpak",
+          "url": "https://dl.flathub.org/repo/appstream/org.sabnzbd.sabnzbd.flatpakref",
+          "host": "dl.flathub.org",
+          "filename": "org.sabnzbd.sabnzbd.flatpakref",
+          "no_checksum": true
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "level": 0,
+    "label": "Hashes copied from upstream package manifests (winget-pkgs, Homebrew cask). Not independently re-computed; signatures not checked. Linux (Flatpak) installs come from Flathub, whose repository is signed; Flathub publishes no file checksum.",
+    "checks": {
+      "hash_in_manifest": true,
+      "hash_recomputed": false,
+      "signature_checked": false
+    }
+  },
+  "provenance": [
+    {
+      "source": "winget-pkgs",
+      "platform": "windows",
+      "repo": "https://github.com/microsoft/winget-pkgs",
+      "commit": "e6a48cd7729ecdc5bb84aacbd1e64b89b9519c84",
+      "retrieved_at": "2026-12-30T19:51:29.004Z",
+      "path": "manifests/s/SABnzbdTeam/SABnzbd"
+    },
+    {
+      "source": "homebrew-cask",
+      "platform": "macos",
+      "repo": "https://github.com/Homebrew/homebrew-cask",
+      "commit": "fc332cd7df78ddc7a70cfd968d513a68c6d20d50",
+      "retrieved_at": "2026-12-30T19:51:29.004Z",
+      "path": "Casks/s/sabnzbd.rb",
+      "api_url": "https://formulae.brew.sh/api/cask/sabnzbd.json"
+    },
+    {
+      "source": "flathub",
+      "platform": "linux",
+      "repo": "https://github.com/flathub/org.sabnzbd.sabnzbd",
+      "retrieved_at": "2026-12-30T19:51:38.896Z",
+      "path": "api/v2/appstream/org.sabnzbd.sabnzbd",
+      "api_url": "https://flathub.org/api/v2/appstream/org.sabnzbd.sabnzbd",
+      "content_sha256": "203731b334d50c4dc68396aa6bf303cd4a7b9f80f01af7e292609e29620b1b6d"
+    }
+  ],
+  "flathub": {
+    "app_id": "org.sabnzbd.sabnzbd",
+    "page_url": "https://flathub.org/apps/org.sabnzbd.sabnzbd",
+    "repo_url": "https://github.com/flathub/org.sabnzbd.sabnzbd",
+    "install_command": "flatpak install flathub org.sabnzbd.sabnzbd",
+    "run_command": "flatpak run org.sabnzbd.sabnzbd",
+    "verified": true,
+    "verification": {
+      "method": "website",
+      "website": "sabnzbd.org",
+      "verified_on": "2025-10-25"
+    },
+    "license": "GPL-2.0-or-later",
+    "free_license": true,
+    "developer_name": "The SABnzbd-Team",
+    "categories": [
+      "Network",
+      "FileTransfer"
+    ],
+    "download_size": 26947170,
+    "installed_size": 67534336,
+    "arches": [
+      "arm64",
+      "x64"
+    ]
+  }
+}

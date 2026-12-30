@@ -1,0 +1,637 @@
+{
+  "schema_version": 2,
+  "slug": "open-webui",
+  "name": "Open WebUI",
+  "publisher": "Open WebUI Inc.",
+  "author": "Open WebUI Inc.",
+  "ids": {
+    "winget": "OpenWebUI.OpenWebUI",
+    "homebrew_cask": "open-webui",
+    "flathub": "com.openwebui.open-webui"
+  },
+  "platforms": [
+    "windows",
+    "macos",
+    "linux"
+  ],
+  "summary": "Your AI, right on your desktop. Open WebUI as a native app. Run models locally or connect to any server. No Docker, no terminal, no setup. Download, launch, chat.",
+  "tags": [
+    "ai",
+    "chatbot",
+    "large-language-model",
+    "llm"
+  ],
+  "locale": "en-US",
+  "urls": {
+    "homepage": "https://openwebui.com/",
+    "publisher": "https://openwebui.com/",
+    "support": "https://github.com/open-webui/desktop/issues",
+    "bug_tracker": "https://github.com/open-webui/desktop/issues",
+    "privacy": "https://openwebui.com/privacy",
+    "release_notes": "https://github.com/open-webui/desktop/releases/tag/v0.1.4"
+  },
+  "license": {
+    "name": "AGPL-3.0",
+    "url": "https://github.com/open-webui/desktop/blob/HEAD/LICENSE",
+    "spdx": "AGPL-3.0",
+    "copyright": "Copyright (c) 2026 Open WebUI Inc. All rights reserved.",
+    "copyright_url": "https://openwebui.com/terms"
+  },
+  "pricing": {
+    "status": "open-source",
+    "source": "derived-from-license"
+  },
+  "latest_versions": {
+    "windows": "0.1.4",
+    "macos": "0.1.4",
+    "linux": "0.0.8"
+  },
+  "last_updated": "2026-11-02",
+  "versions_total": {
+    "windows": 13,
+    "macos": 1,
+    "linux": 1
+  },
+  "versions": [
+    {
+      "platform": "windows",
+      "version": "0.1.4",
+      "release_date": "2026-11-02",
+      "release_notes": "Fixed\n- llama.cpp installation with Latest selected. Fixed installation and updates failing with “No matching asset found” after llama.cpp changed how it publishes releases. Desktop now finds the download belonging to the selected release (#334).\n- AMD llama.cpp downloads on Windows and Linux. Fixed downloads failing because Desktop requested outdated filenames. The ROCm option now recognizes the renamed downloads and still opens previously installed versions without an internet connection (#334).\n- llama.cpp offering an older version as an update. If you already have a newer numbered build installed, checking for updates no longer offers an older build from the latest release.\n- llama.cpp stopping when an update has no matching download. Desktop now checks that the selected download exists before stopping llama.cpp. If it is missing, the running model server stays running.\n- macOS installer creation. Fixed the signing password error that prevented macOS installers from being created. Apple signing and security checks are still required before publishing.\nChanged\n- Model folder display. In Settings → Models, the folder path now has its own full-width button below the description. Long paths shorten to fit the window; hover to see the full path or click to open the folder.\n- Get Started button. Its arrow now moves slightly to the right on hover. The animation respects your system's reduced-motion setting.\n- Windows releases when signing fails. Desktop still attempts to sign Windows installers, but a signing failure no longer blocks publishing. An unsigned installer may show an unknown-publisher or Windows SmartScreen warning.",
+      "release_notes_url": "https://github.com/open-webui/desktop/releases/tag/v0.1.4",
+      "manifest_version": "1.28.0",
+      "manifest_dir": "manifests/o/OpenWebUI/OpenWebUI/0.1.4",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "url": "https://github.com/open-webui/desktop/releases/download/v0.1.4/open-webui-x64-setup.exe",
+          "host": "github.com",
+          "filename": "open-webui-x64-setup.exe",
+          "sha256": "a5bfe726d1eb84de87e3d093d8e3db6bccc385545a07b755c9ac4efa28131e5c",
+          "product_code": "9ff447fd-c978-5e9a-bd5b-350e7a68afc0",
+          "switches": {
+            "upgrade": "--updated"
+          },
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "nullsoft",
+          "scope": "user",
+          "url": "https://github.com/open-webui/desktop/releases/download/v0.1.4/open-webui-arm64-setup.exe",
+          "host": "github.com",
+          "filename": "open-webui-arm64-setup.exe",
+          "sha256": "ef2e716bbf2043e214e5f1b5e1eaef0b3bca3647271434c92ce7092d3c792d94",
+          "product_code": "9ff447fd-c978-5e9a-bd5b-350e7a68afc0",
+          "switches": {
+            "upgrade": "--updated"
+          },
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "0.1.0",
+      "release_date": "2026-11-01",
+      "release_notes": "Changed\n- Focused on your own computer. Desktop now focuses on setting up Open WebUI on your computer and opening it whenever you need it. Get Started installs and opens your local copy. If you use Open WebUI on another server, Open WebUI Tether is the companion app for extending what you can do with it.\n- More room for Open WebUI. Removed the desktop connection sidebar and replaced the old toolbar with a slim header showing the current page title. The header follows Open WebUI's light, dark, and OLED themes. Windows keeps its familiar minimize, maximize, and close buttons. The window can now shrink to 360 pixels wide, including a square layout.\n- Controls in the bottom bar. Settings now sits at the bottom left, with the app version and page refresh on the right. Click Open WebUI to show or hide its activity log, restart it from the open panel, or use the arrow beside its name to open it in your browser when the panel is closed. Refresh reloads the page without restarting Open WebUI.\n- Startup progress you can inspect. The loading screen shows the latest startup message beneath “Loading…”. Click that message to open the full log. Logs remain available if startup fails, and the panel can be resized and its output copied.\n- Settings that match Open WebUI. Added search to find the relevant settings section, grouped navigation, a Back button, and stronger text contrast in both themes. Tabs scroll horizontally in narrow windows. Text uses your system font, with smaller icons and tooltips throughout the app.\n- New default shortcut. Press Cmd+Shift+O on macOS or Ctrl+Shift+O on Windows and Linux to bring Desktop forward. Existing saved shortcuts stay unchanged.\n- Optional local models. The llama.cpp option is now off by default during installation. You can choose to enable it during setup or later in Settings.\nRemoved\n- Remote server connections. Desktop no longer adds, opens, or switches between Open WebUI servers hosted elsewhere, including previously saved connections.\n- Desktop chat overlays and shortcuts. Removed the floating Spotlight chat bar, its screenshot capture and clipboard auto-paste, system-wide voice input, and the shortcut for starting a call.\n- Built-in Open Terminal. Desktop no longer installs, starts, or manages Open Terminal. Its setup option, settings, and status controls have been removed.\nFixed\n- Custom ports and local network sharing. Desktop follows the running server's actual port after a restart and connects through loopback when LAN sharing is enabled. Port selection now checks whether the server can bind, including on Windows (#250, #207).\n- Open WebUI stuck on its splash screen. Fixed loading inside Desktop and kept Open WebUI's regular interface without the extra server selector.\n- Starting, stopping, and restarting. Repeated starts no longer launch duplicate copies of Open WebUI or llama.cpp. Stopping during startup cancels the pending start, and an older copy exiting no longer marks a newer copy as stopped. Quitting Desktop waits for both to shut down.\n- Incorrect running status. A failed start or unexpected exit now updates the controls and shows the failure instead of continuing to report that everything is running.\n- Logs during long sessions. Limited the amount of old output kept in memory and stopped closed log views from leaving unused connections behind. Opening another log view no longer disconnects the first one.\n- Local model startup preference. Fixed the llama.cpp “Start on Launch” switch so changing it saves your choice.\n- Desktop settings protected from page requests. Pages shown inside the app can no longer request changes to desktop settings, stop local services, or reset the app.\n- Linux updates. Fixed release packaging so the update download list includes ARM64 builds alongside Intel and AMD builds.",
+      "release_notes_url": "https://github.com/open-webui/desktop/releases/tag/v0.1.0",
+      "manifest_version": "1.28.0",
+      "manifest_dir": "manifests/o/OpenWebUI/OpenWebUI/0.1.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "url": "https://github.com/open-webui/desktop/releases/download/v0.1.0/open-webui-x64-setup.exe",
+          "host": "github.com",
+          "filename": "open-webui-x64-setup.exe",
+          "sha256": "29958b172939f6b5aa0c607c0066cab7c6349b433d632cd2ada78d9cc77ebdc8",
+          "product_code": "9ff447fd-c978-5e9a-bd5b-350e7a68afc0",
+          "switches": {
+            "upgrade": "--updated"
+          },
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "nullsoft",
+          "scope": "user",
+          "url": "https://github.com/open-webui/desktop/releases/download/v0.1.0/open-webui-arm64-setup.exe",
+          "host": "github.com",
+          "filename": "open-webui-arm64-setup.exe",
+          "sha256": "12a565c67d2475ffac0d45f7f2aedabc735cddc9454f44b70e319e678c8b2c3d",
+          "product_code": "9ff447fd-c978-5e9a-bd5b-350e7a68afc0",
+          "switches": {
+            "upgrade": "--updated"
+          },
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "0.0.20",
+      "release_date": "2026-05-06",
+      "release_notes": "Fixed\n- Blank Webview on Linux. Replaced the --in-process-gpu Chromium flag with SwiftShader software rendering (--use-gl=angle --use-angle=swiftshader). The in-process GPU flag broke <webview> guest compositing entirely, leaving connection views blank on all Linux configurations. SwiftShader keeps the GPU process out-of-process (required for webview compositing) while avoiding driver-level crashes (#178).",
+      "release_notes_url": "https://github.com/open-webui/desktop/releases/tag/v0.0.20",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/o/OpenWebUI/OpenWebUI/0.0.20",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "url": "https://github.com/open-webui/desktop/releases/download/v0.0.20/open-webui-x64-setup.exe",
+          "host": "github.com",
+          "filename": "open-webui-x64-setup.exe",
+          "sha256": "916826b798f9d7f216b6dffbe0fc265219db397305d25e23c41126d6c6e60d11",
+          "product_code": "9ff447fd-c978-5e9a-bd5b-350e7a68afc0",
+          "switches": {
+            "upgrade": "--updated"
+          },
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "nullsoft",
+          "scope": "user",
+          "url": "https://github.com/open-webui/desktop/releases/download/v0.0.20/open-webui-arm64-setup.exe",
+          "host": "github.com",
+          "filename": "open-webui-arm64-setup.exe",
+          "sha256": "9f74426d0257e96cda32e0072d33cd9d6ca27f93396d7fcd74df78e72f412d38",
+          "product_code": "9ff447fd-c978-5e9a-bd5b-350e7a68afc0",
+          "switches": {
+            "upgrade": "--updated"
+          },
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "0.0.19",
+      "release_date": "2026-05-06",
+      "release_notes": "Fixed\n- Spotlight Pulls to First Desktop on macOS. Spotlight no longer switches Spaces when triggered from a non-primary desktop. The window is now visible on all workspaces, and app.focus({ steal: true }) — which activated the entire app and caused the Space switch — has been replaced with targeted window-level focus (#179).\n- Gray Screen When Connecting to Server on Linux. Replaced the --disable-gpu Chromium flag with --in-process-gpu, which keeps the display compositor alive so <webview> guest surfaces actually paint instead of showing a gray rectangle. The previous flag fixed GPU process crashes but broke webview rendering on Debian and Ubuntu (#178).\n- Open Terminal Fails Silently Without Python. Open Terminal now automatically installs Python when it's missing instead of throwing an opaque error. Progress status is surfaced in the UI during installation.\n- Corrupt Auto-Update Manifests. Fixed the release workflow to deduplicate artifact entries during manifest merging, preventing SHA512 checksum mismatches that caused updates to fail silently.",
+      "release_notes_url": "https://github.com/open-webui/desktop/releases/tag/v0.0.19",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/o/OpenWebUI/OpenWebUI/0.0.19",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "url": "https://github.com/open-webui/desktop/releases/download/v0.0.19/open-webui-x64-setup.exe",
+          "host": "github.com",
+          "filename": "open-webui-x64-setup.exe",
+          "sha256": "841e5bbee290eca09dcbb8a794596bdab25ae4f0798671f0333ab406b24d0ebf",
+          "product_code": "9ff447fd-c978-5e9a-bd5b-350e7a68afc0",
+          "switches": {
+            "upgrade": "--updated"
+          },
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "nullsoft",
+          "scope": "user",
+          "url": "https://github.com/open-webui/desktop/releases/download/v0.0.19/open-webui-arm64-setup.exe",
+          "host": "github.com",
+          "filename": "open-webui-arm64-setup.exe",
+          "sha256": "5d6f8ae641f7f1fca6c94eb2c65c80981e1fe6effdc5609f686a69bacbf723e4",
+          "product_code": "9ff447fd-c978-5e9a-bd5b-350e7a68afc0",
+          "switches": {
+            "upgrade": "--updated"
+          },
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "0.0.18",
+      "release_date": "2026-05-04",
+      "release_notes": "Fixed\n- Downloaded Models Not Recognized by llama.cpp. Models downloaded from Hugging Face are now stored directly under the models/ directory instead of a nested models/huggingface/ subdirectory, so llama-server's model scanner discovers them without manual symlinks. Existing models in the old location are automatically migrated on startup (#177).",
+      "release_notes_url": "https://github.com/open-webui/desktop/releases/tag/v0.0.18",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/o/OpenWebUI/OpenWebUI/0.0.18",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "url": "https://github.com/open-webui/desktop/releases/download/v0.0.18/open-webui-x64-setup.exe",
+          "host": "github.com",
+          "filename": "open-webui-x64-setup.exe",
+          "sha256": "46198b23bea6c0c863325dc177e79e991b60a083361e71b267b86eab05420d47",
+          "product_code": "9ff447fd-c978-5e9a-bd5b-350e7a68afc0",
+          "switches": {
+            "upgrade": "--updated"
+          },
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "nullsoft",
+          "scope": "user",
+          "url": "https://github.com/open-webui/desktop/releases/download/v0.0.18/open-webui-arm64-setup.exe",
+          "host": "github.com",
+          "filename": "open-webui-arm64-setup.exe",
+          "sha256": "3956a38a787afe2f4921363cd1359fdde184ae7860a536d14d4f4fa3f5647f8a",
+          "product_code": "9ff447fd-c978-5e9a-bd5b-350e7a68afc0",
+          "switches": {
+            "upgrade": "--updated"
+          },
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "0.0.17",
+      "release_date": "2026-05-02",
+      "release_notes": "Added\n- Webview Context Menu. Right-clicking inside the webview now shows a native context menu with Cut, Copy, Paste, Undo/Redo, spell-check suggestions, and \"Open Link in Browser\" — enabling system autofill and password manager integration on login pages (#161).\nChanged\n- Windows OpenSSL Compatibility. The bundled Python's directory is now prepended to PATH on Windows so its own OpenSSL DLLs are loaded before any conflicting system-wide installations (Git for Windows, Anaconda, Strawberry Perl, etc.), preventing the OPENSSL_Uplink: no OPENSSL_Applink crash on startup (#167).\n- Links Open in Default Browser on Windows. Added allowpopups to the webview so that target=\"_blank\" link clicks correctly propagate to the main process handler and open in the default browser instead of being silently blocked (#165, #170).\n- Linux System Requirements. Documentation now specifies glibc 2.28+ as a minimum requirement for Linux installations.",
+      "release_notes_url": "https://github.com/open-webui/desktop/releases/tag/v0.0.17",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/o/OpenWebUI/OpenWebUI/0.0.17",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "url": "https://github.com/open-webui/desktop/releases/download/v0.0.17/open-webui-x64-setup.exe",
+          "host": "github.com",
+          "filename": "open-webui-x64-setup.exe",
+          "sha256": "5bfe607673913d7e924e03c3d5a335997e725d45288b1f7f92cb66f0f29497e4",
+          "product_code": "9ff447fd-c978-5e9a-bd5b-350e7a68afc0",
+          "switches": {
+            "upgrade": "--updated"
+          },
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "nullsoft",
+          "scope": "user",
+          "url": "https://github.com/open-webui/desktop/releases/download/v0.0.17/open-webui-arm64-setup.exe",
+          "host": "github.com",
+          "filename": "open-webui-arm64-setup.exe",
+          "sha256": "4450be59d8d9db1ac0e9cc7ec508a0bdc2bca32b9a29db12dab02cfd51a197f9",
+          "product_code": "9ff447fd-c978-5e9a-bd5b-350e7a68afc0",
+          "switches": {
+            "upgrade": "--updated"
+          },
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "0.0.16",
+      "release_date": "2026-05-02",
+      "release_notes": "Fixed\n- Links Open in Default Browser. Clicking links in chat responses now opens them in the user's default browser instead of navigating within the app or spawning a new Electron window (#165).",
+      "release_notes_url": "https://github.com/open-webui/desktop/releases/tag/v0.0.16",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/o/OpenWebUI/OpenWebUI/0.0.16",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "url": "https://github.com/open-webui/desktop/releases/download/v0.0.16/open-webui-x64-setup.exe",
+          "host": "github.com",
+          "filename": "open-webui-x64-setup.exe",
+          "sha256": "d45f6238781a076feaebf163a3658a6461cbe02b4e2cf245b53d6bbef8ec02aa",
+          "product_code": "9ff447fd-c978-5e9a-bd5b-350e7a68afc0",
+          "switches": {
+            "upgrade": "--updated"
+          },
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "nullsoft",
+          "scope": "user",
+          "url": "https://github.com/open-webui/desktop/releases/download/v0.0.16/open-webui-arm64-setup.exe",
+          "host": "github.com",
+          "filename": "open-webui-arm64-setup.exe",
+          "sha256": "5bbff943d060083d5012178396aac805dd00d70073fad75e6bb4499fb68de2eb",
+          "product_code": "9ff447fd-c978-5e9a-bd5b-350e7a68afc0",
+          "switches": {
+            "upgrade": "--updated"
+          },
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "0.0.15",
+      "release_date": "2026-04-29",
+      "release_notes": "Added\n- ARM64 Support for Linux and Windows. Native ARM64 builds are now produced for Linux (.deb, AppImage) and Windows (NSIS installer), enabling support for Raspberry Pi, NVIDIA DGX Spark, Snapdragon laptops, and other ARM64 devices (#140).\nFixed\n- Grey/Blank Screen on Linux. Disabled GPU compositing entirely on Linux to prevent shared memory allocation crashes that caused a grey or blank screen on systems with restricted /dev/shm or /tmp permissions.\n- Spotlight Dismiss Behavior. Pressing Escape or the toggle shortcut to dismiss Spotlight no longer erroneously brings the main application window to the foreground (#158).",
+      "release_notes_url": "https://github.com/open-webui/desktop/releases/tag/v0.0.15",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/o/OpenWebUI/OpenWebUI/0.0.15",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "url": "https://github.com/open-webui/desktop/releases/download/v0.0.15/open-webui-x64-setup.exe",
+          "host": "github.com",
+          "filename": "open-webui-x64-setup.exe",
+          "sha256": "f531870567231a1283fd4786e5ec5df8609b08357394e42ec634a920358a1af3",
+          "product_code": "9ff447fd-c978-5e9a-bd5b-350e7a68afc0",
+          "switches": {
+            "upgrade": "--updated"
+          },
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "nullsoft",
+          "scope": "user",
+          "url": "https://github.com/open-webui/desktop/releases/download/v0.0.15/open-webui-arm64-setup.exe",
+          "host": "github.com",
+          "filename": "open-webui-arm64-setup.exe",
+          "sha256": "39edd48ca7454a499a4357bf288fdbd4616bfe6212720532fc4d8c5fdaf6eca2",
+          "product_code": "9ff447fd-c978-5e9a-bd5b-350e7a68afc0",
+          "switches": {
+            "upgrade": "--updated"
+          },
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "0.0.14",
+      "release_date": "2026-04-28",
+      "release_notes": "Fixed\n- Grey/Blank Webview on Linux. Disabled GPU compositing on Linux to prevent silent compositor failures that produce a grey rectangle instead of rendered content on systems with problematic Intel/NVIDIA drivers or certain Wayland compositors (#119).\n- Renderer Crash Recovery. The main window now automatically reloads when the renderer process dies unexpectedly, preventing a permanent blank/grey screen.\n- Webview Crash Diagnostics. Added logging for guest webview renderer crashes to aid debugging connectivity and rendering issues.\n- macOS Notarization. Resolved Apple notarization failure caused by an expired Developer Program agreement, restoring signed and notarized macOS builds.",
+      "release_notes_url": "https://github.com/open-webui/desktop/releases/tag/v0.0.14",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/o/OpenWebUI/OpenWebUI/0.0.14",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "url": "https://github.com/open-webui/desktop/releases/download/v0.0.14/open-webui-setup.exe",
+          "host": "github.com",
+          "filename": "open-webui-setup.exe",
+          "sha256": "c2cb5d5520cec03220113b65c5b5f3ad9543e7c3206a5b2793a67ecf172712af",
+          "product_code": "9ff447fd-c978-5e9a-bd5b-350e7a68afc0",
+          "switches": {
+            "upgrade": "--updated"
+          },
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "0.0.13",
+      "release_date": "2026-04-27",
+      "release_notes": "Fixed\n- Copy Button on Linux (GNOME/Wayland/Flatpak). Fixed the \"Copy\" button in the Open WebUI interface not actually writing to the system clipboard on Linux. The webview session was missing the clipboard-sanitized-write permission required by Electron for navigator.clipboard.writeText() to work.",
+      "release_notes_url": "https://github.com/open-webui/desktop/releases/tag/v0.0.13",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/o/OpenWebUI/OpenWebUI/0.0.13",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "url": "https://github.com/open-webui/desktop/releases/download/v0.0.13/open-webui-setup.exe",
+          "host": "github.com",
+          "filename": "open-webui-setup.exe",
+          "sha256": "598b4a28ce9d230b797d2774b8c527263efaa9a93f28c472764f0388fdb6c820",
+          "product_code": "9ff447fd-c978-5e9a-bd5b-350e7a68afc0",
+          "switches": {
+            "upgrade": "--updated"
+          },
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "0.0.12",
+      "release_date": "2026-04-24",
+      "release_notes": "Added\n- Toggleable Clipboard Auto-Paste for Spotlight. Spotlight's automatic clipboard pasting is now optional and can be toggled in Settings, so the input bar starts empty when preferred.\n- Persistent Window Size and Position. The app now remembers your window dimensions, position, and maximized state across restarts, with safe fallback when a saved display is disconnected.\nFixed\n- Linux .deb Crash. Fixed app failing to launch on Linux with Failed to load native module: pty.node by enabling native module rebuilds and unpacking node-pty from the asar archive during packaging.\n- Grey Screen on Connection Failure. The webview now shows an error overlay with retry and open-in-browser options instead of a blank grey screen when a connection fails to load or crashes.\n- Global Shortcuts on Wayland/Flatpak. Global shortcuts now work on Wayland desktops via xdg-desktop-portal, with clear user-facing notifications when a shortcut cannot be registered.",
+      "release_notes_url": "https://github.com/open-webui/desktop/releases/tag/v0.0.12",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/o/OpenWebUI/OpenWebUI/0.0.12",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "url": "https://github.com/open-webui/desktop/releases/download/v0.0.12/open-webui-setup.exe",
+          "host": "github.com",
+          "filename": "open-webui-setup.exe",
+          "sha256": "078db39bc3fefbd19e486836cd774c9fd38e73e6b6726895482156b83da98478",
+          "product_code": "9ff447fd-c978-5e9a-bd5b-350e7a68afc0",
+          "switches": {
+            "upgrade": "--updated"
+          },
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "0.0.10",
+      "release_date": "2026-04-24",
+      "release_notes": "Added\n- Concurrent Model Downloads. Multiple Hugging Face models can now be downloaded simultaneously, each with independent progress tracking and per-file cancel buttons.\nChanged\n- Models Settings UI. Cleaner layout with inline progress bars, hover-reveal download buttons, and breadcrumb-style repo navigation.\nFixed\n- GPU Process Crash Recovery. The app now automatically detects GPU process crashes (common with certain NVIDIA/Intel drivers on Windows) and relaunches with the GPU sandbox disabled, instead of closing immediately. No manual shortcut edits required.",
+      "release_notes_url": "https://github.com/open-webui/desktop/releases/tag/v0.0.10",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/o/OpenWebUI/OpenWebUI/0.0.10",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "url": "https://github.com/open-webui/desktop/releases/download/v0.0.10/open-webui-setup.exe",
+          "host": "github.com",
+          "filename": "open-webui-setup.exe",
+          "sha256": "4b00b88f967c1d5ea14708878b74a227b1bf3e2ae984d7ee2740eb8e46ef8af7",
+          "product_code": "9ff447fd-c978-5e9a-bd5b-350e7a68afc0",
+          "switches": {
+            "upgrade": "--updated"
+          },
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "0.0.9",
+      "release_date": "2026-04-20",
+      "release_notes": "Fixed\n- Open Terminal API Key Persistence. The Open Terminal API key is now saved in config.json and reused across restarts instead of being regenerated on every startup, which was breaking existing integrations.",
+      "release_notes_url": "https://github.com/open-webui/desktop/releases/tag/v0.0.9",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/o/OpenWebUI/OpenWebUI/0.0.9",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "url": "https://github.com/open-webui/desktop/releases/download/v0.0.9/open-webui-setup.exe",
+          "host": "github.com",
+          "filename": "open-webui-setup.exe",
+          "sha256": "3fb60836efddbf0e24e11047f28b014c41337702df4808cc91adb17f6d50f21f",
+          "product_code": "9ff447fd-c978-5e9a-bd5b-350e7a68afc0",
+          "switches": {
+            "upgrade": "--updated"
+          },
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
+    {
+      "platform": "macos",
+      "version": "0.1.4",
+      "installers": [
+        {
+          "platform": "macos",
+          "architecture": "x64",
+          "type": "dmg",
+          "url": "https://github.com/open-webui/desktop/releases/download/v0.1.4/open-webui-x64.dmg",
+          "host": "github.com",
+          "filename": "open-webui-x64.dmg",
+          "sha256": "38837952d6cc5e28d6f262a51db5161a6f43b6b504cfadb3e9e5a96da5655fe8",
+          "min_os_version": "13"
+        },
+        {
+          "platform": "macos",
+          "architecture": "arm64",
+          "type": "dmg",
+          "url": "https://github.com/open-webui/desktop/releases/download/v0.1.4/open-webui-arm64.dmg",
+          "host": "github.com",
+          "filename": "open-webui-arm64.dmg",
+          "sha256": "91265013455cc699f94adc4d8f91167ca411a770ff88e1e0792c19b50c2b4af3",
+          "min_os_version": "13"
+        }
+      ],
+      "cask": {
+        "apps": [
+          "Open WebUI.app"
+        ],
+        "auto_updates": true,
+        "cleanup": {
+          "zap_paths": [
+            "~/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.openwebui.desktop.sfl*",
+            "~/Library/Application Support/open-webui",
+            "~/Library/Preferences/com.openwebui.desktop.plist"
+          ]
+        }
+      }
+    },
+    {
+      "platform": "linux",
+      "version": "0.0.8",
+      "release_date": "2026-04-11",
+      "release_notes_url": "https://github.com/open-webui/desktop/releases/tag/v0.0.8",
+      "installers": [
+        {
+          "platform": "linux",
+          "architecture": "arm64",
+          "type": "flatpak",
+          "url": "https://dl.flathub.org/repo/appstream/com.openwebui.open-webui.flatpakref",
+          "host": "dl.flathub.org",
+          "filename": "com.openwebui.open-webui.flatpakref",
+          "no_checksum": true
+        },
+        {
+          "platform": "linux",
+          "architecture": "x64",
+          "type": "flatpak",
+          "url": "https://dl.flathub.org/repo/appstream/com.openwebui.open-webui.flatpakref",
+          "host": "dl.flathub.org",
+          "filename": "com.openwebui.open-webui.flatpakref",
+          "no_checksum": true
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "level": 0,
+    "label": "Hashes copied from upstream package manifests (winget-pkgs, Homebrew cask). Not independently re-computed; signatures not checked. Linux (Flatpak) installs come from Flathub, whose repository is signed; Flathub publishes no file checksum.",
+    "checks": {
+      "hash_in_manifest": true,
+      "hash_recomputed": false,
+      "signature_checked": false
+    }
+  },
+  "provenance": [
+    {
+      "source": "winget-pkgs",
+      "platform": "windows",
+      "repo": "https://github.com/microsoft/winget-pkgs",
+      "commit": "e6a48cd7729ecdc5bb84aacbd1e64b89b9519c84",
+      "retrieved_at": "2026-12-30T19:51:29.004Z",
+      "path": "manifests/o/OpenWebUI/OpenWebUI"
+    },
+    {
+      "source": "homebrew-cask",
+      "platform": "macos",
+      "repo": "https://github.com/Homebrew/homebrew-cask",
+      "commit": "fc332cd7df78ddc7a70cfd968d513a68c6d20d50",
+      "retrieved_at": "2026-12-30T19:51:29.004Z",
+      "path": "Casks/o/open-webui.rb",
+      "api_url": "https://formulae.brew.sh/api/cask/open-webui.json"
+    },
+    {
+      "source": "flathub",
+      "platform": "linux",
+      "repo": "https://github.com/flathub/com.openwebui.open-webui",
+      "retrieved_at": "2026-12-30T19:51:38.896Z",
+      "path": "api/v2/appstream/com.openwebui.open-webui",
+      "api_url": "https://flathub.org/api/v2/appstream/com.openwebui.open-webui",
+      "content_sha256": "727282e6d8bc3a34a434cb0a9f464ef1d17b89e173e876096375f50e38cb4ea9"
+    }
+  ],
+  "flathub": {
+    "app_id": "com.openwebui.open-webui",
+    "page_url": "https://flathub.org/apps/com.openwebui.open-webui",
+    "repo_url": "https://github.com/flathub/com.openwebui.open-webui",
+    "install_command": "flatpak install flathub com.openwebui.open-webui",
+    "run_command": "flatpak run com.openwebui.open-webui",
+    "verified": false,
+    "license": "AGPL-3.0-or-later",
+    "free_license": true,
+    "developer_name": "Timothy J. Baek",
+    "categories": [
+      "Utility"
+    ],
+    "download_size": 150859454,
+    "installed_size": 359011840,
+    "arches": [
+      "arm64",
+      "x64"
+    ]
+  }
+}
