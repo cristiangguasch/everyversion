@@ -28,7 +28,7 @@
     "publisher": "https://github.com/icsharpcode/ILSpy",
     "support": "https://github.com/icsharpcode/ILSpy/issues",
     "bug_tracker": "https://github.com/icsharpcode/ILSpy/issues",
-    "release_notes": "https://github.com/icsharpcode/ILSpy/releases/tag/v11.2",
+    "release_notes": "https://github.com/icsharpcode/ILSpy/releases/tag/v11.3",
     "documentation": [
       {
         "label": "Wiki",
@@ -48,13 +48,104 @@
     "source": "derived-from-license"
   },
   "latest_versions": {
-    "windows": "11.2.0.10050"
+    "windows": "11.3.0.10298"
   },
-  "last_updated": "2026-10-27",
+  "last_updated": "2026-12-12",
   "versions_total": {
-    "windows": 15
+    "windows": 16
   },
   "versions": [
+    {
+      "platform": "windows",
+      "version": "11.3.0.10298",
+      "release_date": "2026-12-12",
+      "release_notes": "The focus of this release was security fixes which were reported by OSS Scanner. We prioritized issues that surfaced in ILSpy/ilspycmd itself.\n\nWe want to emphasize that IF you are working with potentially-malicious code, DO NOT use whole-project decompilation on Windows, not even a virtual machine. Use a throw-away non-Windows VM. Don't open the result in an IDE that might execute malicious payloads (eg via Roslyn). Also, don't recompile, not even a single-file result.\n\nNew Features\n- PR #4304: Support package XML and PDB sidecars\n\nUser Interface\n- PR #4308: Add highlighted collapsed-fold tooltips\n\nEnhancements\n- PR #4310: Declare the libssl 3 dependency in the Linux deb and rpm packages\n- PR #4309: Extend Linux packaging: future ICU releases, linux-arm64, AppImage\n- PR #4271: Reuse the type system closure for WPF project export\n\nDocumentation\n- PR #4263: Add a Software Bill of Behavior for the ilspycmd container image\n\nTesting / Infrastructure\n- PR #4444: Fix flaky FileNamesInSettingsFileTests in Release builds\n- PR #4423: Avoid file cleanup race in module resolution test\n- PR #4366: Update to Avalonia 12.2.0 and adopt the property source generator\n- PR #4360: Add fresh worktree preparation script\n- PR #4355: Keep the Ctrl+A delete test at the four assemblies it opens\n- PR #4350: Improve corpus downloads and decompdiff progress\n- PR #4345: Mark repo-root and BuildTools PowerShell scripts executable\n- PR #4303: Pin the ilspycmd command-line contract before switching parsers\n- PR #4302: Migrate Installer to slnx\n- PR #4301: Pin GitHub Actions\n\nContributions\n- PR #4353: Fix #4295: Don't crash on a record whose base record is unresolved — @menes97, thank you!\n- PR #4292: Fix #4019: Recognize with expressions whose initializer awaits — @dualfroz, thank you!\n- PR #4297: Fix ldftn decompilation throwing an exception for instance accessors — @ds5678, thank you!\n\nBug Fixes\n- PR #4447: Fix #4445: VS add-in: COMException RPC_E_WRONG_THREAD crashes Visual Studio\n- PR #4440: Fix #4435: Plugin submenus, parameter bindings and failing context-menu entries\n- PR #4434: Fix #4430: Load plugin command icons from the plugin's resources\n- PR #4354: Fix #4349: avoid folding user delegate initialization\n- PR #4359: Fix type system cache publication\n- PR #4340: Support with expression precedence\n- PR #4317: Fix #4312: Preserve out assignments during conditional expansion\n- PR #4318: Fix nested local function closure references\n- PR #4299: Fix generated Portable PDB import scopes\n- PR #4296: Harden malformed metadata handling\n\nThis release is based on .NET 10.0. Please make sure that you have it installed on your machine beforehand.",
+      "release_notes_url": "https://github.com/icsharpcode/ILSpy/releases/tag/v11.3",
+      "manifest_version": "1.28.0",
+      "manifest_dir": "manifests/i/icsharpcode/ILSpy/11.3.0.10298",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "url": "https://github.com/icsharpcode/ILSpy/releases/download/v11.3/ILSpy_Installer_11.3.0.10298-x64.msi",
+          "host": "github.com",
+          "filename": "ILSpy_Installer_11.3.0.10298-x64.msi",
+          "sha256": "93b7454e4d048150f958bb6393338c6283e98d88760370566e59758d4c294c28",
+          "product_code": "{A12FDAB1-731B-4A98-9749-D4817EB69AE6}",
+          "switches": {
+            "install_location": "INSTALLDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "dependencies": {
+            "packages": [
+              "Microsoft.DotNet.DesktopRuntime.10"
+            ]
+          },
+          "apps_and_features": [
+            {
+              "product_code": "{A12FDAB1-731B-4A98-9749-D4817EB69AE6}",
+              "upgrade_code": "{A12FDAB1-731B-4A98-9749-D481CE8692AB}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "zip",
+          "nested_type": "portable",
+          "url": "https://github.com/icsharpcode/ILSpy/releases/download/v11.3/ILSpy_windows_11.3.0.10298-x64.zip",
+          "host": "github.com",
+          "filename": "ILSpy_windows_11.3.0.10298-x64.zip",
+          "sha256": "dc61dea1bc2569416500ef4c2d005d583b41b95388c093446a9dddb2f2eeacd3",
+          "dependencies": {
+            "packages": [
+              "Microsoft.DotNet.DesktopRuntime.10"
+            ]
+          }
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "wix",
+          "url": "https://github.com/icsharpcode/ILSpy/releases/download/v11.3/ILSpy_Installer_11.3.0.10298-arm64.msi",
+          "host": "github.com",
+          "filename": "ILSpy_Installer_11.3.0.10298-arm64.msi",
+          "sha256": "bdb4ec7fffbf4c89ce752675e91b78ef733cdbabb6addf4ea3f83ced5dfd43a4",
+          "product_code": "{A12FDAB1-731B-4A98-9749-D4817EB69AE6}",
+          "switches": {
+            "install_location": "INSTALLDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "dependencies": {
+            "packages": [
+              "Microsoft.DotNet.DesktopRuntime.10"
+            ]
+          },
+          "apps_and_features": [
+            {
+              "product_code": "{A12FDAB1-731B-4A98-9749-D4817EB69AE6}",
+              "upgrade_code": "{A12FDAB1-731B-4A98-9749-D481CE8692AB}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "zip",
+          "nested_type": "portable",
+          "url": "https://github.com/icsharpcode/ILSpy/releases/download/v11.3/ILSpy_windows_11.3.0.10298-arm64.zip",
+          "host": "github.com",
+          "filename": "ILSpy_windows_11.3.0.10298-arm64.zip",
+          "sha256": "1561bee4d168e677850ac9f45ad920b37f0435fa19b57c3e17a663f9815032f8",
+          "dependencies": {
+            "packages": [
+              "Microsoft.DotNet.DesktopRuntime.10"
+            ]
+          }
+        }
+      ]
+    },
     {
       "platform": "windows",
       "version": "11.2.0.10050",
@@ -809,8 +900,8 @@
       "source": "winget-pkgs",
       "platform": "windows",
       "repo": "https://github.com/microsoft/winget-pkgs",
-      "commit": "c1b29e5efbd93fd4a15d0a39bb17b6099abf6d69",
-      "retrieved_at": "2026-12-12T15:45:28.625Z",
+      "commit": "743bbd38b67637c99f69dad0f23c7eee0a279cf7",
+      "retrieved_at": "2026-12-30T15:37:42.901Z",
       "path": "manifests/i/icsharpcode/ILSpy"
     }
   ]

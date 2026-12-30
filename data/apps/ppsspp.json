@@ -28,7 +28,7 @@
     "publisher": "https://github.com/hrydgard",
     "support": "https://github.com/hrydgard/ppsspp/issues",
     "bug_tracker": "https://github.com/hrydgard/ppsspp/issues",
-    "release_notes": "https://www.ppsspp.org/news/release-2.0.1/",
+    "release_notes": "https://www.ppsspp.org/news/release-2.0.2/",
     "documentation": [
       {
         "label": "Documentation & Help",
@@ -50,17 +50,75 @@
     "source": "derived-from-license"
   },
   "latest_versions": {
-    "windows": "2.0.1",
-    "macos": "2.0.1",
-    "linux": "2.0.1"
+    "windows": "2.0.2",
+    "macos": "2.0.2",
+    "linux": "2.0.2"
   },
-  "last_updated": "2026-12-16",
+  "last_updated": "2026-12-22",
   "versions_total": {
-    "windows": 16,
+    "windows": 17,
     "macos": 1,
     "linux": 1
   },
   "versions": [
+    {
+      "platform": "windows",
+      "version": "2.0.2",
+      "release_date": "2026-12-22",
+      "release_notes": "PPSSPP 2.0.2 is out! It's another round of fixes for problems reported with 2.0 and 2.0.1: savestate loading problems, ad hoc games running at double speed, and a number of crashes from the Google Play reports.\n\nSavestates\nSeveral savestate loading problems fixed.\n\nGame fixes\nGod of War: Ghost of Sparta no longer drops frames or shows one-frame glitches on characters in heavy scenes, like the streets of Sparta. Jeanne d'Arc runs at an even 30fps (or 60fps, with \"Limit framerate to 30 fps\" off). The Silent Hill: Shattered Memories flashlight is fixed in more scenes, and the crowds in the WWE SmackDown vs. Raw games render properly. Games that need a newer firmware than the one you installed play their videos again.\n\nMultiplayer\nSeveral games ran at double speed in ad hoc multiplayer: Fate/Unlimited Codes, Bleach: Heat the Soul 1 to 7, the Kamen Rider Climax Heroes games, Burnout Dominator and Crazy Taxi: Fare Wars. That's fixed.\nPPSSPP now also tells you when your MAC address can't be used in ad hoc. Such an address kept other players from connecting to you, and about half of the addresses PPSSPP generated before 2020 have this problem. The ad hoc server list now shows whether each server is up, and the server screen shows the player count and uptime.\n\nStereo 3D\nFlat screen stereo 3D has moved out of Developer Tools into its own settings page, with a new separation setting, and it now works on Metal too. In VR, MotorStorm: Arctic Edge and Ultimate Ghosts 'n Goblins get 3D, thanks to lvonasek.\n\nXMB at startup\nWith firmware installed, there's a new option to launch the XMB when PPSSPP starts, this has been a popular request.\n\nDetailed changelog\n- Game fixes\n  - Fate/Unlimited Codes, Bleach: Heat the Soul 1 to 7, the Kamen Rider Climax Heroes games, Burnout Dominator and Crazy Taxi: Fare Wars no longer run at double speed in ad hoc multiplayer (#23511, #23514, #23533)\n  - God of War: Ghost of Sparta: no more dropped frames and one-frame glitches on characters in heavy scenes, like the streets of Sparta (#23509)\n  - Jeanne d'Arc runs at an even 30fps, or 60fps with \"Limit framerate to 30 fps\" off (#23510)\n  - Silent Hill: Shattered Memories: the flashlight fixed in more scenes (#23566)\n  - WWE SmackDown vs. Raw 2008 to 2011: fix crowd rendering (#23556)\n  - Miami Vice: The Game and Sonic Rivals: depth of field and bloom no longer turn into blocks with Texture filtering set to Nearest (#23548)\n  - Games that need a newer firmware than the one installed play their videos again (#23588)\n  - Games that use a slash in their savedata names can save again (#23577)\n  - Mobile Train Simulator: the clock, speed and distance show over the video (#23555)\n- Savestates\n  - Savestates from older versions that failed to load now load, including states from 1.12, states saved during a video in 1.20, and states saved after a game closed its fonts (#23527, #23529, #23545)\n  - A savestate that fails to load no longer always claims to be from a newer version (#23528)\n- PSP firmware and XMB\n  - New option to launch the XMB at startup, and --xmb as an alias for --vsh (#23541)\n- Multiplayer\n  - The ad hoc server list shows server status, server screen shows player count and uptime (#23540)\n  - A notice when your MAC address can't be used in ad hoc, which kept other players from connecting to you. Half the addresses generated before 2020 have this problem (#23576)\n- Graphics\n  - Move the flat screen stereo support out of Developer Tools. Add a new separation setting, and its own settings page. It now works on Metal too (#23553, #23563)\n  - VR: 3D in MotorStorm: Arctic Edge and Ultimate Ghosts 'n Goblins, by lvonasek (#23515)\n  - GPU driver fixes: stray triangles across the screen on Mali with OpenGL ES 2.0, like in God of War: Ghost of Sparta (#23560), shaders failing to compile on Intel HD Graphics 2000 and 3000 with OpenGL (#23571), the sharp bilinear upscaling shader on Mali-400 (#23577), and older Intel, AMD and NVIDIA GPUs with Metal on Mac (#23562)\n- User interface\n  - Cheats get an info button that shows what each line of a cheat does, and where in the game it writes (#23532)\n  - The game's start intro is no longer covered by the loading screen (#23530)\n- Platform support\n  - Android\n    - Remote ISO can serve a folder on an SD card again, and touch control vibration works on more phones (#23530)\n    - One UI fix, crash and ANR fixes from Google Play reports (#23512, #23513, #23524, #23525, #23543, #23561, #23578, #23591)\n  - Meta Quest: the regular (non-VR) build no longer shows a black window (#23568)\n  - libretro: controller vibration reaches the frontend, by MisaelVieira93 (#23587)",
+      "release_notes_url": "https://www.ppsspp.org/news/release-2.0.2/",
+      "manifest_version": "1.28.0",
+      "manifest_dir": "manifests/p/PPSSPPTeam/PPSSPP/2.0.2",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "inno",
+          "scope": "machine",
+          "url": "https://www.ppsspp.org/files/2_0_2/PPSSPPSetup.exe",
+          "host": "www.ppsspp.org",
+          "filename": "PPSSPPSetup.exe",
+          "sha256": "4c4852d96f7b615467998598bc1a4d6ebb2ae64b343e3b3dd39c9fa2e3f9d316",
+          "product_code": "PPSSPP_is1",
+          "elevation_requirement": "elevatesSelf",
+          "apps_and_features": [
+            {
+              "product_code": "PPSSPP_is1"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "zip",
+          "nested_type": "portable",
+          "url": "https://www.ppsspp.org/files/2_0_2/ppsspp_win.zip",
+          "host": "www.ppsspp.org",
+          "filename": "ppsspp_win.zip",
+          "sha256": "e338388b94072dc92e894eb3896e57030797b86970e1c8da24820537a4712ef5"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "zip",
+          "nested_type": "portable",
+          "url": "https://github.com/hrydgard/ppsspp/releases/download/v2.0.2/PPSSPP-v2.0.2-Windows-x64.zip",
+          "host": "github.com",
+          "filename": "PPSSPP-v2.0.2-Windows-x64.zip",
+          "sha256": "2daea2ef643667d199978168d4a45d15dea50a37d0136a6f5283a68855250b0c"
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "zip",
+          "nested_type": "portable",
+          "url": "https://github.com/hrydgard/ppsspp/releases/download/v2.0.2/PPSSPP-v2.0.2-Windows-ARM64.zip",
+          "host": "github.com",
+          "filename": "PPSSPP-v2.0.2-Windows-ARM64.zip",
+          "sha256": "618e791a4683a14e69c4f22f13484212a92c28e9118e46f39f970b6f84e6f0f7"
+        }
+      ]
+    },
     {
       "platform": "windows",
       "version": "2.0.1",
@@ -600,16 +658,16 @@
     },
     {
       "platform": "macos",
-      "version": "2.0.1",
+      "version": "2.0.2",
       "installers": [
         {
           "platform": "macos",
           "architecture": "universal",
           "type": "dmg",
-          "url": "https://www.ppsspp.org/files/2_0_1/PPSSPP_macOS.dmg",
+          "url": "https://www.ppsspp.org/files/2_0_2/PPSSPP_macOS.dmg",
           "host": "www.ppsspp.org",
           "filename": "PPSSPP_macOS.dmg",
-          "sha256": "122a31d71b52f4a8930214072cf2720a512dc5a18bec052d637206920d8885cb",
+          "sha256": "7ca22f8ea1c468ca6286441ee6b726aa060a4be54b30ca36064bb6e8a68cd080",
           "min_os_version": "12"
         }
       ],
@@ -629,9 +687,9 @@
     },
     {
       "platform": "linux",
-      "version": "2.0.1",
-      "release_date": "2026-12-16",
-      "release_notes_url": "https://github.com/hrydgard/ppsspp/releases/tag/v2.0.1",
+      "version": "2.0.2",
+      "release_date": "2026-12-22",
+      "release_notes_url": "https://github.com/hrydgard/ppsspp/releases/tag/v2.0.2",
       "installers": [
         {
           "platform": "linux",
@@ -668,16 +726,16 @@
       "source": "winget-pkgs",
       "platform": "windows",
       "repo": "https://github.com/microsoft/winget-pkgs",
-      "commit": "d5197ad778864e80d4c8d5c3cbf990a05f9b72e7",
-      "retrieved_at": "2026-12-17T15:44:54.917Z",
+      "commit": "743bbd38b67637c99f69dad0f23c7eee0a279cf7",
+      "retrieved_at": "2026-12-30T15:37:42.901Z",
       "path": "manifests/p/PPSSPPTeam/PPSSPP"
     },
     {
       "source": "homebrew-cask",
       "platform": "macos",
       "repo": "https://github.com/Homebrew/homebrew-cask",
-      "commit": "6160b347e611ca457a53ab1d68c5fa3e36de00a5",
-      "retrieved_at": "2026-12-17T15:44:54.917Z",
+      "commit": "7eec4ede215887a082689f30f429173d04206677",
+      "retrieved_at": "2026-12-30T15:37:42.901Z",
       "path": "Casks/p/ppsspp-emulator.rb",
       "api_url": "https://formulae.brew.sh/api/cask/ppsspp-emulator.json"
     },
@@ -685,10 +743,10 @@
       "source": "flathub",
       "platform": "linux",
       "repo": "https://github.com/flathub/org.ppsspp.PPSSPP",
-      "retrieved_at": "2026-12-17T15:45:23.035Z",
+      "retrieved_at": "2026-12-30T15:38:16.884Z",
       "path": "api/v2/appstream/org.ppsspp.PPSSPP",
       "api_url": "https://flathub.org/api/v2/appstream/org.ppsspp.PPSSPP",
-      "content_sha256": "4acefb3bae5dd958518ecab11d884d042e4ccb071cd852f16b1a8a55a2f7feb0"
+      "content_sha256": "1951d921921bfa28bd552041afcad57e61f0c8f80fa551e8545697ddcf69b2b8"
     }
   ],
   "flathub": {
@@ -710,8 +768,8 @@
       "Game",
       "Emulator"
     ],
-    "download_size": 26433311,
-    "installed_size": 53651968,
+    "download_size": 26487627,
+    "installed_size": 53792256,
     "arches": [
       "arm64",
       "x64"

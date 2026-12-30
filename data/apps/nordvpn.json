@@ -40,15 +40,45 @@
     "source": "none"
   },
   "latest_versions": {
-    "windows": "8.17.3.0",
-    "macos": "10.17.1"
+    "windows": "8.18.3.0",
+    "macos": "10.18.1"
   },
-  "last_updated": "2026-12-08",
+  "last_updated": "2026-12-21",
   "versions_total": {
-    "windows": 53,
+    "windows": 54,
     "macos": 1
   },
   "versions": [
+    {
+      "platform": "windows",
+      "version": "8.18.3.0",
+      "release_date": "2026-12-21",
+      "release_notes": "Auto-connect just got more flexible. Connect automatically on unsecured Wi-Fi only, stay connected on any network, or mix and match the options you need.",
+      "manifest_version": "1.28.0",
+      "manifest_dir": "manifests/n/NordSecurity/NordVPN/8.18.3.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "inno",
+          "scope": "machine",
+          "url": "https://downloads.nordcdn.com/apps/windows/NordVPN/8.18.3.0/NordVPNInstall.exe",
+          "host": "downloads.nordcdn.com",
+          "filename": "NordVPNInstall.exe",
+          "sha256": "add7b184e38a58d7b390ea1378c3ef6bf8741b92f16836d7f9904c6920531acf",
+          "product_code": "{19465C24-3D5D-4327-B99F-3CC0A1D38151}_is1",
+          "upgrade_behavior": "install",
+          "protocols": [
+            "nordvpn"
+          ],
+          "dependencies": {
+            "packages": [
+              "Microsoft.DotNet.DesktopRuntime.8"
+            ]
+          }
+        }
+      ]
+    },
     {
       "platform": "windows",
       "version": "8.17.3.0",
@@ -2062,16 +2092,16 @@
     },
     {
       "platform": "macos",
-      "version": "10.17.1",
+      "version": "10.18.1",
       "installers": [
         {
           "platform": "macos",
           "architecture": "universal",
           "type": "pkg",
-          "url": "https://downloads.nordcdn.com/apps/macos/generic/NordVPN-OpenVPN/10.17.1/NordVPN.pkg",
+          "url": "https://downloads.nordcdn.com/apps/macos/generic/NordVPN-OpenVPN/10.18.1/NordVPN.pkg",
           "host": "downloads.nordcdn.com",
           "filename": "NordVPN.pkg",
-          "sha256": "7d865d64ba1dea8e78f1f4eb385447fde178d2ccdf83c6be03f6e455df7afe27",
+          "sha256": "641a1df0a9eb5c6840e3acb8de9fe072b729aa7b0bc4efb1b4d7e85b45143343",
           "min_os_version": "14"
         }
       ],
@@ -2087,6 +2117,7 @@
           ],
           "launchctl": [
             "com.nordvpn.macos.helper",
+            "com.nordvpn.macos.updater",
             "com.nordvpn.NordVPN.Helper"
           ],
           "pkgutil": [
@@ -2109,7 +2140,12 @@
             "~/Library/Logs/NordVPN",
             "~/Library/Preferences/com.nordvpn.macos.plist",
             "~/Library/Preferences/group.com.nordvpn.macos.firebase.plist",
-            "~/Library/Saved Application State/com.nordvpn.macos.savedState"
+            "~/Library/Saved Application State/com.nordvpn.macos.savedState",
+            "/Library/Application Support/com.nordvpn.macos.updater",
+            "/Library/LaunchDaemons/com.nordvpn.macos.helper.plist",
+            "/Library/LaunchDaemons/com.nordvpn.macos.updater.plist",
+            "/Library/PrivilegedHelperTools/com.nordvpn.macos.helper",
+            "/Library/PrivilegedHelperTools/com.nordvpn.macos.updater"
           ]
         }
       }
@@ -2129,16 +2165,16 @@
       "source": "winget-pkgs",
       "platform": "windows",
       "repo": "https://github.com/microsoft/winget-pkgs",
-      "commit": "b96bab8c1cd27cf0af558cbe83f961f9a6846a85",
-      "retrieved_at": "2026-12-09T15:14:24.025Z",
+      "commit": "743bbd38b67637c99f69dad0f23c7eee0a279cf7",
+      "retrieved_at": "2026-12-30T15:37:42.901Z",
       "path": "manifests/n/NordSecurity/NordVPN"
     },
     {
       "source": "homebrew-cask",
       "platform": "macos",
       "repo": "https://github.com/Homebrew/homebrew-cask",
-      "commit": "d1f5c4a32333bf26b4581a543a84c5f9e8886977",
-      "retrieved_at": "2026-12-09T15:14:24.025Z",
+      "commit": "7eec4ede215887a082689f30f429173d04206677",
+      "retrieved_at": "2026-12-30T15:37:42.901Z",
       "path": "Casks/n/nordvpn.rb",
       "api_url": "https://formulae.brew.sh/api/cask/nordvpn.json"
     }

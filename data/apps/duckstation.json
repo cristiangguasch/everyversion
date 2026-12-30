@@ -30,7 +30,9 @@
   "urls": {
     "homepage": "https://github.com/stenzek/duckstation",
     "publisher": "https://github.com/stenzek",
-    "release_notes": "https://github.com/stenzek/duckstation/releases/tag/v0.1-11894",
+    "support": "https://github.com/stenzek/duckstation/issues",
+    "bug_tracker": "https://github.com/stenzek/duckstation/issues",
+    "release_notes": "https://github.com/stenzek/duckstation/releases/tag/v0.1-13282",
     "documentation": [
       {
         "label": "Wiki",
@@ -47,15 +49,102 @@
     "source": "none"
   },
   "latest_versions": {
-    "windows": "0.1.11894",
+    "windows": "0.1.13282",
     "linux": "v0.1-12640"
   },
-  "last_updated": "2026-09-12",
+  "last_updated": "2026-12-18",
   "versions_total": {
-    "windows": 6,
+    "windows": 7,
     "linux": 1
   },
   "versions": [
+    {
+      "platform": "windows",
+      "version": "0.1.13282",
+      "release_date": "2026-12-18",
+      "release_notes": "Commits\n- c01e4e8 CPU/CodeCache: Predictively backpatch loadstores within the same block\n- 858b4ac Settings: Replace DisplayExclusiveFullscreenControl with SettingOverrideMode\n- 1f21e9c Settings: Make disable-mailbox-presentation a three-way setting\n- 7988e53 System: Fall back to mailbox when FIFO repeatedly misses vblank\n- 6328e9e Settings: Reduce padding in struct\n- a27f57e Qt: Update label enable state for rewind as well\n- 1e9f1a5 PostProcessing/Slang: Use the stage viewport for uniforms and presentation\n- da57af1 PostProcessing/Slang: Draw unscaled final pass at viewport size\n- 76a5dab GPU/HW: Limit FMV chroma smoothing to 24-bit scanout\n- 75942fc GPU: Add 100hz/120hz frame rate modes\n- e714fd4 Cheats: Fix a lower CPU clock override overriding a higher value\n- 0e5df74 GPU: Reduce Lanczos ringing and reuse axis weights\n- 3fdebf6 GPU: Add edge-directed display scaling\n- dc5be3c GPU: Guide FMV chroma smoothing with full-resolution luma\n- 481d3d0 GPU: Add adaptive deblocking for 24-bit MDEC video\n- 1c1833a Qt: Slight movement on some graphics options\n- ff5e51b Atualização Português do Brasil (#3843)\n- e4688d6 FullscreenUI: Slightly reduce pause menu item spacing\n- 2c7a304 GPUBackend: Fix black line at edge of save state screenshots\n- ca7795f Pad: Fix stale memory card backup after loading state with runahead\n- 34b31b4 Hotkeys: Fix crash when toggling PGXP on with runahead enabled\n- 71b03e8 System: Refactor rewinding and runahead storage\n- 6034ef8 FullscreenUI: Use spin boxes for settings with wide ranges\n- 00a01ac FullscreenUI: Only apply typed setting values when finished\n- afefbc2 FullscreenUI: Delete key when resetting settings instead of writing default\n- 27405ce FullscreenUI: Allow per-game settings to be set to the default value\n- 8f55c87 FullscreenUI: Give rewind/runahead their own headings\n- 46b01ba ImGuiOverlays: Fix crossfade between different aspect ratios\n- 33b5e8d ImGuiOverlays: Add icon to title text\n- 0d36bd5 Core: Warn when running x64 build on ARM64 machines\n- f6546e1 Android: Update translation strings\n- d62be85 FullscreenUI: Adjust 'Rewind Here' button background\n- 5015088 System: Fix per-game hardcore mode enabled\n- ff25cd1 Qt: Add more overclock preset values\n- 8c444c3 Misc: Clarify conditions for binary distribution\n- 273e497 CMake: Drop restriction text\n- 7fc081a Core: Drop AppImage stat() check\n- 3375d5c GameDB: Fix metadata for Taiho Shichauzo\n- 9a1748e GameDB: Boot-SPU-Reset for Missland\n- 651eff8 GameDB: Tighten DMA timing for Ski Air Mix\n- 37cc38f SPU: Add tests for reverb address wrapping\n- 4ca0c55 Bus: Implement nugget/pcsx GET_RANDOM command\n- 7b632ee CDImagePBP: Refactor and fix loading issues\n- 46fe994 MemoryCard: Skip redundant saves and saved messages\n- 315e918 GameDB: ResetSPUOnGameStart for Super Hero Sakusen\n- 0a47906 SPU: Read RAM to the DMA FIFO at 32 cycles/halfword\n- 7766b19 Add EnableWithWidescreen and extend \"Auto-enable PGXP patches\" to other patches (#3845)\n- 5d85176 Justifier: Fix IRQ lines at display edges and in borders\n- 79cf2b6 Justifier: Hide late IRQs from timer 0\n- 6ce46f6 Justifier: Remove line end and off-screen frame settings\n- 813643c GunCon: Treat the borders around the display as off-screen\n- ccef2fb GPU: Don't round lightgun position up to the next line\n- b8a7c66 GunCon: Don't release a held trigger after shooting off-screen\n- 4c11fb6 Cheats: Enable widescreen patches with Stretch To Fill\n- 92c8b55 Cheats: Hold back all overrides from patches needing more RAM/VRAM until reset\n- 60e78f0 Settings: Remove UsingPGXPPatches()\n- c8aabba Qt: Fix recommended value display for speaker layout\n- 4006a10 Qt: Don't display PGXP warning for software renderer\n- 91da108 Mips/Encoder: Fix register field for mthi/mtlo\n- dc98bb1 CPU/Recompiler: Fix lwl/lwr after a load delay from another block\n- 2b513cf MDEC: Charge mono blocks for one block instead of six\n- f755b88 MDEC: Wait for a full DMA block of mono output\n- 60f499b GameDB: Disable fast forward memory card access for Vagrant Story, increase cdromMaxReadSpeedupCycles for Discworld I/II (#3846)\n- f104cc6 Build: Enable whole-program vtables for LTO builds\n- 5e09ddb CPU/Recompiler: Mark base class as novtable\n- 5ff2d3d Qt: Refresh the About dialog and animate the duck\n- 731cffe CMake: Fix license file not being included\n- defb4a4 Qt: Extract text file dialog helper\n- 7b88d10 Misc: Only include third-party code in thirdparty.html\n- d42f971 Cheats: Add dependent patches, exclusive groups and requires-restart\n- bd101a2 Build: Fix ThinLTO linking on macOS\n- 1115271 Qt: Minor polish to cheats/patches pages\n- a350e95 Qt: Add compact mode to ToggleButton\n- be6843e Qt: Use toggle buttons in cheats page\n- 4e65f1d Data: Update SDL game controller database\n- 30a423a CPU/Recompiler: Emulate lo/hi stall after mult/div\n- 18d1848 GPU: Approximate drawing costs of axis-aligned quads\n- 8d38d72 GameDB: Override clock speed for Derby Stallion\n- 74465b6 Qt: Fix a couple of stylesheet issues\n- 4338925 GameDB: Remove DMA hack for Extreme Snow Break\n- d147703 System: Guard UpdateOverclock() GPU CRTC sync on not-running-events\n- a8e981b System: Clear frame step request on shutdown\n- c1bc38d System: Use separate state for resetting\n- ae6db66 GPU/HW: Use generated attribute names\n- 1e60d3a GPU/HW: Match PSX texture coordinate interpolation at 1x\n- 8add9c5 GPU/HW: Round interpolated vertex colours half up\n- f3c5dd5 CDROM: Use the requested LBA without waiting for the sector\n- 05319bf CDROMAsyncReader: Reuse forward and in-flight readahead sectors\n- ed09898 CDImage: Track whether the image reads from a physical device\n- 7091e9c CDROM: Generate GetlocP responses during physical disc seeks\n- 4321cd7 CDImage: Use CDROM_SELECT_SPEED directly on Linux\n- abaa030 CDImage: Remove unused SCSI speed command helpers\n- 6a15c42 CDImage: Match Windows and macOS drive speed requests to Linux\n- 8902e3c CDROM: Add separate readahead setting for physical discs\n- 2aef42e CDROM: Re-read the disc when retrying a failed physical seek\n- dd9e03f CDImage: Default physical drive speed to 4x\n- 1db0bcb CDROMAsyncReader: Fix worker exiting immediately after restart\n- b50b7f7 CDROMAsyncReader: Only use atomics for state read without the mutex\n- 38a00e7 CDROMAsyncReader: Avoid unnecessary condition variable wakeups\n- f189177 CDROMAsyncReader: Stop readahead between sectors for cancels and uncached reads\n- eabcf31 CDROMAsyncReader: Drop a seek that hasn't started when cancelling readahead\n- 1524396 CDROMAsyncReader: Don't treat restarted readahead as idle\n- 6d8624b CDROMAsyncReader: Keep uncached reads paused across a queued seek\n- 0c1abda CDROMAsyncReader: Put shared variables on their own cache line\n- 2adf2e8 GPU/HW: Fix MSVC truncation warning\n- 31f0ec4 Update duckstation-qt_es.ts (#3847)\n- 6ac279e GameDB: Enable ResetSPUOnGameStart for GTA\n- 30b867e GameDB: ResetSPUOnGameStart for Ultraman Tiga & Ultraman Dyna\n- 9630c98 Update duckstation-qt_ru.ts (#3848)",
+      "release_notes_url": "https://github.com/stenzek/duckstation/releases/tag/v0.1-13282",
+      "manifest_version": "1.28.0",
+      "manifest_dir": "manifests/s/Stenzek/DuckStation/0.1.13282",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "zip",
+          "nested_type": "portable",
+          "url": "https://github.com/stenzek/duckstation/releases/download/v0.1-13282/duckstation-windows-x64-release.zip",
+          "host": "github.com",
+          "filename": "duckstation-windows-x64-release.zip",
+          "sha256": "c6053aeb3070496333321bf512e25d9c1a75094625005f904182e20053c54d84",
+          "file_extensions": [
+            "bin",
+            "ccd",
+            "chd",
+            "cpe",
+            "cue",
+            "ecm",
+            "elf",
+            "exe",
+            "img",
+            "iso",
+            "m3u",
+            "mds",
+            "minipsf",
+            "pbp",
+            "ps-exe",
+            "psexe",
+            "psf",
+            "psx",
+            "psxgpu",
+            "psxgpu.xz",
+            "psxgpu.zst"
+          ],
+          "dependencies": {
+            "packages": [
+              "Microsoft.VCRedist.2015+.x64"
+            ]
+          }
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "zip",
+          "nested_type": "portable",
+          "url": "https://github.com/stenzek/duckstation/releases/download/v0.1-13282/duckstation-windows-arm64-release.zip",
+          "host": "github.com",
+          "filename": "duckstation-windows-arm64-release.zip",
+          "sha256": "8f5c796b0887d614207a02c5e892b23dc61f125ef5289b86411e94b77430b41e",
+          "file_extensions": [
+            "bin",
+            "ccd",
+            "chd",
+            "cpe",
+            "cue",
+            "ecm",
+            "elf",
+            "exe",
+            "img",
+            "iso",
+            "m3u",
+            "mds",
+            "minipsf",
+            "pbp",
+            "ps-exe",
+            "psexe",
+            "psf",
+            "psx",
+            "psxgpu",
+            "psxgpu.xz",
+            "psxgpu.zst"
+          ],
+          "dependencies": {
+            "packages": [
+              "Microsoft.VCRedist.2015+.arm64"
+            ]
+          }
+        }
+      ]
+    },
     {
       "platform": "windows",
       "version": "0.1.11894",
@@ -450,8 +539,8 @@
       "source": "winget-pkgs",
       "platform": "windows",
       "repo": "https://github.com/microsoft/winget-pkgs",
-      "commit": "615b69b21b30191d28d575b8573292efbfcd10f6",
-      "retrieved_at": "2026-11-10T00:19:10.008Z",
+      "commit": "743bbd38b67637c99f69dad0f23c7eee0a279cf7",
+      "retrieved_at": "2026-12-30T15:37:42.901Z",
       "path": "manifests/s/Stenzek/DuckStation"
     },
     {

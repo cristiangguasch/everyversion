@@ -31,7 +31,7 @@
     "publisher": "https://github.com/ActivityWatch/activitywatch",
     "support": "https://github.com/ActivityWatch/activitywatch/issues",
     "bug_tracker": "https://github.com/ActivityWatch/activitywatch/issues",
-    "release_notes": "https://github.com/ActivityWatch/activitywatch/releases/tag/v0.14.4"
+    "release_notes": "https://github.com/ActivityWatch/activitywatch/releases/tag/v0.14.6"
   },
   "license": {
     "name": "MPL-2.0",
@@ -43,15 +43,149 @@
     "source": "derived-from-license"
   },
   "latest_versions": {
-    "windows": "0.14.4",
-    "macos": "0.14.4"
+    "windows": "0.14.6",
+    "macos": "0.14.6"
   },
-  "last_updated": "2026-12-17",
+  "last_updated": "2026-12-26",
   "versions_total": {
-    "windows": 11,
+    "windows": 13,
     "macos": 1
   },
   "versions": [
+    {
+      "platform": "windows",
+      "version": "0.14.6",
+      "release_date": "2026-12-26",
+      "release_notes": "These are the release notes for ActivityWatch version v0.14.6.\nNew to ActivityWatch? Check out the website and the README.\nSummary\nA fix for Linux. If you have the classic version, which most people do, on Windows, macOS or Linux with X11, nothing has changed for you. The Tauri version is the newer, experimental download.\nNew since 0.14.5\n- Linux, GNOME with Wayland (Ubuntu's normal desktop): without a certain GNOME extension, ActivityWatch could stop recording a few seconds after the start. Now it keeps running and records the time you were away. For all your windows you still need the extension, see below.\n- Linux with X11, Tauri version: if no window was open when ActivityWatch started, for example right after you logged in, it recorded nothing until you restarted it. Now it waits for the first window.\n- Tauri version, all systems: if a part of ActivityWatch quits by itself, it is started again, up to three times in a row, and a message tells you. Before, that only happened after a crash.\nKnown problems\n- Linux Mint and Ubuntu, classic version: no ActivityWatch icon after the start? The reason may be a small library that these systems don't install and that we forgot to include. Run sudo apt install libxcb-cursor0 once, then restart the computer. A later version will bring it along.\n- GNOME with Wayland: without the extension Focused Window D-Bus, most windows are missing from your Timeline, and ActivityWatch doesn't tell you that this is the reason. Install the extension, then restart ActivityWatch (#835).\n- Privacy filters have no effect in the classic version. The page Settings → Privacy says \"saved\", but titles and websites are still recorded in full. Don't rely on them for now (aw-server#287).\n- macOS 27, classic version: a click on the icon in the menu bar can make the icon disappear. Your windows are still recorded then, but not the time you were away, until you restart ActivityWatch (#1324).\nComing from 0.14.4 or older? Version 0.14.5 brought you\n- Timeline: \"Exclude inactive time\" also leaves out websites that stayed open while you were away.\n- Notifications: saving the settings page keeps all four built-in time alerts. Before, it replaced them with two.\n- Linux with Wayland: windows and activity are recorded again if you changed the port ActivityWatch runs on.\nIf you skipped 0.14.4 too, you also get hidden categories and time alerts that work every day: what 0.14.4 brought.\nInstallation\nSee the getting started guide in the documentation.\nDownloads\nClassic distribution\n- Windows (.exe installer)\n- macOS: Intel | Apple Silicon (.dmg)\n- Linux: .zip | .AppImage | .deb\nTauri distribution (experimental — native Wayland support on Linux)\n- Windows (.exe installer)\n- macOS: Intel | Apple Silicon (.dmg)\n- Linux: .AppImage | .zip\nSupport ActivityWatch\nActivityWatch is free and open source, with no feature gates. If it is useful to you, AW Pro is an optional subscription that funds ongoing development.\nContributors\nThanks to everyone who contributed to this release:\n@ErikBjare, @TimeToBuildBob\nChangelog\nChanges since v0.14.5:\n📦 activitywatch\n🐛 Fixes (1)\n- fix(linux): pin awatcher to the watcher-retry fix so it no longer exits 0 at startup (#1660)\n📦 awatcher\n🐛 Fixes (1)\n- fix: keep looking for a watcher instead of exiting when none can run yet (9d32bea)\n📦 aw-tauri\n🐛 Fixes (1)\n- fix(manager): restart modules that exit 0 without a stop request (#371)\nFull Changelog: v0.14.5...v0.14.6",
+      "release_notes_url": "https://github.com/ActivityWatch/activitywatch/releases/tag/v0.14.6",
+      "manifest_version": "1.28.0",
+      "manifest_dir": "manifests/a/ActivityWatch/ActivityWatch/0.14.6",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "inno",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.6/activitywatch-v0.14.6-windows-x86_64-setup.exe",
+          "host": "github.com",
+          "filename": "activitywatch-v0.14.6-windows-x86_64-setup.exe",
+          "sha256": "c0146e484b3f8457a5385788448feb1a1030d1bcfde998e6824121156dd9e554",
+          "product_code": "{F226B8F4-3244-46E6-901D-0CE8035423E4}_is1",
+          "elevation_requirement": "elevatesSelf",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "custom": "/CURRENTUSER"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_version": "0.14.6",
+              "product_code": "{F226B8F4-3244-46E6-901D-0CE8035423E4}_is1"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "inno",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.6/activitywatch-v0.14.6-windows-x86_64-setup.exe",
+          "host": "github.com",
+          "filename": "activitywatch-v0.14.6-windows-x86_64-setup.exe",
+          "sha256": "c0146e484b3f8457a5385788448feb1a1030d1bcfde998e6824121156dd9e554",
+          "product_code": "{F226B8F4-3244-46E6-901D-0CE8035423E4}_is1",
+          "elevation_requirement": "elevatesSelf",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "custom": "/ALLUSERS"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_version": "0.14.6",
+              "product_code": "{F226B8F4-3244-46E6-901D-0CE8035423E4}_is1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "0.14.5",
+      "release_date": "2026-12-20",
+      "release_notes": "These are the release notes for ActivityWatch version v0.14.5.\nNew to ActivityWatch? Check out the website and the README.\nInstallation\nSee the getting started guide in the documentation.\nDownloads\nClassic distribution\n- Windows (.exe installer)\n- macOS: Intel | Apple Silicon (.dmg)\n- Linux: .zip | .AppImage | .deb\nTauri distribution (experimental — native Wayland support on Linux)\n- Windows (.exe installer)\n- macOS: Intel | Apple Silicon (.dmg)\n- Linux: .AppImage | .zip\nSupport ActivityWatch\nActivityWatch is free and open source, with no feature gates. If it is useful to you, AW Pro is an optional subscription that funds ongoing development.\nContributors\nThanks to everyone who contributed to this release:\n@ErikBjare, @felix-windsor, @orshih6, @Prince-Koladiya09, @TimeToBuildBob\nChangelog\nChanges since v0.14.4:\n📦 activitywatch\n🐛 Fixes (1)\n- fix(windows): register aw-tauri's toast identity on its Start Menu shortcut (#1654)\n🔨 Misc (1)\n- test(e2e): check the packaged Activity totals and export across restart (#1656)\n📦 aw-server\n🔨 Misc (1)\n- Fix bucket creation timestamp to use UTC (#250)\n(excluded 2 less relevant commits)\n📦 aw-server-rust\n🐛 Fixes (5)\n- fix(aw-client-rust): escape double quotes in category names and regexes (#963)\n- fix(transform): keep filter_period_intersect linear when a long filter event overlaps short ones (#962)\n- fix(classify): compile larger ordinary rules without caching them (#952)\n- fix(client): treat an empty settings.classes as no categories, not the defaults (#949)\n- fix(query): describe the type in query type errors instead of dumping the value (#932)\n(excluded 3 less relevant commits)\n📦 aw-webui\n🐛 Fixes (6)\n- fix(notifications): show aw-notify's built-in alerts as the fallback (#1470)\n- fix(notifications): load an aw-notify setting that only has enabled (#1456)\n- fix(timeline): group across the 1 ms closing-heartbeat gap watchers leave (#1446)\n- fix(timeline): Exclude AFK also cuts browser and other watcher rows (#1444)\n- fix(settings): show an error when theme, language or day start fail to save (#1443)\n- fix(i18n): keep the literal All category in notification help (#1442)\n🔨 Misc (4)\n- Keep Activity tabs still during refresh and mute the dark-mode progress track (#1457)\n- Translate the API key prompt into Simplified Chinese (#1389)\n- test(activity): make the #1398 refetch test timezone-independent (#1449)\n- docs(notifications): mention the Parent > Child syntax for subcategory alerts (#1441)\n📦 aw-qt\n🐛 Fixes (2)\n- fix(wayland): tell aw-awatcher which port the server uses (#173)\n- fix(autostart): read AW_PROFILE under _spawn_env_lock (#168)\n📦 aw-tauri\n🐛 Fixes (2)\n- fix(windows): register the toast identity at startup for portable builds (#397)\n- fix(manager): show the restart-limit alert after releasing the manager lock (#373)\n(excluded 4 less relevant commits)\n📦 aw-client\n🐛 Fixes (1)\n- fix(queue): isolate persistent heartbeats by server destination (#139)\n🔨 Misc (1)\n- docs(client): note that servers ignore delete_bucket's force flag (#180)\nFull Changelog: v0.14.4...v0.14.5",
+      "release_notes_url": "https://github.com/ActivityWatch/activitywatch/releases/tag/v0.14.5",
+      "manifest_version": "1.28.0",
+      "manifest_dir": "manifests/a/ActivityWatch/ActivityWatch/0.14.5",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "inno",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.5/activitywatch-v0.14.5-windows-x86_64-setup.exe",
+          "host": "github.com",
+          "filename": "activitywatch-v0.14.5-windows-x86_64-setup.exe",
+          "sha256": "c0472170ba204adcf0385fa28370f8308473ad69f6f09d9e48aa19538b53aa7b",
+          "product_code": "{F226B8F4-3244-46E6-901D-0CE8035423E4}_is1",
+          "elevation_requirement": "elevatesSelf",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "custom": "/CURRENTUSER"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_version": "0.14.5",
+              "product_code": "{F226B8F4-3244-46E6-901D-0CE8035423E4}_is1"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "inno",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.5/activitywatch-v0.14.5-windows-x86_64-setup.exe",
+          "host": "github.com",
+          "filename": "activitywatch-v0.14.5-windows-x86_64-setup.exe",
+          "sha256": "c0472170ba204adcf0385fa28370f8308473ad69f6f09d9e48aa19538b53aa7b",
+          "product_code": "{F226B8F4-3244-46E6-901D-0CE8035423E4}_is1",
+          "elevation_requirement": "elevatesSelf",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "custom": "/ALLUSERS"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_version": "0.14.5",
+              "product_code": "{F226B8F4-3244-46E6-901D-0CE8035423E4}_is1"
+            }
+          ]
+        }
+      ]
+    },
     {
       "platform": "windows",
       "version": "0.14.4",
@@ -717,25 +851,25 @@
     },
     {
       "platform": "macos",
-      "version": "0.14.4",
+      "version": "0.14.6",
       "installers": [
         {
           "platform": "macos",
           "architecture": "x64",
           "type": "dmg",
-          "url": "https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.4/activitywatch-v0.14.4-macos-x86_64.dmg",
+          "url": "https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.6/activitywatch-v0.14.6-macos-x86_64.dmg",
           "host": "github.com",
-          "filename": "activitywatch-v0.14.4-macos-x86_64.dmg",
-          "sha256": "45864bb326398e1f8c544c9279c48c2923927458cf3b196cadc06c31b0588980"
+          "filename": "activitywatch-v0.14.6-macos-x86_64.dmg",
+          "sha256": "718cfffaadbf3f3290348a2d7bd696e979d3a14fbe0ca592f0ea8d5a340578cf"
         },
         {
           "platform": "macos",
           "architecture": "arm64",
           "type": "dmg",
-          "url": "https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.4/activitywatch-v0.14.4-macos-arm64.dmg",
+          "url": "https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.6/activitywatch-v0.14.6-macos-arm64.dmg",
           "host": "github.com",
-          "filename": "activitywatch-v0.14.4-macos-arm64.dmg",
-          "sha256": "a155559a68db6d696f3f0c0969802d276713413959d445985e383ffabe923f4e"
+          "filename": "activitywatch-v0.14.6-macos-arm64.dmg",
+          "sha256": "7368a1dba17d4112a19b10ebc63eed72a662fcc92c64da68023290051ffcab28"
         }
       ],
       "cask": {
@@ -769,16 +903,16 @@
       "source": "winget-pkgs",
       "platform": "windows",
       "repo": "https://github.com/microsoft/winget-pkgs",
-      "commit": "a3d30f9b8382fffacc3c974e547ae5f1d117971f",
-      "retrieved_at": "2026-12-18T18:11:22.194Z",
+      "commit": "743bbd38b67637c99f69dad0f23c7eee0a279cf7",
+      "retrieved_at": "2026-12-30T15:37:42.901Z",
       "path": "manifests/a/ActivityWatch/ActivityWatch"
     },
     {
       "source": "homebrew-cask",
       "platform": "macos",
       "repo": "https://github.com/Homebrew/homebrew-cask",
-      "commit": "a2400b7d404a3db7e848484fb6220e29b9b736e4",
-      "retrieved_at": "2026-12-18T18:11:22.194Z",
+      "commit": "7eec4ede215887a082689f30f429173d04206677",
+      "retrieved_at": "2026-12-30T15:37:42.901Z",
       "path": "Casks/a/activitywatch.rb",
       "api_url": "https://formulae.brew.sh/api/cask/activitywatch.json"
     }

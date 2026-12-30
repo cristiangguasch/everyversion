@@ -42,7 +42,7 @@
     "support": "https://help.obsidian.md/",
     "privacy": "https://obsidian.md/privacy",
     "purchase": "https://obsidian.md/pricing",
-    "release_notes": "https://obsidian.md/changelog/2026-11-12-desktop-v1.15.1/"
+    "release_notes": "https://obsidian.md/changelog/2026-12-21-desktop-v1.16.2/"
   },
   "license": {
     "name": "Proprietary",
@@ -55,17 +55,118 @@
     "source": "curated"
   },
   "latest_versions": {
-    "windows": "1.15.1",
-    "macos": "1.15.1",
-    "linux": "1.15.1"
+    "windows": "1.16.2",
+    "macos": "1.16.2",
+    "linux": "1.16.2"
   },
-  "last_updated": "2026-11-12",
+  "last_updated": "2026-12-22",
   "versions_total": {
-    "windows": 71,
+    "windows": 72,
     "macos": 1,
     "linux": 1
   },
   "versions": [
+    {
+      "platform": "windows",
+      "version": "1.16.2",
+      "release_date": "2026-12-22",
+      "release_notes": "This update lets you pin commands and jump to their hotkeys directly from the Command palette, makes formatting with nothing selected work more smoothly in the editor, and makes large Markdown tables much faster to open and edit.\nNew\n- Added a menu to commands in the Command palette to pin or unpin them, or go to their hotkeys. Right-click or press and hold a command to open it, press the right arrow key to search it, or swipe left on iPhone with Native interface on to pin or unpin it.\n- Added extra search terms for commands in the Command palette and Settings → Hotkeys (e.g. “preferences” finds “Open settings”). When the app language isn’t English, you can also find built-in commands by their English name.\nImprovements\nEditor\n- With the cursor at the end of formatted text (e.g. bold or italic), using a format button or menu item now removes the formatting, while hotkeys (e.g. Ctrl/Cmd+B) still move the cursor past the closing markers.\n- Toggling a format such as bold with nothing selected and no word at the cursor no longer adds empty markers like **** to the note. The next text you type, or a single line you paste, gets the format instead.\n- Right after typing or pasting into a format turned on this way, pressing Enter moves past the closing markers (e.g. **hi|** → **hi**|) instead of splitting the format. Press Enter again for a new line.\n- In Chinese, Japanese, Thai, Lao, Khmer and Myanmar text without spaces, turning on a format with nothing selected now applies it to the next text you type, “Toggle comment” inserts an empty comment at the cursor, and brackets, straight quotation marks and Markdown characters such as * pair automatically. To format or comment on an embedded word, number or identifier, place the cursor inside it (e.g. 我买了**iPhone15**手机).\n- In Live Preview, right-clicking a link to a note no longer shows “Cut”, “Copy”, “Paste”, or the formatting and insert items unless text is selected.\nPerformance\n- Large tables now open much faster, and are much faster to edit in Live Preview.\n- File and folder pickers in Settings, and property pickers in Bases, now open faster in large vaults, showing the best 100 matches until you type to find the rest.\nSettings\n- Font size in Appearance and Indent visual width in Editor now use − and + buttons instead of a slider.\n- Changing Inline title, Properties in document, or Show backlinks at the bottom of notes now updates every open tab. Right-clicking the margin of a note and choosing “Inline title” now shows or hides the title in that tab only.\n- Folder settings (e.g. for attachments, Daily notes, and Templates) now use a folder picker where you can type a new name to create a folder.\nOther\n- Pasting over selected cells in a Live Preview table now fills them, and cells copied from a spreadsheet or a web page now paste as cells in Live Preview tables and Bases.\n- Renamed “Toggle Live Preview/Source mode” to “Toggle source mode”, and “Find in note” to “Find in view”, because it also works in sidebar views, now including Search.\n- The Quick switcher file menu and menu search now include “Make a copy” (“Duplicate” on macOS).\n- Obsidian Sync: The password prompt for an encrypted remote vault now opens as a compact dialog, and pressing Enter unlocks the vault.\nNo longer broken\nEditor\n- Toggling formatting with multiple cursors in the same word or formatted text no longer adds duplicate markers or moves cursors to the wrong place.\n- Pasting from Google Docs no longer makes text bold or wraps it in **, and tables pasted from web pages and Google Docs now keep the cells below a merged cell in their columns and no longer add a blank line between paragraphs in a cell.\n- “Insert callout” with a whole callout selected now nests it in a new callout again instead of turning it back into plain text.\n- Pressing the hotkey for “Find in view” or “Find and replace in note” while find is open now selects the text in the field, so you can type over it.\n- The match count in find now updates right away after “Replace all” and as you type or undo, and is no longer one too high when matches overlap (e.g. aa in aaaa).\n- With the cursor at the end of a wrapped line, clicking into another field (e.g. search or the note title) no longer puts the cursor back in the note, and “Toggle keyboard” on iOS no longer opens the keyboard again.\nBases\n- Pasting several copied columns into a table now gives each column its own value.\n- base code blocks no longer show the base while Bases is turned off, and show it again after you turn Bases back on.\n- Searching a property picker by display name now highlights the matching letters in the display name.\nSettings\n- Changing a setting right after another no longer reverts it to its previous value.\n- Fonts whose names start with a digit or contain symbols (e.g. 0xProto or M+1p) now apply when set in Settings → Appearance, and font previews show them.\nCLI\n- plugin:install no longer writes outside an untrusted vault when a plugin folder or a file in it is a symbolic link.\nOther\n- While editing a text property, dialogs opened from the Command palette or a file menu search (e.g. “Move file to…”) no longer need Enter pressed twice.\n- Renaming a note open in a background tab that hasn’t loaded yet no longer turns that tab into an empty “New tab”.\n- Long-pressing or dragging over buttons and icons in a note (e.g. callout icons, fold arrows, embed links, footnote backlinks, list bullets, and property icons) no longer selects them like text.\n- Community plugins no longer stay turned off after a startup that couldn’t read which ones were enabled.\n- Videos in Web viewer and in link cards on a canvas can now play full screen.\n- Scrolling areas (e.g. sidebars) now fade at their edges on desktop installers older than Chromium 120.\n- Workspaces: Loading a saved workspace now opens notes that were renamed after it was saved.\n- Reading mode: Images with a width of 0 (e.g. ![[photo.png|0x500]]) no longer disappear.\n- Properties: A property link with no destination (e.g. [Placeholder]()) no longer hides other properties, tags, headings, and links in the note from Bases, Backlinks, Outline, and Tags.\n- Obsidian Sync: Closing the connection dialog while it checks the vault password no longer connects the vault anyway.\n- Obsidian Publish: When the Obsidian Publish server fails, publishing now shows its HTTP status instead of “Unexpected token ‘<’”, and “Use live version” no longer replaces the note with the error page.\n- Windows: Settings, the community plugin and theme browsers, and windows reopened from your last session no longer open with their title bar above the top of the screen.\nDevelopers\nPlugin API\n- Added Setting#addStepper, StepperComponent, and the stepper control type for settings definitions, showing a number with − and + buttons. Themes can style it with new CSS variables (e.g. --stepper-height, --stepper-background, --stepper-icon-size, and --stepper-value-font-size).\n- Commands can now have aliases: extra words that find the command in the Command palette and Hotkeys search without being shown.\n- SettingFolderControl now uses a folder picker that can create a new folder. Set allowCreate: false to turn this off; it’s off by default when filter is set.\n- Web pages embedded in notes with <iframe>, as well as YouTube and X embeds, are now shown in a <webview> inside a div.webview-frame, keeping the classes and size from the <iframe>.\n- Sites that don’t allow being framed (X-Frame-Options or frame-ancestors) no longer load in iframes that plugins create.\nCSS\n- show-inline-title is now also set on .workspace-leaf-content for each Markdown tab, on .markdown-embed, and on the editor of a Canvas card being edited. Themes should read it there, because body.show-inline-title only follows the setting and a tab can show or hide its own title.\n- The Backlinks panel now places .nav-header directly inside .workspace-leaf-content instead of .view-content, matching other sidebar panels.\n- Updated the look of toggles and sliders, and their CSS variables. Active thumbs now scale with --slider-thumb-scale-active and --toggle-thumb-scale-active, replacing --slider-thumb-height-active, --slider-thumb-width-active, --slider-thumb-y, --slider-thumb-y-active, and --slider-s-*. Removed --slider-thumb-border-width, --slider-thumb-border-color, and --slider-thumb-shadow-focus, and added --toggle-background, --toggle-background-*, --toggle-thumb-shadow, --toggle-thumb-shadow-*, and --slider-thumb-background-active.",
+      "release_notes_url": "https://obsidian.md/changelog/2026-12-21-desktop-v1.16.2/",
+      "manifest_version": "1.28.0",
+      "manifest_dir": "manifests/o/Obsidian/Obsidian/1.16.2",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "url": "https://github.com/obsidianmd/obsidian-releases/releases/download/v1.16.2/Obsidian-1.16.2.exe",
+          "host": "github.com",
+          "filename": "Obsidian-1.16.2.exe",
+          "sha256": "7091e2cbb364120d9a217a63c9eb95e09998d19cd888d1a5dced8b6f461d7f4c",
+          "product_code": "bd400747-f0c1-5638-a859-982036102edf",
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/currentuser"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "obsidian"
+          ],
+          "file_extensions": [
+            "md"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://github.com/obsidianmd/obsidian-releases/releases/download/v1.16.2/Obsidian-1.16.2.exe",
+          "host": "github.com",
+          "filename": "Obsidian-1.16.2.exe",
+          "sha256": "7091e2cbb364120d9a217a63c9eb95e09998d19cd888d1a5dced8b6f461d7f4c",
+          "product_code": "bd400747-f0c1-5638-a859-982036102edf",
+          "elevation_requirement": "elevatesSelf",
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/allusers"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "obsidian"
+          ],
+          "file_extensions": [
+            "md"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "nullsoft",
+          "scope": "user",
+          "url": "https://github.com/obsidianmd/obsidian-releases/releases/download/v1.16.2/Obsidian-1.16.2.exe",
+          "host": "github.com",
+          "filename": "Obsidian-1.16.2.exe",
+          "sha256": "7091e2cbb364120d9a217a63c9eb95e09998d19cd888d1a5dced8b6f461d7f4c",
+          "product_code": "bd400747-f0c1-5638-a859-982036102edf",
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/currentuser"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "obsidian"
+          ],
+          "file_extensions": [
+            "md"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://github.com/obsidianmd/obsidian-releases/releases/download/v1.16.2/Obsidian-1.16.2.exe",
+          "host": "github.com",
+          "filename": "Obsidian-1.16.2.exe",
+          "sha256": "7091e2cbb364120d9a217a63c9eb95e09998d19cd888d1a5dced8b6f461d7f4c",
+          "product_code": "bd400747-f0c1-5638-a859-982036102edf",
+          "elevation_requirement": "elevatesSelf",
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/allusers"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "obsidian"
+          ],
+          "file_extensions": [
+            "md"
+          ]
+        }
+      ]
+    },
     {
       "platform": "windows",
       "version": "1.15.1",
@@ -6366,17 +6467,17 @@
     },
     {
       "platform": "macos",
-      "version": "1.15.1",
+      "version": "1.16.2",
       "installers": [
         {
           "platform": "macos",
           "architecture": "universal",
           "type": "dmg",
-          "url": "https://github.com/obsidianmd/obsidian-releases/releases/download/v1.15.1/Obsidian-1.15.1.dmg",
+          "url": "https://github.com/obsidianmd/obsidian-releases/releases/download/v1.16.2/Obsidian-1.16.2.dmg",
           "host": "github.com",
-          "filename": "Obsidian-1.15.1.dmg",
-          "sha256": "e05c7e3e2262b14c965bb246dcb74a30fc9098bd669e42957c4d9f788d04fdf4",
-          "min_os_version": "12"
+          "filename": "Obsidian-1.16.2.dmg",
+          "sha256": "fbe15c03e21526a54c8a770de4abbb3fa8b9771bdb8db5a6084c6b0ec50ec81c",
+          "min_os_version": "13"
         }
       ],
       "cask": {
@@ -6400,8 +6501,9 @@
     },
     {
       "platform": "linux",
-      "version": "1.15.1",
-      "release_date": "2026-11-12",
+      "version": "1.16.2",
+      "release_date": "2026-12-22",
+      "release_notes_url": "https://github.com/obsidianmd/obsidian-releases/releases/tag/v1.16.2",
       "installers": [
         {
           "platform": "linux",
@@ -6438,16 +6540,16 @@
       "source": "winget-pkgs",
       "platform": "windows",
       "repo": "https://github.com/microsoft/winget-pkgs",
-      "commit": "6581c2e6d1232e02fedb528e2ac8161089c09d39",
-      "retrieved_at": "2026-11-25T02:29:14.550Z",
+      "commit": "743bbd38b67637c99f69dad0f23c7eee0a279cf7",
+      "retrieved_at": "2026-12-30T15:37:42.901Z",
       "path": "manifests/o/Obsidian/Obsidian"
     },
     {
       "source": "homebrew-cask",
       "platform": "macos",
       "repo": "https://github.com/Homebrew/homebrew-cask",
-      "commit": "7397801fbe3ada511d5ac422b78730f4735af8f9",
-      "retrieved_at": "2026-11-13T14:56:34.531Z",
+      "commit": "7eec4ede215887a082689f30f429173d04206677",
+      "retrieved_at": "2026-12-30T15:37:42.901Z",
       "path": "Casks/o/obsidian.rb",
       "api_url": "https://formulae.brew.sh/api/cask/obsidian.json"
     },
@@ -6455,10 +6557,10 @@
       "source": "flathub",
       "platform": "linux",
       "repo": "https://github.com/flathub/md.obsidian.Obsidian",
-      "retrieved_at": "2026-11-14T22:02:42.239Z",
+      "retrieved_at": "2026-12-30T15:38:16.884Z",
       "path": "api/v2/appstream/md.obsidian.Obsidian",
       "api_url": "https://flathub.org/api/v2/appstream/md.obsidian.Obsidian",
-      "content_sha256": "af8381851b9917d2e70d2627900207027fcf143042d4f55a314e2e5c8d12f6ac"
+      "content_sha256": "c3e58cb2bdf57df1b17e6bfcfc128f57a9b41a5bb8d7c13a1916377b044d6563"
     }
   ],
   "flathub": {
@@ -6479,8 +6581,8 @@
     "categories": [
       "Office"
     ],
-    "download_size": 238210707,
-    "installed_size": 673808896,
+    "download_size": 237932674,
+    "installed_size": 625303040,
     "arches": [
       "arm64",
       "x64"

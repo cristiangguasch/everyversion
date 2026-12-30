@@ -34,7 +34,7 @@
     "publisher": "https://handbrake.fr/",
     "support": "https://handbrake.fr/community.php",
     "privacy": "https://handbrake.fr/privacy.php",
-    "release_notes": "https://github.com/HandBrake/HandBrake/releases/tag/1.11.2",
+    "release_notes": "https://github.com/HandBrake/HandBrake/releases/tag/1.12.0",
     "documentation": [
       {
         "label": "Documentation",
@@ -54,17 +54,62 @@
     "source": "derived-from-license"
   },
   "latest_versions": {
-    "windows": "1.11.2",
-    "macos": "1.11.2",
-    "linux": "1.11.2"
+    "windows": "1.12.0",
+    "macos": "1.12.0",
+    "linux": "1.12.0"
   },
-  "last_updated": "2026-06-07",
+  "last_updated": "2026-12-20",
   "versions_total": {
-    "windows": 25,
+    "windows": 26,
     "macos": 1,
     "linux": 1
   },
   "versions": [
+    {
+      "platform": "windows",
+      "version": "1.12.0",
+      "release_date": "2026-12-20",
+      "release_notes": "All platforms\nVideo\n- Fixed setting FFV1 sample aspect ratio (SAR) in bitstream\n- Fixed potential overflows and out-of-bounds reads for high bit depths in NLMeans video filter\n- Improved memory management and certain calculations in NLMeans video filter\n- Improved frame rate adjustment dropping algorithm to be more deterministic\n- Improved Intel QSV video encoding/decoding support\n- Disabled x265 MCSTF filter by default, can be re-enabled with the mcstf=1 option\n- Added Nvidia NVENC H.264 10-bit (High10) hardware accelerated encoder (Blackwell GPUs)\n- Added AV1 NVENC 2160p 4K preset\n- Added Intel QSV VP9 hardware accelerated video encoder\n- Added VP9 QSV 1080p30 preset\n- Added AMD VCN hardware decoding (experimental)\n- Added stereo 3D and spherical video mapping metadata passthru\n- Added additional x86 SSE optimizations to NLMeans video filter\n- Added video filters:\n  - BM3D denoiser\n  - Deband\nAudio\n- Fixed an issue when converting audio with channels set to \"Unused\"\n- Fixed audio trailing frames not being encoded\n- Fixed various audio sync issues\n- Renamed \"7.1 (5F/2R/LFE)\" mixdown to \"7.1 (SDDS)\" (speaker layout used by Sony Dynamic Digital Sound)\n- Enabled 6.1 and 7.1 mixdowns for FFmpeg AAC audio encoder\n- Enabled 6.1 mixdown for FDK AAC audio encoder\n- Added 3.0, 4.0, and quadrophonic mixdowns\n- Added audio filters:\n  - Declick\n  - Declip\n  - FFT Denoiser\n  - NLMeans Denoiser\n  - Noise Gate\n  - Compressor\n  - Limiter\n  - Dialogue Enhance\n  - Headphone Crossfeed\n  - Stereo Widening\n  - Loudness Normalization\nSubtitles\n- Fixed overlapping subtitles when the output container is set to MOV\n- Fixed the SSA to tx3g conversion styles when subtitles lines overlap\n- Improved tx3g decoder\nCommand line interface\n- Added --no-stdin option\nBuild system\n- Added --sanitize configure option\nThird-party libraries\n- Updated libraries\n  - AMF 1.5.3 (AMD VCN video encoding)\n  - FFmpeg 9.1 (decoding and filters)\n  - FreeType 2.15.0 (subtitles)\n  - Fribidi 1.0.18 (subtitles)\n  - HarfBuzz 15.0.0 (subtitles)\n  - Jansson 2.15.1 (JSON architecture)\n  - LAME 4.1 (MP3 audio encoding)\n  - libass 0.17.5 (subtitles)\n  - libbluray 1.5.2 (Blu-ray decoding)\n  - libdav1d 1.5.5 (AV1 decoding)\n  - libdovi 3.4.0 (Dolby Vision dynamic metadata)\n  - libdvdread 7.1.1 (DVD decoding)\n  - libiconv 1.19 (character encoding support)\n  - liblzma (xz) 5.8.5 (LZMA video decoding, e.g. TIFF)\n  - libjpeg-turbo 3.2.1 (preview image compression)\n  - libudfread 1.2.0 (Blu-ray UDF file system reading)\n  - libvpx 1.17.0 (VP8/VP9 video encoding)\n  - nv-codec-headers 13.1.15.0 (Nvidia NVENC encoding)\n  - oneVPL 2.17.0 (Intel QSV video encoding/decoding)\n  - SVT-AV1 4.3.1 (AV1 video encoding)\n  - x265 4.4 (H.265/HEVC video encoding)\nLinux\n- Fixed duration in summary section not being updated\n- Enabled the advanced options UI for all encoders\n- Added a warning when the selected custom temporary directory is not available\n- Updated existing and maintained locales\n- Miscellaneous bug fixes and improvements\nMac\n- Enabled VideoToolbox \"Constant Quality Factor\" rate control mode on macOS 27 and later\n- Enabled proper VideoToolbox VBV options on macOS 27 and later\n- Enabled Core Audio HE-AAC encoder quality-based rate control\n- Added audio encoder quality-based rate control UI\n- Added a preference to set the default range selection\n- Added support for selecting audio filters per track\n- Added a way to manually add a \"Stop\" action to the queue\n- Redesigned Filters tab to accommodate new and future filters\n- Updated existing and maintained locales\n- Miscellaneous bug fixes and improvements\nWindows\n- Minor visual refresh including usability and accessibility changes throughout the entire UI\n- Added option for showing crop boundaries on the Preview window\n- Added support for NVENC and NVDEC on Nvidia ARM devices\n- Added support for selecting audio filters per track\n- Redesigned Filters tab to accommodate new and future filters\n- Updated existing and maintained locales\n- Miscellaneous bug fixes and improvements",
+      "release_notes_url": "https://github.com/HandBrake/HandBrake/releases/tag/1.12.0",
+      "manifest_version": "1.28.0",
+      "manifest_dir": "manifests/h/HandBrake/HandBrake/1.12.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://github.com/HandBrake/HandBrake/releases/download/1.12.0/HandBrake-1.12.0-x86_64-Win_GUI.exe",
+          "host": "github.com",
+          "filename": "HandBrake-1.12.0-x86_64-Win_GUI.exe",
+          "sha256": "11935f48c0b8414c8ff944e3e24e19783980493522a0853f70e44f2e8bfdca67",
+          "product_code": "HandBrake",
+          "upgrade_behavior": "install",
+          "dependencies": {
+            "packages": [
+              "Microsoft.DotNet.DesktopRuntime.10"
+            ]
+          }
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://github.com/HandBrake/HandBrake/releases/download/1.12.0/HandBrake-1.12.0-arm64-Win_GUI.exe",
+          "host": "github.com",
+          "filename": "HandBrake-1.12.0-arm64-Win_GUI.exe",
+          "sha256": "9debfe988de1818d2053079007e9c13f8875379f07b5abf27942d11195b8de73",
+          "product_code": "HandBrake",
+          "upgrade_behavior": "install",
+          "dependencies": {
+            "packages": [
+              "Microsoft.DotNet.DesktopRuntime.10"
+            ]
+          }
+        }
+      ]
+    },
     {
       "platform": "windows",
       "version": "1.11.2",
@@ -1223,16 +1268,16 @@
     },
     {
       "platform": "macos",
-      "version": "1.11.2",
+      "version": "1.12.0",
       "installers": [
         {
           "platform": "macos",
           "architecture": "universal",
           "type": "dmg",
-          "url": "https://handbrake.fr/rotation.php?file=HandBrake-1.11.2.dmg&update=true",
+          "url": "https://handbrake.fr/rotation.php?file=HandBrake-1.12.0.dmg&update=true",
           "host": "handbrake.fr",
-          "filename": "HandBrake-1.11.2.dmg",
-          "sha256": "4afe27aaa77a7bbb0dcda1a335d96a5f53649f2649fb84de6982ffecc35de9d7"
+          "filename": "HandBrake-1.12.0.dmg",
+          "sha256": "8d3de56b9a72146bb1804e53af56a97816509f98f478a520e8ea15499ed31309"
         }
       ],
       "cask": {
@@ -1242,9 +1287,11 @@
         "auto_updates": true,
         "cleanup": {
           "zap_paths": [
+            "~/Library/Application Scripts/fr.handbrake.HandBrake",
             "~/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/fr.handbrake.handbrake.sfl*",
             "~/Library/Application Support/HandBrake",
             "~/Library/Caches/fr.handbrake.HandBrake",
+            "~/Library/Containers/fr.handbrake.HandBrake",
             "~/Library/Preferences/fr.handbrake.HandBrake.plist",
             "~/Library/Saved Application State/fr.handbrake.HandBrake.savedState"
           ]
@@ -1253,8 +1300,8 @@
     },
     {
       "platform": "linux",
-      "version": "1.11.2",
-      "release_date": "2026-06-07",
+      "version": "1.12.0",
+      "release_date": "2026-12-20",
       "installers": [
         {
           "platform": "linux",
@@ -1282,16 +1329,16 @@
       "source": "winget-pkgs",
       "platform": "windows",
       "repo": "https://github.com/microsoft/winget-pkgs",
-      "commit": "21e6be824c55b3c6f476664adc0b93087cd16c82",
-      "retrieved_at": "2026-11-04T01:08:06.172Z",
+      "commit": "743bbd38b67637c99f69dad0f23c7eee0a279cf7",
+      "retrieved_at": "2026-12-30T15:37:42.901Z",
       "path": "manifests/h/HandBrake/HandBrake"
     },
     {
       "source": "homebrew-cask",
       "platform": "macos",
       "repo": "https://github.com/Homebrew/homebrew-cask",
-      "commit": "1f44ba636b3c070723431b7ab5848c15eb34396a",
-      "retrieved_at": "2026-11-04T01:08:54.374Z",
+      "commit": "7eec4ede215887a082689f30f429173d04206677",
+      "retrieved_at": "2026-12-30T15:37:42.901Z",
       "path": "Casks/h/handbrake-app.rb",
       "api_url": "https://formulae.brew.sh/api/cask/handbrake-app.json"
     },
@@ -1299,10 +1346,10 @@
       "source": "flathub",
       "platform": "linux",
       "repo": "https://github.com/flathub/fr.handbrake.ghb",
-      "retrieved_at": "2026-11-08T14:04:57.687Z",
+      "retrieved_at": "2026-12-30T15:38:16.884Z",
       "path": "api/v2/appstream/fr.handbrake.ghb",
       "api_url": "https://flathub.org/api/v2/appstream/fr.handbrake.ghb",
-      "content_sha256": "529e427663aa4bd4ff49d7eb257a043f000a629776c3e942b5d860091a3fbe49"
+      "content_sha256": "7c65ce73cee57fcfb2c17312d08cdaa94a6203c9c8116e4b4c8d6500c0b0ede1"
     }
   ],
   "flathub": {
@@ -1322,10 +1369,11 @@
     "developer_name": "HandBrake Team",
     "categories": [
       "AudioVideo",
-      "Video"
+      "Video",
+      "AudioVideoEditing"
     ],
-    "download_size": 43720259,
-    "installed_size": 125959680,
+    "download_size": 48830978,
+    "installed_size": 133993472,
     "arches": [
       "x64"
     ]

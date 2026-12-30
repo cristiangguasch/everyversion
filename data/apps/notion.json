@@ -7,11 +7,13 @@
   "ids": {
     "winget": "Notion.Notion",
     "moniker": "notion",
-    "homebrew_cask": "notion"
+    "homebrew_cask": "notion",
+    "flathub": "com.notion.app.desktop.notion"
   },
   "platforms": [
     "windows",
-    "macos"
+    "macos",
+    "linux"
   ],
   "summary": "A new tool that blends your everyday work apps into one. It's the all-in-one workspace for you and your team.",
   "tags": [
@@ -51,12 +53,14 @@
   },
   "latest_versions": {
     "windows": "7.48.0",
-    "macos": "7.48.0"
+    "macos": "7.48.0",
+    "linux": "7.49.0"
   },
   "last_updated": "2026-12-14",
   "versions_total": {
     "windows": 163,
-    "macos": 1
+    "macos": 1,
+    "linux": 1
   },
   "versions": [
     {
@@ -6564,11 +6568,36 @@
           ]
         }
       }
+    },
+    {
+      "platform": "linux",
+      "version": "7.49.0",
+      "release_date": "2026-12-22",
+      "installers": [
+        {
+          "platform": "linux",
+          "architecture": "arm64",
+          "type": "flatpak",
+          "url": "https://dl.flathub.org/repo/appstream/com.notion.app.desktop.notion.flatpakref",
+          "host": "dl.flathub.org",
+          "filename": "com.notion.app.desktop.notion.flatpakref",
+          "no_checksum": true
+        },
+        {
+          "platform": "linux",
+          "architecture": "x64",
+          "type": "flatpak",
+          "url": "https://dl.flathub.org/repo/appstream/com.notion.app.desktop.notion.flatpakref",
+          "host": "dl.flathub.org",
+          "filename": "com.notion.app.desktop.notion.flatpakref",
+          "no_checksum": true
+        }
+      ]
     }
   ],
   "verification": {
     "level": 0,
-    "label": "Hashes copied from upstream package manifests (winget-pkgs, Homebrew cask). Not independently re-computed; signatures not checked.",
+    "label": "Hashes copied from upstream package manifests (winget-pkgs, Homebrew cask). Not independently re-computed; signatures not checked. Linux (Flatpak) installs come from Flathub, whose repository is signed; Flathub publishes no file checksum.",
     "checks": {
       "hash_in_manifest": true,
       "hash_recomputed": false,
@@ -6592,6 +6621,40 @@
       "retrieved_at": "2026-12-15T19:10:38.138Z",
       "path": "Casks/n/notion.rb",
       "api_url": "https://formulae.brew.sh/api/cask/notion.json"
+    },
+    {
+      "source": "flathub",
+      "platform": "linux",
+      "repo": "https://github.com/flathub/com.notion.app.desktop.notion",
+      "retrieved_at": "2026-12-30T15:38:16.884Z",
+      "path": "api/v2/appstream/com.notion.app.desktop.notion",
+      "api_url": "https://flathub.org/api/v2/appstream/com.notion.app.desktop.notion",
+      "content_sha256": "f8b35c4af79c4a068aa1f5ed3099ead6c0ab850a8e6ee35bd276daf51dce80e8"
     }
-  ]
+  ],
+  "flathub": {
+    "app_id": "com.notion.app.desktop.notion",
+    "page_url": "https://flathub.org/apps/com.notion.app.desktop.notion",
+    "repo_url": "https://github.com/flathub/com.notion.app.desktop.notion",
+    "install_command": "flatpak install flathub com.notion.app.desktop.notion",
+    "run_command": "flatpak run com.notion.app.desktop.notion",
+    "verified": true,
+    "verification": {
+      "method": "website",
+      "website": "notion.com",
+      "verified_on": "2026-12-22"
+    },
+    "license": "LicenseRef-proprietary=https://www.notion.com/terms",
+    "free_license": false,
+    "developer_name": "Notion Labs, Inc.",
+    "categories": [
+      "Office"
+    ],
+    "download_size": 156198946,
+    "installed_size": 395884544,
+    "arches": [
+      "arm64",
+      "x64"
+    ]
+  }
 }

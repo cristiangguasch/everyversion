@@ -29,7 +29,7 @@
     "publisher": "https://motrix.app/",
     "support": "https://github.com/agalwood/Motrix/issues",
     "bug_tracker": "https://github.com/agalwood/Motrix/issues",
-    "release_notes": "https://github.com/agalwood/Motrix/releases/tag/v2.7.1"
+    "release_notes": "https://github.com/agalwood/Motrix/releases/tag/v2.7.2"
   },
   "license": {
     "name": "MIT",
@@ -43,17 +43,138 @@
     "source": "derived-from-license"
   },
   "latest_versions": {
-    "windows": "2.7.1",
-    "macos": "2.7.1",
+    "windows": "2.7.2",
+    "macos": "2.7.3",
     "linux": "2.5.2"
   },
-  "last_updated": "2026-12-19",
+  "last_updated": "2026-12-23",
   "versions_total": {
-    "windows": 23,
+    "windows": 24,
     "macos": 1,
     "linux": 1
   },
   "versions": [
+    {
+      "platform": "windows",
+      "version": "2.7.2",
+      "release_date": "2026-12-23",
+      "release_notes": "Motrix 2.7.2\nEnglish | 简体中文\nChanges since 2.7.1\n- Download history now shows one stopped download per GID after a restart. The bundled aria2 1.37.0-motrix.29 filters duplicates before pagination and keeps both stopped counters in sync with the visible list. Existing SQLite history records stay intact.\n- Removing failed HTTP downloads also clears a matching transfer that the engine restored in a paused state. This works when keeping partial files, deleting them or clearing failed tasks in bulk. Motrix checks that the transfer belongs to the task before removing it.\n- Plugins read saved settings at runtime on Desktop and Server. Unset fields use the defaults in the plugin manifest.\n- Motrix Web fits phone screens and closes the navigation drawer when you switch pages.\n- fnOS now explains how to enable browser extensions and when pairing is available. Extensions are off by default. In the Motrix app settings in fnOS, enable extension connections, enter the extension and Motrix Web URLs, save and restart Motrix.\n- Dependency updates include Electron 45.8.2, Vite 8.4.5, ws 8.23.4 and fixes for forms, interface components and translations. The JSON-RPC dependency stays at 9.0.3.\nUpgrade and installation\nBack up your profile and downloads before upgrading. The engine continues to use SQLite schema 6. Keep your pre-upgrade database backup if you may need to return to an older engine. For Motrix v1, follow the migration guide.\nDesktop builds support macOS 13 or later, Windows 10 or later and Linux on x64 and ARM64. Official macOS packages require signing and notarization. Windows NSIS installers and ZIP archives are unsigned and may trigger SmartScreen. Download them from the official release.\nBoth the stable (latest*.yml) and beta (beta*.yml) update feeds receive 2.7.2. Snap rolls out through edge, candidate and stable. Flatpak bundles and Native Host companions are separate downloads.\nServer images are docker.io/motrixapp/motrix-server:2.7.2 and ghcr.io/agalwood/motrix-server:2.7.2. After runtime verification on both architectures, the 2.7, 2, stable and latest aliases advance to the verified digest. See the Docker Server guide.\nFull changelog\nWhat's Changed\n- fix(plugin): read saved settings and manifest defaults at runtime by @agalwood in #2654\n- fix(web): respect phone widths and close the drawer on navigation by @agalwood in #2656\n- fix(fnos): explain extension pairing setup and availability by @agalwood in #2657\n- fix(tasks): retire restored http transfers before deletion by @agalwood in #2658\n- fix(engine): bundle aria2 motrix.29 for consistent stopped history by @agalwood in #2661\n- chore(release): prepare 2.7.2 with dependency updates by @agalwood in #2664\nFull Changelog: v2.7.1...v2.7.2",
+      "release_notes_url": "https://github.com/agalwood/Motrix/releases/tag/v2.7.2",
+      "manifest_version": "1.28.0",
+      "manifest_dir": "manifests/a/agalwood/Motrix/2.7.2",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/agalwood/Motrix/releases/download/v2.7.2/Motrix-Setup-2.7.2.exe",
+          "host": "github.com",
+          "filename": "Motrix-Setup-2.7.2.exe",
+          "sha256": "1d6e2f37d15a23a8c853f30e5a48cebbc7f63b1ad35c71b72997684d725ae8d1",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "custom": "/CURRENTUSER"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "magnet",
+            "motrix"
+          ],
+          "file_extensions": [
+            "torrent"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/agalwood/Motrix/releases/download/v2.7.2/Motrix-Setup-2.7.2.exe",
+          "host": "github.com",
+          "filename": "Motrix-Setup-2.7.2.exe",
+          "sha256": "1d6e2f37d15a23a8c853f30e5a48cebbc7f63b1ad35c71b72997684d725ae8d1",
+          "min_os_version": "10.0.0.0",
+          "elevation_requirement": "elevationRequired",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "custom": "/ALLUSERS"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "magnet",
+            "motrix"
+          ],
+          "file_extensions": [
+            "torrent"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/agalwood/Motrix/releases/download/v2.7.2/Motrix-Setup-2.7.2-arm64.exe",
+          "host": "github.com",
+          "filename": "Motrix-Setup-2.7.2-arm64.exe",
+          "sha256": "b4357df6f517ebc4d0a262601f18a951ebecfa0d1e271ac4626db37fce8ec825",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "custom": "/CURRENTUSER"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "magnet",
+            "motrix"
+          ],
+          "file_extensions": [
+            "torrent"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/agalwood/Motrix/releases/download/v2.7.2/Motrix-Setup-2.7.2-arm64.exe",
+          "host": "github.com",
+          "filename": "Motrix-Setup-2.7.2-arm64.exe",
+          "sha256": "b4357df6f517ebc4d0a262601f18a951ebecfa0d1e271ac4626db37fce8ec825",
+          "min_os_version": "10.0.0.0",
+          "elevation_requirement": "elevationRequired",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "custom": "/ALLUSERS"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "magnet",
+            "motrix"
+          ],
+          "file_extensions": [
+            "torrent"
+          ]
+        }
+      ]
+    },
     {
       "platform": "windows",
       "version": "2.7.1",
@@ -1651,26 +1772,26 @@
     },
     {
       "platform": "macos",
-      "version": "2.7.1",
+      "version": "2.7.3",
       "installers": [
         {
           "platform": "macos",
           "architecture": "x64",
           "type": "dmg",
-          "url": "https://github.com/agalwood/Motrix/releases/download/v2.7.1/Motrix-2.7.1-x64.dmg",
+          "url": "https://github.com/agalwood/Motrix/releases/download/v2.7.3/Motrix-2.7.3-x64.dmg",
           "host": "github.com",
-          "filename": "Motrix-2.7.1-x64.dmg",
-          "sha256": "58ce4b186e3c404bedacd9f752692e3fede83ab5c915d709b5fccbe2d97e0ed0",
+          "filename": "Motrix-2.7.3-x64.dmg",
+          "sha256": "aa5fa727fbf5b99c6a2fa79f556338a6aabe24894566c8d40320279fdb8035af",
           "min_os_version": "13"
         },
         {
           "platform": "macos",
           "architecture": "arm64",
           "type": "dmg",
-          "url": "https://github.com/agalwood/Motrix/releases/download/v2.7.1/Motrix-2.7.1-arm64.dmg",
+          "url": "https://github.com/agalwood/Motrix/releases/download/v2.7.3/Motrix-2.7.3-arm64.dmg",
           "host": "github.com",
-          "filename": "Motrix-2.7.1-arm64.dmg",
-          "sha256": "3801876be4a4c30a2a5d55a50c23f13c5e20abdacbfb3dd37a813d9c30d64b59",
+          "filename": "Motrix-2.7.3-arm64.dmg",
+          "sha256": "7920d83a5d1937f73b5fb000a6c5361439d78be649d211c5c1fc8e73a30b6828",
           "min_os_version": "13"
         }
       ],
@@ -1730,16 +1851,16 @@
       "source": "winget-pkgs",
       "platform": "windows",
       "repo": "https://github.com/microsoft/winget-pkgs",
-      "commit": "0e9d4377e0765a2f2380a90278df177d12809db1",
-      "retrieved_at": "2026-12-20T16:06:13.624Z",
+      "commit": "743bbd38b67637c99f69dad0f23c7eee0a279cf7",
+      "retrieved_at": "2026-12-30T15:37:42.901Z",
       "path": "manifests/a/agalwood/Motrix"
     },
     {
       "source": "homebrew-cask",
       "platform": "macos",
       "repo": "https://github.com/Homebrew/homebrew-cask",
-      "commit": "0c7c68f95b5977776b065f9796b58ecb1caf26b2",
-      "retrieved_at": "2026-12-20T16:06:13.624Z",
+      "commit": "7eec4ede215887a082689f30f429173d04206677",
+      "retrieved_at": "2026-12-30T15:37:42.901Z",
       "path": "Casks/m/motrix.rb",
       "api_url": "https://formulae.brew.sh/api/cask/motrix.json"
     },

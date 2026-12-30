@@ -26,7 +26,7 @@
     "homepage": "https://www.autohotkey.com/",
     "publisher": "https://www.autohotkey.com/",
     "support": "https://www.autohotkey.com/boards/",
-    "release_notes": "https://github.com/AutoHotkey/AutoHotkey/releases/tag/v2.0.35",
+    "release_notes": "https://github.com/AutoHotkey/AutoHotkey/releases/tag/v2.0.36",
     "documentation": [
       {
         "label": "Documentation",
@@ -44,13 +44,122 @@
     "source": "derived-from-license"
   },
   "latest_versions": {
-    "windows": "2.0.35"
+    "windows": "2.0.36"
   },
-  "last_updated": "2026-12-19",
+  "last_updated": "2026-12-29",
   "versions_total": {
-    "windows": 51
+    "windows": 52
   },
   "versions": [
+    {
+      "platform": "windows",
+      "version": "2.0.36",
+      "release_date": "2026-12-29",
+      "release_notes": "Fixed StatusBarGetText/Wait crashing if the bar part is owner-drawn.\nFixed undefined behavior or crashes on exit if a Menu is referenced only by its item's callback.\nFixed undefined behavior or crashes in Format when:\n- A width/precision specifier exceeds 2**31.\n- Total length exceeds 2**31 characters on x64 or 2**31-1 characters on x86.\n- The precision specifier for an integer exceeds the available memory (4 bytes per digit). There is now an upper limit of 256 digits to guarantee safe behavior in low memory conditions. This applies only when the type specifier is any of \"diouxX\". It does not apply to the width specifier.\nFixes contributed by HotKeyIt in PR #393:\nFixed file functions using an undefined path if GetFullPathName fails, such as if the path is too long or consists of only spaces. This affected FileCopy, FileMove, DirMove, DirCopy, DirDelete, FileRecycle, FileCreateShortcut, FileInstall, TraySetIcon, #Include and the Ini functions.\nFixed RegDeleteKey failing if a subkey's name has 255 characters.\nFixed RegCreateKey() overwriting the current value of a registry loop (and potentially crashing).\nFixed SoundGetName crashing if the component's index is 0 (which is invalid).\nFixed a memory leak in the Sound functions when searching for a component by name.\nFixed StatusBarWait leaking a process handle and memory if the text matched or the wait timed out.\nFixed StatusBarWait to throw instead of returning 1 if the text couldn't be read.\nFixed ComObjConnect to release the event sink immediately if connecting fails, so that subsequent attempts are not silently ignored.\nFixed ImageSearch destroying the icon of \"HICON:*handle\", and not deleting the temporary bitmap created from the icon.\nFixed ControlGetItems writing one character past the end of its buffer if the control returned a string longer than expected.\nFixed Drive functions to not accept \"ax\\\" as a drive letter.\nFixed a buffer overrun in the Drive functions when the path is exactly 259 characters.\nFixed A_Clipboard containing undefined characters after a file name if it exceeds 998 characters.\nFixed Shutdown leaking a token handle.\nFixed DirSelect leaking memory if a root directory is specified or the dialog is cancelled.\nFixed LoadPicture loading and not freeing gdiplus.dll if the image had already been loaded by other means.\nFixed Round overflowing a buffer if the result has more than 255 characters.\nFixed Min and Max not properly validating the type of each parameter after the first parameter.\nFixed SubStr, StrReplace and RegExReplace returning a pointer to volatile stack memory if the haystack is a number which isn't in a variable and no replacements are made.\nFixed SplitPath reading past the end of the input string if it is empty.\nFixed FileRead returning no value for text larger than 2 GB.\nFixed OnMessage and similar functions skipping a callback if one callback added and removed another callback.\nFixed Gui events allowing a second thread after a callback removes itself.\nFixed crashes when a Gui is destroyed by one of its own events or messages.\nFixed static variable initializers being evaluated more than once if used as the target of a gotoor break out of a nested loop above it, or if the function had called itself in a loop above it.\nFixed a crash at load time if a fat arrow function has a non-constant parameter default. This happened if the statement which contains the function is directly under If/Else/Loop or similar (without braces) or is the condition of else if.\nFixed CallbackCreate erroneously releasing the function if ParamCount exceeds 31 on x86 (immediately prior to throwing the expected error).\nFixed Sort crashing or mixing up options if its sorting callback recursively calls Sort.\nFixed a dangling pointer after a temporary breakpoint is hit in a fat arrow function.\nFixed use of freed memory if __Delete is called at exit and a reference to a global or static variable had been taken with &var.",
+      "release_notes_url": "https://github.com/AutoHotkey/AutoHotkey/releases/tag/v2.0.36",
+      "manifest_version": "1.28.0",
+      "manifest_dir": "manifests/a/AutoHotkey/AutoHotkey/2.0.36",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "exe",
+          "scope": "user",
+          "url": "https://github.com/AutoHotkey/AutoHotkey/releases/download/v2.0.36/AutoHotkey_2.0.36_setup.exe",
+          "host": "github.com",
+          "filename": "AutoHotkey_2.0.36_setup.exe",
+          "sha256": "af6463d84e5b94592b5a1d7b3d8b4918c87c1be96f6ce7a5953a719c436d9e84",
+          "product_code": "AutoHotkey",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "silent": "/silent",
+            "silent_with_progress": "/silent",
+            "install_location": "/installto \"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "ahk"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "exe",
+          "scope": "machine",
+          "url": "https://github.com/AutoHotkey/AutoHotkey/releases/download/v2.0.36/AutoHotkey_2.0.36_setup.exe",
+          "host": "github.com",
+          "filename": "AutoHotkey_2.0.36_setup.exe",
+          "sha256": "af6463d84e5b94592b5a1d7b3d8b4918c87c1be96f6ce7a5953a719c436d9e84",
+          "product_code": "AutoHotkey",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "silent": "/silent",
+            "silent_with_progress": "/silent",
+            "install_location": "/installto \"<INSTALLPATH>\"",
+            "custom": "/elevate"
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "ahk"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "exe",
+          "scope": "user",
+          "url": "https://github.com/AutoHotkey/AutoHotkey/releases/download/v2.0.36/AutoHotkey_2.0.36_setup.exe",
+          "host": "github.com",
+          "filename": "AutoHotkey_2.0.36_setup.exe",
+          "sha256": "af6463d84e5b94592b5a1d7b3d8b4918c87c1be96f6ce7a5953a719c436d9e84",
+          "product_code": "AutoHotkey",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "silent": "/silent",
+            "silent_with_progress": "/silent",
+            "install_location": "/installto \"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "ahk"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "exe",
+          "scope": "machine",
+          "url": "https://github.com/AutoHotkey/AutoHotkey/releases/download/v2.0.36/AutoHotkey_2.0.36_setup.exe",
+          "host": "github.com",
+          "filename": "AutoHotkey_2.0.36_setup.exe",
+          "sha256": "af6463d84e5b94592b5a1d7b3d8b4918c87c1be96f6ce7a5953a719c436d9e84",
+          "product_code": "AutoHotkey",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "silent": "/silent",
+            "silent_with_progress": "/silent",
+            "install_location": "/installto \"<INSTALLPATH>\"",
+            "custom": "/elevate"
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "ahk"
+          ]
+        }
+      ]
+    },
     {
       "platform": "windows",
       "version": "2.0.35",
@@ -4666,8 +4775,8 @@
       "source": "winget-pkgs",
       "platform": "windows",
       "repo": "https://github.com/microsoft/winget-pkgs",
-      "commit": "0e9d4377e0765a2f2380a90278df177d12809db1",
-      "retrieved_at": "2026-12-20T16:06:13.624Z",
+      "commit": "743bbd38b67637c99f69dad0f23c7eee0a279cf7",
+      "retrieved_at": "2026-12-30T15:37:42.901Z",
       "path": "manifests/a/AutoHotkey/AutoHotkey"
     }
   ]

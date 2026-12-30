@@ -27,7 +27,7 @@
     "publisher": "https://stellarium.org/",
     "support": "https://github.com/Stellarium/stellarium/issues",
     "bug_tracker": "https://github.com/Stellarium/stellarium/issues",
-    "release_notes": "https://github.com/Stellarium/stellarium/releases/tag/v26.3",
+    "release_notes": "https://github.com/Stellarium/stellarium/releases/tag/v26.4",
     "documentation": [
       {
         "label": "User Guide",
@@ -50,17 +50,100 @@
     "source": "derived-from-license"
   },
   "latest_versions": {
-    "windows": "26.3",
-    "macos": "26.3",
+    "windows": "26.4",
+    "macos": "26.4",
     "linux": "26.3"
   },
-  "last_updated": "2026-09-28",
+  "last_updated": "2026-12-28",
   "versions_total": {
-    "windows": 47,
+    "windows": 48,
     "macos": 1,
     "linux": 1
   },
   "versions": [
+    {
+      "platform": "windows",
+      "version": "26.4",
+      "release_date": "2026-12-28",
+      "release_notes": "The installers are located in the \"Assets\" section at the end of these release notes!\nGithub Release\nHappy to announce the release of Stellarium v26.4 for all platforms. There are many bug fixes, performance improvements, and new features that made it into this release which we hope to be a rock-solid release for all users.\nThanks to all the developers, testers, and users who made this release possible with your contributions and feedback.\nWhat's Changed\nFull list of changes:\n- Added donation link into Windows installer (GH: #5274)\n- Added processing *.md and *.json files for Remote Control plugin\n- Added asterisms description in Modern SC (GH: #5205)\n- Added ability lets the monthly elevation hour step across midnight in AstroCalc/Graphs tool (GH: #5221)\n- Added same az/alt ephemeris step into AstroCalc/Ephemeris tool (GH: #4952)\n- Added ASCOM Alpaca telescope client into Telescope Control plugin (GH: #5208)\n- Added Solar Longitude J2000 into Meteor Showers plugin (GH: #5078)\n- Added missing libraries when building non-MSVC\n- Added openSUSE dependencies to BUILDING.md (GH: #5213)\n- Added TESTING.md to document hardware support testing\n- Added feature into logger: log whether SSL is available\n- Added backup existing SC when overwriting using SCM (GH: #5128)\n- Added support for sRGB-aware textures\n- Added patch from OpenIndiana for sky cultures support\n- Added tooltips to local solar eclipse table headers\n- Added CSS style to InfoString paragraphs (GH: #5113)\n- Fixed the stray band across Saturn’s rings when viewed from Saturn (GH #5267)\n- Fixed missing transits of planetary moons in AstroCalc/Phenomena (GH #5266)\n- Fixed skipping events in AstroCalc/Phenomena tool (GH: #5228, #5245)\n- Fixed typos (GH: #5263)\n- Fixed typos in Chinese SCs (GH: #5226)\n- Fixed typos in script (GH: #5235)\n- Fixed names of asterisms\n- Fixed descriptions of the Sterngarten scenery (GH: #5234)\n- Fixed string escaping in generated tour scripts in Remote Control plugin\n- Fixed DOM text reinterpreted as HTML in Remote Control plugin (GH: #5261, #5259)\n- Fixed Search Tool: end failed SIMBAD lookups and keep their errors short (GH: #5214, #5242)\n- Fixed English text in Messier Marathon script (GH: #5262)\n- Fixed round decDegToDmsStr and the latitude/longitude strings to the nearest second (GH: #5248)\n- Fixed round hoursToHmsStr once before splitting and keep the sign above -1h (GH: #5224)\n- Fixed round radToDmsPStr at the shown precision before splitting the angle (GH: #5198)\n- Fixed COM issue (GH: #5208)\n- Fixed obtaining CPU frequency at MCST Elbrus 2000 platform (StelLogger at Linux platform)\n- Fixed testWrapText on MSVC 2017\n- Fixed doc (GH: #5218)\n- Fixed HR cross-identifications in hip_gaia3 star catalog\n- Fixed line breaking of CJK text in the info panel\n- Fixed wording of a warning\n- Fixed OS-supplied location name for negative latitudes\n- Fixed Qt5 build\n- Fixed tweak of indiclient's select.h\n- Fixed Chinese translations for latitude and longitude\n- Fixed document the opacity range for ScreenImage::setAlpha\n- Fixed link to default HiPS server\n- Fixed compiling for Ubuntu 22.04\n- Fixed typo of star designation (GH: #5298)\n- Fixed issue around zlib on Windows\n- Fixed a crash of the search after a star catalog was downloaded (GH: #5303⁠)\n- Fixed missing and garbled star names in the modern sky culture (GH: #5297)\n- Fixed star search WDS and asserts (GH: #5296)\n- Fixed compiling with Qt5\n- Fixed duplicates for star names\n- Fixed photometry data of satellites\n- Fixed use-after-free in the OctahedronPolygon tesselator callbacks (GH: #5287)\n- Fixed compiling with the ASan, UBSan, Valgrind and GProf build types (GH: #5286)\n- Fixed font issue (GH: #4493)\n- Fixed checkbox and label fonts ignoring GUI font size on macOS (GH: #5077, #5276)\n- Fixed missing breaking the line\n- Fixed Alpaca retry test failing on slow systems\n- Fixed compare version strings part by part in compareVersions (GH: #5270)\n- Fixed a typo in AstroCalc GUI\n- Fixed building QXlsxQt5 on MSVC\n- Fixed building on MSVC with Qt5\n- Fixed the sizes of Pluto's small moons and four discovery dates (GH: #5312)\n- Fixed slow search (GH: #5311)\n- Fixed negative declinations of LX200 mounts on ARM in Telescope Control plugin (GH: #5310)\n- Fixed startup crash after closing DSO catalogue mismatch version message (GH: #5305)\n- Fixed an endless loop at start on an empty skyculture description\n- Fixed logger: improve logging on OpenIndiana/Solaris platform\n- Fixed logger: Simplify log strings on Android\n- Fixed Location permission request on Android\n- Fixed missing .po entries for Zodiac/LS names in sky cultures\n- Fixed initial fullscreen state on Android\n- Fixed parser for comets data in Solar System Editor plugin (GH: #5147)\n- Fixed scripting documentation (GH: #5168)\n- Fixed eviction of visible tiles instead of invisible ones\n- Fixed connection leak on failure to connect in Telescope Control plugin (LX200 protocol)\n- Fixed the issue of fully translate SC incompleteness error message (GH: #5178)\n- Fixed dragging of StelDialogSeparate by title bar\n- Fixed logging category for qCInfo(Telescopes)\n- Fixed texcoord precision in LandscapeOldStyle\n- Fixed precision of modelView transform shaders\n- Fixed inappropriate use of reinterpret_cast\n- Fixed Devanagari rendering with Gravity Labels (GH: #5162)\n- Fixed bug in supporting the Alpha-5 TLE designator in Satellites plugin (GH: #5148)\n- Fixed crash at the jumping to the another planet\n- Fixed sign of Jupiter's large-phase magnitude polynomial (Mallama & Hilton 2018, Eq. 9) (GH: #5156)\n- Fixed detection of ShowMySky atmosphere in ZL, MW, HiPS\n- Fixed contributor name\n- Fixed compiling on Haiku\n- Fixed Qt5/Designer compatibility of UI files\n- Fixed User Agent string for Satellites plugin\n- Fixed copy pasta in warning messages\n- Changed core: Put metadata into screenshots (EXIF) (GH: #5146)\n- Changed core: Tighten designation matching helpers\n- Changed core: Match name.fab designations by designation and constellation\n- Changed core: Keep the search box selection when inserting a Greek letter\n- Changed core: Require a constellation or index when matching Greek-letter designations\n- Changed core: Insert Greek letters at the cursor instead of replacing the search text\n- Changed core: Do not scan scientific designations for a bare Greek letter\n- Changed core: Match indexed Bayer designations when searching without the index\n- Changed core: Fix search by stellar designations\n- Changed core: Avoid a command buffer flush for each vertex upload on macOS (GH: #5280)\n- Changed core: Don't look at features that can't be selected or drawn for Nomenclature (GH: #5281)\n- Changed core: Make remaining RegularExpressions static const in plugins\n- Changed core: StelUtils::getDecAngle(): compile the regular expression once (GH: #5278)\n- Changed core: Round radToHmsStrAdapt and radToDmsStrAdapt at the shown precision before splitting (GH: #5275)\n- Changed core: Bevel sharp wide-line joins to prevent spikes in edge-on orbits (GH: #5269)\n- Changed core: Unify designation search, add tests, deterministic results (GH: #5308)\n- Changed core: Initialize planet shaders in the first frame\n- Changed core: Load textures in view first: skip off-screen sky tiles, prioritize by bind() count (GH: #5206)\n- Changed core: Skip DSOs too faint to be drawn when traversing the nebula grid (GH: #4437, #5207)\n- Changed core: Avoid an uninitialized variable warning\n- Changed core: Move constellation description ahead of ancillary information\n- Changed core: Avoid dependence of StelSplashScreen on version header\n- Changed core: Unuse deprecated qAsConst\n- Changed core: Use a tarball for fast_float instead of git clone\n- Changed core: Avoid CCache direct misses after commit\n- Changed core: Scale scene progress bars according to font scale\n- Changed core: Disable external GPS queries on Android by default\n- Changed core: Don't fall back to QtPositioning when using a GPS receiver\n- Changed core: Don't trigger location from IP lookup if it's disabled\n- Changed core: Don't require supportedPositioningMethods to be nonzero\n- Changed core: Enable QGeoPositionInfoSource on Linux and Android\n- Changed core: Handle QtPosition errors to fallback to the old method\n- Changed core: Switch to the system TZ on getting location from the OS\n- Changed core: Check for Location services support on each query\n- Changed core: Rebalance visibility of the MW and ZL in twilight\n- Changed core: Render in linear colors in high graphics mode\n- Changed core: Disable ShowMySky atmosphere on Android\n- Changed core: Apply the ShowMySky balancing for Lightweight model\n- Changed core: Use modern style of signal connection\n- Changed core: Improve StelTextureParams API\n- Changed GUI: Make Search dialog's status label multiline\n- Changed GUI: Bring NebulaTextures bar icons in line with the others\n- Changed GUI: Improve icons for Calendars plugin\n- Changed GUI: Show surveys as soon as they are loaded\n- Changed GUI: Make sure HiPS are updated when View dialog opens on Surveys tab\n- Changed GUI: Handle Android Back button\n- Changed GUI: Make pinching gesture support cross-platform\n- Changed GUI: Align the Scripts tab icon with the rest of the shapes\n- Changed GUI: Use a dedicated icon for the Speech tab\n- Changed Remote Control plugin: Critical fixes to the UI (GH: #5264)\n- Changed Remote Control plugin: Comprehensive Enhancement (GH: #4956)\n- Changed Remote Control plugin: pick the byte unit after rounding in the API explorer (GH: #5295)\n- Changed Remote Control plugin: Prevent crash on empty multipart file upload\n- Changed Remote Control plugin: Prevent static-file paths from escaping docroot\n- Changed Remote Control plugin: Switch to modern connect syntax\n- Changed Telescope Control plugin: Switch TelescopeControl logging to QDebug\n- Changed Telescope Control plugin: normalize RA in the slew dialog to [0, 360)\n- Changed Telescope Control plugin: send RTS2 coordinates with fixed precision",
+      "release_notes_url": "https://github.com/Stellarium/stellarium/releases/tag/v26.4",
+      "manifest_version": "1.28.0",
+      "manifest_dir": "manifests/s/Stellarium/Stellarium/26.4",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "inno",
+          "scope": "user",
+          "url": "https://github.com/Stellarium/stellarium/releases/download/v26.4/stellarium-26.4-qt6-win64.exe",
+          "host": "github.com",
+          "filename": "stellarium-26.4-qt6-win64.exe",
+          "sha256": "b661d186240e343a458c3ab438a96677cf99544aa94355b2dfa59fe76f906686",
+          "product_code": "Stellarium_is1",
+          "elevation_requirement": "elevatesSelf",
+          "switches": {
+            "custom": "/CURRENTUSER"
+          },
+          "file_extensions": [
+            "ssc"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "inno",
+          "scope": "machine",
+          "url": "https://github.com/Stellarium/stellarium/releases/download/v26.4/stellarium-26.4-qt6-win64.exe",
+          "host": "github.com",
+          "filename": "stellarium-26.4-qt6-win64.exe",
+          "sha256": "b661d186240e343a458c3ab438a96677cf99544aa94355b2dfa59fe76f906686",
+          "product_code": "Stellarium_is1",
+          "elevation_requirement": "elevatesSelf",
+          "switches": {
+            "custom": "/ALLUSERS"
+          },
+          "file_extensions": [
+            "ssc"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "inno",
+          "scope": "user",
+          "url": "https://github.com/Stellarium/stellarium/releases/download/v26.4/stellarium-26.4-qt6-arm64.exe",
+          "host": "github.com",
+          "filename": "stellarium-26.4-qt6-arm64.exe",
+          "sha256": "d14ed9ac94323028148f006ff7cd6ff547ae9a1b75a592a53d686d6e99088821",
+          "product_code": "Stellarium_is1",
+          "elevation_requirement": "elevatesSelf",
+          "switches": {
+            "custom": "/CURRENTUSER"
+          },
+          "file_extensions": [
+            "ssc"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "inno",
+          "scope": "machine",
+          "url": "https://github.com/Stellarium/stellarium/releases/download/v26.4/stellarium-26.4-qt6-arm64.exe",
+          "host": "github.com",
+          "filename": "stellarium-26.4-qt6-arm64.exe",
+          "sha256": "d14ed9ac94323028148f006ff7cd6ff547ae9a1b75a592a53d686d6e99088821",
+          "product_code": "Stellarium_is1",
+          "elevation_requirement": "elevatesSelf",
+          "switches": {
+            "custom": "/ALLUSERS"
+          },
+          "file_extensions": [
+            "ssc"
+          ]
+        }
+      ]
+    },
     {
       "platform": "windows",
       "version": "26.3",
@@ -1479,16 +1562,16 @@
     },
     {
       "platform": "macos",
-      "version": "26.3",
+      "version": "26.4",
       "installers": [
         {
           "platform": "macos",
           "architecture": "universal",
           "type": "zip",
-          "url": "https://github.com/Stellarium/stellarium/releases/download/v26.3/Stellarium-26.3-qt6-macOS.zip",
+          "url": "https://github.com/Stellarium/stellarium/releases/download/v26.4/Stellarium-26.4-qt6-macOS.zip",
           "host": "github.com",
-          "filename": "Stellarium-26.3-qt6-macOS.zip",
-          "sha256": "919579d2e5537089796e7fb925d8f2d07926dae657a147b60cb756cb391aba8b"
+          "filename": "Stellarium-26.4-qt6-macOS.zip",
+          "sha256": "a4c117f020afc3754bb7ae8383c7c63719d01bca6c21841a8ee971d59c911c27"
         }
       ],
       "cask": {
@@ -1501,6 +1584,7 @@
           ],
           "zap_paths": [
             "~/Library/Application Support/Stellarium",
+            "~/Library/Caches/stellarium",
             "~/Library/Preferences/Stellarium"
           ]
         }
@@ -1546,16 +1630,16 @@
       "source": "winget-pkgs",
       "platform": "windows",
       "repo": "https://github.com/microsoft/winget-pkgs",
-      "commit": "1464d41576767dbac3497f1cf70f79561fd0e7b6",
-      "retrieved_at": "2026-11-08T14:58:14.781Z",
+      "commit": "743bbd38b67637c99f69dad0f23c7eee0a279cf7",
+      "retrieved_at": "2026-12-30T15:37:42.901Z",
       "path": "manifests/s/Stellarium/Stellarium"
     },
     {
       "source": "homebrew-cask",
       "platform": "macos",
       "repo": "https://github.com/Homebrew/homebrew-cask",
-      "commit": "1aac7c6920d0d8e5026b2892d2bb99f587813241",
-      "retrieved_at": "2026-11-08T14:58:14.781Z",
+      "commit": "7eec4ede215887a082689f30f429173d04206677",
+      "retrieved_at": "2026-12-30T15:37:42.901Z",
       "path": "Casks/s/stellarium.rb",
       "api_url": "https://formulae.brew.sh/api/cask/stellarium.json"
     },

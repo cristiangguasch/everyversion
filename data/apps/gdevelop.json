@@ -30,7 +30,7 @@
     "bug_tracker": "https://github.com/4ian/GDevelop/issues",
     "privacy": "https://gdevelop.io/page/privacy-policy",
     "purchase": "https://gdevelop.io/pricing",
-    "release_notes": "https://github.com/4ian/GDevelop/releases/tag/v5.6.289",
+    "release_notes": "https://github.com/4ian/GDevelop/releases/tag/v5.7.290",
     "documentation": [
       {
         "label": "Wiki",
@@ -50,17 +50,58 @@
     "source": "derived-from-license"
   },
   "latest_versions": {
-    "windows": "5.6.289",
-    "macos": "5.6.289",
-    "linux": "5.6.289"
+    "windows": "5.7.290",
+    "macos": "5.7.290",
+    "linux": "5.7.290"
   },
-  "last_updated": "2026-12-09",
+  "last_updated": "2026-12-21",
   "versions_total": {
-    "windows": 129,
+    "windows": 130,
     "macos": 1,
     "linux": 1
   },
   "versions": [
+    {
+      "platform": "windows",
+      "version": "5.7.290",
+      "release_date": "2026-12-21",
+      "release_notes": "🎄 2026 has been a huge year for GDevelop! Read the blog article about everything that happened this year leading to GDevelop 5.7.\n🖌️ Updated, real-time 2D (and 3D) editor\n\nThe 2D editor is now just like the 3D editor: it shows a real-time rendering of your game. This unlocks many improvements now and for the future:\n- You can see 2D (and 3D) effects, on objects or layers, directly from the editor.\n- Complex custom objects will be displayed better: when having specific events to move their children objects/instances, or other logic, these events will be run allowing to see how a custom object will behave in the game. Custom objects doing rendering with a shape painter or other \"manual\" code/events will be properly shown too.\n- Memory usage will be less intensive with a lot of scenes opened (as the old 2D editor was creating a canvas for each scene, while the new 2D editors are sharing the same rendering).\nIn the long term, this unlocks also ability for objects and behaviors to display custom helpers or toolbars (like when editing the 3D Terrain and Scattered Models objects).\n💝 Improvements\n- Add actions and properties to change the tint and the \"opacity\" (through a \"dithered fade\") for 3D models\n- Add expressions to get the color of Text, BBText and Bitmap Text objects (thanks @NicolasDemangeat!)\n- Allow to resize Video objects with the size actions and conditions (thanks @NicolasDemangeat!)\n- Allow defining the animation for 2D and 3D object instances in the side panel.\n- Various multiplayer improvements:\n  - send less data through TURN relays,\n  - disconnect inactive players and keep them during a short network interruption\n  - New \"Cancel lobby join\" action + ability to configure inactivity timeouts\n- Performance improvements:\n  - Reduce the memory used by 3D models on mobile\n  - Improve shadow performance with 3D boxes\n- Editor improvements:\n  - Shuffle objects in create dialog only once and save scroll position\n  - Reduce memory usage of the editor by searching in stores without an index\n  - Show a loading indicator in the 2D/3D editor instead of the game loading screen\n  - Update message for builds to avoid showing timeout if still running\n  - Add a countdown before recording the gd.games video of a game\n🐛 Bug fixes\n- Fix tile maps crashing when WebGL is not available\n- Hide paying ios builds with credits for silver subscribers\n- Fix changes undone since the launch of a preview not applied by the next hot-reload\n- Fix crashes when a behavior using a WebAssembly library is added during a hot-reload\n- Fix a layer's far plane distance change not applied in the 3D editor\n- Fix Shift+drag moving the selection, drags released outside the canvas and the context menu position in the real-time editor\n- Fix Shift, Ctrl and Alt keys not properly detected when both left and right keys are pressed on Windows (Thanks @NicolasDemangeat!)\n- Fix right-click collapsing a multi-selection and not opening the menu on a slow click in the real-time editor\n- Fix Ctrl+drag copies losing instance properties and tile map tools acting when panning in the 2D editor\n- Fix a behavior created twice by hot-reload when it's added to an object and overridden on an instance\n- Fix \"Add instance to the scene\", Z order changes and non-square grids in the real-time editor\n- Fix the 2D editor turning blank when zoomed out\n- Fix a crash of the 2D/3D editor when resources are reloaded\n- Fix duplicated files and repeated extensions when editing images with Piskel\n- Fix instance size reset buttons for text objects\n- Fix \"Require Steam\" staying enabled after being unticked (thanks @rcrawf!)\n- fix: Electron/Node.js detection when a non-CommonJS global require (e.g. RequireJS/AMD) is present (thanks @ViktorVovk!)\n- Fix variables named like some internal fields (e.g. \"owner\") not shown in the debugger (thanks @NicolasDemangeat!)\n- Fix to avoid to duplicate an object while it is dragged\n- Fix the drop-down menu when right-clicking an object in the 3D editor\n- Fix players unable to log in with Google or Apple in a preview on the mobile app\n- Fix cloud builds failing with a 404 error when an export is restarted during the upload\n- Fix frames edited with Piskel all showing the same image on local projects\n- Fix the bloom effect turning very bright pixels into a black screen\n- Fix images shared by several 3D models being duplicated on mobile\n- Fix animated 3D models disappearing when their animation moves them away from their initial pose\n⚙️ Extensions\n- [Reviewed] [3D terrain] Fix the crash when a model is chosen for scattered models in the editor\n- Mouse Pointer Lock 0.4.0: fix following touches on iOs, and tell when the browser refuses the lock\n- [3D water] Fix the water turning to foam over 2D objects, and the haze of cel shaded shallow water\n- InteractPrompt and WeaponHUD: customizable text colors\n- Fix Shake object drifting when switching between shakes\n- [Raycaster3D] 25% faster by skipping the objects farther than the nearest hit\n🎨 Assets\n- Add Interact prompts in 8 modern styles\n- Add Toasts and Toast stacks in 8 modern styles\n- Add a new audio pack: 8-Bit Retro Sound Effects by Willosuna\n🛠 Internal changes (for developers)\n- Allow to check the edited container from onCreated functions\n- Run game engine and game benchmarks on real Android phones",
+      "release_notes_url": "https://github.com/4ian/GDevelop/releases/tag/v5.7.290",
+      "manifest_version": "1.28.0",
+      "manifest_dir": "manifests/g/GDevelop/GDevelop/5.7.290",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "url": "https://github.com/4ian/GDevelop/releases/download/v5.7.290/GDevelop-5-Setup-5.7.290.exe",
+          "host": "github.com",
+          "filename": "GDevelop-5-Setup-5.7.290.exe",
+          "sha256": "ca2087d688a40bd9e07297532df62c95817091832a4bb7fd9f00f58540171493",
+          "product_code": "c2a9b91e-8206-5b4e-b81d-9aa27463c28e",
+          "switches": {
+            "custom": "/currentuser"
+          },
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://github.com/4ian/GDevelop/releases/download/v5.7.290/GDevelop-5-Setup-5.7.290.exe",
+          "host": "github.com",
+          "filename": "GDevelop-5-Setup-5.7.290.exe",
+          "sha256": "ca2087d688a40bd9e07297532df62c95817091832a4bb7fd9f00f58540171493",
+          "product_code": "c2a9b91e-8206-5b4e-b81d-9aa27463c28e",
+          "switches": {
+            "custom": "/allusers"
+          },
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
     {
       "platform": "windows",
       "version": "5.6.289",
@@ -4076,45 +4117,17 @@
       ]
     },
     {
-      "platform": "windows",
-      "version": "5.1.150",
-      "release_date": "2022-11-14",
-      "release_notes_url": "https://github.com/4ian/GDevelop/releases/tag/v5.1.150",
-      "manifest_version": "1.9.0",
-      "manifest_dir": "manifests/g/GDevelop/GDevelop/5.1.150",
-      "installers": [
-        {
-          "platform": "windows",
-          "architecture": "x64",
-          "type": "nullsoft",
-          "scope": "user",
-          "url": "https://github.com/4ian/GDevelop/releases/download/v5.1.150/GDevelop-5-Setup-5.1.150.exe",
-          "host": "github.com",
-          "filename": "GDevelop-5-Setup-5.1.150.exe",
-          "sha256": "37c032ee2529c23530ef3166d4b14d80dda7c7f40aeef4dc80bf87a995bb4ace",
-          "min_os_version": "10.0.0.0",
-          "install_modes": [
-            "silent"
-          ],
-          "upgrade_behavior": "install",
-          "file_extensions": [
-            "json"
-          ]
-        }
-      ]
-    },
-    {
       "platform": "macos",
-      "version": "5.6.289",
+      "version": "5.7.290",
       "installers": [
         {
           "platform": "macos",
           "architecture": "universal",
           "type": "dmg",
-          "url": "https://github.com/4ian/GDevelop/releases/download/v5.6.289/GDevelop-5-5.6.289-universal.dmg",
+          "url": "https://github.com/4ian/GDevelop/releases/download/v5.7.290/GDevelop-5-5.7.290-universal.dmg",
           "host": "github.com",
-          "filename": "GDevelop-5-5.6.289-universal.dmg",
-          "sha256": "7e31f49c5e27f8b3aa578594ec80b32bc66b7a9eb4d7aeb2a55eb925feaba98b",
+          "filename": "GDevelop-5-5.7.290-universal.dmg",
+          "sha256": "1dad6c9b7dae4cf5b5f33d87cd35ab6701f1579d63408a13a3c7dfd87c10408e",
           "min_os_version": "13"
         }
       ],
@@ -4135,8 +4148,8 @@
     },
     {
       "platform": "linux",
-      "version": "5.6.289",
-      "release_date": "2026-12-10",
+      "version": "5.7.290",
+      "release_date": "2026-12-21",
       "installers": [
         {
           "platform": "linux",
@@ -4173,16 +4186,16 @@
       "source": "winget-pkgs",
       "platform": "windows",
       "repo": "https://github.com/microsoft/winget-pkgs",
-      "commit": "c136da56d881b211f687e6ee02d067ee73b699bc",
-      "retrieved_at": "2026-12-15T19:10:38.138Z",
+      "commit": "743bbd38b67637c99f69dad0f23c7eee0a279cf7",
+      "retrieved_at": "2026-12-30T15:37:42.901Z",
       "path": "manifests/g/GDevelop/GDevelop"
     },
     {
       "source": "homebrew-cask",
       "platform": "macos",
       "repo": "https://github.com/Homebrew/homebrew-cask",
-      "commit": "5fe4ba8a407ed14a0d7359d2ed550e6c449d1173",
-      "retrieved_at": "2026-12-11T03:24:12.648Z",
+      "commit": "7eec4ede215887a082689f30f429173d04206677",
+      "retrieved_at": "2026-12-30T15:37:42.901Z",
       "path": "Casks/g/gdevelop.rb",
       "api_url": "https://formulae.brew.sh/api/cask/gdevelop.json"
     },
@@ -4190,10 +4203,10 @@
       "source": "flathub",
       "platform": "linux",
       "repo": "https://github.com/flathub/io.gdevelop.ide",
-      "retrieved_at": "2026-12-12T15:45:54.378Z",
+      "retrieved_at": "2026-12-30T15:38:16.884Z",
       "path": "api/v2/appstream/io.gdevelop.ide",
       "api_url": "https://flathub.org/api/v2/appstream/io.gdevelop.ide",
-      "content_sha256": "ce3c869637742a6880a61f175bf4f9d3cb22ffdf7f8f7d309b80cd680ebc212c"
+      "content_sha256": "b71766b01845d23ec48b25cd6fb35ce2b792c9ba3d69abb4a19a37417d4cd634"
     }
   ],
   "flathub": {
@@ -4214,8 +4227,8 @@
     "categories": [
       "Development"
     ],
-    "download_size": 196194096,
-    "installed_size": 574681600,
+    "download_size": 196342417,
+    "installed_size": 575242752,
     "arches": [
       "arm64",
       "x64"

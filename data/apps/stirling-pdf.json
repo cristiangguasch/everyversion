@@ -32,7 +32,7 @@
     "publisher": "https://www.stirlingpdf.com/",
     "support": "https://github.com/Stirling-Tools/Stirling-PDF/issues",
     "bug_tracker": "https://github.com/Stirling-Tools/Stirling-PDF/issues",
-    "release_notes": "https://github.com/Stirling-Tools/Stirling-PDF/releases/tag/v3.6.2"
+    "release_notes": "https://github.com/Stirling-Tools/Stirling-PDF/releases/tag/v3.6.3"
   },
   "license": {
     "name": "MIT",
@@ -45,15 +45,50 @@
     "source": "derived-from-license"
   },
   "latest_versions": {
-    "windows": "3.6.2",
-    "macos": "3.6.2"
+    "windows": "3.6.3",
+    "macos": "3.6.3"
   },
-  "last_updated": "2026-12-18",
+  "last_updated": "2026-12-24",
   "versions_total": {
-    "windows": 71,
+    "windows": 72,
     "macos": 1
   },
   "versions": [
+    {
+      "platform": "windows",
+      "version": "3.6.3",
+      "release_date": "2026-12-24",
+      "release_notes": "A smaller release this time, mostly improvements and fixes across the app!\nShared signing has been brought up to date with the Sign with Certificate redesign from 3.6.0:\n- Signers can choose their own stamp (name, image or saved signature) with a live preview\n- Sign into an existing signature field or drag a custom box\n- Signatures without a set position no longer overlap each other\nOther changes are:\n- Annotation tools now let you set colour, width, opacity etc before drawing, and remember your last used style\n- New text boxes in the text editor now match the document's font and size, then remember the font, size and colour you last picked\n- PDF to Excel can now put tables on one sheet, one sheet per page or one sheet per table\n- Large PDFs now use a lot less memory when opening in the viewer, and big file lists are smoother\n- Stirling Office Convert 0.6.2, with better PDF to Word, PowerPoint, Excel and CSV output\n- Manual redaction now has a single Save button, with a warning before redactions are made permanent\n- Accessibility editor tidy-ups, including fixes in Super Search and auto-tag also handling fonts and page order\n- Desktop: sign in to Stirling Cloud with your company SSO, and admins can lock the app to one company\n- Admins can see when users were last active on the Users page\n- Audit logs now record failed logins as failures with the username tried, and mask more secrets\n- Updated translations\nOur Enterprise airgapped desktop offering now supports OCR! Scanned PDFs can be made searchable entirely on the device, with no internet connection needed:\n- English is included, and other languages can be added from a Tesseract install already on the machine\n- Not available on Windows ARM64 yet\n- Also usable by logged in users and selfhost users\nStirling can now open and work with PDFs protected by Microsoft Purview sensitivity labels:\n- The label's rights (view, print, copy, edit and annotate) are enforced in the editor, and files stay protected after you edit them\n- Apply sensitivity labels to PDFs, or encrypt them for specific people\n- Works in pipelines and when saving back to OneDrive\n- Needs the x86_64 fat Docker image, and is off by default. Admins can turn it on with premium.proFeatures.microsoft.rightsManagement.enabled\nWe also fixed some bugs including:\n- Form fields failing to fill with non-Latin text (Thai, Cyrillic, Chinese, Arabic etc)\n- Certificate signatures showing the country instead of the signer's name for some certificates\n- Auto Form Detection adding duplicate fields over existing or filled-in ones\n- Split failing or returning the wrong pages when page numbers were not in ascending order\n- Custom PDF metadata (such as sensitivity labels) being lost in Merge, Crop, Flatten and other tools\n- SVG to PDF failing in the desktop app\n- Desktop local-only mode blocking tools that run on the device (Text Editor, Form Fill, Auto Redact, PDF to Excel etc)\n- Repair returning a blank page for password-protected or unreadable PDFs instead of an error\n- Logo sometimes missing from the certificate signing preview in the desktop app\nThis release also includes several security and stability improvements, so we advise users to update when possible!\nNote (breaking changes):\n- The /api/v1/security/redact API has been removed. Use /api/v1/security/redact-execute instead, with imageBoxes for areas and wipePages for whole pages. The request format is different (imageBoxes counts pages from 0), so scripts will need updating. Manual redaction in the app is not affected\n- /auto-redact and /redact-execute now return an error if text can't be fully removed, instead of drawing boxes over text that is still in the file. Search terms over 4,096 characters are also rejected\nWhat's Changed\nBug Fixes\n- fix(desktop): include jdk.xml.dom in the bundled JRE by @balazs-szucs in #9335\nEnhancements\n- Fix failing nightlies by @jbrunton96 in #9376\n- chore(desktop): drop unused Tauri icons and dead dev config by @balazs-szucs in #9360\n- Add in-process Tesseract OCR for builds without OCRmyPDF by @ConnorYoh in #8508\n- Remove temp file max age setting and speed up the temp sweep by @Frooodle in #9246\n- Accessibility editor tidyups by @jbrunton96 in #9362\n- Replace Apply and Save in manual redaction with one Save button by @EthanHealy01 in #9361\n- Show and remember annotation style settings for every drawing tool and remove dead code by @EthanHealy01 in #9326\n- chore(redact): remove unused manual redaction backend by @balazs-szucs in #8989\n- perf(fileEditor): virtualize active files card grid with TanStack Virtual by @balazs-szucs in #8380\n- Fix desktop OCR language picker signed out and cover offline-licensed OCR by @ConnorYoh in #9410\n- Fix desktop builds shipping without OCR libraries by @ConnorYoh in #9429\n- Fix split when page numbers are not in ascending order by @akrisht2805 in #9401\n- Keep custom PDF metadata when tools rebuild the document by @Frooodle in #9411\n- Stop Auto Form Detection adding fields over filled-in boxes by @Frooodle in #9374\n- Treat mid-write idle timeout as a client disconnect by @Frooodle in #7814\n- Show self-hosted users' last activity on the admin roster by @ConnorYoh in #9383\n- server plan registration by @ConnorYoh in #9333\n- Record failed requests as failures and name the account on login audit events by @Frooodle in #9220\n- Add self-service enterprise SAML SSO with account conversion by @ConnorYoh in #8401\n- Name the signer, not the country, on certificate signatures by @Frooodle in #9311\n- Show team leaders each member's last sign-in on the SaaS roster by @ConnorYoh in #9382\n- Let PDF to Excel put tables on one sheet, one sheet per page or one per table by @Frooodle in #9409\n- Raise Scorecard: patch vulnerable deps, sign release assets, fuzz parsers by @Frooodle in #9119\n- Test that each annotation tool saves what was drawn by @reecebrowne in #9184\n- Bring shared signing up to Sign with Certificate's stamp, field and certificate choices by @Frooodle in #9136\n- perf(viewer): answer form and portfolio checks from PDFium before reading the whole file by @reecebrowne in #9418\n- Fill form fields with non-Latin text using a bundled Noto font by @Frooodle in #9128\n- Update Frontend 3rd Party Licenses by @StirlingBot[bot] in #9325\n- Update Backend 3rd Party Licenses by @StirlingBot[bot] in #9278\n- Run offline-licensed desktop installs without sign-in or connection options by @ConnorYoh in #9428\n- Bump version to 3.6.3 and sync translations by @ConnorYoh in #9447\n- Add company SSO sign-in to the desktop app and let admins lock it to one company by @ConnorYoh in #9417\n- Fix production SAML setup URLs for Stirling Cloud by @ConnorYoh in #9446\n- Fail auto-redact instead of returning a box-only redaction when the engine fails by @Frooodle in #9064\n- perf(viewer): release the main-thread copy of the file once the viewer has opened it by @reecebrowne in #9435\n- build(deps): bump the tauri group across 1 directory with 5 updates by @dependabot[bot] in #9444\n- build(pdfbox): drop unused PDFBox preflight dependency by @balazs-szucs in #9345\n- Report locked and unreadable PDFs in repair instead of returning a blank page by @Frooodle in #9457\n- Stop local-only mode from blocking tools that run on the device by @ConnorYoh in #9458\n- Fix missing logo in desktop certificate signing preview by @Frooodle in #9459\n- Open and process Microsoft Purview protected PDFs by @Frooodle in #8699\n- Text editor: new text matches the document's font, then your last font, size and colour by @EthanHealy01 in #9322\n- Update Backend 3rd Party Licenses by @StirlingBot[bot] in #9451\n- Update Frontend 3rd Party Licenses by @StirlingBot[bot] in #9450\nOther Changes\n- Update Stirling Office Convert to 0.6.2 by @Frooodle in #9419\n- Bump JPDFium to 1.3.4 by @ConnorYoh in #9461\nNew Contributors\n- @akrisht2805 made their first contribution in #9401\nFull Changelog: v3.6.2...v3.6.3",
+      "release_notes_url": "https://github.com/Stirling-Tools/Stirling-PDF/releases/tag/v3.6.3",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/s/StirlingTools/StirlingPDF/3.6.3",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/Stirling-Tools/Stirling-PDF/releases/download/v3.6.3/Stirling-PDF-windows-x86_64.msi",
+          "host": "github.com",
+          "filename": "Stirling-PDF-windows-x86_64.msi",
+          "sha256": "936baf39ae30ccc577ff4dbbf9cd6bd434a150c2de77a8e997bdd58c39f1e730",
+          "product_code": "{C08FBC08-D3D1-4CAE-99C9-80BB60D1B92E}",
+          "switches": {
+            "install_location": "INSTALLDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "Stirling PDF",
+              "publisher": "Stirling PDF Inc.",
+              "product_code": "{C08FBC08-D3D1-4CAE-99C9-80BB60D1B92E}",
+              "upgrade_code": "{3305FBA9-7E5E-5C09-BC71-ECA0A65F4FEE}"
+            }
+          ]
+        }
+      ]
+    },
     {
       "platform": "windows",
       "version": "3.6.2",
@@ -2302,16 +2337,16 @@
     },
     {
       "platform": "macos",
-      "version": "3.6.2",
+      "version": "3.6.3",
       "installers": [
         {
           "platform": "macos",
           "architecture": "universal",
           "type": "dmg",
-          "url": "https://github.com/Stirling-Tools/Stirling-PDF/releases/download/v3.6.2/Stirling-PDF-macos-universal.dmg",
+          "url": "https://github.com/Stirling-Tools/Stirling-PDF/releases/download/v3.6.3/Stirling-PDF-macos-universal.dmg",
           "host": "github.com",
           "filename": "Stirling-PDF-macos-universal.dmg",
-          "sha256": "85934b9c98b0197eadc49f2780e4249b6223b23f4e1ad6c3fcea0668495a1e9c"
+          "sha256": "45b0c438d078a2bf62feaa47a2051ad7307fa3c2d5b09178d49da6ab2fd76fb8"
         }
       ],
       "cask": {
@@ -2349,16 +2384,16 @@
       "source": "winget-pkgs",
       "platform": "windows",
       "repo": "https://github.com/microsoft/winget-pkgs",
-      "commit": "a3d30f9b8382fffacc3c974e547ae5f1d117971f",
-      "retrieved_at": "2026-12-18T18:11:22.194Z",
+      "commit": "743bbd38b67637c99f69dad0f23c7eee0a279cf7",
+      "retrieved_at": "2026-12-30T15:37:42.901Z",
       "path": "manifests/s/StirlingTools/StirlingPDF"
     },
     {
       "source": "homebrew-cask",
       "platform": "macos",
       "repo": "https://github.com/Homebrew/homebrew-cask",
-      "commit": "a2400b7d404a3db7e848484fb6220e29b9b736e4",
-      "retrieved_at": "2026-12-18T18:11:22.194Z",
+      "commit": "7eec4ede215887a082689f30f429173d04206677",
+      "retrieved_at": "2026-12-30T15:37:42.901Z",
       "path": "Casks/s/stirling-pdf.rb",
       "api_url": "https://formulae.brew.sh/api/cask/stirling-pdf.json"
     }

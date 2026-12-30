@@ -28,7 +28,7 @@
     "publisher": "https://proton.me/",
     "support": "https://proton.me/support/mail/",
     "privacy": "https://proton.me/legal/privacy",
-    "release_notes": "https://github.com/ProtonMail/proton-bridge/releases/tag/v3.27.2"
+    "release_notes": "https://github.com/ProtonMail/proton-bridge/releases/tag/v3.27.3"
   },
   "license": {
     "name": "GPL-3.0",
@@ -42,17 +42,50 @@
     "source": "derived-from-license"
   },
   "latest_versions": {
-    "windows": "3.27.2",
-    "macos": "3.27.2",
+    "windows": "3.27.3",
+    "macos": "3.27.3",
     "linux": "3.27.2"
   },
-  "last_updated": "2026-11-06",
+  "last_updated": "2026-12-18",
   "versions_total": {
-    "windows": 27,
+    "windows": 28,
     "macos": 1,
     "linux": 1
   },
   "versions": [
+    {
+      "platform": "windows",
+      "version": "3.27.3",
+      "release_date": "2026-12-18",
+      "release_notes": "Added\n- BRIDGE-719: Added native TLS certificate installation support on Windows.\n- BRIDGE-720: Added a desktop notification and in-app reminder for existing Windows users to install the Bridge certificate.",
+      "release_notes_url": "https://github.com/ProtonMail/proton-bridge/releases/tag/v3.27.3",
+      "manifest_version": "1.28.0",
+      "manifest_dir": "manifests/p/Proton/ProtonMailBridge/3.27.3",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "exe",
+          "scope": "machine",
+          "url": "https://github.com/ProtonMail/proton-bridge/releases/download/v3.27.3/Bridge-Installer.exe",
+          "host": "github.com",
+          "filename": "Bridge-Installer.exe",
+          "sha256": "da6d867781aefca6605ea7e9f3944447fd1ac3ee5db429a982b47b283b719990",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "silent": "/exenoui /quiet /norestart",
+            "silent_with_progress": "/exenoui /passive /norestart",
+            "install_location": "APPDIR=\"<INSTALLPATH>\"",
+            "log": "/log \"<LOGPATH>\""
+          },
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
     {
       "platform": "windows",
       "version": "3.27.2",
@@ -946,16 +979,16 @@
     },
     {
       "platform": "macos",
-      "version": "3.27.2",
+      "version": "3.27.3",
       "installers": [
         {
           "platform": "macos",
           "architecture": "universal",
           "type": "dmg",
-          "url": "https://github.com/ProtonMail/proton-bridge/releases/download/v3.27.2/Bridge-Installer.dmg",
+          "url": "https://github.com/ProtonMail/proton-bridge/releases/download/v3.27.3/Bridge-Installer.dmg",
           "host": "github.com",
           "filename": "Bridge-Installer.dmg",
-          "sha256": "e9d9a0edf7fc9cd6cd42d518bfebafa5c2b5657f39b54637d1f4cd85b0a45c61"
+          "sha256": "5c33718a260c9f1ace35e8a885275a3eb3641ff8ba9bd3aea499d1023e7dc1bd"
         }
       ],
       "cask": {
@@ -1009,16 +1042,16 @@
       "source": "winget-pkgs",
       "platform": "windows",
       "repo": "https://github.com/microsoft/winget-pkgs",
-      "commit": "2357ad82abb28d4643441bca40767ddc3b356869",
-      "retrieved_at": "2026-11-18T14:27:13.991Z",
+      "commit": "743bbd38b67637c99f69dad0f23c7eee0a279cf7",
+      "retrieved_at": "2026-12-30T15:37:42.901Z",
       "path": "manifests/p/Proton/ProtonMailBridge"
     },
     {
       "source": "homebrew-cask",
       "platform": "macos",
       "repo": "https://github.com/Homebrew/homebrew-cask",
-      "commit": "4181f7a7fc911534eedc921e788bc4fe118126f7",
-      "retrieved_at": "2026-11-18T14:27:13.991Z",
+      "commit": "7eec4ede215887a082689f30f429173d04206677",
+      "retrieved_at": "2026-12-30T15:37:42.901Z",
       "path": "Casks/p/proton-mail-bridge.rb",
       "api_url": "https://formulae.brew.sh/api/cask/proton-mail-bridge.json"
     },

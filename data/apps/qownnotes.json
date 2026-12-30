@@ -28,7 +28,7 @@
     "publisher": "https://github.com/pbek/QOwnNotes",
     "support": "https://github.com/pbek/QOwnNotes/issues",
     "bug_tracker": "https://github.com/pbek/QOwnNotes/issues",
-    "release_notes": "https://github.com/pbek/QOwnNotes/releases/tag/v26.12.10"
+    "release_notes": "https://github.com/pbek/QOwnNotes/releases/tag/v26.12.11"
   },
   "license": {
     "name": "GPL-2.0",
@@ -40,17 +40,57 @@
     "source": "derived-from-license"
   },
   "latest_versions": {
-    "windows": "26.12.10",
+    "windows": "26.12.11",
     "macos": "26.9.0",
-    "linux": "26.12.10"
+    "linux": "26.12.11"
   },
-  "last_updated": "2026-12-17",
+  "last_updated": "2026-12-26",
   "versions_total": {
-    "windows": 233,
+    "windows": 234,
     "macos": 1,
     "linux": 1
   },
   "versions": [
+    {
+      "platform": "windows",
+      "version": "26.12.11",
+      "release_date": "2026-12-26",
+      "release_notes": "26.12.11\n- Clipboard transfers now require a separate pairing token, shared between exactly\n  two updated QOwnNotes desktops. Existing photo pairing continues to work.\n- The web application integration now asks before inserting an image or replacing the\n  desktop clipboard, and reports whether an image was actually inserted.\n- Removed sensitive payloads from web application logs, restricted unencrypted relay\n  connections to loopback, and bounded incoming WebSocket messages and clipboard images.\n- Fixed the Fedora 45 package build on the Open Build Service by using\n  Fedora's versioned libgit2 development package\n  (for #3905).\n- Fixed HTML-to-Markdown conversion so that a line break before bold text is\n  preserved and only the intended text is formatted\n  (for #3909).\n- Fixed HTML-to-Markdown conversion so that links use their own href rather\n  than a URL from a data-href attribute or a surrounding HTML tag.\n- Paste HTML as Markdown and browser web clips now preserve code block\n  indentation and blank lines, and keep angle brackets in code and text\n  (for #3913, thank you, @Claniel).\n- Blockquotes that start with [!NOTE], [!TIP] or [!WARNING] are now shown as\n  callouts in the note preview and in HTML and PDF exports. Use\n  Insert → Insert callout… to add an empty callout or to wrap the selected\n  lines. Callout headers are also highlighted in the note editor, with colors you\n  can change in the color schema. You can turn off the rendering with\n  Settings → Preview → Render Markdown callouts\n  (for #3895).\n- The note editor now highlights Nano (XNO) payment links (nano:nano_…).\n  You can open them from the editor if your system has an app registered to\n  handle them (for #227,\n  thank you, @dhyabi2).\n- Repeated links on the same line can now be opened from each occurrence in\n  the note editor.\nReleased files\n- QOwnNotes-x86_64.AppImage: Portable Linux AppImage build with Qt 6\n- QOwnNotes-x86_64.AppImage.zsync: Metadata for AppImage delta updates\n- QOwnNotes-x86_64.AppImage.sha256sum: SHA-256 checksum for the AppImage\n- QOwnNotes-amd64.snap: Linux Snap build with Qt 6\n- QOwnNotes-amd64.snap.sha256sum: SHA-256 checksum for the Qt 6 Snap package\n- QOwnNotes.zip: Windows ZIP package built with Qt 6\n- QOwnNotes.zip.sha256: SHA-256 checksum for the Qt 6 Windows ZIP package\n- QOwnNotes.zip.sha256sum: Alternative SHA-256 checksum file for the Qt 6 Windows ZIP package\n- QOwnNotes.msi: Windows installer built with Qt 6\n- QOwnNotes.msi.sha256sum: SHA-256 checksum for the Qt 6 Windows installer\n- QOwnNotes.dmg: macOS disk image built with Qt 6\n- QOwnNotesQt5.dmg: macOS disk image built with Qt 5 for older systems",
+      "release_notes_url": "https://github.com/pbek/QOwnNotes/releases/tag/v26.12.11",
+      "manifest_version": "1.28.0",
+      "manifest_dir": "manifests/p/pbek/QOwnNotes/26.12.11",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "nested_type": "portable",
+          "url": "https://github.com/pbek/QOwnNotes/releases/download/v26.12.11/QOwnNotes.msi",
+          "host": "github.com",
+          "filename": "QOwnNotes.msi",
+          "sha256": "18905b1cfc42413756c132314e74c249565fa68f6c1e2bb294cdc1e64ebc10f5",
+          "product_code": "{D758033E-1782-4DA1-A188-E1006CEC5932}",
+          "apps_and_features": [
+            {
+              "publisher": "Patrizio Bekerle",
+              "display_version": "26.12.11",
+              "product_code": "{D758033E-1782-4DA1-A188-E1006CEC5932}",
+              "upgrade_code": "{B54EFB98-5068-4979-BC71-57C1E0318C24}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "neutral",
+          "type": "zip",
+          "nested_type": "portable",
+          "url": "https://github.com/pbek/QOwnNotes/releases/download/v26.12.11/QOwnNotes.zip",
+          "host": "github.com",
+          "filename": "QOwnNotes.zip",
+          "sha256": "22e9d49017a8815c29823487c40614c7169b92e28e0d9e918e561b884162c8eb"
+        }
+      ]
+    },
     {
       "platform": "windows",
       "version": "26.12.10",
@@ -2201,27 +2241,6 @@
       ]
     },
     {
-      "platform": "windows",
-      "version": "26.4.9",
-      "release_date": "2026-04-09",
-      "release_notes": "26.4.9\n- Extended the scripting engine's syntax highlighting support with custom\n  colors and styles: addHighlightingRule now accepts an optional format map\n  with foregroundColor, backgroundColor, bold, italic, underline, and\n  fontSize properties, so scripts can define their own highlight colors instead\n  of being limited to the predefined highlighting states\n  (for #3549)\n- Added a new highlightingHook scripting hook that is called for each text\n  block during syntax highlighting, allowing scripts to perform dynamic,\n  context-aware highlighting with custom colors and styles\n  (for #3549)\n- Fixed a possible startup crash when restoring the last opened note from\n  note history while the note tree was enabled: history restoration\n  searched the tree by note name and could match a folder item with the same label\n  before the actual note, then dereferenced an item's missing parent; note-history\n  restore now only considers note items and safely handles root notes\n  (for #3547)\n- Added a Note search panel option to open notes in a new tab instead of\n  replacing the active tab, for users who want note creation from the search panel\n  to preserve their current tab context (for #2385)\n- Added Copy image to clipboard and Copy image file path actions to the\n  QLiteHtml preview context menu when right-clicking preview images, so image\n  content and the resolved local image path can be copied directly from the preview\n  (for #1741)\n- Fixed disabled toolbar and action icons in dark mode not being grayed out\n  consistently, including actions like Edit encrypted note and Decrypt note:\n  disabled icons are now recolored through the interface proxy style using the\n  palette's disabled icon/text color, so the fix applies consistently across the UI\n  (for #2489)",
-      "release_notes_url": "https://github.com/pbek/QOwnNotes/releases/tag/v26.4.9",
-      "manifest_version": "1.12.0",
-      "manifest_dir": "manifests/p/pbek/QOwnNotes/26.4.9",
-      "installers": [
-        {
-          "platform": "windows",
-          "architecture": "neutral",
-          "type": "zip",
-          "nested_type": "portable",
-          "url": "https://github.com/pbek/QOwnNotes/releases/download/v26.4.9/QOwnNotes.zip",
-          "host": "github.com",
-          "filename": "QOwnNotes.zip",
-          "sha256": "46abec9d234f82fb09b53f6181f9d462a3a6bc5316315eec9fbc48a366351efd"
-        }
-      ]
-    },
-    {
       "platform": "macos",
       "version": "26.9.0",
       "installers": [
@@ -2254,9 +2273,9 @@
     },
     {
       "platform": "linux",
-      "version": "26.12.10",
-      "release_date": "2026-12-17",
-      "release_notes_url": "https://github.com/pbek/QOwnNotes/releases/tag/v26.12.10",
+      "version": "26.12.11",
+      "release_date": "2026-12-26",
+      "release_notes_url": "https://github.com/pbek/QOwnNotes/releases/tag/v26.12.11",
       "installers": [
         {
           "platform": "linux",
@@ -2297,8 +2316,8 @@
       "source": "winget-pkgs",
       "platform": "windows",
       "repo": "https://github.com/microsoft/winget-pkgs",
-      "commit": "a3d30f9b8382fffacc3c974e547ae5f1d117971f",
-      "retrieved_at": "2026-12-18T18:11:22.194Z",
+      "commit": "743bbd38b67637c99f69dad0f23c7eee0a279cf7",
+      "retrieved_at": "2026-12-30T15:37:42.901Z",
       "path": "manifests/p/pbek/QOwnNotes"
     },
     {
@@ -2314,10 +2333,10 @@
       "source": "flathub",
       "platform": "linux",
       "repo": "https://github.com/flathub/org.qownnotes.QOwnNotes",
-      "retrieved_at": "2026-12-20T16:06:46.601Z",
+      "retrieved_at": "2026-12-30T15:38:16.884Z",
       "path": "api/v2/appstream/org.qownnotes.QOwnNotes",
       "api_url": "https://flathub.org/api/v2/appstream/org.qownnotes.QOwnNotes",
-      "content_sha256": "3a9d45ac9830b884a9e86ea40d01f91333b53e6a98d0f48906e755cd6a68131b"
+      "content_sha256": "be75e9ac59e67249fb0d435b9ebe61c9f85b87c3dca838bd0eb395fc8a72adf5"
     }
   ],
   "flathub": {
@@ -2339,8 +2358,8 @@
       "Utility",
       "TextEditor"
     ],
-    "download_size": 32812775,
-    "installed_size": 81929216,
+    "download_size": 33007306,
+    "installed_size": 82366464,
     "arches": [
       "arm64",
       "x64"

@@ -40,7 +40,7 @@
     "homepage": "https://github.com/TriliumNext/Notes",
     "publisher": "https://github.com/TriliumNext/Notes",
     "support": "https://github.com/orgs/TriliumNext/discussions",
-    "release_notes": "https://github.com/TriliumNext/Trilium/releases/tag/v0.108.1"
+    "release_notes": "https://github.com/TriliumNext/Trilium/releases/tag/v0.109.0"
   },
   "license": {
     "name": "AGPL-3.0",
@@ -54,17 +54,84 @@
     "source": "derived-from-license"
   },
   "latest_versions": {
-    "windows": "0.108.1",
-    "macos": "0.108.1",
-    "linux": "0.108.1"
+    "windows": "0.109.0",
+    "macos": "0.109.0",
+    "linux": "0.109.0"
   },
-  "last_updated": "2026-12-11",
+  "last_updated": "2026-12-25",
   "versions_total": {
-    "windows": 35,
+    "windows": 36,
     "macos": 1,
     "linux": 1
   },
   "versions": [
+    {
+      "platform": "windows",
+      "version": "0.109.0",
+      "release_date": "2026-12-25",
+      "release_notes": "v0.109.0\nNote\nIf you enjoyed this release, consider showing a token of appreciation by:\n- Pressing the “Star” button on GitHub (top-right).\n- Considering a one-time or recurrent donation to the lead developer via GitHub Sponsors or PayPal.\nWarning\nDocker users: check your volume path before pulling this image. If your volume is mounted at /home/node/.local/share/trilium-data and you have run v0.106 to v0.108, those versions did not use your volume: they stored the notes you wrote since that upgrade inside the container, and pulling a new image deletes them. Before pulling, stop the container (without removing it) and copy its whole data directory out with docker stop <container> and docker cp <container>:/home/node/trilium-data ./trilium-data-recent, then change the path after the colon in your volume mount to /home/node/trilium-data. Since v0.108.1, Trilium refuses to start when your notes are at the old path and there are none at the new one, instead of opening an empty document.\nYou can now manage tasks in Trilium, set reminders on your notes and get notifications. The new Task List collection, in beta, groups tasks by due date or by priority, and tasks can repeat. Trilium shows a notification for a reminder or a task that is due, and can also forward it by email or to your phone.\nCode blocks in text notes have the color schemes and code folding of code notes, and syntax highlighting for 48 more languages. Canvas notes have a new toolbar, which also fits on phones, and large note maps are much faster.\nFor e-paper screens, a new E-ink mode shows a plain white theme without animations. On Onyx Boox tablets, writing by hand has as little delay as in the tablet's own notes app. You can also import your notes from Samsung Notes, including the handwritten ones, and link to a note from other applications on the desktop.\nThis release also has many security fixes, in sync, sign-in, shared pages and the display of notes that come from others. Updating is recommended for everyone.\n💡 Key highlights\nNotifications\nTrilium now has notifications, listed under a bell in the tab bar, or in the launch bar on a phone. They come from Trilium and from your scripts, and sync between your devices. Clicking one opens its note.\nImportant notifications can be forwarded by email, to a webhook (such as a push service for your phone) or to a script. Forwarding is set up on the new Notifications page of the settings.\nReminders\nYou can now set reminders on any note, with Set reminder... in the note menu. Calendar events can have reminders before they start or when they end. Reminders can repeat.\nA reminder shows a notification that you can snooze or dismiss, and that can be forwarded to your phone. Reminders in the global menu lists the reminders of all your notes.\nReminders also work offline. Dismissing or snoozing one on a device does the same on the others after a sync.\nImport from Samsung Notes\nNotes saved from Samsung Notes as .sdocx files can now be imported, one at a time or many at once. Typed notes become text notes with their formatting, images and voice recordings. Notes with handwriting become handwriting notes, with their strokes and the PDF pages they were written on.\nE-ink screens and Boox tablets\nThe Appearance settings have a new E-ink mode, with a plain white theme, black edges, and no animations or shadows. The setting applies only to the current device.\nOn Onyx Boox tablets, the mobile app turns this mode on by default. Writing in a handwriting note has as little delay as in the tablet's own notes app, and the page-turn buttons change the page of the note.\nLinks to notes from other applications\nThe desktop application now opens trilium:// links, so you can link to a note from other applications, such as a task manager or an email. To get a link, select Copy link to note in the note menu, in a tab's menu or in the note tree.\nLinks can also open a search, today's journal note, or a place inside a note, such as a heading or a PDF page.\nTask List (beta)\nTask List is a new collection that shows its notes as a list of tasks, grouped by due date or by priority. Each task is a note, so it can contain text, links and attachments. You can edit it in a pane beside the list.\nTasks can repeat, for example every Tuesday and Friday. Trilium shows a notification when a task is due. You can also switch an existing collection or a saved search to a task list.\nNew code blocks\nCode blocks in text notes now use the same editor as code notes, with its color schemes and code folding. They support syntax highlighting for 48 more languages, and editing large blocks is faster.\nA JavaScript code block with line numbers, a fold arrow and the name of its language\nWord wrap, line numbers and tab width can be set for each block. A block can also be made read-only, or shown in a resizable box beside the text.\nThis was previously an experimental feature called Extended code blocks.\n🔄 Compatibility\n- The sync protocol version went from 41 to 42: instances on different versions cannot sync with each other, so update the server and every desktop and mobile client together.\n  - The sync protocol was extended for notifications, which sync between devices, so the server and every desktop and mobile client must be updated together.\n- The database version went from 242 to 249: the database is migrated the first time this version opens it, after an automatic backup, and an earlier version refuses to open it afterwards.\n- The Android app now requires Android 8.0 or later.\n- Code blocks no longer have syntax highlighting for Django, Embedded Ruby, HAML, Java Server Pages, KDL and MIPS Assembler. These languages can still be selected, but the code has no colors.\n- Code blocks no longer have the hljs classes, so custom themes and CSS that use them have no effect on code anymore.\n- The labels #reminder and #due, and those that start with reminder: or due:, now define reminders. If your notes already used one of these names with a date, Trilium shows a notification at that date. An import with Safe import disables these labels.\n📱 Mobile improvements\n1. Widened the date picker in the context menu of boards and calendars to the width of the screen.\n2. Added a short vibration on Android when the calendar moves to another month, year or row of years or a pinch switches its view, and as the time columns turn.\n3. Added a short vibration on Android as each heading sticks at the top while scrolling Recent changes or the reminder list.\n🐞 Bugfixes\n1. Dashboard doesn't use color of child notes for their title, icon and background. by @N1KHL\n2. OCR / Text extraction - Auto Process not working for pasted screengrabs (MacOS)\n3. Exporting Hand-annotated PDFs only exports the first page.\n4. \"Manage templates in Content Manager\" button in \"Note type chooser\" shows options search on subsequent clicks\n5. Context menu: new submenu opens after 750 ms when the pointer moves to another row\nText editor (11)\n1.  Text pasted from WPS Office into a text note came out blank. by @b84330808\n2.  With slash commands turned off, the block handle had no + button and no Insert above or Insert below items.\n3.  Saving a note cut the address from a link to a web page whose anchor started with \"root\", such as https://example.com/page#rootcause.\n4.  Note links missing \"More actions\" after pasting\n5.  Todo list styling wrong in parent note preview\n6.  A table pasted from a GitHub-rendered page could freeze the editor with a \"Maximum call stack size exceeded\" error.\n7.  Text notes with many extended code blocks were slow to open and to rearrange.\n8.  Memory use grew each time a text note with embedded code was opened.\n9.  Extended code blocks with JSX or Trilium scripts slowed down the note and used a lot of memory.\n10. Extended code blocks removed the links to notes and the icons from the code.\n11. The language menu was sometimes missing from the toolbar of an extended code block.\nImport and export (10)\n1.  Markdown export broke links whose address contains a space or ends in a backslash.\n2.  Markdown export turned text such as &copy; into the character it names, and a paragraph starting with 1) into a numbered list, when the file was imported again.\n3.  Images placed directly on a OneNote page were imported above the text instead of where they lay on the page, and shapes such as rectangles were imported with curved sides.\n4.  Downloading a code note, one of its revisions or its shared page, or opening it externally, saved the file without the extension of its language, and a canvas as .json instead of .excalidraw.\n5.  Exporting a single text note as Markdown left its images pointing at the Trilium server, so they did not show anywhere else.\n6.  Exporting a note map, a render note, a collection or a web view on its own downloaded an empty file; the export menu now offers them only their subtree, and on the desktop the PDF of one that can be printed.\n7.  Exporting a file or an image note on its own failed; the note tree and the note menu now offer its Download in the place of Export.\n8.  Text containing a pair of dollar signs, such as \"Write $x$ for math\", came back as a math formula after exporting a note to Markdown and importing it again.\n9.  Markdown export and get_note_content showed to-do items with no Markdown symbol for their custom state as ordinary checkboxes. by @Aschenbath\n10. The OneNote import report showed sizes just under 1 MiB as \"1024 KiB\".\nSync (2)\n1. After the sync server was restored from a backup, a device that held no item of a kind, such as an ETAPI token, never received the ones that it had missed.\n2. Attachments larger than about 384 MB could not be synchronized, and changes made after one never reached the sync server.\nAuthentication (1)\n1. A password change that failed half way could leave the protected notes locked under a key that no password opened.\nSettings (3)",
+      "release_notes_url": "https://github.com/TriliumNext/Trilium/releases/tag/v0.109.0",
+      "manifest_version": "1.28.0",
+      "manifest_dir": "manifests/t/TriliumNext/Notes/0.109.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "exe",
+          "scope": "user",
+          "url": "https://github.com/TriliumNext/Trilium/releases/download/v0.109.0/TriliumNotes-v0.109.0-windows-x64.exe",
+          "host": "github.com",
+          "filename": "TriliumNotes-v0.109.0-windows-x64.exe",
+          "sha256": "ee69133a8072791bb41ac3b44432acc1a9aaf141b8758ab6c0c90dbdb43c233c",
+          "product_code": "trilium",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "silent": "--silent",
+            "silent_with_progress": "--silent"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "Trilium Notes",
+              "publisher": "Trilium Notes Team",
+              "display_version": "0.109.0",
+              "product_code": "trilium"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "exe",
+          "scope": "user",
+          "url": "https://github.com/TriliumNext/Trilium/releases/download/v0.109.0/TriliumNotes-v0.109.0-windows-arm64.exe",
+          "host": "github.com",
+          "filename": "TriliumNotes-v0.109.0-windows-arm64.exe",
+          "sha256": "4a0404a44668be7994e65702af957b70efd778aaa9ef4d1709b8cd8d40d83532",
+          "product_code": "trilium",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "silent": "--silent",
+            "silent_with_progress": "--silent"
+          },
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "Trilium Notes",
+              "publisher": "Trilium Notes Team",
+              "display_version": "0.109.0",
+              "product_code": "trilium"
+            }
+          ]
+        }
+      ]
+    },
     {
       "platform": "windows",
       "version": "0.108.1",
@@ -1876,26 +1943,26 @@
     },
     {
       "platform": "macos",
-      "version": "0.108.1",
+      "version": "0.109.0",
       "installers": [
         {
           "platform": "macos",
           "architecture": "x64",
           "type": "dmg",
-          "url": "https://github.com/TriliumNext/Trilium/releases/download/v0.108.1/TriliumNotes-v0.108.1-macos-x64.dmg",
+          "url": "https://github.com/TriliumNext/Trilium/releases/download/v0.109.0/TriliumNotes-v0.109.0-macos-x64.dmg",
           "host": "github.com",
-          "filename": "TriliumNotes-v0.108.1-macos-x64.dmg",
-          "sha256": "1418204349dc2f655e18acc1faf78eebb65a59265f8f90a574be606c9844844c",
+          "filename": "TriliumNotes-v0.109.0-macos-x64.dmg",
+          "sha256": "edc79309e009b636937f79578a26634e97fe5b8414e0995573005ad14836ac9c",
           "min_os_version": "13"
         },
         {
           "platform": "macos",
           "architecture": "arm64",
           "type": "dmg",
-          "url": "https://github.com/TriliumNext/Trilium/releases/download/v0.108.1/TriliumNotes-v0.108.1-macos-arm64.dmg",
+          "url": "https://github.com/TriliumNext/Trilium/releases/download/v0.109.0/TriliumNotes-v0.109.0-macos-arm64.dmg",
           "host": "github.com",
-          "filename": "TriliumNotes-v0.108.1-macos-arm64.dmg",
-          "sha256": "acd11097066a3ce3944001fbbe9dd8514b1051b11a21fc86c9465f625ee857a6",
+          "filename": "TriliumNotes-v0.109.0-macos-arm64.dmg",
+          "sha256": "5e5bb8cdef6b8f129f2c444d4545983ee071fe95c7c0d20054636a3dc8202e39",
           "min_os_version": "13"
         }
       ],
@@ -1917,9 +1984,9 @@
     },
     {
       "platform": "linux",
-      "version": "0.108.1",
-      "release_date": "2026-12-11",
-      "release_notes_url": "https://github.com/TriliumNext/Trilium/releases/tag/v0.108.1",
+      "version": "0.109.0",
+      "release_date": "2026-12-25",
+      "release_notes_url": "https://github.com/TriliumNext/Trilium/releases/tag/v0.109.0",
       "installers": [
         {
           "platform": "linux",
@@ -1956,16 +2023,16 @@
       "source": "winget-pkgs",
       "platform": "windows",
       "repo": "https://github.com/microsoft/winget-pkgs",
-      "commit": "c1b29e5efbd93fd4a15d0a39bb17b6099abf6d69",
-      "retrieved_at": "2026-12-12T15:45:28.625Z",
+      "commit": "743bbd38b67637c99f69dad0f23c7eee0a279cf7",
+      "retrieved_at": "2026-12-30T15:37:42.901Z",
       "path": "manifests/t/TriliumNext/Notes"
     },
     {
       "source": "homebrew-cask",
       "platform": "macos",
       "repo": "https://github.com/Homebrew/homebrew-cask",
-      "commit": "ce0eb07ef35df3e250383300fddeb5185b5db824",
-      "retrieved_at": "2026-12-12T15:45:28.625Z",
+      "commit": "7eec4ede215887a082689f30f429173d04206677",
+      "retrieved_at": "2026-12-30T15:37:42.901Z",
       "path": "Casks/t/trilium-notes.rb",
       "api_url": "https://formulae.brew.sh/api/cask/trilium-notes.json"
     },
@@ -1973,10 +2040,10 @@
       "source": "flathub",
       "platform": "linux",
       "repo": "https://github.com/flathub/org.triliumnotes.Trilium",
-      "retrieved_at": "2026-12-12T16:31:02.407Z",
+      "retrieved_at": "2026-12-30T15:38:16.884Z",
       "path": "api/v2/appstream/org.triliumnotes.Trilium",
       "api_url": "https://flathub.org/api/v2/appstream/org.triliumnotes.Trilium",
-      "content_sha256": "9f803cd5a871f50acd4be701920d7fa986874757f96c8a12440254c50ae1b07c"
+      "content_sha256": "39074ed2377d5b11234a3d3ceb785aa4d238f95be5e5ce4c6dc71b56d21456be"
     }
   ],
   "flathub": {
@@ -1998,8 +2065,8 @@
       "Office",
       "Utility"
     ],
-    "download_size": 215370075,
-    "installed_size": 484975616,
+    "download_size": 217585805,
+    "installed_size": 492703232,
     "arches": [
       "arm64",
       "x64"

@@ -17,17 +17,17 @@
   "summary": "An open-source Game Boy Advance emulator.",
   "tags": [
     "emulator",
+    "game-boy-advance",
+    "game-boy-player",
+    "gameboy",
+    "gameboyadvance",
+    "gameboycolor",
+    "gameboyplayer",
     "games",
     "gba",
-    "game-boy-advance",
-    "gameboyadvance",
     "gbc",
-    "gameboycolor",
     "sgb",
-    "supergameboy",
-    "game-boy-player",
-    "gameboyplayer",
-    "gameboy"
+    "supergameboy"
   ],
   "locale": "en-US",
   "urls": {
@@ -46,24 +46,61 @@
   "license": {
     "name": "Mozilla Public License 2.0",
     "url": "https://raw.githubusercontent.com/mgba-emu/mgba/master/LICENSE",
-    "copyright": "© 2013–2025 Jeffrey Pfau"
+    "copyright": "© 2013–2026 Jeffrey Pfau"
   },
   "pricing": {
     "status": "open-source",
     "source": "derived-from-license"
   },
   "latest_versions": {
-    "windows": "0.10.5",
-    "macos": "0.10.5",
-    "linux": "0.10.5"
+    "windows": "0.11.0",
+    "macos": "0.11.0",
+    "linux": "0.11.0"
   },
-  "last_updated": "2025-03-09",
+  "last_updated": "2026-12-24",
   "versions_total": {
-    "windows": 19,
+    "windows": 20,
     "macos": 1,
     "linux": 1
   },
   "versions": [
+    {
+      "platform": "windows",
+      "version": "0.11.0",
+      "release_date": "2026-12-24",
+      "release_notes": "- Forwarder support for 3DS and Vita\n - Custom border support\n - New option to lock the maximum frame size\n - Memory access and information logging\n - Cheats: Add support for CodeBreaker 5XXXXXXX \"Super\" codes\n - Cheats: Add support for additional, undocumented GameShark IF code types\n - 3DS: Add faster \"loose\" sync mode, default enabled\n - Vita: Allow using rear touch pads as L2/L3/R2/R3\n - Wii: Add screen modes optimizing for a 4:3 or 16:9 display\n - Scripting: New `input` API for getting raw keyboard/mouse/controller state\n - Scripting: New `storage` API for saving data for a script, e.g. settings\n - Scripting: New `image` and `canvas` APIs for drawing images and displaying on-screen\n - Scripting: Debugger integration to allow for breakpoints and watchpoints\n - Scripting: Add support for running scripts at startup\n - Qt: Scripting REPL now has history\n - New unlicensed GB mappers: NT (older types 1 and 2), Li Cheng, GGB-81, Sintax\n - Initial support for bootleg GBA multicarts\n - Debugger: Add range watchpoints\n - Debugger: Add enabling/disabling for breakpoints and watchpoints\n - Debugger: Show SPSR register and PSR mode fields\n - \"Headless\" frontend for running tests, automation, etc.\nEmulation fixes:\n - ARM: Add framework for coprocessor support\n - ARM: cmn/cmp/teq/tst pc shouldn't flush the pipeline\n - ARM: Remove erroneous SMLAL(S) decodings (fixes mgba.io/i/3544)\n - ARM: Fix LDRT/STRT register-index addressing (fixes mgba.io/i/3586)\n - ARM: Fix CMN/CMP/TEQ/TST operation on PC in modes with SPSR\n - GB MBC: Fix MBC3 SRAM enable writes other than 0 and A\n - GB Memory: Initialize HRAM when skipping BIOS in GBC mode (fixes mgba.io/i/3420)\n - GB Memory: Fix initial WRAM pattern when skipping BIOS in GBC mode (fixes mgba.io/i/2704)\n - GB Serialize: Add missing Pocket Cam state to savestates\n - GB Timer: Fix loading TIMA period from savestates\n - GB Video: Implement DMG-style sprite ordering\n - GB Video: Fix window enable edge case (fixes mgba.io/i/2640)\n - GBA: Unhandled bkpt should be treated as an undefined exception\n - GBA: Add baseline CP0 (Wii U VC) and CP1 (DCC) implementations\n - GBA DMA: DMA addresses should be masked to \"wrap\" around the address space\n - GBA DMA: Fix invalid DMA latching behavior (fixes mgba.io/i/2105)\n - GBA DMA: Fix DMA count latching behavior (fixes mgba.io/i/3619)\n - GBA DMA: Fix loading audio DMA mid-execution (fixes mgba.io/i/3934)\n - GBA Serialize: Fix some minor save state edge cases\n - GBA Video: Disable BG target 1 blending when OBJ blending (fixes mgba.io/i/2722)\n - GBA Video: Improve emulation of window start/end conditions (fixes mgba.io/i/1945)\n - GBA Video: Fix transparent OBJWIN pixel/sprite priority interaction (fixes mgba.io/i/2809)\n - GBA Video: Improve sprite drawing cycle counting (fixes mgba.io/i/3081)\n - GBA Video: Fix edge case with double-height sprites wrapping (fixes mgba.io/i/2824)\n - GBA Video: VCOUNTER flag should be updated on DISPSTAT write (fixes mgba.io/i/1873)\n - GBA Video: Fix background toggling in OpenGL renderer (fixes mgba.io/i/2475)\n - GBA Video: Properly clear VRAM on reset (fixes mgba.io/i/3690)\nOther fixes:\n - 3DS: Don't detach autosave thread (fixes mgba.io/i/3561)\n - CMake: Fix minizip unztell64 detection outside default library paths\n - Core: Fix inconsistencies with setting game-specific overrides (fixes mgba.io/i/2963)\n - Core: Don't leave initial empty state in rewind queue\n - Debugger: Fix writing to specific segment in command-line debugger\n - GB Overrides: Fix SGB color overrides bounds check\n - GB Video: Fix video log replaying freezing when video is disabled\n - GBA: Fix getting game info for multiboot ROMs\n - GBA Core: Flush pipeline if CPSR is directly written\n - GBA e-Reader: Early-exit when processing 0-sized lists\n - mGUI: Load parent directory if last used directory is missing (fixes mgba.io/i/3379)\n - Qt: Fix savestate preview sizes with different scales (fixes mgba.io/i/2560)\n - Qt: Fix potential crash when configuring shortcuts\n - Qt: Fix regression where loading BIOS creates a save file (fixes mgba.io/i/3359)\n - Qt: Fix selecting high tiles in tile and map views (fixes mgba.io/i/3461)\n - Qt: Fix some actions disabled in multiplayer staying disabled after closing game\n - Qt: Fix unexpected mute when window becomes focused while fast-forwarding\n - Qt: Fix crashes when exiting with OpenGL renderer\n - Qt: Fix hiding menu if fullscreen is entered by WM itself (fixes mgba.io/i/3713)\n - Qt: Fix updating AppImage on Linux (fixes mgba.io/i/3742)\n - Qt: Fix fast forward toggling showing as still on after loading new game\n - Qt: Fix audio channel/video layer menus not being cleared on unload\n - Qt: Add fallback audio processor if init fails (fixes mgba.io/i/280)\n - Qt: Ensure SDL event queue doesn't fill up (fixes mgba.io/i/3945)\n - Scripting: Unset old callbacks when detaching emulator core\n - SDL: Use SDL_PumpEvents to ensure hotplug events are caught (fixes mgba.io/i/3406)\n - SDL: Fix controllers getting duplicated\n - SM83: Decode I/O-relative loads as ldh instead of ld (fixes mgba.io/i/3744)\n - Windows: Bundle scripts with installer version\nMisc:\n - 3DS: Change title ID to avoid conflict with commercial title (fixes mgba.io/i/3023)\n - Core: Handle relative paths for saves, screenshots, etc consistently (fixes mgba.io/i/2826)\n - Core: Improve rumble emulation by averaging state over entire frame (fixes mgba.io/i/3232)\n - Core: Add MD5 hashing for ROMs\n - Core: Add support for specifying an arbitrary portable directory\n - Core: Add SHA1 hashing for ROMs\n - Core: Add callback for memoryBlocksChanged (fixes mgba.io/i/3640)\n - Core: Pause a rewinding thread when empty instead of running one frame repeatedly\n - FFmpeg: Add Ut Video option\n - GB: Prevent incompatible BIOSes from being used on differing models\n - GB: Allow use of some bootleg BIOSes\n - GB MBC: Add M161 support for one Mani 4-in-1 multicart\n - GB Memory: Decay cart bus eagerly when executing from RAM\n - GB Serialize: Add missing savestate support for MBC6 and NT (newer)\n - GBA: Improve detection of valid ELF ROMs\n - GBA Audio: Remove broken XQ audio pending rewrite\n - GBA BIOS: Move SoftReset implementation to assembly\n - GBA BIOS: Prevent using known-broken \"debug\" BIOS\n - GBA e-Reader: Use geometric mean instead of arithmetic mean when detecting parameters\n - GBA e-Reader: Disable strict mode when scanning cards\n - GBA Memory: Improve VRAM access stall cycle estimation\n - GBA SIO: Rewrite lockstep driver for improved stability\n - GBA Video: Add special circlular window handling in OpenGL renderer\n - GBA Video: Disable window interpolation at 1× scale (fixes mgba.io/i/1810)\n - Libretro: Add Super Game Boy Color support (closes mgba.io/i/3188)\n - Libretro: Retry illuminance sensor initialization if it fails (fixes mgba.io/i/3786)\n - mGUI: Enable auto-softpatching (closes mgba.io/i/2899)\n - mGUI: Persist fast forwarding after closing menu (fixes mgba.io/i/2414)\n - mGUI: Wrap around menu cursor when navigating past end (closes mgba.io/i/3356)\n - Qt: Handle multiple save game files for disparate games separately (fixes mgba.io/i/2887)\n - Qt: Remove maligned double-click-to-fullscreen shortcut (closes mgba.io/i/2632)\n - Qt: Pass logging context through to video proxy thread (fixes mgba.io/i/3095)\n - Qt: Show maker code and game version in ROM info\n - Qt: Show a dummy shader settings tab if shaders aren't supported\n - Qt: Allow passing multiple games on command line for multiplayer (closes mgba.io/i/3061)\n - Qt: Support building against Qt 6\n - Qt: Add shortcuts to increment fast forward speed (mgba.io/i/2903)\n - Qt: Enable ROM preloading by default\n - Qt: Throttle fatal error dialogs\n - Qt: Add save info to bug report logs\n - Qt: Show filename of loaded TBL in memory view (closes mgba.io/i/2815)\n - Qt: Increase gamepad polling frequency\n - Qt: Show menu when right clicking too\n - Qt: Allow menu bar to be temporarily hidden (closes mgba.io/i/1448)\n - Qt: Add warning when a ROM is loaded from a temporary directory\n - Qt: Sort shader uniforms based on order in file\n - Qt: Allow downgrading across update channels\n - Qt: Prevent both gyro and RTC sensors from being enabled at the same time\n - Qt: Put fullscreen information in report view\n - Qt: Add \"clear console\" menu item for the scripting view\n - Qt: Replace save warning with a copy dialog (closes mgba.io/i/3637)\n - Qt: Add \"continue\" button to debugger console\n - Res: Port hq2x and OmniScale shaders from SameBoy\n - Res: Port NSO-gba-colors shader (closes mgba.io/i/2834)\n - Res: Update gba-colors shader (closes mgba.io/i/2976)\n - Res: Port more Pokefan531 color shaders (closes mgba.io/i/3437)\n - Res: Port MMPX shader\n - Scripting: Add `callbacks:oneshot` for single-call callbacks\n - SDL: Differentiate controllers based on serial number (fixes mgba.io/i/880)\n - VFS: Fix loading 7-Zip files with Unicode filenames on Windows (fixes mbga.io/i/3823)",
+      "release_notes_url": "https://github.com/mgba-emu/mgba/releases/tag/0.10.5",
+      "manifest_version": "1.28.0",
+      "manifest_dir": "manifests/j/JeffreyPfau/mGBA/0.11.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "inno",
+          "scope": "machine",
+          "url": "https://github.com/mgba-emu/mgba/releases/download/0.11.0/mGBA-0.11.0-win64-installer.exe",
+          "host": "github.com",
+          "filename": "mGBA-0.11.0-win64-installer.exe",
+          "sha256": "9ed392c85da8572153a86faf4cbbb8cdcb5188685c48bf0f09472359b9ebdb34",
+          "product_code": "mGBA_is1",
+          "elevation_requirement": "elevatesSelf",
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "inno",
+          "scope": "machine",
+          "url": "https://github.com/mgba-emu/mgba/releases/download/0.11.0/mGBA-0.11.0-win32-installer.exe",
+          "host": "github.com",
+          "filename": "mGBA-0.11.0-win32-installer.exe",
+          "sha256": "5f6084a55d6c7d6e6ebcaee8aa650522b1692ffe7f00b13527bad9cbd09169a5",
+          "product_code": "mGBA_is1",
+          "elevation_requirement": "elevatesSelf",
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
     {
       "platform": "windows",
       "version": "0.10.5",
@@ -863,16 +900,16 @@
     },
     {
       "platform": "macos",
-      "version": "0.10.5",
+      "version": "0.11.0",
       "installers": [
         {
           "platform": "macos",
           "architecture": "universal",
           "type": "dmg",
-          "url": "https://github.com/mgba-emu/mgba/releases/download/0.10.5/mGBA-0.10.5-macos.dmg",
+          "url": "https://github.com/mgba-emu/mgba/releases/download/0.11.0/mGBA-0.11.0-macos.dmg",
           "host": "github.com",
-          "filename": "mGBA-0.10.5-macos.dmg",
-          "sha256": "443b490ec728293dfcde1cb9db160f73d94c457cb1864f3ce0407e60e174b09c"
+          "filename": "mGBA-0.11.0-macos.dmg",
+          "sha256": "0b4a94c2db46e8e2471901cde1986e684f5ed5bfcc89531d6f609f749d2208b0"
         }
       ],
       "cask": {
@@ -889,8 +926,8 @@
     },
     {
       "platform": "linux",
-      "version": "0.10.5",
-      "release_date": "2025-03-09",
+      "version": "0.11.0",
+      "release_date": "2026-12-23",
       "installers": [
         {
           "platform": "linux",
@@ -927,16 +964,16 @@
       "source": "winget-pkgs",
       "platform": "windows",
       "repo": "https://github.com/microsoft/winget-pkgs",
-      "commit": "4fb5e09afe5262757b4b07ad5dd795814872e2e3",
-      "retrieved_at": "2026-11-11T13:29:00.282Z",
+      "commit": "743bbd38b67637c99f69dad0f23c7eee0a279cf7",
+      "retrieved_at": "2026-12-30T15:37:42.901Z",
       "path": "manifests/j/JeffreyPfau/mGBA"
     },
     {
       "source": "homebrew-cask",
       "platform": "macos",
       "repo": "https://github.com/Homebrew/homebrew-cask",
-      "commit": "6b8a59b4e9b927ca54d3b921b1c8949106a3eb44",
-      "retrieved_at": "2026-11-11T13:29:00.282Z",
+      "commit": "7eec4ede215887a082689f30f429173d04206677",
+      "retrieved_at": "2026-12-30T15:37:42.901Z",
       "path": "Casks/m/mgba-app.rb",
       "api_url": "https://formulae.brew.sh/api/cask/mgba-app.json"
     },
@@ -944,10 +981,10 @@
       "source": "flathub",
       "platform": "linux",
       "repo": "https://github.com/flathub/io.mgba.mGBA",
-      "retrieved_at": "2026-11-11T13:29:04.150Z",
+      "retrieved_at": "2026-12-30T15:38:16.884Z",
       "path": "api/v2/appstream/io.mgba.mGBA",
       "api_url": "https://flathub.org/api/v2/appstream/io.mgba.mGBA",
-      "content_sha256": "a4ada6d92519bc7e755c4c32c7552ccea20fc23ed6789f050b0486c6757c3957"
+      "content_sha256": "d39227d5f6bb2277a2ec2a3a5702c51a3b3fd49ad3664643fc86d3f98071d774"
     }
   ],
   "flathub": {
@@ -959,13 +996,13 @@
     "verified": false,
     "license": "MPL-2.0",
     "free_license": true,
-    "developer_name": "Vicki Pfau (endrift)",
+    "developer_name": "endrift",
     "categories": [
       "Game",
       "Emulator"
     ],
-    "download_size": 4372029,
-    "installed_size": 10231808,
+    "download_size": 5358774,
+    "installed_size": 12237312,
     "arches": [
       "arm64",
       "x64"

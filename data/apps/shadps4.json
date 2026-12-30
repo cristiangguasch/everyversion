@@ -25,7 +25,7 @@
     "support": "https://github.com/shadps4-emu/shadPS4/issues",
     "bug_tracker": "https://github.com/shadps4-emu/shadPS4/issues",
     "privacy": "https://shadps4.net/about/privacy-policy/",
-    "release_notes": "https://github.com/shadps4-emu/shadPS4/releases/tag/v.0.21.0",
+    "release_notes": "https://github.com/shadps4-emu/shadPS4/releases/tag/v.0.22.0",
     "documentation": [
       {
         "label": "Quickstart Guide",
@@ -52,15 +52,44 @@
     "source": "derived-from-license"
   },
   "latest_versions": {
-    "windows": "0.21.0",
-    "linux": "0.20.0"
+    "windows": "0.22.0",
+    "linux": "0.22.0"
   },
-  "last_updated": "2026-10-30",
+  "last_updated": "2026-12-23",
   "versions_total": {
-    "windows": 9,
+    "windows": 10,
     "linux": 1
   },
   "versions": [
+    {
+      "platform": "windows",
+      "version": "0.22.0",
+      "release_date": "2026-12-23",
+      "release_notes": "Hi there again . How you gonna spend Christmas without a new shadps4 release? Now it is the time to play more and fill up our new compatibility list with new games as well.\nThis release goes deep. The memory manager and the dynamic linker, one of the oldest pieces of code in the project, have both been rewritten to behave much closer to the real console. On top of that come big steps forward in audio, a new on-screen keyboard, and redesigned trophy popups and notifications.\nThanks to everyone who contributed, tested and reported issues!\nHighlights\n- New memory manager, rewritten from the ground up\n- New dynamic linker, modelled on the PS4 kernel's own loader, with stricter error checking and HLE libraries loaded as regular modules\n- Much more complete NGS2 audio: sampler, submixer and mastering voices, plus ATRAC9 and VAG decoding\n- Overhauled on-screen keyboard: 35 layouts across 31 languages, including Japanese, Korean and Chinese\n- Redesigned trophy popups and system notifications, with support for custom assets and sounds\nCore\n- Rewrote the memory manager\n- Rewrote the dynamic linker and HLE library system\n- Better tracking of stub modules and proper module unloading\n- Fixed crashes when a game restarts using an update executable\n- Game initialization no longer blocks the main thread\n- Fixed several thread races\n- Forced UTF-8 code pages on Windows, fixing garbled non-ASCII characters\n- cpu_patches: scale the guest TSC and patch inline RDTSC\n- kernel: return proper POSIX errors, and fix access, stat, chmod and rename behaviour\n- kernel: implement fcntl, dup and dup2, with socket support\n- kernel: rework flock tracking, and fix O_APPEND and O_TRUNC handling\n- kernel: fixes for AIO, equeue, thread names and semaphore deletion\n- kernel: align the pthread structure layout with the console\n- file_sys: implement openat, creat, pipe, fpathconf and fstatfs\n- file_sys: fix directory listing, directory dates, path length limits and reads after a file grows\n- Updated the reported system software version to 14.05\nLibraries\n- ngs2: implement sampler, submixer and mastering voices, with ATRAC9/VAG decoding\n- ajm: add FFmpeg decoding for AC3, MP2, Vorbis, FLAC, Opus and AAC, plus MP3 and AAC reset fixes\n- audiodec: add libSceAudiodec with MP3 and AAC support\n- audioout: improve controller speaker output and add mastering\n- jpeg: implement libSceJpegDec\n- avplayer: implement sceAvPlayerJumpToTime and sceAvPlayerSetLogCallback\n- ime: overhaul the on-screen keyboard and physical keyboard input\n- font: add the remaining system font sets\n- save_data: keep save details intact after an unclean exit\n- save_data: store backups outside the mounted save directory, and fix event handling\n- np: implement libSceNpEntitlementAccess and WebApi2 push events\n- np: add the Game Custom Data dialog and an improved profile dialog\n- np: matchmaking, P2P broadcast and ranking fixes\n- http: add per-game host overrides\n- libc_internal: implement mspace, __cxa_guard and ctype functions\n- system_service: implement video codec activation and more system parameters\n- user_service, netctl: implement registering and unregistering of event callbacks\n- usbd: multiple fixes for emulated USB devices and USB storage\n- Stubbed libSceVrServiceDialog\nVideo Core\n- Implement hardware-accurate load and store swizzles\n- Improve texture binding\n- Fix GT Sport menu rendering\n- Fix a race when downloading texture memory during garbage collection\n- Wait only once for all pending image downloads\n- Refresh images written by the GPU more reliably\n- Correct the CLEAR_STATE register defaults\n- Fix UbnormNz and Ubnorm number format handling\n- Clamp mip levels and MSAA blit sample counts to valid limits\n- Add a per-game submit_draw_interval setting to submit work every N draws (off by default)\n- The default vblank frequency is now used when launching with default settings\nShader Recompiler\n- Implement DS_ORDERED_COUNT\n- Implement DS_MIN_F32, DS_MAX_F32, V_LSHR_B64, S_BFM_B64 and IMAGE_SAMPLE_D_CL\n- Implement DB_ALPHA_TO_MASK and PA_SC_AA_MASK\n- Add proper lowering for V_MOVREL\n- Rework shared memory handling\n- Recognize more append/mbcnt patterns (seen in Dreams)\n- Fix FindILsb64, F32x2 values and scalar 64-bit shifts\nUI\n- Redesigned trophy popups and added system notification toasts\n- The emulator UI now follows the Circle-as-Enter setting\nFull Changelog: https://github.com/shadps4-emu/shadPS4/compare/v.0.21.0...v.0.22.0",
+      "release_notes_url": "https://github.com/shadps4-emu/shadPS4/releases/tag/v.0.22.0",
+      "manifest_version": "1.28.0",
+      "manifest_dir": "manifests/s/shadps4-emu/shadPS4/0.22.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "zip",
+          "nested_type": "portable",
+          "url": "https://github.com/shadps4-emu/shadPS4/releases/download/v.0.22.0/shadps4-win64-sdl-0.22.0.zip",
+          "host": "github.com",
+          "filename": "shadps4-win64-sdl-0.22.0.zip",
+          "sha256": "ca95a26142b93db98f66888cce672cda984f9dcc9e4797846f942b2fefa26938",
+          "commands": [
+            "shadPS4"
+          ],
+          "dependencies": {
+            "packages": [
+              "Microsoft.VCRedist.2015+.x64"
+            ]
+          }
+        }
+      ]
+    },
     {
       "platform": "windows",
       "version": "0.21.0",
@@ -324,9 +353,9 @@
     },
     {
       "platform": "linux",
-      "version": "0.20.0",
-      "release_date": "2026-10-14",
-      "release_notes_url": "https://github.com/shadps4-emu/shadPS4/releases/tag/v.0.20.0",
+      "version": "0.22.0",
+      "release_date": "2026-12-24",
+      "release_notes_url": "https://github.com/shadps4-emu/shadPS4/releases/tag/v.0.22.0",
       "installers": [
         {
           "platform": "linux",
@@ -354,18 +383,18 @@
       "source": "winget-pkgs",
       "platform": "windows",
       "repo": "https://github.com/microsoft/winget-pkgs",
-      "commit": "93f313febcb1b8579e8806615da7488e25023a2d",
-      "retrieved_at": "2026-12-04T01:17:42.643Z",
+      "commit": "743bbd38b67637c99f69dad0f23c7eee0a279cf7",
+      "retrieved_at": "2026-12-30T15:37:42.901Z",
       "path": "manifests/s/shadps4-emu/shadPS4"
     },
     {
       "source": "flathub",
       "platform": "linux",
       "repo": "https://github.com/flathub/net.shadps4.shadPS4",
-      "retrieved_at": "2026-12-04T01:17:48.595Z",
+      "retrieved_at": "2026-12-30T15:38:16.884Z",
       "path": "api/v2/appstream/net.shadps4.shadPS4",
       "api_url": "https://flathub.org/api/v2/appstream/net.shadps4.shadPS4",
-      "content_sha256": "4b9b4d813d869ad63aa9d5dd112890dc66b96a93830d9c0662733b76156c351a"
+      "content_sha256": "5dd066755d47ab9a03555c21c655ba90b35e4aefaef2d78ce4f94d586ace2ae5"
     }
   ],
   "flathub": {
@@ -386,8 +415,8 @@
     "categories": [
       "Game"
     ],
-    "download_size": 44223764,
-    "installed_size": 70948864,
+    "download_size": 42463307,
+    "installed_size": 70966784,
     "arches": [
       "x64"
     ]

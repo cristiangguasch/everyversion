@@ -27,7 +27,7 @@
     "support": "https://windscribe.com/knowledge-base/",
     "privacy": "https://windscribe.com/privacy/",
     "purchase": "https://windscribe.com/upgrade",
-    "release_notes": "https://github.com/Windscribe/Desktop-App/releases/tag/v2.25.8"
+    "release_notes": "https://github.com/Windscribe/Desktop-App/releases/tag/v2.26.9"
   },
   "license": {
     "name": "GPL-2.0",
@@ -41,15 +41,66 @@
     "source": "derived-from-license"
   },
   "latest_versions": {
-    "windows": "2.25.8",
-    "macos": "2.24.12"
+    "windows": "2.26.9",
+    "macos": "2.26.9"
   },
-  "last_updated": "2026-11-10",
+  "last_updated": "2026-12-23",
   "versions_total": {
-    "windows": 27,
+    "windows": 28,
     "macos": 1
   },
   "versions": [
+    {
+      "platform": "windows",
+      "version": "2.26.9",
+      "release_date": "2026-12-23",
+      "release_notes": "Added\n- Support for hydra profiles. Import a hydra profile in Preferences > Connection > Hydra Profile, or with windscribe-cli hydra, to connect to the profile's locations through your own self-hosted hydra WireGuard server.\n- Optional detailed app and helper debug tracing to help pinpoint connection delays on macOS and Linux.\n- An option to the Windows uninstaller to also delete your settings and data, for when you don't plan to reinstall Windscribe. The checkbox is off by default. You can also turn it on with the /DELETEALLDATA command-line flag. Upgrades never delete settings.\nImproved\n- Connection establishment speed on Windows:\n  - OpenVPN-based protocols significantly faster when using the DCO kernel driver.\n  - Removed moderately expensive check for apps using significant CPU when the Terminate Sockets setting is enabled.\n- Connection and disconnection speed by making firewall updates faster.\n- App security by removing weak key exchange protocols (256-bit ECC, ffdhe2048 and ffdhe3072).\n- Linux app security to use ML-DSA app signing.\n- IKEv2 PRF to use SHA384 on macOS.\n- Security by moving IKEv2 IPsec parameter setup, which runs as the signed-in user, out of the Windows helper and into the app.\n- App launch time by no longer executing taskkill.exe in the Windows helper to stop OpenVPN, even when OpenVPN is not running.\n- Login and signup to check the username and password before sending them, and to show what is wrong next to the field.\n- The factory reset feature in the Windows installer.\n- Secure Hotspot feature to warn the user if their Wi-Fi driver does not support the feature.\n- OpenVPN connections sometimes failing right after connecting, because the app checked the OpenVPN management connection before Windows listed it as established.\n- The macOS Dock icon losing its connected checkmark after reopening the app from the menu bar with Close to Tray on.\n- French translations from GitHub user samohtoiab.\n- Italian translations from GitHub user 4c30.\n- Japanese translations from GitHub user Lark8037.\n- Turkish translations from GitHub user Aiakos232.\nFixed\n- Windows helper potentially crashing on startup when third-party software installs a buggy WinSock Layered Service Provider (LSP). LSPs are now blocked from loading.\n- App window opening behind full-screen apps when clicking the menu bar icon on macOS 27.\n- windscribe-cli reporting \"Not logged in\" and not connecting when it starts the app, even though the app is logged in.\n- The \"Set as preferred protocol\" prompt appearing in the app for connections started from windscribe-cli.\n- CIDR ranges in Split Tunneling > IPs & Hostnames never matching any traffic on macOS.\n- Apps not in the Inclusive split tunneling list going through the VPN when another app opens many UDP connections at once, for example a torrent client, on macOS.\n- PC may freeze when Wi-Fi returns while connected with OpenVPN TCP (DCO) on Linux.\n- Linux uninstall while connected leaves the firewall on.\n- A username with a disallowed character, for example a trailing \"!\", showing \"Invalid API response, check your network\" at login instead of a credentials error.\n- Possible app crash in the RAS API during connection initiation with IKEv2 on Windows.\n- The firewall state table filling up when there are a very large number of open connections on macOS.\n- Inclusive split tunneling with WireGuard sending all traffic through the VPN when the system already has its own routing policy rules on Linux.\n- Connection delays on Linux systems with native IPv6, caused by NetworkManager stalling while it checked the new VPN interface.\n- A stray help link icon showing in Preferences for settings that have no description.\n- App update on Windows moving the existing Windscribe desktop shortcut to a new position.\n- Windscribe IKEv2 VPN configuration is removed from System Settings → VPN when macOS restarts.\nRemoved\n- The MAC Spoofing feature. MAC address randomization is now built into Windows, macOS and Linux. If you had MAC Spoofing turned on, the app shows a one-time alert that explains how to use your system's MAC randomization instead.\nUpdated\n- Qt to 6.12.1.",
+      "release_notes_url": "https://github.com/Windscribe/Desktop-App/releases/tag/v2.26.9",
+      "manifest_version": "1.28.0",
+      "manifest_dir": "manifests/w/Windscribe/Windscribe/2.26.9",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "exe",
+          "url": "https://github.com/Windscribe/Desktop-App/releases/download/v2.26.9/Windscribe_2.26.9_amd64.exe",
+          "host": "github.com",
+          "filename": "Windscribe_2.26.9_amd64.exe",
+          "sha256": "1acb21f4e458d455fddbefcb2f5eeb7469290d42e2cfe2640a6efa9af09cb362",
+          "product_code": "{fa690e90-ddb0-4f0c-b3f1-136c084e5fc7}_is1",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "silent": "-silent -no-auto-start",
+            "silent_with_progress": "-silent -no-auto-start",
+            "install_location": "-dir \"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install"
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "exe",
+          "url": "https://github.com/Windscribe/Desktop-App/releases/download/v2.26.9/Windscribe_2.26.9_arm64.exe",
+          "host": "github.com",
+          "filename": "Windscribe_2.26.9_arm64.exe",
+          "sha256": "5d5f0afabacb4a45cec0ca38c76764f7aa6c7df41e2932b751a701df24134b77",
+          "product_code": "{fa690e90-ddb0-4f0c-b3f1-136c084e5fc7}_is1",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "switches": {
+            "silent": "-silent -no-auto-start",
+            "silent_with_progress": "-silent -no-auto-start",
+            "install_location": "-dir \"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install"
+        }
+      ]
+    },
     {
       "platform": "windows",
       "version": "2.25.8",
@@ -1291,16 +1342,16 @@
     },
     {
       "platform": "macos",
-      "version": "2.24.12",
+      "version": "2.26.9",
       "installers": [
         {
           "platform": "macos",
           "architecture": "universal",
           "type": "dmg",
-          "url": "https://deploy.totallyacdn.com/desktop-apps/2.24.12/Windscribe_2.24.12_universal.dmg",
-          "host": "deploy.totallyacdn.com",
-          "filename": "Windscribe_2.24.12_universal.dmg",
-          "sha256": "0a5624463d1ad4959181d7317658b7afd3121802c3a2e83e653d7eb85d1534a9"
+          "url": "https://github.com/Windscribe/Desktop-App/releases/download/v2.26.9/Windscribe_2.26.9_universal.dmg",
+          "host": "github.com",
+          "filename": "Windscribe_2.26.9_universal.dmg",
+          "sha256": "4343bf01fde14fbc19f52f56704e7c4296690ab1fec8b02018a82f04abef6fcd"
         }
       ],
       "cask": {
@@ -1347,16 +1398,16 @@
       "source": "winget-pkgs",
       "platform": "windows",
       "repo": "https://github.com/microsoft/winget-pkgs",
-      "commit": "b5471dcc3b6c320cc21a7c76da016ffa7fe18901",
-      "retrieved_at": "2026-11-13T13:08:36.198Z",
+      "commit": "743bbd38b67637c99f69dad0f23c7eee0a279cf7",
+      "retrieved_at": "2026-12-30T15:37:42.901Z",
       "path": "manifests/w/Windscribe/Windscribe"
     },
     {
       "source": "homebrew-cask",
       "platform": "macos",
       "repo": "https://github.com/Homebrew/homebrew-cask",
-      "commit": "192c285f7def9411a513489ff6687db1347ccab9",
-      "retrieved_at": "2026-11-13T13:08:36.198Z",
+      "commit": "7eec4ede215887a082689f30f429173d04206677",
+      "retrieved_at": "2026-12-30T15:37:42.901Z",
       "path": "Casks/w/windscribe.rb",
       "api_url": "https://formulae.brew.sh/api/cask/windscribe.json"
     }

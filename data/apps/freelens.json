@@ -28,7 +28,7 @@
     "publisher": "https://freelens.app/",
     "support": "https://github.com/freelensapp/freelens/issues",
     "bug_tracker": "https://github.com/freelensapp/freelens/issues",
-    "release_notes": "https://github.com/freelensapp/freelens/releases/tag/v2.1.0"
+    "release_notes": "https://github.com/freelensapp/freelens/releases/tag/v2.2.0"
   },
   "license": {
     "name": "MIT",
@@ -40,17 +40,146 @@
     "source": "derived-from-license"
   },
   "latest_versions": {
-    "windows": "2.1.0",
-    "macos": "2.1.0",
-    "linux": "2.1.0"
+    "windows": "2.2.0",
+    "macos": "2.2.0",
+    "linux": "2.2.0"
   },
-  "last_updated": "2026-11-21",
+  "last_updated": "2026-12-21",
   "versions_total": {
-    "windows": 29,
+    "windows": 30,
     "macos": 1,
     "linux": 1
   },
   "versions": [
+    {
+      "platform": "windows",
+      "version": "2.2.0",
+      "release_date": "2026-12-21",
+      "release_notes": "The release of the extension marketplace: the extensions of Freelens can be found and installed from inside Freelens. Each cluster can also have colors of its own, which the whole window takes while the cluster is shown, so that the contexts stay visually apart and a production cluster never looks like a test one. Freelens keeps up with large clusters, and its details show what Kubernetes added up to 1.38.\n\nIt is a release full of fixes and new features made by the wonderful Freelens community, and special thanks go to everyone who contributed to it.\n\n## What's new:\n\nv2.2.0 brings:\n\n* **A marketplace of extensions** on the Extensions page, where an extension is found, installed, updated and uninstalled in one click.\n* **An accent color for each cluster**, so that the window shows which cluster is open.\n* **A Freelens that keeps up with large clusters**: lists come in pages, stores keep every object, lists filter and update with less work and stay where they are scrolled, the cluster overview loads its metrics, and a response too big or cut off fails with an error instead of freezing the window.\n* **Kubernetes 1.38**: the details of Pods, containers, workloads and storage show what Kubernetes added up to 1.38, and VolumeAttachments and CertificateSigningRequests have pages of their own.\n* **More for each cluster and node**: a kubectl and a helm of its own for each cluster, a strip of what the cluster is on its overview, the images of a node in its details, cordoning and draining a node without a shell, and a back icon in the details drawer.\n* **A wider extension API**: the card the host draws its panels on, the ring chart of the workloads overview, the printer columns of a custom resource rendered or hidden by an extension, the status code of a failed request and the load errors of a store.\n\nIt also finds the pages of a cluster in the command palette by the short names that kubectl knows, keeps back and forward within the cluster shown, shows when the events of the events.k8s.io/v1 API happened, and moves the resource templates of your own to the user data directory of Freelens.\n\n### New Features\n\n* The Extensions page has a Marketplace tab with the extensions of the Freelens marketplace, as cards that install, update or uninstall them in one click. Freelens verifies the Sigstore signature of the list before it reads it, and checks each version it installs against the `sha256` of the list. A version whose build provenance is attested for the repository of the extension is marked apart from one with only a checksum. The welcome page opens the marketplace, and the General category of the catalog has an Extensions item that can be pinned to the hotbar. See #1481, #3168, #3216\n* Preferences → Marketplace holds the settings of the marketplace: the Extension Marketplace Index, and the Extension Registry, now set by its URL alone, with an empty field for the default registry. A registry chosen before the update keeps working. See #3217\n* Each cluster can have an accent color of its own: Accent Color in the General settings of the cluster, right below Icon Color. It colors everything the cluster shows, and the top bar, the hotbar and the status bar while the cluster is shown. The catalog, the preferences and every other page keep the accent of the preferences. The accent colors gain Red, Orange, Olive, Green and Gray, muted so that they never read as an error, a warning or a success, and every icon color of a cluster now has an accent of the same name and hue. See #3359, #3361\n* The cluster's settings have a \"Path to kubectl binary\" and a \"Path to helm binary\" in a Kubernetes tab, next to Proxy. They win over the global preferences and over the kubectl matched to the cluster's version, which is then not downloaded, for the terminals, the pod shells, the debug containers, the resources applied from Freelens, the Helm releases and `Main.Shell`. A kubectl or a helm older than Kubernetes 1.22 works too: the kubeconfig of the proxy names the version of the exec credential API it understands. See #3248, #3252\n* The cluster overview starts with a strip of what the cluster is: its Kubernetes version, distribution, API server and context, how many nodes are ready, their roles, and the versions of their kubelets, systems, platforms and container runtimes. A kubelet that the version skew policy of Kubernetes does not allow, newer than the API server or more than three minor versions older, is marked with a warning. See #3194\n* The details of a node list the images it holds, with their tags, digests and sizes, sorted by size and filtered by any tag or digest. See #2507, #3149\n* Drain in the menu of a node runs `kubectl drain` in a terminal of its own, with the kubectl of the cluster, instead of typing it into a shell. While it runs, the node carries the `freelens.app/drain` annotation: the menu offers Stop draining instead of Drain, which interrupts kubectl and leaves its output in the tab, and Uncordon is disabled. Another Freelens on the same cluster shows the node as draining too. See #3255, #3257\n* The details drawer shows a back icon next to the close icon when details were opened from inside it, such as a pod from the details of its deployment, and goes back to the details shown before. Each cluster keeps its own. See #3356, #3358\n* The details of a HorizontalPodAutoscaler show its scaling behavior: the stabilization window, the tolerance, the policies of scaling up and down, and which of them is selected. See #3398, #3401\n* The details of a Job show its pod failure policy and success policy rule by rule, the backoff limit per index, the max failed indexes, the pod replacement policy, the controller that manages it, its failed indexes and its terminating pods. A backoff limit that the API server sets to the largest value for a backoff limit per index shows as `unlimited`. See #3399, #3402\n* The details of a PersistentVolumeClaim show its status: the capacity and access modes of its volume next to the requested ones, its conditions, such as the `Unused` condition of a claim that no pod uses, the allocated storage and a resize in progress or failed, and its volume attributes class, requested and current, with a modification in progress. The details of a PersistentVolume show its status message, when its phase last changed and its volume attributes class. See #3409, #3410\n* The details of a container show a running sidecar as a sidecar instead of an init container, the restart policy of a regular container, gRPC probes with their port, service and mode, the post start and pre stop hooks with their exec, HTTP, TCP or sleep action, and a stop signal other than the default `SIGTERM`. See #3411, #3412\n* The details of a Pod and of a Deployment, DaemonSet, StatefulSet, ReplicaSet or Job show the topology spread constraints of their pods, and the details of a Pod its scheduling gates. See #3413, #3415\n* The details of a Pod and of its containers show the requests and limits the node applied and the requests it allocated wherever they differ from the spec, while a resize in place is pending, in progress or failed, and the reason of a pending or failed resize. See #3417, #3418\n* The details of a Deployment and of a ReplicaSet count their terminating replicas, the details of a StatefulSet show its PVC retention policy and its start ordinal, and the details of a PodDisruptionBudget its unhealthy pod eviction policy. See #3420, #3421\n* VolumeAttachments are listed under Storage, with the node, the PersistentVolume, whether the volume is attached and the attach and detach errors, and CertificateSigningRequests under Access Control, with the signer, the requestor, the state, and the request and the issued certificate decoded. See #3422, #3423\n* The command palette finds a page of the cluster sidebar by the names that kubectl takes for the resource it lists, as well as by its title: the short names such as `deploy`, `svc` or `hpa`, the plural, and the plural with its group, such as `deployments.apps`. Custom resources are found the same way, with their own short names. A search entry at the top of the cluster sidebar shows the shortcut of the palette and opens it on a click. See #1985, #3263, #3279\n\n### Extensions API\n\n* `Renderer.Component.Card` is the panel the host draws its cards on, the cards of the overviews and of the Extensions page among them, so that the card of an extension looks like the cards of the host in every theme. See #3168\n* `Renderer.Component.StatusChart` draws a ring of the workloads overview from the props of a `StatusCard`, so that an extension can pass the same data to either, as `Common.App.Preferences.getOverviewStyle()` chooses. See #3203, #3204\n* `customResourceColumns` of `LensRendererExtension` and `Renderer.K8sApi.columnsFor` let an extension render a printer column of a custom resource with a component of its own, or hide it, in the details and the list of the resource. See [the contract](https://github.com/freelensapp/freelens/blob/main/docs/extensions/api.md#c6-registration-and-the-extension-instance). See #3193, #3195\n* `Renderer.Component.StatusCard` animates a change of its statuses: a status that reaches or leaves zero opens or closes its row instead of making the row of the grid jump. See #3182, #3183\n* `Main.Shell` gives the kubectl and the helm of a cluster's own settings when they are set. See #3248, #3252\n* `Renderer.Theme.activeTheme` carries the accent of the cluster the frame shows when the cluster has its own: in a cluster frame the accent of its cluster, in the main window the accent of the cluster whose view is shown. See #3361\n\n...\n\nFull release notes: https://github.com/freelensapp/freelens/releases/tag/v2.2.0",
+      "release_notes_url": "https://github.com/freelensapp/freelens/releases/tag/v2.2.0",
+      "manifest_version": "1.10.0",
+      "manifest_dir": "manifests/f/Freelensapp/Freelens/2.2.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/freelensapp/freelens/releases/download/v2.2.0/Freelens-2.2.0-windows-amd64.exe",
+          "host": "github.com",
+          "filename": "Freelens-2.2.0-windows-amd64.exe",
+          "sha256": "ed598e2489993bd32f5c9004cb62caed9bfd9d65142919e5c9b160dca7a00b8f",
+          "elevation_requirement": "elevationRequired",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/allusers"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "freelens"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "Freelens 2.2.0"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/freelensapp/freelens/releases/download/v2.2.0/Freelens-2.2.0-windows-amd64.exe",
+          "host": "github.com",
+          "filename": "Freelens-2.2.0-windows-amd64.exe",
+          "sha256": "ed598e2489993bd32f5c9004cb62caed9bfd9d65142919e5c9b160dca7a00b8f",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/currentuser"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "freelens"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "Freelens 2.2.0"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/freelensapp/freelens/releases/download/v2.2.0/Freelens-2.2.0-windows-arm64.exe",
+          "host": "github.com",
+          "filename": "Freelens-2.2.0-windows-arm64.exe",
+          "sha256": "2d4f86f169a944ac4e8f41531bfd80505a4c5f7cd0ef53871b77fd14d910a192",
+          "elevation_requirement": "elevationRequired",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/allusers"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "freelens"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "Freelens 2.2.0"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "nullsoft",
+          "scope": "user",
+          "locale": "en-US",
+          "url": "https://github.com/freelensapp/freelens/releases/download/v2.2.0/Freelens-2.2.0-windows-arm64.exe",
+          "host": "github.com",
+          "filename": "Freelens-2.2.0-windows-arm64.exe",
+          "sha256": "2d4f86f169a944ac4e8f41531bfd80505a4c5f7cd0ef53871b77fd14d910a192",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "switches": {
+            "upgrade": "--updated",
+            "custom": "/currentuser"
+          },
+          "upgrade_behavior": "install",
+          "protocols": [
+            "freelens"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "Freelens 2.2.0"
+            }
+          ]
+        }
+      ]
+    },
     {
       "platform": "windows",
       "version": "2.1.0",
@@ -2911,26 +3040,26 @@
     },
     {
       "platform": "macos",
-      "version": "2.1.0",
+      "version": "2.2.0",
       "installers": [
         {
           "platform": "macos",
           "architecture": "x64",
           "type": "dmg",
-          "url": "https://github.com/freelensapp/freelens/releases/download/v2.1.0/Freelens-2.1.0-macos-amd64.dmg",
+          "url": "https://github.com/freelensapp/freelens/releases/download/v2.2.0/Freelens-2.2.0-macos-amd64.dmg",
           "host": "github.com",
-          "filename": "Freelens-2.1.0-macos-amd64.dmg",
-          "sha256": "f283b3dea60206e0bc60b1941091aa63635a909d424e5fc89c2c115e2c3791b3",
+          "filename": "Freelens-2.2.0-macos-amd64.dmg",
+          "sha256": "00bdc769d8143ee96e4286408a003ae07f4b431a7357e65885654a577787c6be",
           "min_os_version": "13"
         },
         {
           "platform": "macos",
           "architecture": "arm64",
           "type": "dmg",
-          "url": "https://github.com/freelensapp/freelens/releases/download/v2.1.0/Freelens-2.1.0-macos-arm64.dmg",
+          "url": "https://github.com/freelensapp/freelens/releases/download/v2.2.0/Freelens-2.2.0-macos-arm64.dmg",
           "host": "github.com",
-          "filename": "Freelens-2.1.0-macos-arm64.dmg",
-          "sha256": "d4e0155c429e828edd5c0fdd111e0dfd21810e638d2baac951a677f7d89e6300",
+          "filename": "Freelens-2.2.0-macos-arm64.dmg",
+          "sha256": "276ae2e88ad16e8955401a8570b14a4e1a81fda961bd8ced443fa362e20b726f",
           "min_os_version": "13"
         }
       ],
@@ -2950,9 +3079,9 @@
     },
     {
       "platform": "linux",
-      "version": "2.1.0",
-      "release_date": "2026-11-21",
-      "release_notes_url": "https://github.com/freelensapp/freelens/releases/tag/v2.1.0",
+      "version": "2.2.0",
+      "release_date": "2026-12-21",
+      "release_notes_url": "https://github.com/freelensapp/freelens/releases/tag/v2.2.0",
       "installers": [
         {
           "platform": "linux",
@@ -2989,16 +3118,16 @@
       "source": "winget-pkgs",
       "platform": "windows",
       "repo": "https://github.com/microsoft/winget-pkgs",
-      "commit": "a10e2574993eaef14ef4c8d2f15cc6d409ad5496",
-      "retrieved_at": "2026-12-05T15:09:36.478Z",
+      "commit": "743bbd38b67637c99f69dad0f23c7eee0a279cf7",
+      "retrieved_at": "2026-12-30T15:37:42.901Z",
       "path": "manifests/f/Freelensapp/Freelens"
     },
     {
       "source": "homebrew-cask",
       "platform": "macos",
       "repo": "https://github.com/Homebrew/homebrew-cask",
-      "commit": "9b3b7926504b2df8650c49b17fc13f104ecb535c",
-      "retrieved_at": "2026-12-05T15:09:36.478Z",
+      "commit": "7eec4ede215887a082689f30f429173d04206677",
+      "retrieved_at": "2026-12-30T15:37:42.901Z",
       "path": "Casks/f/freelens.rb",
       "api_url": "https://formulae.brew.sh/api/cask/freelens.json"
     },
@@ -3006,10 +3135,10 @@
       "source": "flathub",
       "platform": "linux",
       "repo": "https://github.com/flathub/app.freelens.Freelens",
-      "retrieved_at": "2026-12-05T15:09:42.438Z",
+      "retrieved_at": "2026-12-30T15:38:16.884Z",
       "path": "api/v2/appstream/app.freelens.Freelens",
       "api_url": "https://flathub.org/api/v2/appstream/app.freelens.Freelens",
-      "content_sha256": "35542de5ce51bbe08084ff7787e87acd5df6a6d35ddb279838951087f2b7148b"
+      "content_sha256": "6bf17434e75549bf4d9dbbf40eb2d52af2bcf0f4e842eb122b6d7af857bfcc49"
     }
   ],
   "flathub": {
@@ -3031,8 +3160,8 @@
       "Development",
       "Network"
     ],
-    "download_size": 216911301,
-    "installed_size": 613283328,
+    "download_size": 216822734,
+    "installed_size": 615710720,
     "arches": [
       "arm64",
       "x64"

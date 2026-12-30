@@ -38,7 +38,7 @@
     "support": "https://github.com/electerm/electerm/issues",
     "bug_tracker": "https://github.com/electerm/electerm/issues",
     "privacy": "https://github.com/electerm/electerm/wiki/privacy-notice",
-    "release_notes": "https://github.com/electerm/electerm/releases/tag/v6.6.6"
+    "release_notes": "https://github.com/electerm/electerm/releases/tag/v7.0.6"
   },
   "license": {
     "name": "MIT",
@@ -52,15 +52,129 @@
     "source": "derived-from-license"
   },
   "latest_versions": {
-    "windows": "6.6.6",
-    "macos": "6.6.6"
+    "windows": "7.0.6",
+    "macos": "7.0.6"
   },
-  "last_updated": "2026-12-16",
+  "last_updated": "2026-12-28",
   "versions_total": {
-    "windows": 30,
+    "windows": 32,
     "macos": 1
   },
   "versions": [
+    {
+      "platform": "windows",
+      "version": "7.0.6",
+      "release_date": "2026-12-28",
+      "release_notes": "Major updates\n- [Remote] Electerm Remote: share and control desktops on your local network\n- [sftp] Add optional synchronized browsing to the SFTP file manager\n- [terminal] Add optional most recently used tab switching for Ctrl+Tab (turn on in settings)\nNew features/UI/Updates\n- [RDP] Add a clipboard file transfer panel to built-in RDP sessions\n- [widgets] Filter online widgets by category and tags\n- [UI] Show bookmark tab counts in the sidebar and Add menu\n- [ssh] Save prompted SSH passwords for new connections, rejected passwords and keyboard-interactive by @chensln\n- [VNC] Send the local clipboard to VNC before a keyboard paste and after a reconnect by @arturict\n- [FTP] Add bookmark options to ignore the PASV IP and skip EPSV\n- [UI] Link online themes to their gallery pages\n- [terminal] Allow editing text in the terminal paste confirmation dialog\n- [sftp] Support Find keyboard shortcut to the focused SFTP list and support IME input\n- [performance] Load only the active language dictionary on desktop, and load iTerm themes on demand\n- [performance] Keep Ctrl+C responsive during heavy local and SSH terminal output\n- [performance] Reduce startup flicker during window restore and initial rendering\n- [performance] Preserve terminal colors and limit keyword highlighting work during output bursts\nBug fixes\n- [Security] Upgrade ssh2-scp to 3.3.3 to stop remote file names from running commands\n- [Security] Hide credential-bearing session fields from MCP and AI bookmark reads\n- [terminal] Connect to IPv6 addresses from telnet, VNC, RDP, SPICE and FTP links by @arturict\n- [RDP] Bracket IPv6 destinations in HTTP CONNECT and native RDP files\n- [terminal] Fix terminal startup recovery and network device compatibility by @forever765\n- [terminal] Preserve Chinese punctuation with macOS Pinyin input in terminal sessions\n- [terminal] Avoid visible prompt brackets in dash and ksh, and keep the shell integration marker out of the prompt width in BusyBox ash by @arturict\n- [terminal] Protect terminal input during authentication and startup scripts\n- [terminal] Keep dollar signs from the clipboard in quick commands by @arturict\n- [terminal] Keep the colors of a line after a highlighted keyword by @arturict\n- [terminal] Update xterm to prevent renderer errors when closing terminal tabs\n- [ssh] Fix SSH password saving after authentication retries and Quick Connect bookmark creation\n- [ssh] Guard imported SSH keepalive intervals against timer overflow\n- [ssh] Read time units in ServerAliveInterval when importing ssh config by @arturict\n- [sftp] Prevent FTP filename collisions and preserve safe transfer names after truncation\n- [sftp] Prevent file replacement during batch rename and rollback\n- [sftp] Fix file paths with a backslash in a unix file name by @arturict\n- [sftp] Preserve literal directory entry names in the file panel\n- [widgets] Do not overwrite files in the file renamer widget by @arturict\n- [UI] Fix tab title showing a leading @ when the bookmark has no user name by @chensln\n- [UI] Keep the password of a bookmark without a user name when copying it by @arturict\n- [UI] Keep Quick Connect credentials separate from FTP and web paths, and fix quick connect links with an @ in the password, user name or web path by @arturict\n- [VNC] Limit VNC keyboard clipboard sync to paste shortcuts by @arturict\n- [UI] Move byte sizes and transfer speeds up a unit when rounding reaches it by @SwastikTripathi\n- [UI] Pad minutes and seconds in transfer times by @DaniilPak\n- [AI] Show AI token counts that round up to the next unit in that unit by @SwastikTripathi\n- [widgets] Do not list two helper modules as built-in widgets by @m3tinbekar\n- [fix] Replace '*' in file names and limit names to 255 UTF-8 bytes by @baimocn\n重大更新\n- [远程] Electerm Remote：在局域网内共享和控制桌面\n- [sftp] SFTP 文件管理器新增可选的同步浏览\n- [terminal] 新增可选的 Ctrl+Tab 最近使用标签页切换（可在设置中开启）\n新功能/界面/更新\n- [RDP] 内置 RDP 会话新增剪贴板文件传输面板\n- [widgets] 在线 widget 支持按分类和标签筛选\n- [UI] 侧边栏和添加菜单显示书签标签页数量\n- [ssh] 保存新连接、被拒绝密码以及 keyboard-interactive 的 SSH 密码提示结果，感谢 @chensln\n- [VNC] 在键盘粘贴前和重连后向 VNC 发送本地剪贴板内容，感谢 @arturict\n- [FTP] 新增忽略 PASV IP 和跳过 EPSV 的书签选项\n- [UI] 在线主题链接到对应的主题库页面\n- [terminal] 终端粘贴确认对话框中可编辑文本\n- [sftp] 支持将查找快捷键用于当前聚焦的 SFTP 列表，并支持输入法输入\n- [performance] 桌面端仅加载当前语言词典，iTerm 主题按需加载\n- [performance] 本地和 SSH 终端大量输出时保持 Ctrl+C 响应\n- [performance] 减少窗口恢复和首次渲染时的启动闪烁\n- [performance] 保留终端颜色，并在输出高峰时限制关键词高亮的工作量\n问题修复\n- [Security] 升级 ssh2-scp 至 3.3.3，防止远程文件名执行命令\n- [Security] 从 MCP 和 AI 书签读取中隐藏包含凭据的会话字段\n- [terminal] telnet、VNC、RDP、SPICE 和 FTP 链接支持连接 IPv6 地址，感谢 @arturict\n- [RDP] 在 HTTP CONNECT 和原生 RDP 文件中为 IPv6 目标加方括号\n- [terminal] 修复终端启动恢复和网络设备兼容性问题，感谢 @forever765\n- [terminal] 修复 macOS 拼音输入法下终端会话中的中文标点问题\n- [terminal] 修复 dash 和 ksh 中可见的提示符括号，并避免 shell 集成标记占用 BusyBox ash 的提示符宽度，感谢 @arturict\n- [terminal] 在认证和启动脚本执行期间保护终端输入\n- [terminal] 快捷命令中保留来自剪贴板的美元符号，感谢 @arturict\n- [terminal] 高亮关键词后保留该行其余内容的颜色，感谢 @arturict\n- [terminal] 更新 xterm，避免关闭终端标签页时出现渲染错误\n- [ssh] 修复认证重试后 SSH 密码保存以及快速连接书签创建问题\n- [ssh] 防止导入的 SSH keepalive 间隔导致定时器溢出\n- [ssh] 导入 ssh 配置时读取 ServerAliveInterval 的时间单位，感谢 @arturict\n- [sftp] 防止 FTP 文件名冲突，并在截断后保留安全的传输文件名\n- [sftp] 防止批量重命名和回滚过程中文件被替换\n- [sftp] 修复 Unix 文件名中包含反斜杠时的路径问题，感谢 @arturict\n- [sftp] 在文件面板中保留字面目录项名称\n- [widgets] 文件重命名 widget 不再覆盖文件，感谢 @arturict\n- [UI] 修复书签没有用户名时标签页标题出现前导 @ 的问题，感谢 @chensln\n- [UI] 复制没有用户名的书签时保留其密码，感谢 @arturict\n- [UI] 将快速连接凭据与 FTP 和网页路径分离，并修复密码、用户名或网页路径中包含 @ 的快速连接链接，感谢 @arturict\n- [VNC] 将 VNC 键盘剪贴板同步限制为粘贴快捷键，感谢 @arturict\n- [UI] 字节大小和传输速度四舍五入进位时同步提升单位，感谢 @SwastikTripathi\n- [UI] 传输时间补齐分钟和秒的位数，感谢 @DaniilPak\n- [AI] AI token 数量四舍五入进位时使用对应单位显示，感谢 @SwastikTripathi\n- [widgets] 不再将两个辅助模块列为内置 widget，感谢 @m3tinbekar\n- [fix] 替换文件名中的 '*' 并将文件名限制为 255 个 UTF-8 字节，感谢 @baimocn\nDownload下载: https://electerm.org",
+      "release_notes_url": "https://github.com/electerm/electerm/releases/tag/v7.0.6",
+      "manifest_version": "1.28.0",
+      "manifest_dir": "manifests/e/electerm/electerm/7.0.6",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "locale": "en-US",
+          "url": "https://github.com/electerm/electerm/releases/download/v7.0.6/electerm-7.0.6-win-x64-installer.exe",
+          "host": "github.com",
+          "filename": "electerm-7.0.6-win-x64-installer.exe",
+          "sha256": "c3ee733069e67914ee4cff22777b76e4c7c4c8f823bb44d8839d1c70af6efce1",
+          "product_code": "cdebb73f-ddf5-57cd-a4a4-998a5c7283dd",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "electerm 7.0.6",
+              "display_version": "7.0.6",
+              "product_code": "cdebb73f-ddf5-57cd-a4a4-998a5c7283dd"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "nullsoft",
+          "locale": "en-US",
+          "url": "https://github.com/electerm/electerm/releases/download/v7.0.6/electerm-7.0.6-win-arm64-installer.exe",
+          "host": "github.com",
+          "filename": "electerm-7.0.6-win-arm64-installer.exe",
+          "sha256": "568a4bec94917ddb4502ca54d3be974dd9428e670d6b4744805e53226f8b5bae",
+          "product_code": "cdebb73f-ddf5-57cd-a4a4-998a5c7283dd",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "electerm 7.0.6",
+              "display_version": "7.0.6",
+              "product_code": "cdebb73f-ddf5-57cd-a4a4-998a5c7283dd"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "6.8.6",
+      "release_date": "2026-12-21",
+      "release_notes": "Major updates\n- [performance] Faster startup: split renderer assets, load xterm modules concurrently, and defer SFTP and dialogs until needed\n- [ssh] Support PKCS#11 smart cards for SSH through the SSH agent\n- [ssh] Support ML-DSA-44 and Ed25519 SSH keys and user certificates\n- [UI] bookmark tree support drag to reorder and nest with three drop zones\nNew features/UI/Updates\n- [sftp] Support opening remote binary files with the system default app by @chensln\n- [i18n] Support Swedish language by @0xNorin\n- [AI] AI Agent: notify when it finishes a background task, and support confirmed bulk bookmark deletion\n- [ssh] Paste clipboard images over SFTP with Alt+V in SSH terminals\n- [terminal] Add a Terminal bell setting: off, tab icon, or tab icon and desktop notification by @vitorhmcorreia\n- [terminal] Add an Unseen output in tabs setting: off, temporary, or until viewed by @vitorhmcorreia\n- [UI] Choose the SSH terminal and SFTP split layout from the session menu by @stevqin\n- [UI] Group bookmark sidebar actions in a three-dot menu (#5061)\n- [UI] Support drag to resize the settings panel columns\n- [UX] Choose what double-clicking a tab does\n- [UX] Reserve a 40px Chrome-style drag area in the desktop tab bar\n- [UX] Move deleted local files to Trash by default in the desktop file manager\n- [sftp] Add SFTP file size unit setting: SI (MB), IEC (MiB) or bytes\n- [UI] Unify drag-to-resize handles across layouts, panels and SFTP\n- [UI] load theme color on startup\nBug fixes\n- [Security] fix command injection via remote file names in batch-file editors (reported by @kian0417)\n- [Security] block untrusted input (such as quick connect links) from enabling X11 forwarding (reported by @euriconicacio)\n- [Security] confine widget tabs and SFTP paths and make the instance socket private (reported by @qedix)\n- [UI] Fix tab bar wheel scrolling after tabs load by @chensln\n- [UI] Fix the About logo appearing as a white rectangle on legacy Electron\n- [UI] Fix hidden file shortcuts and stacked resizing in SSH split view\n- [UI] Fix Windows 7 Explorer menu, Chinese IME input and visible PowerShell prompt markers\n- [UI] Keep Chinese text out of double-clicked terminal identifiers\n- [UI] Handle SFTP requests after the SSH session disconnects\n- [UI] Fix empty files when downloading folders to Google Drive on Windows\n- [UI] Preserve terminal search focus, handle echoed trzsz actions and save the language setting before reload\n- [UI] Show a persistent download notification when node-pty fails to load\n- [terminal] Keep Tab and Enter in the terminal paste confirmation dialog\n- [fix] Fix local zsh process leak after running shell commands by @swizardlv\n重大更新\n- [performance] 提升启动速度：拆分渲染层资源、并发加载 xterm 模块，延迟初始化 SFTP 和对话框\n- [ssh] 支持通过 SSH agent 使用 PKCS#11 智能卡\n- [ssh] 支持 ML-DSA-44 和 Ed25519 SSH 密钥以及用户证书\n- [UI] 书签树支持拖动排序与嵌套（三个放置区域）\n新功能/界面/更新\n- [sftp] 支持使用系统默认应用打开远程二进制文件，感谢 @chensln\n- [i18n] 支持瑞典语，感谢 @0xNorin\n- [AI] AI Agent：后台任务完成后通知，并支持经确认后批量删除书签\n- [ssh] SSH 终端中按 Alt+V 可将剪贴板图片直接粘贴到 SFTP\n- [terminal] 新增终端响铃设置：关闭、仅标签页图标、标签页图标加桌面通知，感谢 @vitorhmcorreia\n- [terminal] 新增标签页未查看输出设置：关闭、临时提示或直到查看，感谢 @vitorhmcorreia\n- [UI] 在会话菜单中选择 SSH 终端与 SFTP 的分屏布局，感谢 @stevqin\n- [UI] 书签侧边栏操作收纳进三点菜单 (#5061)\n- [UI] 支持拖动调整设置面板列宽\n- [UX] 可选择双击标签页的行为\n- [UX] 桌面端标签栏预留 40px 的 Chrome 风格拖动区域\n- [UX] 桌面端文件管理器默认将删除的本地文件移入回收站\n- [sftp] 新增 SFTP 文件大小单位设置：SI (MB)、IEC (MiB) 或字节\n- [UI] 统一各布局、面板和 SFTP 的拖动调整大小手柄\n- [UI] 启动时加载主题颜色\n问题修复\n- [Security] 修复批处理文件编辑器中通过远程文件名进行命令注入的漏洞（感谢 @kian0417 报告）\n- [Security] 阻止不可信输入（如快速连接链接）启用 X11 转发（感谢 @euriconicacio 报告）\n- [Security] 限制 widget 仅能访问自身标签页与 SFTP 路径，并将实例 socket 设为私有（感谢 @qedix 报告）\n- [UI] 修复标签加载后标签栏滚轮滚动失效的问题，感谢 @chensln\n- [UI] 修复旧版 Electron 上\"关于\"图标显示为白色矩形的问题\n- [UI] 修复 SSH 分屏视图中隐藏文件快捷键和叠加缩放的问题\n- [UI] 修复 Windows 7 上的资源管理器菜单、中文输入法输入和可见 PowerShell 提示符标记问题\n- [UI] 双击终端内容时不选中其中的中文文本\n- [UI] 处理 SSH 会话断开后的 SFTP 请求\n- [UI] 修复 Windows 上向 Google Drive 下载文件夹时出现空文件的问题\n- [UI] 保持终端搜索焦点、处理回显的 trzsz 动作，并在重新加载前保存语言设置\n- [UI] node-pty 加载失败时显示持久的下载通知\n- [terminal] 终端粘贴确认对话框中保留 Tab 和 Enter 键行为\n- [fix] 修复执行 shell 命令后本地 zsh 进程泄漏的问题，感谢 @swizardlv\nDownload下载: https://electerm.org",
+      "release_notes_url": "https://github.com/electerm/electerm/releases/tag/v6.8.6",
+      "manifest_version": "1.28.0",
+      "manifest_dir": "manifests/e/electerm/electerm/6.8.6",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "locale": "en-US",
+          "url": "https://github.com/electerm/electerm/releases/download/v6.8.6/electerm-6.8.6-win-x64-installer.exe",
+          "host": "github.com",
+          "filename": "electerm-6.8.6-win-x64-installer.exe",
+          "sha256": "5565e3cce776fefc3a54f01acd400c26a3ba093b71f22d97d8b8190c7e981c01",
+          "product_code": "cdebb73f-ddf5-57cd-a4a4-998a5c7283dd",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "electerm 6.8.6",
+              "display_version": "6.8.6",
+              "product_code": "cdebb73f-ddf5-57cd-a4a4-998a5c7283dd"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "nullsoft",
+          "locale": "en-US",
+          "url": "https://github.com/electerm/electerm/releases/download/v6.8.6/electerm-6.8.6-win-arm64-installer.exe",
+          "host": "github.com",
+          "filename": "electerm-6.8.6-win-arm64-installer.exe",
+          "sha256": "6e8cfac3d7581357f2c9ff85f4b3f559d03f22a9a086f9e2ac52704d9a619559",
+          "product_code": "cdebb73f-ddf5-57cd-a4a4-998a5c7283dd",
+          "install_modes": [
+            "interactive",
+            "silent"
+          ],
+          "upgrade_behavior": "install",
+          "apps_and_features": [
+            {
+              "display_name": "electerm 6.8.6",
+              "display_version": "6.8.6",
+              "product_code": "cdebb73f-ddf5-57cd-a4a4-998a5c7283dd"
+            }
+          ]
+        }
+      ]
+    },
     {
       "platform": "windows",
       "version": "6.6.6",
@@ -2466,7 +2580,8 @@
             }
           ]
         }
-      ]
+      ],
+      "winget_removed": true
     },
     {
       "platform": "windows",
@@ -2581,30 +2696,31 @@
             }
           ]
         }
-      ]
+      ],
+      "winget_removed": true
     },
     {
       "platform": "macos",
-      "version": "6.6.6",
+      "version": "7.0.6",
       "installers": [
         {
           "platform": "macos",
           "architecture": "x64",
           "type": "dmg",
-          "url": "https://mirror.electerm.org/https://github.com/electerm/electerm/releases/download/v6.6.6/electerm-6.6.6-mac-x64.dmg",
+          "url": "https://mirror.electerm.org/https://github.com/electerm/electerm/releases/download/v7.0.6/electerm-7.0.6-mac-x64.dmg",
           "host": "mirror.electerm.org",
-          "filename": "electerm-6.6.6-mac-x64.dmg",
-          "sha256": "9822342bc4e0b341986979b6069ea104a5df90c7b410d462487fb0daaece4f1c",
+          "filename": "electerm-7.0.6-mac-x64.dmg",
+          "sha256": "7f091af1c367019af3943f5cec5f120792f89a3a73d1bb88204225337763d503",
           "min_os_version": "13"
         },
         {
           "platform": "macos",
           "architecture": "arm64",
           "type": "dmg",
-          "url": "https://mirror.electerm.org/https://github.com/electerm/electerm/releases/download/v6.6.6/electerm-6.6.6-mac-arm64.dmg",
+          "url": "https://mirror.electerm.org/https://github.com/electerm/electerm/releases/download/v7.0.6/electerm-7.0.6-mac-arm64.dmg",
           "host": "mirror.electerm.org",
-          "filename": "electerm-6.6.6-mac-arm64.dmg",
-          "sha256": "f56a0e16d86561ddad0cfedae04889e17197830c014b241b64f21c7014ea89c4",
+          "filename": "electerm-7.0.6-mac-arm64.dmg",
+          "sha256": "15298ee7dc35da5c4e756ec6e100efc06d62f651399b781eda458126b8eae4d3",
           "min_os_version": "13"
         }
       ],
@@ -2642,16 +2758,16 @@
       "source": "winget-pkgs",
       "platform": "windows",
       "repo": "https://github.com/microsoft/winget-pkgs",
-      "commit": "22ec4a8ebb836f71c994e7b7f7fcce49d78969c2",
-      "retrieved_at": "2026-12-16T12:36:17.753Z",
+      "commit": "743bbd38b67637c99f69dad0f23c7eee0a279cf7",
+      "retrieved_at": "2026-12-30T15:37:42.901Z",
       "path": "manifests/e/electerm/electerm"
     },
     {
       "source": "homebrew-cask",
       "platform": "macos",
       "repo": "https://github.com/Homebrew/homebrew-cask",
-      "commit": "a9693ace56bf9d105aad4327833eeb4896f24e97",
-      "retrieved_at": "2026-12-16T12:36:17.753Z",
+      "commit": "7eec4ede215887a082689f30f429173d04206677",
+      "retrieved_at": "2026-12-30T15:37:42.901Z",
       "path": "Casks/e/electerm.rb",
       "api_url": "https://formulae.brew.sh/api/cask/electerm.json"
     }

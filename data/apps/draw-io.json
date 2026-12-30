@@ -35,7 +35,7 @@
     "support": "https://github.com/jgraph/drawio-desktop/issues",
     "bug_tracker": "https://github.com/jgraph/drawio-desktop/issues",
     "privacy": "https://www.diagrams.net/trust",
-    "release_notes": "https://github.com/jgraph/drawio-desktop/releases/tag/v32.8.8",
+    "release_notes": "https://github.com/jgraph/drawio-desktop/releases/tag/v33.0.9",
     "documentation": [
       {
         "label": "Documentation",
@@ -59,17 +59,165 @@
     "source": "derived-from-license"
   },
   "latest_versions": {
-    "windows": "32.8.8",
-    "macos": "32.8.8",
-    "linux": "32.8.8"
+    "windows": "33.0.9",
+    "macos": "33.0.9",
+    "linux": "33.0.9"
   },
-  "last_updated": "2026-12-14",
+  "last_updated": "2026-12-24",
   "versions_total": {
-    "windows": 126,
+    "windows": 128,
     "macos": 1,
     "linux": 1
   },
   "versions": [
+    {
+      "platform": "windows",
+      "version": "33.0.9",
+      "release_date": "2026-12-24",
+      "release_notes": "ChangeLog:\n- PDFs exported on the command line have the output file name as their title instead of export3.html [#2642]\n- Moves the window zoom on macOS from the Help menu to Interface Size in the View menu of the menu bar\n- Shows the desktop app's own items in the macOS menu bar in the language of the editor\n- Opens the question for the update check interval on macOS in the window in use\n- Removes Save Image from the right-click menu of images, which saved into the Downloads folder without asking. Save Image As... remains\n- Drops unused files and third-party packages from the app, which makes the downloads 0.5 to 1 MB smaller\n- Updates to draw.io core 33.0.9. All changes from 33.0.6 to 33.0.9 are added in this build.\nTesting:\nVerified against the packaged, signed macOS build. Windows and Linux packages were verified from the produced release artifacts, their sizes and update manifests, and the build logs, rather than by running them.\nBase checks\n- Launch, open a file passed on the command line, add shapes, change styles, undo and redo, copy and paste through the system clipboard, save, reopen, insert and delete pages, rename a page, and zoom\n- Export to PNG and PDF from the app, and to PNG, JPEG, SVG, PDF, XML and HTML from the command line, covering scale, border, transparency, cropping, page selection and --size page\n- Diagram round trip in exported PNG, SVG and PDF files, including reopening an exported PDF and recovering both pages\n- Mermaid and CSV import, --layout and --normalize from the command line\n- Shape search, stencils and shape libraries rendering from the bundled files without network requests\n- The export and print dialogs open, and the Fusion and Classic themes start without errors\n- Quick Look preview on macOS is registered for this build, sandboxed and signed\n- The macOS bundle is signed with a Developer ID certificate under the hardened runtime, is notarised and stapled, and the download matches the published file byte for byte\n- The Electron security fuses are applied\n- 751 unit tests pass\nTitles of exported PDFs\n- The title follows the output file name with and without -o, for output into a folder, for names numbered by --check, and for names with spaces, umlauts and a percent sign [#2642]\nSettings and packages\n- An upgrade from 33.0.6 keeps the units, the window position and the remembered files, also after a restart\n- The app contains only the files it needs, and starts without a request to a missing file\n- PNG files with an embedded diagram are identical to those of 33.0.6\nChecks around the changes\n- Reads, writes and stats of paths the user has not authorised are refused, also through a symbolic link in the folder of an open diagram\n- Backups hold the previous state of the file, and a backup name planted as a symbolic link does not change the file it points to\n- Drafts are written and found again, and a shape library keeps every entry over repeated saves\n- A change to the open file from outside is noticed while the window is in the background\n- The window zoom works from a second window, also after the first one is closed\n- About and the Help menu show 33.0.9\n- All five update manifests name 33.0.9, with the x64 and arm64 Windows installers in their own manifests",
+      "release_notes_url": "https://github.com/jgraph/drawio-desktop/releases/tag/v33.0.9",
+      "manifest_version": "1.28.0",
+      "manifest_dir": "manifests/j/JGraph/Draw/33.0.9",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://github.com/jgraph/drawio-desktop/releases/download/v33.0.9/draw.io-33.0.9-windows-installer.exe",
+          "host": "github.com",
+          "filename": "draw.io-33.0.9-windows-installer.exe",
+          "sha256": "6f5ade6338226f7d53cf57875b2324db7d603475f069b7529afb08f97267a3fb",
+          "product_code": "27a75bf3-be48-5c35-934f-8491cf108abe",
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "drawio",
+            "vsdx"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "draw.io 33.0.9",
+              "display_version": "33.0.9",
+              "product_code": "27a75bf3-be48-5c35-934f-8491cf108abe"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "url": "https://github.com/jgraph/drawio-desktop/releases/download/v33.0.9/draw.io-33.0.9.msi",
+          "host": "github.com",
+          "filename": "draw.io-33.0.9.msi",
+          "sha256": "2b805cfbec694d152b936cc7c24ec593d10232a555488b658d67355a208704ae",
+          "product_code": "{6A3BE677-5A80-4D8F-B735-22991949CE84}",
+          "switches": {
+            "install_location": "APPLICATIONFOLDER=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "drawio",
+            "vsdx"
+          ],
+          "apps_and_features": [
+            {
+              "display_version": "33.0.9.0",
+              "product_code": "{6A3BE677-5A80-4D8F-B735-22991949CE84}",
+              "upgrade_code": "{E01B4909-4024-58C7-9E77-0BB32AB02472}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://github.com/jgraph/drawio-desktop/releases/download/v33.0.9/draw.io-arm64-33.0.9-windows-arm64-installer.exe",
+          "host": "github.com",
+          "filename": "draw.io-arm64-33.0.9-windows-arm64-installer.exe",
+          "sha256": "0c2f7cf73af3d46bc8541dc8f91af1cc6069355cb79a9690abba7a662f7ce692",
+          "product_code": "27a75bf3-be48-5c35-934f-8491cf108abe",
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "drawio",
+            "vsdx"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "draw.io 33.0.9",
+              "display_version": "33.0.9",
+              "product_code": "27a75bf3-be48-5c35-934f-8491cf108abe"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "33.0.6",
+      "release_date": "2026-12-20",
+      "release_notes": "ChangeLog:\n- Uses electron 45.8.2\n- Gives the macOS menu bar the layout of a Mac app: the standard About panel with the app's version, Settings... with Command+comma, Services, a Window menu, and Close and Full Screen in the File and View menus [jgraph/drawio-desktop#2626]\n- Signs draw.io.exe and its DLLs in the Microsoft Store build, so Windows security rules that block unsigned programs no longer stop it [#2630]\n- A company configuration can now set the editor options added in draw.io 33.0, including gridType, penDrawing and the switches for the new dialogs; enableAugmentedSvg is no longer accepted [#2607]\n- A company configuration file must be named by an absolute path; a relative path, or one with a Windows variable that is not set, is ignored and logged [#2607]\n- Configured and company files on a network share that does not answer no longer hold up the app\n- Updates to draw.io core 33.0.6. All changes from 32.8.8 to 33.0.6 are added in this build.\nTesting:\nVerified against the packaged, signed macOS build. Windows and Linux packages were verified from the produced release artifacts, their sizes and update manifests, and the Windows build log, rather than by running them.\nBase checks\n- Launch, open a file passed on the command line, add and edit shapes, change styles, undo and redo, copy and paste through the system clipboard, save, reopen, insert and delete pages, rename a page, and zoom\n- Export to PNG and PDF from the app, and to PNG, JPEG, SVG, PDF, XML and HTML from the command line, covering scale, border, transparency, cropping, page selection and --size page\n- Diagram round trip in exported PNG, SVG and PDF files, including reopening an exported PDF and recovering both pages\n- Mermaid and CSV import, --layout and --normalize from the command line\n- Shape search, stencils and shape libraries rendering from the bundled files without network requests\n- An upgrade from 32.8.8 keeps the theme, units, configured libraries and remembered files\n- Quick Look preview on macOS is registered for this build, sandboxed and signed, and keeps its file-only content policy\n- The macOS bundle is signed with a Developer ID certificate under the hardened runtime, is notarised and stapled, and the download matches the published file byte for byte\n- The Electron security fuses are applied\n- Reads, writes and stats of paths the user has not authorised are refused, and file and javascript links are not opened externally\n- 626 unit tests pass\nDialogs of the new editor\n- Edit Link, Edit Data, Edit Tooltip, Edit Style, Edit Geometry, Connection Points, Page Setup, Configuration, Plugins, Edit Diagram, More Shapes, About, Keyboard Shortcuts, Print, Export and Embed open in the Classic theme without errors, and the same commands run without errors in Fusion\n- About and the Help menu show 33.0.6\n- The mouse wheel steps a focused number field in the Format panel, and fields of shapes with different values show Mixed [#2624]\nCompany configuration\n- Settings from DRAWIO_CONFIG and DRAWIO_CONFIG_FILE apply, including gridType and penDrawing, and an unknown key is logged and ignored [#2607]\n- A relative DRAWIO_CONFIG_FILE is ignored with a message in the log [#2607]\n- A library named by the company configuration opens without a prompt, while the configuration file itself cannot be written from the app\n- Settings in the macOS menu finds the editor's Settings also when the configuration hides the Extras menu\nChecks around the changes\n- The Microsoft Store build log shows draw.io.exe and its six DLLs signed without errors [#2630]\n- A file opened from inside the application folder is not remembered as an authorised path\n- No banner for the AI assistant page appears in the desktop app\n- All five update manifests name 33.0.6, with the x64 and arm64 Windows installers in their own manifests",
+      "release_notes_url": "https://github.com/jgraph/drawio-desktop/releases/tag/v33.0.6",
+      "manifest_version": "1.28.0",
+      "manifest_dir": "manifests/j/JGraph/Draw/33.0.6",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://github.com/jgraph/drawio-desktop/releases/download/v33.0.6/draw.io-33.0.6-windows-installer.exe",
+          "host": "github.com",
+          "filename": "draw.io-33.0.6-windows-installer.exe",
+          "sha256": "49bd1b98f9f0770863799569aa981e9f20e7905b697c68e21f21732b126293d7",
+          "product_code": "27a75bf3-be48-5c35-934f-8491cf108abe",
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "drawio",
+            "vsdx"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "nullsoft",
+          "scope": "machine",
+          "url": "https://github.com/jgraph/drawio-desktop/releases/download/v33.0.6/draw.io-arm64-33.0.6-windows-arm64-installer.exe",
+          "host": "github.com",
+          "filename": "draw.io-arm64-33.0.6-windows-arm64-installer.exe",
+          "sha256": "e03b25be86cd1e3dafc46d564f0564ca8a3e6024a59786b0357c04a7ef88f6b0",
+          "product_code": "27a75bf3-be48-5c35-934f-8491cf108abe",
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "drawio",
+            "vsdx"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "url": "https://github.com/jgraph/drawio-desktop/releases/download/v33.0.6/draw.io-33.0.6.msi",
+          "host": "github.com",
+          "filename": "draw.io-33.0.6.msi",
+          "sha256": "c1de5f1071b5d603e31cd55dc0afc08f4f8b9782a82e0c0cbfbb16febf4ea24e",
+          "product_code": "{BD92CD93-E7DE-477D-B47D-A91ED9E7EA87}",
+          "switches": {
+            "install_location": "APPLICATIONFOLDER=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "drawio",
+            "vsdx"
+          ],
+          "apps_and_features": [
+            {
+              "upgrade_code": "{E01B4909-4024-58C7-9E77-0BB32AB02472}"
+            }
+          ]
+        }
+      ]
+    },
     {
       "platform": "windows",
       "version": "32.8.8",
@@ -6670,115 +6818,27 @@
       ]
     },
     {
-      "platform": "windows",
-      "version": "19.0.2",
-      "release_date": "2022-06-07",
-      "release_notes_url": "https://github.com/jgraph/drawio-desktop/releases/tag/v19.0.2",
-      "manifest_version": "1.9.0",
-      "manifest_dir": "manifests/j/JGraph/Draw/19.0.2",
-      "installers": [
-        {
-          "platform": "windows",
-          "architecture": "x64",
-          "type": "nullsoft",
-          "scope": "machine",
-          "locale": "en-US",
-          "url": "https://github.com/jgraph/drawio-desktop/releases/download/v19.0.2/draw.io-19.0.2-windows-installer.exe",
-          "host": "github.com",
-          "filename": "draw.io-19.0.2-windows-installer.exe",
-          "sha256": "d251b5aeda90d156c7e30d92d84f2311c0030c374b5427f1fcb54acd0667b6c8",
-          "min_os_version": "10.0.0.0",
-          "install_modes": [
-            "interactive",
-            "silent"
-          ],
-          "upgrade_behavior": "install"
-        },
-        {
-          "platform": "windows",
-          "architecture": "x86",
-          "type": "nullsoft",
-          "scope": "machine",
-          "locale": "en-US",
-          "url": "https://github.com/jgraph/drawio-desktop/releases/download/v19.0.2/draw.io-ia32-19.0.2-windows-32bit-installer.exe",
-          "host": "github.com",
-          "filename": "draw.io-ia32-19.0.2-windows-32bit-installer.exe",
-          "sha256": "84149b6933c8ddfb70c4fbde4f0810770a7c5330b4d1fc97705f30ba74251cd1",
-          "min_os_version": "10.0.0.0",
-          "install_modes": [
-            "interactive",
-            "silent"
-          ],
-          "upgrade_behavior": "install"
-        }
-      ]
-    },
-    {
-      "platform": "windows",
-      "version": "19.0.1",
-      "release_date": "2022-06-06",
-      "release_notes_url": "https://github.com/jgraph/drawio-desktop/releases/tag/v19.0.1",
-      "manifest_version": "1.9.0",
-      "manifest_dir": "manifests/j/JGraph/Draw/19.0.1",
-      "installers": [
-        {
-          "platform": "windows",
-          "architecture": "x64",
-          "type": "nullsoft",
-          "scope": "machine",
-          "locale": "en-US",
-          "url": "https://github.com/jgraph/drawio-desktop/releases/download/v19.0.1/draw.io-19.0.1-windows-installer.exe",
-          "host": "github.com",
-          "filename": "draw.io-19.0.1-windows-installer.exe",
-          "sha256": "dbe2a8656b4a29d0a656436f12475cb236a8b37d699a2f6245605bae44b175d9",
-          "min_os_version": "10.0.0.0",
-          "install_modes": [
-            "interactive",
-            "silent"
-          ],
-          "upgrade_behavior": "install"
-        },
-        {
-          "platform": "windows",
-          "architecture": "x86",
-          "type": "nullsoft",
-          "scope": "machine",
-          "locale": "en-US",
-          "url": "https://github.com/jgraph/drawio-desktop/releases/download/v19.0.1/draw.io-ia32-19.0.1-windows-32bit-installer.exe",
-          "host": "github.com",
-          "filename": "draw.io-ia32-19.0.1-windows-32bit-installer.exe",
-          "sha256": "1da0a9f4b4052c9daaa48385f6a7e1481cf7d3d21c114ca94e23cff4ea9ac963",
-          "min_os_version": "10.0.0.0",
-          "install_modes": [
-            "interactive",
-            "silent"
-          ],
-          "upgrade_behavior": "install"
-        }
-      ]
-    },
-    {
       "platform": "macos",
-      "version": "32.8.8",
+      "version": "33.0.9",
       "installers": [
         {
           "platform": "macos",
           "architecture": "x64",
           "type": "dmg",
-          "url": "https://github.com/jgraph/drawio-desktop/releases/download/v32.8.8/draw.io-x64-32.8.8.dmg",
+          "url": "https://github.com/jgraph/drawio-desktop/releases/download/v33.0.9/draw.io-x64-33.0.9.dmg",
           "host": "github.com",
-          "filename": "draw.io-x64-32.8.8.dmg",
-          "sha256": "05269713bed9ab2c813e235a81e6dd5f1355fa537b44bf59f9f29f4493d43d7a",
+          "filename": "draw.io-x64-33.0.9.dmg",
+          "sha256": "805f385f6a06b3165dc31752012f5ecb1b520cf93b9b469e715672434efcbe4d",
           "min_os_version": "13"
         },
         {
           "platform": "macos",
           "architecture": "arm64",
           "type": "dmg",
-          "url": "https://github.com/jgraph/drawio-desktop/releases/download/v32.8.8/draw.io-arm64-32.8.8.dmg",
+          "url": "https://github.com/jgraph/drawio-desktop/releases/download/v33.0.9/draw.io-arm64-33.0.9.dmg",
           "host": "github.com",
-          "filename": "draw.io-arm64-32.8.8.dmg",
-          "sha256": "a805769fcf5bf8a219dc2b042b960f12c7beef1f5c0f8ff9ed28c67d28698260",
+          "filename": "draw.io-arm64-33.0.9.dmg",
+          "sha256": "a9d2937b97506c23ca395a2741a4c7e809980396cf0eef0dbb692bb9f53e45c5",
           "min_os_version": "13"
         }
       ],
@@ -6809,8 +6869,8 @@
     },
     {
       "platform": "linux",
-      "version": "32.8.8",
-      "release_date": "2026-12-15",
+      "version": "33.0.9",
+      "release_date": "2026-12-23",
       "installers": [
         {
           "platform": "linux",
@@ -6847,16 +6907,16 @@
       "source": "winget-pkgs",
       "platform": "windows",
       "repo": "https://github.com/microsoft/winget-pkgs",
-      "commit": "ea42f466e42ff8654e2eec4feec39c21e04282f8",
-      "retrieved_at": "2026-12-16T17:28:31.515Z",
+      "commit": "743bbd38b67637c99f69dad0f23c7eee0a279cf7",
+      "retrieved_at": "2026-12-30T15:37:42.901Z",
       "path": "manifests/j/JGraph/Draw"
     },
     {
       "source": "homebrew-cask",
       "platform": "macos",
       "repo": "https://github.com/Homebrew/homebrew-cask",
-      "commit": "3f701fc1f3003ddcbfe9bf1a46bcff0b131afc83",
-      "retrieved_at": "2026-12-15T19:10:38.138Z",
+      "commit": "7eec4ede215887a082689f30f429173d04206677",
+      "retrieved_at": "2026-12-30T15:37:42.901Z",
       "path": "Casks/d/drawio.rb",
       "api_url": "https://formulae.brew.sh/api/cask/drawio.json"
     },
@@ -6864,10 +6924,10 @@
       "source": "flathub",
       "platform": "linux",
       "repo": "https://github.com/flathub/com.jgraph.drawio.desktop",
-      "retrieved_at": "2026-12-15T19:11:06.614Z",
+      "retrieved_at": "2026-12-30T15:38:16.884Z",
       "path": "api/v2/appstream/com.jgraph.drawio.desktop",
       "api_url": "https://flathub.org/api/v2/appstream/com.jgraph.drawio.desktop",
-      "content_sha256": "3ab368533da6c9e90546319c29c5e3638cdb6cc708ce48ade93c17b5c5570839"
+      "content_sha256": "d9b83bdc310e1df15d593bd24ed4f08ef4765abb27858047f6ca6f56fe33c72f"
     }
   ],
   "flathub": {
@@ -6883,8 +6943,8 @@
     "categories": [
       "Graphics"
     ],
-    "download_size": 462366382,
-    "installed_size": 871207424,
+    "download_size": 158168600,
+    "installed_size": 376786432,
     "arches": [
       "arm64",
       "x64"

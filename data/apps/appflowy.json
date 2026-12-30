@@ -40,7 +40,7 @@
     "support": "https://github.com/AppFlowy-IO/AppFlowy/issues",
     "bug_tracker": "https://github.com/AppFlowy-IO/AppFlowy/issues",
     "purchase": "https://ko-fi.com/appflowy",
-    "release_notes": "https://github.com/AppFlowy-IO/AppFlowy/releases/tag/0.15.3"
+    "release_notes": "https://github.com/AppFlowy-IO/AppFlowy/releases/tag/0.16.0"
   },
   "license": {
     "name": "AGPL-3.0",
@@ -54,17 +54,56 @@
     "source": "derived-from-license"
   },
   "latest_versions": {
-    "windows": "0.15.3",
-    "macos": "0.15.3",
-    "linux": "0.15.2"
+    "windows": "0.16.0",
+    "macos": "0.16.0",
+    "linux": "0.16.0"
   },
-  "last_updated": "2026-12-11",
+  "last_updated": "2026-12-22",
   "versions_total": {
-    "windows": 107,
+    "windows": 108,
     "macos": 1,
     "linux": 1
   },
   "versions": [
+    {
+      "platform": "windows",
+      "version": "0.16.0",
+      "release_date": "2026-12-22",
+      "release_notes": "New Features\n- Document outline — Added a list of headings on the right edge of the editor. Hover to reveal it, select a heading to jump to that section, or choose Always show to keep the outline open.\n- Repeating database templates — Added daily, weekly, monthly, and yearly schedules for creating rows. Supported Cloud servers run schedules even when AppFlowy is closed. Local databases catch up when reopened.\n- Meeting notes — Added Settings → Meeting notes for owners and members of AI-enabled Cloud workspaces. Choose where to save notes, set the transcription language, identify speakers, and schedule transcript deletion. These preferences sync across devices in the same workspace.\n- AI Chat — Added @ mentions for pages and people in supported Cloud chats. Follow-up questions kept mentioned pages in context. New chats suggested questions about the parent page and let you choose which pages to add as shared sources.\n- Offline Mermaid diagrams — Added on-device previews and PNG and SVG exports without sending diagram code to an external service.\nImprovements\n- Database templates — Added per-view defaults, nested templates, and fields that fill in the date or row creator. The row menu’s Apply template action lets you append or replace content and optionally copy the template’s properties, icon, and cover.\n- Meeting databases — Added the option to save notes in a database with meeting dates and attendees. On macOS and Windows, you can set a different destination for each recurring Google Calendar series.\n- Transcription — Added Mandarin, Cantonese, Japanese, and Korean for imported recordings and for live transcription on macOS and Windows. Live transcription now retries after a dropped connection, and AppFlowy can summarize shorter transcripts.\n- AI Chat answers — On supported servers, Chat showed when it was reading pages and grouped cited rows by database.\n- Navigation — Added scroll arrows for database tabs and cover previews for AppFlowy page links. Opening a row from Search or Recent took you to its full page.\n- Languages and fonts — Expanded Simplified Chinese, Traditional Chinese, Japanese, and Korean translations, including the macOS menu bar. Grid search found Chinese, Japanese, and Korean phrases within longer text. Find and Replace matched full-width and half-width Japanese kana. On Windows, the workspace font picker included installed fonts.\n- Sign-in and startup — Added support for organizations that require SAML sign-in by email domain. If startup failed or took longer than 30 seconds, AppFlowy offered to export diagnostic logs.\nBug Fixes\n- Fixed lost or repeated text when typing in Chinese, Japanese, and Korean. Undo grouped a completed conversion into one edit. Word counts treated each Han character and kana as one word.\n- Fixed cases where undo or redo removed a collaborator’s edits. Pasting from Google Docs preserved paragraph breaks and text colors. Fixed crashes after pasting tables or flowcharts and freezes during slow local saves.\n- Fixed stale search results after editing cells or row pages. Duplicating a toggle with an inline board gave the copy its own cards. Removing a row cover preserved the attachment. Oversized numbers no longer overwrote saved values.\n- Fixed problems reopening older local workspaces and checking for updates in Local mode.\n- Clarified errors for declined SAML requests and expired sign-in links. Groups managed through SCIM appeared as read-only.\n- Windows — Fixed a crash on exit, startup failures when notifications were unavailable, and unresponsive keypad navigation keys. The uninstaller prompted you to close AppFlowy first.\n- Linux — Fixed missing Chinese, Japanese, and Korean characters. Unicode input preserved earlier text, and Markdown export worked without an external file picker.\n⚠️ Action Required\n- Self-hosted workspaces require AppFlowy Cloud v0.23.0 or later. If your server is older, upgrade it before installing Desktop v0.16.0.",
+      "release_notes_url": "https://github.com/AppFlowy-IO/AppFlowy/releases/tag/0.16.0",
+      "manifest_version": "1.28.0",
+      "manifest_dir": "manifests/a/AppFlowy/AppFlowy/0.16.0",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "inno",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://github.com/AppFlowy-IO/AppFlowy/releases/download/0.16.0/AppFlowy-0.16.0-windows-x86_64.exe",
+          "host": "github.com",
+          "filename": "AppFlowy-0.16.0-windows-x86_64.exe",
+          "sha256": "43aaedb53b960533d7d800472aa904fece5fb027296f7e41d70ae882508fed01",
+          "product_code": "AppFlowy_is1",
+          "elevation_requirement": "elevatesSelf",
+          "switches": {
+            "silent": "/sp- /verysilent /norestart",
+            "silent_with_progress": "/sp- /silent /norestart"
+          },
+          "dependencies": {
+            "packages": [
+              "Microsoft.VCRedist.2015+.x64"
+            ]
+          },
+          "apps_and_features": [
+            {
+              "display_version": "0.16.0",
+              "product_code": "AppFlowy_is1"
+            }
+          ]
+        }
+      ]
+    },
     {
       "platform": "windows",
       "version": "0.15.3",
@@ -3211,34 +3250,17 @@
       ]
     },
     {
-      "platform": "windows",
-      "version": "0.2.7",
-      "manifest_version": "1.4.0",
-      "manifest_dir": "manifests/a/AppFlowy/AppFlowy/0.2.7",
-      "installers": [
-        {
-          "platform": "windows",
-          "architecture": "x86",
-          "type": "inno",
-          "url": "https://github.com/AppFlowy-IO/AppFlowy/releases/download/0.2.7/AppFlowy_0.2.7_windows-x86_64.exe",
-          "host": "github.com",
-          "filename": "AppFlowy_0.2.7_windows-x86_64.exe",
-          "sha256": "9b75f4a750c392366543a7cd618aaf33eef44e61b9bb6ce7d7e123377e6cd01d"
-        }
-      ]
-    },
-    {
       "platform": "macos",
-      "version": "0.15.3",
+      "version": "0.16.0",
       "installers": [
         {
           "platform": "macos",
           "architecture": "universal",
           "type": "zip",
-          "url": "https://github.com/AppFlowy-IO/AppFlowy/releases/download/0.15.3/AppFlowy-0.15.3-macos-universal.zip",
+          "url": "https://github.com/AppFlowy-IO/AppFlowy/releases/download/0.16.0/AppFlowy-0.16.0-macos-universal.zip",
           "host": "github.com",
-          "filename": "AppFlowy-0.15.3-macos-universal.zip",
-          "sha256": "e32e9feba36996154f5fe257b7b699e32636a0a914d872a95ae5c7f3c8e8a439",
+          "filename": "AppFlowy-0.16.0-macos-universal.zip",
+          "sha256": "6625ae8094f6c9bf63c2022de6005a8f89b890db868af806e28199e7b383c8d7",
           "min_os_version": "12"
         }
       ],
@@ -3258,8 +3280,8 @@
     },
     {
       "platform": "linux",
-      "version": "0.15.2",
-      "release_date": "2026-12-07",
+      "version": "0.16.0",
+      "release_date": "2026-12-23",
       "installers": [
         {
           "platform": "linux",
@@ -3287,16 +3309,16 @@
       "source": "winget-pkgs",
       "platform": "windows",
       "repo": "https://github.com/microsoft/winget-pkgs",
-      "commit": "c1b29e5efbd93fd4a15d0a39bb17b6099abf6d69",
-      "retrieved_at": "2026-12-12T15:45:28.625Z",
+      "commit": "743bbd38b67637c99f69dad0f23c7eee0a279cf7",
+      "retrieved_at": "2026-12-30T15:37:42.901Z",
       "path": "manifests/a/AppFlowy/AppFlowy"
     },
     {
       "source": "homebrew-cask",
       "platform": "macos",
       "repo": "https://github.com/Homebrew/homebrew-cask",
-      "commit": "ce0eb07ef35df3e250383300fddeb5185b5db824",
-      "retrieved_at": "2026-12-12T15:45:28.625Z",
+      "commit": "7eec4ede215887a082689f30f429173d04206677",
+      "retrieved_at": "2026-12-30T15:37:42.901Z",
       "path": "Casks/a/appflowy.rb",
       "api_url": "https://formulae.brew.sh/api/cask/appflowy.json"
     },
@@ -3304,10 +3326,10 @@
       "source": "flathub",
       "platform": "linux",
       "repo": "https://github.com/flathub/io.appflowy.AppFlowy",
-      "retrieved_at": "2026-12-16T13:18:11.225Z",
+      "retrieved_at": "2026-12-30T15:38:16.884Z",
       "path": "api/v2/appstream/io.appflowy.AppFlowy",
       "api_url": "https://flathub.org/api/v2/appstream/io.appflowy.AppFlowy",
-      "content_sha256": "4dc4b19f33cdb4ea2bc84b421b769db92c77e1dd4f5e57a078dc3937946f8266"
+      "content_sha256": "858dd9a1bd6c90b7f1725d5674e90bfec3f93ba4563c8e5cd4739449b896c502"
     }
   ],
   "flathub": {
@@ -3328,8 +3350,8 @@
     "categories": [
       "Office"
     ],
-    "download_size": 198573755,
-    "installed_size": 462610432,
+    "download_size": 210571900,
+    "installed_size": 485068288,
     "arches": [
       "x64"
     ]
