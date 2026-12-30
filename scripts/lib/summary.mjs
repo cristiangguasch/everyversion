@@ -180,7 +180,7 @@ export function summariseCask(version) {
 
 // ---------------------------------------------------------------- archives from a publisher's own feed (custom sources)
 
-const ARCHIVE_TYPE = { tar: 'Compressed tar archive (.tgz)', zip: 'ZIP archive', dmg: 'Disk image (.dmg)', exe: 'Setup program (.exe)', msi: 'Windows Installer package (.msi)', pkg: 'macOS installer package (.pkg)', swu: 'Firmware update package (.swu)', sit: 'StuffIt archive (.sit)', hqx: 'BinHex archive (.hqx)' };
+const ARCHIVE_TYPE = { tar: 'Compressed tar archive (.tgz)', zip: 'ZIP archive', dmg: 'Disk image (.dmg)', exe: 'Setup program (.exe)', nullsoft: 'NSIS setup (.exe)', msi: 'Windows Installer package (.msi)', pkg: 'macOS installer package (.pkg)', swu: 'Firmware update package (.swu)', sit: 'StuffIt archive (.sit)', hqx: 'BinHex archive (.hqx)' };
 const ARCHIVE_ARCH = { ...ARCH_LABEL, universal: 'Apple silicon and Intel' };
 
 export function summariseArchive(version) {
@@ -192,7 +192,7 @@ export function summariseArchive(version) {
   const effect = [];
   if (has('zip', 'tar')) effect.push('Archives are unpacked by you, not run as an installer program, so the download changes nothing on your computer until you extract and run what is inside');
   if (has('dmg')) effect.push('A disk image opens in Finder; the download changes nothing on your Mac until you open it and run what is inside');
-  if (has('exe')) effect.push('A setup program changes your computer when you run it, not when you download it');
+  if (has('exe', 'nullsoft')) effect.push('A setup program changes your computer when you run it, not when you download it');
   if (has('msi')) effect.push('A Windows Installer package changes your computer when you run it, not when you download it');
   if (has('pkg')) effect.push('An installer package changes your Mac when you open it and go through the installer, not when you download it');
   if (has('sit', 'hqx')) effect.push('StuffIt and BinHex files are classic Mac OS archives: they need an old Mac or a tool that can open them');
@@ -206,7 +206,9 @@ export function summariseArchive(version) {
     'Checksum',
     fromGithub.length && fromGithub.length === withSha.length
       ? withSha.length === ins.length
-        ? 'The publisher posts none; the SHA-256 shown on this page is the one GitHub computed when the file was uploaded to the release'
+        ? ins.every((i) => i.publisher_checksum_url)
+          ? 'The SHA-256 shown on this page is the one GitHub computed when the file was uploaded to the release; the publisher also posts a .sha256 file next to each download'
+          : 'The publisher posts none; the SHA-256 shown on this page is the one GitHub computed when the file was uploaded to the release'
         : 'The publisher posts none. Where a SHA-256 is shown, GitHub computed it when the file was uploaded; for the others we compute it from the file when we check it.'
       : withSha.length === ins.length && !fromCask.length
       ? 'The publisher posts a SHA-256 file next to each download, and the checksum shown on this page is taken from it'

@@ -204,12 +204,12 @@ Some apps aren't in winget-pkgs or need more than it has, so they're read from t
 - `node scripts/custom.mjs --only=ableton-live --full` reads every version again.
 - **Push** downloads are a fixed list in the config; update the URLs there when Ableton ships new firmware.
 
-### GitHub releases (OpenBoard)
+### GitHub releases (OpenBoard, BatteryHub)
 
 For apps that ship only as files on a GitHub Releases page, with no winget manifest and no Homebrew cask. The `github` adapter (`scripts/sources/github.mjs`) reads `api.github.com/repos/<repo>/releases`, 100 releases per request. Setting `GITHUB_TOKEN` (or `GH_TOKEN`) raises the API limit, but it isn't required.
 
 - **Config:** `repo` (`owner/name`) and `assets`, one rule per download: `match` (a list of file-name patterns, tried in order, so a versioned file name wins over a "latest" alias of the same file), `platform`, `architecture`, `type` and, optionally, `min_os_version` and `variant`. `tag_pattern` (default `^v?(.+)$`) turns the tag into the version, and `prerelease: true` also lists pre-releases. Drafts are never listed.
-- **Hashes:** the SHA-256 `digest` that GitHub computes for each release file on upload (shown as `checksum_source`). Files uploaded before GitHub added digests are listed with `no_checksum`, and verification computes their hash.
+- **Hashes:** the SHA-256 `digest` that GitHub computes for each release file on upload (shown as `checksum_source`). Files uploaded before GitHub added digests are listed with `no_checksum`, and verification computes their hash. When the release also has the publisher's own `<file>.sha256`, the page says so.
 - **Release notes:** the release's own text, with the Markdown markup stripped to plain text, plus its release page as the notes URL.
 - `node scripts/custom.mjs --only=<id>` re-reads one app.
 

@@ -14,6 +14,7 @@
 //
 // Hashes: the SHA-256 digest GitHub computes for every release file it stores (the API's `digest`, set on files uploaded
 // since mid-2025). A file without one is listed with no_checksum and verification computes the hash.
+// When the release also has the publisher's own "<file>.sha256", its address is kept as publisher_checksum_url, so the page says so.
 // Release notes: the release's own text, with Markdown markup reduced to plain text, and its release page as the notes URL.
 
 import { GITHUB_DIGEST } from '../lib/summary.mjs';
@@ -103,6 +104,7 @@ function versionEntry({ r, version, picked }, plat, tally) {
       const url = asset.browser_download_url;
       const sha = /^sha256:([0-9a-f]{64})$/i.exec(asset.digest || '')?.[1]?.toLowerCase();
       if (!sha) tally.noDigest++;
+      const shaFile = (r.assets || []).find((a) => a.name === `${asset.name}.sha256`);
       return {
         platform: plat,
         architecture: rule.architecture,
@@ -111,6 +113,7 @@ function versionEntry({ r, version, picked }, plat, tally) {
         host: new URL(url).hostname,
         filename: url.split('/').pop(),
         ...(sha ? { sha256: sha, checksum_source: GITHUB_DIGEST } : { no_checksum: true }),
+        ...(shaFile ? { publisher_checksum_url: shaFile.browser_download_url } : {}),
         ...(rule.min_os_version ? { min_os_version: String(rule.min_os_version) } : {}),
         ...(rule.variant ? { variant: rule.variant } : {}),
       };
