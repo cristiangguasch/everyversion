@@ -5,6 +5,7 @@
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { loadNotesEn, englishNotes, hasForeign } from './lib/notes-en.mjs';
 import { loadWhatsNew, currentWhatsNew } from './lib/whatsnew.mjs';
 import { emailOffProblems } from './lib/email-off.mjs';
 
@@ -228,6 +229,17 @@ for (const a of apps) {
     if (w && !/<p class="wn">/.test(sec)) bad(a.slug, '“What’s new” summary file exists but the section does not show it');
     if (!w && /<p class="wn">/.test(sec)) bad(a.slug, '“What’s new” summary shown without a current file');
     if (w && !readFileSync(join(DIST, a.slug, `${a.slug}.md`), 'utf8').includes(`## What’s new in ${w.version}`)) bad(a.slug, '“What’s new” summary missing from the .md twin');
+  }
+}
+// Release notes in Chinese, Japanese or Korean: shown in English, and labeled where the English is our translation
+{
+  const files = loadNotesEn();
+  for (const a of apps) {
+    const rec = JSON.parse(readFileSync(join(ROOT, 'data', 'apps', `${a.slug}.json`), 'utf8'));
+    const notes = rec.versions.map((v) => englishNotes(v, files.get(a.slug)));
+    const pages = ['index.html', `${a.slug}-old-versions.html`].map((f) => join(DIST, a.slug, f)).filter((f) => existsSync(f)).map((f) => readFileSync(f, 'utf8'));
+    if (!notes.some((n) => n.missing) && pages.some((h) => (h.match(/<div class="notes">[\s\S]*?<\/div>/g) || []).some((n) => hasForeign(n.replace(/<[^>]+>/g, '\n'))))) bad(a.slug, 'release notes are shown in another language');
+    if (notes.some((n) => n.translated_from) && !pages.some((h) => h.includes('by Everyversion.</p>'))) bad(a.slug, 'translated release notes are not labeled');
   }
 }
 // Logo.dev attribution: an app page whose own icon comes from Logo.dev must link to logo.dev in its footer, and no other page does

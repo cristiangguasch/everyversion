@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import Ajv from 'ajv';
 import { compareVersions } from './lib/version.mjs';
 import { loadFeatures, featureProblems } from './lib/features.mjs';
+import { loadNotesEn, englishNotes, notesEnProblems } from './lib/notes-en.mjs';
 import { loadWhatsNew, whatsNewProblems, currentWhatsNew } from './lib/whatsnew.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -101,6 +102,17 @@ for (const [slug, wn] of whatsNew) {
   if (rec && !currentWhatsNew(wn, rec)) stale.push(slug);
 }
 if (stale.length) console.log(`! ${stale.length} "What’s new" summaries are for an older version and are not shown: ${stale.join(', ')}`);
+
+// Release notes only in Chinese, Japanese or Korean need a translation in config/notes-en/<slug>.json. A missing or outdated
+// one is not an error (the page shows the original), but it is listed so it gets written.
+const notesEn = loadNotesEn();
+for (const [slug, file] of notesEn) for (const p of notesEnProblems(slug, file, slugs.has(slug) ? {} : undefined)) fail(`config/notes-en/${slug}.json`, p);
+const untranslated = [];
+for (const slug of slugs) {
+  const rec = JSON.parse(readFileSync(join(dir, `${slug}.json`), 'utf8'));
+  for (const v of rec.versions) if (englishNotes(v, notesEn.get(slug)).missing) untranslated.push(`${slug} ${v.platform}/${v.version}`);
+}
+if (untranslated.length) console.log(`! ${untranslated.length} release notes are not in English and have no current translation: ${untranslated.join(', ')}`);
 
 if (bad) {
   console.error(`\n${bad} problem(s) in ${files.length} files`);

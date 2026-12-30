@@ -17,6 +17,7 @@ import { statsPage } from './lib/stats-page.mjs';
 import { CASK_REPO, caskDisabledSentence } from './lib/cask.mjs';
 import { loadFeatures, featuresHtml, featuresMd, linkMentions } from './lib/features.mjs';
 import { loadWhatsNew, currentWhatsNew } from './lib/whatsnew.mjs';
+import { applyNotesEn } from './lib/notes-en.mjs';
 import { PLATFORM_PATHS } from './lib/platform-icons.mjs';
 import { aboutPage, apiPage, contactPage, legalHub, privacyPage, termsPage, cookiesPage, disclaimerPage, contentPage, securityPage, AUTHOR, AUTHOR_ID, PERSON } from './lib/pages.mjs';
 import { isFullyChecked } from './lib/verification.mjs';
@@ -957,13 +958,14 @@ ${caveats.map((p) => `<p class="pin">Homebrew note shown after install: ${esc(tr
   const notesLink = (v, notes) => {
     const url = v.release_notes_url || changelog;
     if (!url) return '';
-    const label = v.release_notes ? `Full notes on ${hostOf(url)}` : v.release_notes_url ? `Notes for ${v.version} on ${hostOf(url)}` : `${whose} changelog on ${hostOf(url)}`;
+    const label = v.release_notes_translated_from ? `Original notes on ${hostOf(url)}` : v.release_notes ? `Full notes on ${hostOf(url)}` : v.release_notes_url ? `Notes for ${v.version} on ${hostOf(url)}` : `${whose} changelog on ${hostOf(url)}`;
     return `<p class="pin">${notes?.cut ? 'Shortened here. ' : ''}${link(url, label)}</p>`;
   };
+  const translatedLine = (v) => (v.release_notes_translated_from ? `<p class="pin">${v.release_notes_partly_translated ? 'Partly translated' : 'Translated'} from ${esc(v.release_notes_translated_from)} by Everyversion.</p>` : '');
   // Shown only when there is something to show; otherwise the block is omitted.
   const notesBlock = (v) => {
     const notes = v.release_notes ? notesHtml(v.release_notes, 1500) : null;
-    const parts = [notes?.html, notesLink(v, notes)].filter(Boolean);
+    const parts = [notes && translatedLine(v), notes?.html, notesLink(v, notes)].filter(Boolean);
     return parts.length ? `<h4>${v.release_notes || v.release_notes_url ? `What changed in ${esc(v.version)}` : 'Release notes'}</h4>\n${parts.join('\n')}` : '';
   };
 
@@ -992,7 +994,7 @@ ${caveats.map((p) => `<p class="pin">Homebrew note shown after install: ${esc(tr
     return `<section id="changelog" aria-labelledby="h-changelog">
 <h2 id="h-changelog">What’s new in ${esc(rec.name)} ${esc(v.version)}${shown ? ` <span class="sub"><time datetime="${esc(iso)}">${esc(shown)}</time></span>` : ''}</h2>
 ${otherLine}
-${wn ? `<p class="wn">${withCode(wn.summary)}</p>` : notes ? `<p class="pin">From ${esc(whose)} release notes:</p>\n${notes.html}` : ''}
+${wn ? `<p class="wn">${withCode(wn.summary)}</p>` : notes ? `<p class="pin">From ${esc(whose)} release notes:</p>\n${translatedLine(v)}${notes.html}` : ''}
 ${wn ? ((u2) => (u2 ? `<p class="pin">${link(u2, `Full notes on ${hostOf(u2)}`)}</p>` : ''))(wn.source || v.release_notes_url || changelog) : notesLink(v, notes)}
 ${olderLine}
 </section>`;
@@ -1803,7 +1805,7 @@ ${body.slice(body.indexOf('<script>\ndocument.addEventListener'))}`;
         ...sortInstallers(mergeSameFile(v.installers)).map((i) => `- ${i.variant ? `${i.variant}, ` : ''}${(i.archs || [i.architecture]).join(', ')} ${i.type}${(i.scopes || (i.scope ? [i.scope] : [])).length ? ` (${(i.scopes || [i.scope]).join(' or ')})` : ''}${localeLabel(i) && i.locales?.length > 1 ? ` [${localeLabel(i)}]` : ''}${i.version ? ` [version ${i.version}]` : ''}: ${i.filename}\n  - url: ${i.url}${deadOf(i) ? ` (UNAVAILABLE: HTTP ${deadOf(i).status} on ${deadOf(i).checked}; the download button is disabled)` : ''}\n  - sha256: ${i.sha256 || (ownSha(rec.slug, i) ? `${ownSha(rec.slug, i)} (computed by us; the source lists none)` : 'not provided by upstream')}${i.sha256 || ownSha(rec.slug, i) ? `\n  - malware check: ${malwareText(i.sha256 || ownSha(rec.slug, i))}` : ''}`),
         ...((ch) => (ch ? [`Changes from ${ch.prev}: ${ch.items.map((x) => x.text).join(' ')}`] : []))(changesOf[p].get(v.version)),
         ...eventsFor(p, v).map((e) => `Integrity: ${eventText(e, true)}`),
-        v.release_notes ? `Release notes: ${v.release_notes.replace(/\s+/g, ' ').trim()}` : v.release_notes_url ? `Release notes: ${v.release_notes_url}` : '',
+        v.release_notes ? `Release notes${v.release_notes_translated_from ? ` (${v.release_notes_partly_translated ? 'partly ' : ''}translated from ${v.release_notes_translated_from} by Everyversion)` : ''}: ${v.release_notes.replace(/\s+/g, ' ').trim()}` : v.release_notes_url ? `Release notes: ${v.release_notes_url}` : '',
         '',
         pinCmd(rec, v) && p === 'windows' ? `Pin: \`${pinCmd(rec, v)}\`` : installCmd(rec, p) ? `Install: \`${installCmd(rec, p)}\`` : '',
         '',
@@ -2218,6 +2220,7 @@ function main() {
     .filter((f) => f.endsWith('.json'))
     .map((f) => JSON.parse(readFileSync(join(ROOT, 'data', 'apps', f), 'utf8')))
     .sort((a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }));
+  applyNotesEn(recs); // Chinese release notes are shown in English (scripts/lib/notes-en.mjs)
   mergeVerification(recs);
   RECS_BY_SLUG = new Map(recs.map((r) => [r.slug, r]));
   PUB_GROUPS = new Map();

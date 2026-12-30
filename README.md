@@ -293,6 +293,23 @@ Rules:
 
 A summary is tied to `platform` and `version`. When the app's latest version on that platform changes, the page stops showing it until the file is rewritten. `npm run validate` checks each file and lists the stale ones, and `npm run check` checks that each current summary appears on the page and in the `.md` file. The code is in `scripts/lib/whatsnew.mjs`.
 
+### Translated release notes
+
+Some publishers write their release notes in Chinese, or in Chinese and English together. `data/apps/<slug>.json` keeps the original text, and the build shows English (`scripts/lib/notes-en.mjs`):
+
+- **Notes in two languages:** only the publisher's own English part is shown. This is automatic.
+- **Notes only in Chinese, Japanese or Korean:** our translation from `config/notes-en/<slug>.json` is shown, with the line "Translated from Chinese by Everyversion" and a link to the original.
+- **Single foreign lines in English notes:** `phrases` in the same file, labeled "Partly translated". Names of people and languages stay as they are.
+- **No translation yet:** the page shows the original, and `npm run validate` lists the version.
+
+```
+{ "slug", "language": "Chinese" | "Japanese" | "Korean", "reviewed": "YYYY-MM-DD",
+  "notes": { "<platform>/<version>": { "source_hash": "…", "text": "the whole note in English, same lines and order" } },
+  "phrases": { "<text in the original>": "<English>" } }          "notes", "phrases" or both
+```
+
+`source_hash` is `noteHash()` of the original text. When the publisher edits a note, the hash no longer matches, the translation is not shown, and `npm run validate` lists the version again. Translate faithfully: add nothing, leave nothing out, and keep issue numbers, names and links.
+
 ### App icons
 
 Each app page shows the app's own icon, kept in `data/icons/<slug>.<ext>`, with where it came from in `data/icons.json`. The first source that has one wins:

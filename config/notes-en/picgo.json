@@ -1,0 +1,95 @@
+{
+  "slug": "picgo",
+  "language": "Chinese",
+  "reviewed": "2026-12-30",
+  "notes": {
+    "windows/2.3.1": {
+      "source_hash": "287cfd4bb8090db1",
+      "text": "Features\n- New: a macOS arm64 build. On an Intel Mac, download the x64 version. Details: #654\n- New: the rename window now uses the original file name when you click Cancel, see #791\n- New: a \"Use built-in clipboard upload\" option, which can replace the earlier script-based way of reading the clipboard. If you have trouble uploading from the clipboard, such as leftover processes, consider turning it on. See #756, #732\n- New: multiple languages. PicGo currently supports Simplified Chinese, Traditional Chinese and English. To add more languages, see PicGo's internationalization docs and this PR. Thanks to @NeiL978 for the Traditional Chinese support\n- New: uploading images from the clipboard under Wayland on Linux, see #854, thanks to @zhullyb\n- New: a URL suffix parameter for Tencent Cloud COS links, see #865\n- New: PicGo-Server supports OPTIONS requests, to allow CORS. Thanks to @iamlongalong, see #939\n- New: log file size control. Log files are now kept to 10 MB; when the next write would go over 10 MB, the file is deleted and created again, so logs no longer reach alarming sizes in extreme cases. Set it under \"PicGo Settings\" - \"Set log file\". See #935\n- New: download links hosted on Tencent Cloud COS, for fast downloads in China. The links are below.\n- New: an \"Open main window\" button in the macOS menu bar window, so you no longer need the right-click menu.\n- New: full i18n multi-language support, see #956\n- New: uploading from the command line accepts image URLs, for example ./PicGo.exe upload https://xxx.com/yyy.jpg\n- New: a backup upload domain option for the sm.ms image host. Because the original sm.ms API is blocked by the GFW, the service provides smms.app as a backup upload domain; if sm.ms uploads fail, try changing the upload domain to smms.app. See #963\n- New: the ability to deliver notifications remotely\n- New: $extName in custom link formats stands for the file extension, see #1000\n- Update: PicGo's underlying upload library moved from request to axios. In theory this is compatible with older plugins; if a plugin is not compatible, its developer can refer to the PicGo-Core issue to adapt it\n- Update: (guiApi) galleryDB has a new overwrite method for overwriting the gallery list. For now, see PicGo/Store for documentation\n- Update: Electron went from version 6 to 16. If PicGo does not open after updating, a plugin may be incompatible with the new Electron version. Before updating, check whether you have plugins such as watermark or compress installed and, if so, uninstall them.\nBug Fixes\n- Fix: uploading an image from the clipboard hung on some Linux systems, see #824, #524, thanks to @Wave-SYJ\n- Fix: the Electron mirror link in the docs, see #849, thanks to @SadPencil @YunchaoZheng @zhullyb\n- Fix: uploads to some Qiniu Cloud regions failed, see #863\n- Fix: writing the error log could loop forever in some cases, see #845\n- Fix: image links could not be copied on the gallery page, see #901\n- Fix: writing the gallery file could fail in some extreme cases, see #806\n- Fix: on a fresh install of the macOS M1 version, PicGo might not open, or right-clicking the menu bar icon showed no menu, see #883\n- Fix: importing a local plugin could leave the plugin page loading forever in some cases\n- Fix: saved plugin settings were not written to the local file. See #943\n- Fix: the update check logic in beta versions. See this commit\n- Fix: the configuration file was lost when writing it failed, see #945\n- Fix: a bug when uploading clipboard images from the macOS menu bar window, see #961\n- Fix: Tencent Cloud COS uploads failed in some cases when the image name had special characters\n- Fix: picgo-gui-local.log grew very large in some cases, see #995\n- Fix: beta.6 could not upload images by URL, see #988\n- Fix: the macOS menu bar icon stayed white on light wallpapers, see #970\n- Fix: links with Chinese and other special characters were not fully encoded\n- Fix: URLs were over-encoded after uploading and when copying the image host URL, see #996\n- Fix: the Upyun URL suffix should not have been a required field, see #1002\nEnhancements\n- Improved: the settings page UI\n- Improved: more PicGo-Server upload logs, to help with troubleshooting. See #862\n- Improved: after upgrading from an older version, gallery data that has already been migrated is not migrated again (the uploaded field in the configuration file is no longer read)\n- Improved: spaces before and after settings are removed when they are saved to the configuration file, see #873\n- Improved: the privacy agreement now appears at the first upload instead of at startup.\n- Improved: the look of the macOS menu bar icon on macOS 11 and later. See #776\n- Improved: upload error logs, with clearer error messages\n- Improved: a high-resolution macOS menu bar icon\nOther\n- Electron went from version 6 to 16. If PicGo does not open after updating, a plugin may be incompatible with the new Electron version. Before updating, check whether you have plugins such as watermark or compress installed and, if so, uninstall them. To uninstall a plugin by hand: go to the folder with PicGo's configuration file (see the docs) and enter npm uninstall picgo-plugin-xxx. To uninstall all of them, delete the node_modules folder, package.json and package-lock.json in that folder. Then restart PicGo.\n- macOS users, especially on M1: if PicGo will not open after downloading, be sure to read the last item in the FAQ.\n- PicGo-Core is updated to v1.5.0. Plugin developers should note the changes to ctx.request; see the docs."
+    },
+    "windows/2.2.1": {
+      "source_hash": "ab88ab7de0a6ecb3",
+      "text": "Bug Fixes\n- Fixed PicGo-Server sometimes never being able to start\n- Fixed images on the gallery page that could not be deleted with the icon, see #382"
+    },
+    "windows/2.2.0": {
+      "source_hash": "26c8ddc28175cd0a",
+      "text": "Features\n- Added a keyboard shortcut system. Click \"PicGo Settings - Edit shortcuts\" to see it; each shortcut can be turned on or off. Plugins can now register shortcuts too. See the docs.\n- Added PicGo-Server, which uploads images received through HTTP requests. Turn it on or off and configure it under \"PicGo - Set up Server\". See the advanced tips in the docs.\n- Added a suffix option for Alibaba Cloud OSS. See the issue.\n- The image hosts you can choose are now linked to \"Image hosts to show\": only visible ones can be selected. See the issue.\n- Added an alias option to plugin config, used to show a setting's alias (instead of its name value) in PicGo's graphical settings. See the commit.\nBug Fixes\n- On macOS in dark mode, the menu bar icon could not be seen while dragging a file to upload. See the issue.\n- Upgraded PicGo-Core, which fixes an error when uploading clipboard images on macOS with an external display. See the issue.\nImprovements\n- Upgraded Electron to 6.1.7, for better performance.\n- Moved the underlying setup from electron-vue to vue-cli-plugin-electron-builder, for faster builds.\n- Moved the code from JS to TS throughout, which reduces errors during development.\n- Improved the underlying architecture; the new version uses less memory than older ones."
+    },
+    "windows/2.1.2": {
+      "source_hash": "733778593193c40e",
+      "text": "Features\n- Custom link formats can now use $fileName for the file name. See #173\nBug Fixes\n- Fixed the settings page not showing after an error in setting the log level, see #237\n- Fixed the mini window not showing on Linux, see #239"
+    },
+    "windows/2.1.1": {
+      "source_hash": "c74b1df022cae03b",
+      "text": "Bug Fixes\n- Fixed images that could not be uploaded by dragging them to the main window in v2.1.0, see #236"
+    },
+    "windows/2.1.0": {
+      "source_hash": "307d1af58d73c5d8",
+      "text": "✨ Features\n- When starting with Windows or Linux, PicGo no longer shows the floating ball and starts silently instead. Windows users can find the PicGo icon in the notification area at the bottom right of the taskbar.\n- Added a software log. The log file, picgo.log, is in the same folder as PicGo's configuration file and helps track down errors.\n- Added support for uploading images by calling PicGo from the command line. macOS and Windows are called differently, and Linux is untested. PicGo now fits better with your automation tools.\n- On macOS, upload with /Applications/PicGo.app/Contents/MacOS/PicGo upload.\n- On Windows, upload with <your PicGo install path>\\PicGo.exe upload.\n- To upload specific image files, add their paths after the upload command, for example <your PicGo install path>\\PicGo.exe upload xxx.jpg. Separate several images with spaces.\n- With no image file after the upload command, the image on the clipboard is uploaded.\n- Because command-line calls are supported, macOS and Windows support uploading from the right-click menu by default. The menu is created automatically after installing 2.1.0.\n- guiApi improvement: MessageBox support. Documentation is being updated.\n- The remove event can call guiApi. Documentation is being updated.\n- Updated PicGo-Core to v1.3.5.\n🐛 Bug Fixes\n- Fixed clipboard image uploads failing on macOS, see #199\n- The Qiniu Cloud region is now typed in instead of picked from a list, see #230\n- Changed the image style on the gallery page, for much better performance. See #175"
+    },
+    "windows/2.0.5": {
+      "source_hash": "15f6f6caec13aa84",
+      "text": "- Fix: on Windows 10, images with a Chinese file name or path could not be copied for \"Clipboard upload\" or \"Shortcut upload\"\n- Fix: on systems older than Windows 10, image content (or screenshots) could not be copied for \"Clipboard upload\" or \"Shortcut upload\""
+    },
+    "windows/2.0.4": {
+      "source_hash": "57a146cc1ff6b330",
+      "text": "Features\n- Added a button to the upload page for quickly switching image hosts\n- On Windows and Linux you can now copy an image file in the system and upload it with \"Clipboard upload\", instead of having to open the image and copy its content as before. Note that the file name cannot be in Chinese, or the upload will fail.\nBug Fixes\n- Fixed \"Clipboard upload\" failing on macOS after copying an image file directly. See this issue."
+    },
+    "windows/2.0.3": {
+      "source_hash": "4a6773aedada4834",
+      "text": "Features\n- Added a list of officially featured plugins to the plugin settings page, to make them easy to find.\nBug Fixes\n- Fixed the gallery page rendering again each time it was opened. It now renders only the first time and uses the cache after that. See this issue.\n- Fixed clipboard images that could not be uploaded from the macOS menu bar window. See this issue."
+    },
+    "windows/2.0.2": {
+      "source_hash": "888b8997d7cab462",
+      "text": "Features\n- Added a \"Restart app\" button to the menu bar and to the mini window's right-click menu\n- The mini window no longer appears on the Windows taskbar\n- The macOS menu bar menu icon is now high resolution\n- Added rounded corners to the main icon\nBug Fixes\n- guiMenu now checks its parameters correctly. See this issue\n- The option to keep the mini window on top now works correctly. See this issue\n- The Custom copy link format now works correctly; in 2.0.0 it could only copy $url\n- The Imgur proxy setting now works; it had no effect in 2.0.0"
+    },
+    "windows/2.0.1": {
+      "source_hash": "cda5bea3f0ef08c5",
+      "text": "Features\n- Added a showNotification method to guiApi, for showing system notifications.\nBug Fixes\n- Fixed the settings of gui plugins; see the docs for details."
+    },
+    "windows/2.0.0": {
+      "source_hash": "1024f9368716aa0e",
+      "text": "Bug Fixes\n- Fix: the detailed window opened in the wrong position on macOS with several screens.\n- Fix: several images uploaded together were given the same new name.\n- Fix: dragging an image to the app opened the image inside the app.\n- Fix: the rename window appeared only in the center of the screen instead of following the main window."
+    },
+    "windows/1.6.2": {
+      "source_hash": "13324139c5636257",
+      "text": "Features\n- The gallery page refreshes automatically after an image is uploaded\nBug Fixes\n- Fix: the image type was empty after uploading to the SM.MS image host. (Images uploaded to SM.MS before this will have no type.)\n- Fix: on Windows, the image shown in the notification did not change after a successful upload."
+    },
+    "windows/1.6.1": {
+      "source_hash": "3c230b17aa136fe9",
+      "text": "Features\n- Links can be copied in bulk on the gallery page\nBug Fixes\n- Fixed the wrong mime-type for images uploaded to Alibaba Cloud OSS.\n- Fixed the mini window growing endlessly when clicked and held on high-DPI Windows screens.\n- Fixed image links that could not be copied, right after first start, with the gallery's copy button or from images in the macOS menu bar window."
+    },
+    "windows/1.6.0": {
+      "source_hash": "ef39e78b427dd76f",
+      "text": "Features\n- Support for Alibaba Cloud OSS\n- Support for Imgur (uploading probably needs a proxy)\n- Support for Linux (AppImage format, tested only on Ubuntu 16.04)\n- Drag-and-drop uploads with the mini window on Windows and Linux\n- Filtering and bulk deletion in the gallery\n- Lazy loading of gallery images\nBug Fixes\n- Fixed some bugs with uploading Chinese file names\n- Fixed the progress bar not moving when a Tencent Cloud COS upload fails\n- Fixed the menu not updating after choosing the default image host\n- Fixed a window scroll bar bug on Linux\nImprovements\n- Changed the scroll bar style of the menu bar window on macOS"
+    },
+    "windows/1.5.1": {
+      "source_hash": "11bf0b6b0a2ac0ec",
+      "text": "Features\n- Support for custom domains with the GitHub image host\n- Upload notifications\n- Added automatic time stamp naming\n- Added a button to check for updates\n- Support for the SM.MS image host\nBug Fixes\n- Fixed only the first $url being replaced when a custom link format had several\n- Fixed Tencent Cloud COS not supporting Chinese file names\nImprovements\n- Removed the icons in front of the image hosts in the left menu. (Preparation for plugin support in version 2.0.)\n- Improved how the image host list is generated. (Preparation for plugin support in version 2.0.)"
+    },
+    "windows/1.5.0": {
+      "source_hash": "8403622b9db4df7d",
+      "text": "Features\n- Support for Tencent Cloud COS v5. See the wiki for how to set it up\n- Support for GitHub as an image host. See the wiki for how to set it up\n- A brand-new settings page\n- Image information can be edited in the gallery\n- Files can be renamed before uploading\n- You can see which image host is in use\n- Image hosts can be shown or hidden\n- You can choose whether PicGo starts when you log in\nBug Fixes\n- Fixed the macOS menu bar icon not accepting dragged files for upload\n- Fixed a bug that caused a memory leak"
+    },
+    "windows/1.4.3": {
+      "source_hash": "f2e4460274869911",
+      "text": "Bug Fixes\n- Fixed file names getting an extra \"undefined\" prefix when no path was set for Qiniu Cloud storage"
+    },
+    "windows/1.4.2": {
+      "source_hash": "46757862b11cbc73",
+      "text": "Features\n- Custom upload paths for the Qiniu Cloud image host\n- Custom upload paths for the Upyun image host\n- Custom domains for Tencent Cloud COS\n- Links copied from the Weibo image host can end with the file extension; .jpg and .gif are supported for now\n- Added a custom URL copy format, set in the options at the bottom left of the main window\nImprovements\n- The default upload file name format is now YYYYMMDDHHmmss + extension\n- Improved the look of the scroll bar"
+    },
+    "windows/1.4.1": {
+      "source_hash": "5f9f28ce9ac81a1e",
+      "text": "Bug Fixes\n- Fixed the upload shortcut not working in v1.4.0 when the main window is closed."
+    },
+    "windows/1.3.2": {
+      "source_hash": "53dc2dba3d22bbc3",
+      "text": "Features\n- Added a cookie upload mode for the Weibo image host; see the wiki for how to use it. Thanks to @J3n5en"
+    },
+    "windows/1.3.1": {
+      "source_hash": "6959b872035901e6",
+      "text": "Features\n- New: Windows support! Download the exe installer from the release page\n- New: a switch for the update assistant"
+    }
+  }
+}
