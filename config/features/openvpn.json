@@ -1,0 +1,77 @@
+{
+  "slug": "openvpn",
+  "reviewed": "2026-12-31",
+  "best_for": "Windows users who were given an .ovpn file and want the open-source client, and administrators who want to run their own VPN server without buying a commercial product.",
+  "description": "OpenVPN is the open-source VPN program behind the OpenVPN protocol, published by OpenVPN Inc. and its community. This is the community edition for Windows, which comes with a small tray program called OpenVPN GUI.\n\nEach connection file you add shows up as its own entry in the tray menu, where you connect and disconnect with a click. The program asks for your passphrase when a key needs one, and it can run your own batch files before connecting, after connecting and before disconnecting, for example to map network drives. The same program can also act as the server that other computers connect to.",
+  "points": [
+    {
+      "title": "Not the same app as OpenVPN Connect",
+      "text": "OpenVPN Connect is the company's own client app, and the one it recommends for its commercial Access Server. The community edition is a separate, open-source project with its own Windows client. OpenVPN GUI can also import Access Server profiles, and it can hold connections to several servers at once if their routes do not clash."
+    },
+    {
+      "title": "It does not include a VPN service",
+      "text": "You need a server to connect to. An employer or VPN provider can give you an .ovpn file, or you can set up a server yourself. That second route means creating certificates and editing text configuration files, and the project has a long guide for it."
+    },
+    {
+      "title": "Daily use needs no administrator rights",
+      "text": "Installing is machine-wide, but OpenVPN GUI then runs as a normal user with the help of a background service. If you are not an administrator and start a profile from your own folder, Windows asks for administrator approval to add you to the OpenVPN Administrators group."
+    },
+    {
+      "title": "Connect before you sign in to Windows",
+      "text": "Start Before Logon puts VPN connections on the Windows sign-in screen. It is off by default, and only profiles that the OpenVPN service starts from the `config-auto` folder appear there."
+    },
+    {
+      "title": "Old setups can break on 2.7",
+      "text": "Version 2.7 turns off static key mode unless you add an override option, drops the wintun driver and never compresses data it sends. Check old configuration files before you move up from 2.6."
+    },
+    {
+      "title": "Windows 10 or later, on three processor types",
+      "text": "The MSI packages cover x64, x86 and Arm64, and Windows Server editions are supported too. The Windows listing keeps 46 versions, from 2.5.0 on."
+    },
+    {
+      "title": "How to read the version number",
+      "text": "The listing joins the release and installer numbers, so 2.7.1001 is OpenVPN 2.7.10 with installer I001."
+    },
+    {
+      "title": "Mac and Linux are handled elsewhere",
+      "text": "The community download page has installers for Windows only. It points Mac users to Tunnelblick and lists a separate OpenVPN 3 client for Linux."
+    }
+  ],
+  "links": [
+    "openvpn-connect"
+  ],
+  "sources": [
+    {
+      "label": "OpenVPN community edition",
+      "url": "https://openvpn.net/community/"
+    },
+    {
+      "label": "OpenVPN GUI README",
+      "url": "https://github.com/OpenVPN/openvpn-gui"
+    },
+    {
+      "label": "Connecting from Windows to Access Server",
+      "url": "https://openvpn.net/as-docs/windows/"
+    },
+    {
+      "label": "Community how-to",
+      "url": "https://openvpn.net/community-docs/how-to/"
+    },
+    {
+      "label": "Installing OpenVPN",
+      "url": "https://openvpn.net/community-docs/installing-openvpn/"
+    },
+    {
+      "label": "OpenVPN 2.7 changes",
+      "url": "https://github.com/OpenVPN/openvpn/blob/v2.7.0/Changes.rst"
+    },
+    {
+      "label": "OpenVPN 2.7.10 release",
+      "url": "https://github.com/OpenVPN/openvpn/releases/tag/v2.7.10"
+    },
+    {
+      "label": "OpenVPN Connect user guide",
+      "url": "https://openvpn.net/connect-docs/user-guide/"
+    }
+  ]
+}

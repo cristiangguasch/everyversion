@@ -1,0 +1,3814 @@
+{
+  "schema_version": 2,
+  "slug": "openvpn",
+  "name": "OpenVPN",
+  "publisher": "OpenVPN, Inc.",
+  "author": "OpenVPN, Inc.",
+  "ids": {
+    "winget": "OpenVPNTechnologies.OpenVPN",
+    "moniker": "openvpn"
+  },
+  "platforms": [
+    "windows"
+  ],
+  "summary": "Create secure VPN connections over the internet with this VPN software.",
+  "description": "OpenVPN provides flexible VPN solutions to secure your data communications, whether it's for Internet privacy, remote access for employees, securing IoT, or for networking Cloud data centers.",
+  "tags": [
+    "network",
+    "open-vpn",
+    "virtual-private-network",
+    "virtualprivatenetwork",
+    "vpn"
+  ],
+  "locale": "en-US",
+  "urls": {
+    "homepage": "https://openvpn.net/community/",
+    "publisher": "https://openvpn.net/",
+    "support": "https://support.openvpn.com/",
+    "privacy": "https://openvpn.net/privacy-policy/",
+    "release_notes": "https://github.com/OpenVPN/openvpn/releases/tag/v2.7.10",
+    "documentation": [
+      {
+        "label": "Community Resources",
+        "url": "https://openvpn.net/community-resources/"
+      }
+    ]
+  },
+  "license": {
+    "name": "GPL-2.0-only",
+    "url": "https://github.com/OpenVPN/openvpn/blob/master/COPYING",
+    "spdx": "GPL-2.0-only",
+    "copyright": "© 2002-2026 OpenVPN Inc <sales@openvpn.net>",
+    "copyright_url": "https://openvpn.net/legal/"
+  },
+  "pricing": {
+    "status": "open-source",
+    "source": "derived-from-license"
+  },
+  "latest_versions": {
+    "windows": "2.7.1001"
+  },
+  "last_updated": "2026-12-02",
+  "versions_total": {
+    "windows": 46
+  },
+  "versions": [
+    {
+      "platform": "windows",
+      "version": "2.7.1001",
+      "release_date": "2026-12-02",
+      "release_notes": "Security fixes\n- avoid crash bug on sufficiently-malformed incoming UDP packets\n  (CVE-2026-142094). Those could be sent from hosts on the same\n  link as an OpenVPN server, or by authenticated TAP VPN clients\n  through the tunnel.\n  (Issue found & fix provided by Razvan Cojocaru)\n- avoid CPU starvation bug in TLS handshake on mbedTLS builds when\n  receiving oversized certificates (CVE-2026-135412).\n  (Issue reported by Arturs Parker and Jim Biniyaz, ResilientX Security,\n  tracked in Github: OpenVPN/openvpn-private-issues#187)\n- harden DNS config mechanism (--dns-updown + runner) on Non-Windows-\n  Platforms mechanisms against abuse (CVE-2026-142125)\n  (Issue reported by a number of security researchers:\n  Paul Jenkins,\n  Deri Haerudi,\n  Bhabani Sankar Das)\nBug fixes\n- multi: don't let compression corrupt queued broadcast packets\n  Some compression modes modified the outgoing packet in-place, and\n  for multicast packets that meant \"after the first outgoing send,\n  all further packets were broken\" (GH OpenVPN/openvpn#461)\n- tapctl: don't crash on missing or oversized argument to --hwid\n- dco: fix handling of \"status\" command on the management-interface\n  during a reconnect with no active c2.tls_multi. In some circumstances\n  it would just return \"nothing\" (confusing management clients), in\n  other circumstances it could trigger an ASSERT() in dco_freebsd.c,\n  or a NULL-pointer crash in dco_linux.c (GH OpenVPN/openvpn#1146).\n- clinat: locate the TCP/UDP header via the IP header length\n  (fixing client-nat for IP packets with IP options set)\n- win32: options: let the interactive service add routes again\n  Up to 2.7.8, openvpn.exe would ignore --route-method <anything> when\n  being run from service, so it did no harm. With 2.7.9, argument\n  ordering was changed, leading to client connection failures if\n  --route-method is in the config (GH OpenVPN/openvpn#1151)\n- socket_util: check the address family in addrlist_match()\n  This could lead to a stack over-read in certain conditions, but\n  no malicious effects could be achieved.\n- ssl_openssl: don't log inline CRL contents\n  An inline <crl-verify> config would log the wrong string, ending up\n  with the full CRL in the log, not just the name / <<inline>> tag\n- route: initialize the table of block-local routes\n  Such routes could end up in a non-default routing table on Linux with\n  SITNL.\nUser-visible Changes / New features\n- incoming certificates with a serial number that is longer than 40 bytes\n  are now always rejected (CVE-2026-135412 fix, see above) - this is unlikely to have\n  negative effects, as RFC5280 forbids \"more than 20\" already.\n- implement multi-line responses for pkcs11-id commands, bringing those\n  in line with the normal command/response/status protocol. Only activated\n  for management-clients that use \"version 7\" management.\n- multi: raise the open files limit for --max-clients\n  On a TCP server that has a --max-clients setting above the number of\n  allowed file descriptors (one FD needed per client), at some point\n  FDs would run out and accept() starts to fail. This change checks the\n  limits set and tries raising the system limit. If that's not possible,\n  clearly log the problem. (GH OpenVPN/openvpn#1148)\n- ssl_verify: remove script temp files on all exit paths\n- manage: fix \"cr-response\" typo in unsupported command error\n- sitnl: clear inet_address_t locals with CLEAR()\n  (zero-initializing unions in C with \"union x = {0}\" will not clear the\n  full memory, just the first member, leading to issues with IPv6 routes)\n- reflect_filter: initialise warning_displayed in the rate limiter\n- comp: use the wire byte when escaping v2 uncompressed packets\n  This would lead to broken packets starting with 0x50 on stub-v2\n  and lz4-v2 compression (triggerable in TAP mode with MAC destinations\n  starting with 0x50)\nFull Changelog: https://github.com/OpenVPN/openvpn/compare/v2.7.9...v2.7.10",
+      "release_notes_url": "https://github.com/OpenVPN/openvpn/releases/tag/v2.7.10",
+      "manifest_version": "1.28.0",
+      "manifest_dir": "manifests/o/OpenVPNTechnologies/OpenVPN/2.7.1001",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.7.10-I001-x86.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.7.10-I001-x86.msi",
+          "sha256": "9cd953ebae5358b5c5f2b19bf5aaedfd369a96da0861e5b472310e0ca43e9b2f",
+          "product_code": "{076142F8-FC05-4567-B85D-064A32E6745E}",
+          "switches": {
+            "install_location": "PRODUCTDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "ovpn"
+          ],
+          "commands": [
+            "openvpn"
+          ],
+          "apps_and_features": [
+            {
+              "upgrade_code": "{1195A47B-A37A-4055-9D34-B7A691F7E97B}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.7.10-I001-amd64.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.7.10-I001-amd64.msi",
+          "sha256": "77b20c83628280422ca04d8979ff61e5871592283231b258eec63afd1e8f3bc3",
+          "product_code": "{076142F8-FC05-4567-B85D-064A32E6745E}",
+          "switches": {
+            "install_location": "PRODUCTDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "ovpn"
+          ],
+          "commands": [
+            "openvpn"
+          ],
+          "apps_and_features": [
+            {
+              "upgrade_code": "{461BDF86-D389-4471-BF36-99806B64C127}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.7.10-I001-arm64.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.7.10-I001-arm64.msi",
+          "sha256": "07c8aa83d9c0d682b23ec4e5b3e3aa1ca71759b17eef54ea786b21ba95131926",
+          "product_code": "{076142F8-FC05-4567-B85D-064A32E6745E}",
+          "switches": {
+            "install_location": "PRODUCTDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "ovpn"
+          ],
+          "commands": [
+            "openvpn"
+          ],
+          "apps_and_features": [
+            {
+              "upgrade_code": "{1E8C4DDC-9E93-4AE2-9495-DF86821EAA3A}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2.7.902",
+      "release_date": "2026-11-12",
+      "release_notes": "Security fixes\n- win32: restrict loading plugin dependencies (DLLs) to plugin, app\n  and system directories.\n- win32: run openvpn.exe from the interactive service at \"high integrity\n  level\", that is, process memory of openvpn.exe and all its threads are\n  protected from tampering. Signals/Events are still permitted.\n- win32: openvpnserv: strictly filter user-defined environment variables\n  before passing to openvpn.exe (CVE-2026-121720)\n  (Issue found by @refiaa, tracked in\n  Github: OpenVPN/openvpn-private-issues#186)\n- win32: openvpnserv: make validation of openvpn command line more robust\n  to invalid-quoting attacks (CVE-2026-115342)\n- win32: openvpn.exe: change parsing of commandline to use the same\n  function that the interactive service uses (CommandLineToArgvW())\n  (CVE-2026-115342)\n  (Issues found by Heiko Hund, tracked in\n  Github: OpenVPN/openvpn-private-issues#184)\nBug fixes\n- Username/Password parsing from --auth-user-pass file (or inline)\n  left parts of overlong usernames in the password field. Fix.\n  (GH OpenVPN/openvpn#1140)\n- win32: openvpnserv: fix memory leak for security descriptors\n- win32: repair logging of errors in Windows tun_read_queue()\n- win32: avoid accessing uninitialized structure data if GetInterfaceInfo()\n  or GetPerAdapterInfo() fail\n- win32: openvpnserv: avoid double free() if GetTokenInformation() fails\n- win32: openvpnserv: avoid potential format-string issue on registry defaults\n- win32: openvpnserv: repair error reporting on RegGetValueA() failures\n  inside GetItfDnsServersV4()\n- win32: openvpnserv: fix inet_ntop() return code check in\n  GetItfDnsServersV6(), making it ignore DHCP-provided DNS servers.\n- route: repair printing of ROUTE_GATEWAY/ROUTE6_GATEWAY info - the actual gateway handling was correct, just not\n  printing anything anymore.\n- config: check_file_access: fix --extra-certs access check\n- win32: tun: free gc arena in windows_set_mtu() (mem leak in error path)\n- route: close socket in Haiku get_default_gateway() (FD leak)\n- win32: openvpnserv: skip conversion of empty domain names\n- win32: cmake+mingw: don't prefix the event message DLL with lib\n  (it was building 'libopenvpnservmsg.dll' instead of 'openvpnservmsg.dll')\n- win32: pass the buffer size in bytes to get_openvpn_reg_value()\n- PUSH_UPDATE server: free temporary options after sending message (memleak)\nUser-visible Changes\n- Linux: set IFF_BACKPRESSURE on Linux (if available)\n  This helps the kernel tun/tap to apply proper prioritization (qdisc etc)\n  to incoming packets if userspace is slow to process them. Without the\n  flag, the kernel would just drop everything.\n- Management/GUI: Optionally indicate username in >PASSWORD '<UP_TYPE>' prompts\n  If an openvpn config has a username set but no password, and OpenVPN\n  wants to prompt for the password, the GUI could not see the username\n  today and prompted for both. With this change, OpenVPN sends a hint to\n  the management interface, so a GUI can pre-fill the username field, or\n  only prompt for the password.\n  This is only done if the management interface client announces\n  support for it (compatibility level >= 6).\nCode improvements/general hardening\n- crypto_epoch: wipe key material with secure_memzero()\n- do not look up \"none\" cipher in OpenSSL - this avoids leaving an \"error\"\n  on the OpenSSL error stack, which can then later lead to spurious\n  SSL error prints on CRL loading.\n- Make CRL reload EOF detection independent of stale error queue entries\n  (GH: OpenVPN/openvpn#1104)\n- tls_crypt: fix handling of \"cipher final output\" (which is always empty\n  on today's SSL libraries, so no impact today, but might not be in future)\n- crypto: ASSERT() opt before first use in openvpn_decrypt_aead()\n- auth_token: wipe the server secret key after loading it\n- port-share: do not write journal file through symlinks or hardlinks\n  (and also document how port-share directory should be set up)\n  (GH OpenVPN/openvpn#1124)\n- dns-updown: close first pipe if creating the second one fails\n  (avoid leaking file descriptors on error)\n- init: check parameters for NULL before strlen() in send_cc_message\n  (not triggerable today)\n- crypto_openssl: Clear PEM decoded key data before freeing it\n- Increase the buffer size for alert-message in management user-pass query\n  (so long usernames can be hinted towards the GUI)\n- win32: openvpnserv: validate message size for dns/nrpt/wins handlers\n  (GH: OpenVPN/openvpn#1129)\n- win32: plugin: detect too long plugin paths on Windows\n- win32: openvpnserv: null-terminate iface.name in address and route handlers\n  (GH: OpenVPN/openvpn#1130)\nDocumentation improvements\n- Fix numbering of examples in management-notes.txt\n- Document \"notify\" as auth pending method\n- Convert Changes.rst to Markdown (2.7)\nLong-term code maintenance\n- OpenSSL 4.1 compatibility: use ASN1_STRING_get_length() now, providing\n  a fallback to ASN1_STRING_length() for older SSL libraries.\n- Linux: sitnl: use RTM_SETLINK for updating existing interfaces\n  (instead of RTM_NEWLINK)\n- gen-sample-keys.sh: Don't apply server extensions to CSRs\n- review all usages of strncpy()\n  (change to strncpynt(), memcpy(), etc. where appropriate)\nFull Changelog: https://github.com/OpenVPN/openvpn/compare/v2.7.8...v2.7.9",
+      "release_notes_url": "https://github.com/OpenVPN/openvpn/releases/tag/v2.7.9",
+      "manifest_version": "1.28.0",
+      "manifest_dir": "manifests/o/OpenVPNTechnologies/OpenVPN/2.7.902",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.7.9-I002-x86.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.7.9-I002-x86.msi",
+          "sha256": "dd6ee2c11b460761c83b69f4d203ba5666cdf9c45fd91a4e30e427d7033c19d8",
+          "product_code": "{53EE504D-A00E-41F0-AE94-170859B5DE04}",
+          "switches": {
+            "install_location": "PRODUCTDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "ovpn"
+          ],
+          "commands": [
+            "openvpn"
+          ],
+          "apps_and_features": [
+            {
+              "upgrade_code": "{1195A47B-A37A-4055-9D34-B7A691F7E97B}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.7.9-I002-amd64.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.7.9-I002-amd64.msi",
+          "sha256": "d050efadc6cabc4e304eb810dd7fedfc54b859d34730ab9cdcb22d61eb86ab7a",
+          "product_code": "{53EE504D-A00E-41F0-AE94-170859B5DE04}",
+          "switches": {
+            "install_location": "PRODUCTDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "ovpn"
+          ],
+          "commands": [
+            "openvpn"
+          ],
+          "apps_and_features": [
+            {
+              "upgrade_code": "{461BDF86-D389-4471-BF36-99806B64C127}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.7.9-I002-arm64.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.7.9-I002-arm64.msi",
+          "sha256": "8bd057b45358161477438936a0160a17ad596d0069c96b3ede66f5004b0fb7d2",
+          "product_code": "{53EE504D-A00E-41F0-AE94-170859B5DE04}",
+          "switches": {
+            "install_location": "PRODUCTDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "ovpn"
+          ],
+          "commands": [
+            "openvpn"
+          ],
+          "apps_and_features": [
+            {
+              "upgrade_code": "{1E8C4DDC-9E93-4AE2-9495-DF86821EAA3A}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2.7.901",
+      "release_date": "2026-11-05",
+      "release_notes": "Security fixes\n- win32: restrict loading plugin dependencies (DLLs) to plugin, app\n  and system directories.\n- win32: run openvpn.exe from the interactive service at \"high integrity\n  level\", that is, process memory of openvpn.exe and all its threads are\n  protected from tampering. Signals/Events are still permitted.\n- win32: openvpnserv: strictly filter user-defined environment variables\n  before passing to openvpn.exe (CVE-2026-121720)\n  (Issue found by Heiko Hund, tracked in\n  Github: OpenVPN/openvpn-private-issues#186)\n- win32: openvpnserv: make validation of openvpn command line more robust\n  to invalid-quoting attacks (CVE-2026-115342)\n- win32: openvpn.exe: change parsing of commandline to use the same\n  function that the interactive service uses (CommandLineToArgvW())\n  (CVE-2026-115342)\n  (Issues found by Heiko Hund, tracked in\n  Github: OpenVPN/openvpn-private-issues#184)\nBug fixes\n- Username/Password parsing from --auth-user-pass file (or inline)\n  left parts of overlong usernames in the password field. Fix.\n  (GH OpenVPN/openvpn#1140)\n- win32: openvpnserv: fix memory leak for security descriptors\n- win32: repair logging of errors in Windows tun_read_queue()\n- win32: avoid accessing uninitialized structure data if GetInterfaceInfo()\n  or GetPerAdapterInfo() fail\n- win32: openvpnserv: avoid double free() if GetTokenInformation() fails\n- win32: openvpnserv: avoid potential format-string issue on registry defaults\n- win32: openvpnserv: repair error reporting on RegGetValueA() failures\n  inside GetItfDnsServersV4()\n- win32: openvpnserv: fix inet_ntop() return code check in\n  GetItfDnsServersV6(), making it ignore DHCP-provided DNS servers.\n- route: repair printing of ROUTE_GATEWAY/ROUTE6_GATEWAY info - the actual gateway handling was correct, just not\n  printing anything anymore.\n- config: check_file_access: fix --extra-certs access check\n- win32: tun: free gc arena in windows_set_mtu() (mem leak in error path)\n- route: close socket in Haiku get_default_gateway() (FD leak)\n- win32: openvpnserv: skip conversion of empty domain names\n- win32: cmake+mingw: don't prefix the event message DLL with lib\n  (it was building 'libopenvpnservmsg.dll' instead of 'openvpnservmsg.dll')\n- win32: pass the buffer size in bytes to get_openvpn_reg_value()\n- PUSH_UPDATE server: free temporary options after sending message (memleak)\nUser-visible Changes\n- Linux: set IFF_BACKPRESSURE on Linux (if available)\n  This helps the kernel tun/tap to apply proper prioritization (qdisc etc)\n  to incoming packets if userspace is slow to process them. Without the\n  flag, the kernel would just drop everything.\n- Management/GUI: Optionally indicate username in >PASSWORD '<UP_TYPE>' prompts\n  If an openvpn config has a username set but no password, and OpenVPN\n  wants to prompt for the password, the GUI could not see the username\n  today and prompted for both. With this change, OpenVPN sends a hint to\n  the management interface, so a GUI can pre-fill the username field, or\n  only prompt for the password.\n  This is only done if the management interface client announces\n  support for it (compatibility level >= 6).\nCode improvements/general hardening\n- crypto_epoch: wipe key material with secure_memzero()\n- do not look up \"none\" cipher in OpenSSL - this avoids leaving an \"error\"\n  on the OpenSSL error stack, which can then later lead to spurious\n  SSL error prints on CRL loading.\n- Make CRL reload EOF detection independent of stale error queue entries\n  (GH: OpenVPN/openvpn#1104)\n- tls_crypt: fix handling of \"cipher final output\" (which is always empty\n  on today's SSL libraries, so no impact today, but might not be in future)\n- crypto: ASSERT() opt before first use in openvpn_decrypt_aead()\n- auth_token: wipe the server secret key after loading it\n- port-share: do not write journal file through symlinks or hardlinks\n  (and also document how port-share directory should be set up)\n  (GH OpenVPN/openvpn#1124)\n- dns-updown: close first pipe if creating the second one fails\n  (avoid leaking file descriptors on error)\n- init: check parameters for NULL before strlen() in send_cc_message\n  (not triggerable today)\n- crypto_openssl: Clear PEM decoded key data before freeing it\n- Increase the buffer size for alert-message in management user-pass query\n  (so long usernames can be hinted towards the GUI)\n- win32: openvpnserv: validate message size for dns/nrpt/wins handlers\n  (GH: OpenVPN/openvpn#1129)\n- win32: plugin: detect too long plugin paths on Windows\n- win32: openvpnserv: null-terminate iface.name in address and route handlers\n  (GH: OpenVPN/openvpn#1130)\nDocumentation improvements\n- Fix numbering of examples in management-notes.txt\n- Document \"notify\" as auth pending method\n- Convert Changes.rst to Markdown (2.7)\nLong-term code maintenance\n- OpenSSL 4.1 compatibility: use ASN1_STRING_get_length() now, providing\n  a fallback to ASN1_STRING_length() for older SSL libraries.\n- Linux: sitnl: use RTM_SETLINK for updating existing interfaces\n  (instead of RTM_NEWLINK)\n- gen-sample-keys.sh: Don't apply server extensions to CSRs\n- review all usages of strncpy()\n  (change to strncpynt(), memcpy(), etc. where appropriate)\nFull Changelog: https://github.com/OpenVPN/openvpn/compare/v2.7.8...v2.7.9",
+      "release_notes_url": "https://github.com/OpenVPN/openvpn/releases/tag/v2.7.9",
+      "manifest_version": "1.28.0",
+      "manifest_dir": "manifests/o/OpenVPNTechnologies/OpenVPN/2.7.901",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.7.9-I001-x86.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.7.9-I001-x86.msi",
+          "sha256": "610c2c520f720ecc44644f4c1f403dcedd5074f3b23d97b29bfbd13a736ebae4",
+          "product_code": "{02055292-00B1-44C6-B3B0-B07E8565F308}",
+          "switches": {
+            "install_location": "PRODUCTDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "ovpn"
+          ],
+          "commands": [
+            "openvpn"
+          ],
+          "apps_and_features": [
+            {
+              "upgrade_code": "{1195A47B-A37A-4055-9D34-B7A691F7E97B}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.7.9-I001-amd64.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.7.9-I001-amd64.msi",
+          "sha256": "47abc38a15c217b848fe099332a8523500fcbf2ebf8a1eaa7d5648c6e75079aa",
+          "product_code": "{02055292-00B1-44C6-B3B0-B07E8565F308}",
+          "switches": {
+            "install_location": "PRODUCTDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "ovpn"
+          ],
+          "commands": [
+            "openvpn"
+          ],
+          "apps_and_features": [
+            {
+              "upgrade_code": "{461BDF86-D389-4471-BF36-99806B64C127}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.7.9-I001-arm64.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.7.9-I001-arm64.msi",
+          "sha256": "41cd8dc2131bf5621eeb238ade5bbf2dc7c91c4ab6009d74b034c41819e35898",
+          "product_code": "{02055292-00B1-44C6-B3B0-B07E8565F308}",
+          "switches": {
+            "install_location": "PRODUCTDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "ovpn"
+          ],
+          "commands": [
+            "openvpn"
+          ],
+          "apps_and_features": [
+            {
+              "upgrade_code": "{1E8C4DDC-9E93-4AE2-9495-DF86821EAA3A}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2.7.802",
+      "release_date": "2026-10-22",
+      "release_notes": "Security fixes:\n- Check for NULL-Bytes in certificate subjects - refuse all such certificates\n  now as \"invalid\" (CVE-2026-84790).\n  (Bug reported by Vivek Parikh)\n- TLS handshake with tls-crypt-v2: do not try to add a wrapped client key\n  if no key material is available (client bug in response to an ill-behaving\n  server).\n  (No CVE assigned as \"a malicious server can stop the client from working\n  properly\" is not considered a CVE-worthy security issue according to the\n  CRA guidelines)\n- options: fix unsigned underflow when clearing domain_search_list\n  (CVE-2026-88964)\n  (Bug reported and fix contributed by Cole Munz)\n- win32: stop cmd.exe from expanding variables in quoted arguments\n  (CVE-2026-84256)\n  (Bug reported by Darren Carreras)\nUser-visible Changes:\n- Certificate validation is now stricter regarding NULL bytes in strings\n  (see above). This might break existing installations if such certificates\n  exist and OpenSSL builds are used. mbedTLS builds always rejected this.\n- On a certificate with duplicate fields (multiple CN, for example) OpenSSL\n  builds would use the last one, mbedTLS builds use the first one - changed\n  in the mbedTLS build so behaviour is identical.\nBugfixes:\n- DCO: remove installed iroutes at client exit time, not at delayed\n  multi instance cleanup time - otherwise there is a race with reconnecting\n  clients, possibly ending up having \"no iroutes installed in the system\n  at all\". Bug reported by OpenVPN Inc Access Server team.\n- DCO Linux: fix remaining races between synchronous netlink operations\n  and incoming asynchronous notifications, by adding a second netlink socket\n  and strictly separating sync/async operations.\n- Client: refuse incoming pushed option combination of epoch data format\n  with non-AEAD ciphers (restart session instead of aborting with a fatal\n  error).\n- DCO (Linux and Windows): on failures to set up a new peer or install\n  key materials for a peer, do not exit OpenVPN with a fatal error. Instead,\n  signal the error up the call-chain and restart the (multi) instance.\n  The handshake is inherently racy when a peer is removed kernel-side\n  due to transport errors or timeouts, and userland does not yet know this\n  and wants to, for example, install new keys. This is fatal for the\n  particular client instance, but must not end the whole server process.\n- DCO: stop fetching peer stats during client disconnect\n  The intention of the original code was to ensure reported counters\n  are always correct, but it did not work (because at query time, the peer\n  in kernel is already gone, so we only got an error message) - and very\n  inefficiently so (because we queried all the peers all the time).\n  End-of-session final counter values will be implemented properly by a\n  followup patch leveraging counters piggybacked on the kernel's\n  \"DEL_PEER\" notification message.\n- p2mp server: improve handling of mbuf lists in the face of broadcast\n  or multicast traffic, and fix a bug on client exit that could lead\n  to a server queue deadlock in very particular scenarios.\nFull Changelog: https://github.com/OpenVPN/openvpn/compare/v2.7.7...v2.7.8",
+      "release_notes_url": "https://github.com/OpenVPN/openvpn/releases/tag/v2.7.8",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/o/OpenVPNTechnologies/OpenVPN/2.7.802",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.7.8-I002-x86.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.7.8-I002-x86.msi",
+          "sha256": "db634d51cb646a8d8930cb71b5035cdf9f5964e882af1ae6d123dddcd94fe017",
+          "product_code": "{3B61DFBB-A40B-4468-8E9D-A44BED7EE492}",
+          "switches": {
+            "install_location": "PRODUCTDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "ovpn"
+          ],
+          "commands": [
+            "openvpn"
+          ],
+          "apps_and_features": [
+            {
+              "upgrade_code": "{1195A47B-A37A-4055-9D34-B7A691F7E97B}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.7.8-I002-amd64.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.7.8-I002-amd64.msi",
+          "sha256": "33104dd02c48cba172612882b1af6276422b1b4340d4c9c84dd2afb4b356fe9f",
+          "product_code": "{3B61DFBB-A40B-4468-8E9D-A44BED7EE492}",
+          "switches": {
+            "install_location": "PRODUCTDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "ovpn"
+          ],
+          "commands": [
+            "openvpn"
+          ],
+          "apps_and_features": [
+            {
+              "upgrade_code": "{461BDF86-D389-4471-BF36-99806B64C127}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.7.8-I002-arm64.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.7.8-I002-arm64.msi",
+          "sha256": "abbbc6337d5770639154c9baa8673640a005a0ec829856c2565fd5d84481f12f",
+          "product_code": "{3B61DFBB-A40B-4468-8E9D-A44BED7EE492}",
+          "switches": {
+            "install_location": "PRODUCTDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "ovpn"
+          ],
+          "commands": [
+            "openvpn"
+          ],
+          "apps_and_features": [
+            {
+              "upgrade_code": "{1E8C4DDC-9E93-4AE2-9495-DF86821EAA3A}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2.7.801",
+      "release_date": "2026-10-07",
+      "release_notes": "Security fixes:\n- Check for NULL-Bytes in certificate subjects - refuse all such certificates\n  now as \"invalid\" (CVE-2026-84790).\n  (Bug reported by Vivek Parikh)\n- TLS handshake with tls-crypt-v2: do not try to add a wrapped client key\n  if no key material is available (client bug in response to an ill-behaving\n  server).\n  (No CVE assigned as \"a malicious server can stop the client from working\n  properly\" is not considered a CVE-worthy security issue according to the\n  CRA guidelines)\n- options: fix unsigned underflow when clearing domain_search_list\n  (CVE-2026-88964)\n  (Bug reported and fix contributed by Cole Munz)\n- win32: stop cmd.exe from expanding variables in quoted arguments\n  (CVE-2026-84256)\n  (Bug reported by Darren Carreras)\nUser-visible Changes:\n- Certificate validation is now stricter regarding NULL bytes in strings\n  (see above). This might break existing installations if such certificates\n  exist and OpenSSL builds are used. mbedTLS builds always rejected this.\n- On a certificate with duplicate fields (multiple CN, for example) OpenSSL\n  builds would use the last one, mbedTLS builds use the first one - changed\n  in the mbedTLS build so behaviour is identical.\nBugfixes:\n- DCO: remove installed iroutes at client exit time, not at delayed\n  multi instance cleanup time - otherwise there is a race with reconnecting\n  clients, possibly ending up having \"no iroutes installed in the system\n  at all\". Bug reported by OpenVPN Inc Access Server team.\n- DCO Linux: fix remaining races between synchronous netlink operations\n  and incoming asynchronous notifications, by adding a second netlink socket\n  and strictly separating sync/async operations.\n- Client: refuse incoming pushed option combination of epoch data format\n  with non-AEAD ciphers (restart session instead of aborting with a fatal\n  error).\n- DCO (Linux and Windows): on failures to set up a new peer or install\n  key materials for a peer, do not exit OpenVPN with a fatal error. Instead,\n  signal the error up the call-chain and restart the (multi) instance.\n  The handshake is inherently racy when a peer is removed kernel-side\n  due to transport errors or timeouts, and userland does not yet know this\n  and wants to, for example, install new keys. This is fatal for the\n  particular client instance, but must not end the whole server process.\n- DCO: stop fetching peer stats during client disconnect\n  The intention of the original code was to ensure reported counters\n  are always correct, but it did not work (because at query time, the peer\n  in kernel is already gone, so we only got an error message) - and very\n  inefficiently so (because we queried all the peers all the time).\n  End-of-session final counter values will be implemented properly by a\n  followup patch leveraging counters piggybacked on the kernel's\n  \"DEL_PEER\" notification message.\n- p2mp server: improve handling of mbuf lists in the face of broadcast\n  or multicast traffic, and fix a bug on client exit that could lead\n  to a server queue deadlock in very particular scenarios.\nFull Changelog: https://github.com/OpenVPN/openvpn/compare/v2.7.7...v2.7.8",
+      "release_notes_url": "https://github.com/OpenVPN/openvpn/releases/tag/v2.7.8",
+      "manifest_version": "1.28.0",
+      "manifest_dir": "manifests/o/OpenVPNTechnologies/OpenVPN/2.7.801",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.7.8-I001-x86.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.7.8-I001-x86.msi",
+          "sha256": "aa71b4d0d5b5c384879fdd1efacf9363d01022c962386384cce7be270aed8eb5",
+          "product_code": "{C0D194A7-C9F7-4E55-BA12-E6A9EB25534B}",
+          "switches": {
+            "install_location": "PRODUCTDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "ovpn"
+          ],
+          "commands": [
+            "openvpn"
+          ],
+          "apps_and_features": [
+            {
+              "upgrade_code": "{1195A47B-A37A-4055-9D34-B7A691F7E97B}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.7.8-I001-amd64.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.7.8-I001-amd64.msi",
+          "sha256": "1ea61a3056905b90607d4b0f084c04e5cf3043e07cf192d9cd44b0474f29cc49",
+          "product_code": "{C0D194A7-C9F7-4E55-BA12-E6A9EB25534B}",
+          "switches": {
+            "install_location": "PRODUCTDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "ovpn"
+          ],
+          "commands": [
+            "openvpn"
+          ],
+          "apps_and_features": [
+            {
+              "upgrade_code": "{461BDF86-D389-4471-BF36-99806B64C127}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.7.8-I001-arm64.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.7.8-I001-arm64.msi",
+          "sha256": "6fc0e8899cc5275ee297fb837bc84aa2bc49f8ef96d7ad93ee3fee1e7163a25c",
+          "product_code": "{C0D194A7-C9F7-4E55-BA12-E6A9EB25534B}",
+          "switches": {
+            "install_location": "PRODUCTDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "ovpn"
+          ],
+          "commands": [
+            "openvpn"
+          ],
+          "apps_and_features": [
+            {
+              "upgrade_code": "{1E8C4DDC-9E93-4AE2-9495-DF86821EAA3A}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2.7.701",
+      "release_date": "2026-09-03",
+      "release_notes": "Security fixes:\n- reliability layer: avoid unbounded reliable TLS timeout, and ignore acks\n  for packets that cannot be outstanding (CVE-2026-84732)\n  Both reliability layer bugs found by Mark Bregman (Fox-IT)\n- windows: fix CreateProcess() command line quoting for characters that\n  are special to cmd.exe, where a combination of validation script plus\n  rogue CA could lead to misbehavior (CVE-2026-84256)\n  Bug found by Clouditera Security\n- windows: fix tapctl to always call netsh.exe with full path\n  (as we do elsewhere) (CVE-2026-84226)\n  Bug found by BreachX Zero Day Labs (using Typhon AI Mil v2)\n- windows: don't use NULL DACL with system objects, namely the --service\n  exit event and the netsh.exe guard semaphore.\n  The old approach was prone to a local DoS where one user could interfere\n  with other users' openvpn processes by blocking the netsh semaphore or\n  sending events. This only affects setups not using the iservice, or\n  using the automatic service to start/stop openvpn (CVE-2026-82312)\n  Bug found by DEBRAJ BASAK\n- openvpnserv (windows): pass correct NRPT domains size - when IDN domains\n  with UTF8 encoding were involved, a buffer overread could be achieved\n  (CVE-2026-78221)\n  Bug found by BreachX Zero Day Labs (using Typhon AI Mil v2)\n- openvpnserv (windows): don't allow '/' in config paths.\n  The APIs windows uses for path validation do not handle '/' as path\n  separator, while the file open APIs do, so this could be used to\n  circumvent our config path validation, leading to openvpn.exe starting\n  a user-controlled config file even if administratively not allowed\n  (CVE-2026-78043)\n  Bug found by BreachX Zero Day Labs (using Typhon AI Mil v2)\n- dhcp (windows): fix off-by-one in write_dhcp_search_str() temp buffer\n  guard - suitable DHCP options could lead to a single-byte overflow of a\n  temp buffer (CVE-2026-81738)\n  Bug found by Andre Kropp (Nexory) and ChinhNguyen\n- linux netlink: validate netlink replies against the request\n  Suggested by Joshua Rogers as a security improvement\n- openvpnserv (windows): fix off-by-one on input validation\n  (discovered while fixing CVE-2026-78221)\n- openvpnserv (windows): harden CheckConfigPath() a bit more\n  (another improvement while working on CVE-2026-78043)\nUser-visible Changes:\n- when using EPOCH data channel format, reduce the number of future keys\n  from 16 to 4 - the previous calculation was wrong, and 4 spare keys are\n  sufficient for 100+ Gbit/s links. This means less log spam in userland\n  and fewer resources used in in-kernel implementations.\nBugfixes:\n- work around a pubkey-handling bug in mbedTLS 4.1.0 and 4.2.0\n  (supposedly fixed in 4.3.0)\n- multi: don't let stale-routes-check delete permanent routes -\n  --stale-routes-check did not only delete dynamic cached routes, but\n  also routes installed by --iroute and --ifconfig-push. Fixed by\n  introducing route flags and restraining the check on them\n  (Github: OpenVPN/openvpn#1063)\n- ssl: do not queue control ciphertext while a packet is still queued\n  (fixes problems in TCP p2p handshake when both sides try to handshake\n  at the same time)\n  (Github: OpenVPN/openvpn#1089)\n- reenable xmit_hold when using p2p tcp-server and tls-server - in TCP\n  server mode the server is not expected to initiate the TLS handshake.\n  This was introduced by the multisocket code checking the wrong variable\n  for socket protocol\n  (Github: OpenVPN/openvpn#1089)\n- clinat: do not adjust UDP checksum if zero (as per RFC768)\n  (Github: OpenVPN/openvpn#1037)\n- openssl: avoid resetting the HMAC key on every packet\n  (Github: OpenVPN/openvpn#1088)\n- openvpnserv (windows): fix log lines format string - interface names with\n  international characters printed in some error messages need to be\n  converted from UTF8 to UCS16 first.\n- fix format string specifier for size_t (%zu)\n- fix test_misc compile issues with -Werror\nFull Changelog: https://github.com/OpenVPN/openvpn/compare/v2.7.6...v2.7.7",
+      "release_notes_url": "https://github.com/OpenVPN/openvpn/releases/tag/v2.7.7",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/o/OpenVPNTechnologies/OpenVPN/2.7.701",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.7.7-I001-x86.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.7.7-I001-x86.msi",
+          "sha256": "ccb8564af0817b2a6be5439a4976b339161b9ceb920aaeba4e7e67f1f691c2e6",
+          "product_code": "{94991384-92E2-41D4-B467-B45C47C31CD3}",
+          "switches": {
+            "install_location": "PRODUCTDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "ovpn"
+          ],
+          "commands": [
+            "openvpn"
+          ],
+          "apps_and_features": [
+            {
+              "upgrade_code": "{1195A47B-A37A-4055-9D34-B7A691F7E97B}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.7.7-I001-amd64.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.7.7-I001-amd64.msi",
+          "sha256": "9069a48397c4fd4135fb9c9baea4863c74a465651f67e55a423a433e503100bb",
+          "product_code": "{94991384-92E2-41D4-B467-B45C47C31CD3}",
+          "switches": {
+            "install_location": "PRODUCTDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "ovpn"
+          ],
+          "commands": [
+            "openvpn"
+          ],
+          "apps_and_features": [
+            {
+              "upgrade_code": "{461BDF86-D389-4471-BF36-99806B64C127}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.7.7-I001-arm64.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.7.7-I001-arm64.msi",
+          "sha256": "cefde0e99e226357109003a3577d1217ed938795b42f4f8be69e9be06c23293d",
+          "product_code": "{94991384-92E2-41D4-B467-B45C47C31CD3}",
+          "switches": {
+            "install_location": "PRODUCTDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "ovpn"
+          ],
+          "commands": [
+            "openvpn"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "OpenVPN 2.7.7-I001 arm64",
+              "upgrade_code": "{1E8C4DDC-9E93-4AE2-9495-DF86821EAA3A}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2.7.601",
+      "release_notes": "Security fixes:\n- openvpnserv (windows): better scrutinize command line passed in\n  from the control socket to openvpn. This would lead to circumventing\n  admin restrictions on allowed openvpn config directories (but never\n  to \"read files the user has no permissions for\") (CVE-2026-63649)\n  Bug found by 章鱼哥 (www.aipyaipy.com)\n- dco: make key state desync recoverable\n  This was reported as a \"with suitable timing, a key-update de-sync between\n  OpenVPN and the kernel could trigger an ASSERT()\", and was initially\n  handled as security report. It turned out to be not exploitable, but the\n  state machine was not very robust and so the opportunity was used to\n  improve the code.\n  Bug found by 章鱼哥 (www.aipyaipy.com)\n- make --x509-username-field work with mbedTLS.\n  In very particular setups, together with a CA creating matching certificates,\n  this could lead to unintentionally permitting a certificate that should\n  not have. This is why this was considered a (low-prio) security bug and a\n  CVE ID was assigned (CVE-2026-63650)\n  Bug found by 章鱼哥 (www.aipyaipy.com)\nUser-visible Changes:\n- if --dev is not specified, default to --dev tun - so for the\n  tun case, this option can now be left out of the openvpn config.\n-  --ping and --keepalive settings are now limited to 24 hours\n  maximum - the primary reason for that is to avoid lots of extra code\n  in the DCO kernel to handle arbitrarily large values without overflowing\n  32 bit integers. 24h is considered much higher than any reasonable use.\n- The TCP_NODELAY socket flag is now \"always on\". The --tcp-nodelay\n  option is kept, because setting it on a p2mp server also enables pushing\n  of socket-flags TCP_NODELAY to clients, which might not have this\n  code change yet.\n- Remove --providers from --help output on mbedTLS builds.\nBugfixes:\n- refuse incoming HARD RESET packets with a sequence ID != 0\n  (this is basically making an OpenVPN server ignore and log a\n  \"should never happen\" client-side misbehaviour, which could lead to\n  TLS handshake establishment failures in p2p TLS setups)\n- correctly calculate packet id size if epoch packet format is in use -\n  this was off by 4, for connections openvpn 2.7+ to openvpn 2.7+,\n  exceeding \"mssfix mtu\" headroom by those 4 bytes\n  (Github: OpenVPN/openvpn#1074)\n- correct minimum packet length check for 802.1q tagged packets\n  (Github: OpenVPN/openvpn#1044).\n  This was also reported (twice) as a security bug, as technically\n  OpenVPN with --client-nat would read and write up to 4 bytes\n  \"after the end of the packet\" - but due to the OpenVPN packet buffer\n  layouts, which are always full-frame-sized this is fully safe and has\n  no adverse consequences.\nFull Changelog: https://github.com/OpenVPN/openvpn/compare/v2.7.5...v2.7.6",
+      "release_notes_url": "https://github.com/OpenVPN/openvpn/releases/tag/v2.7.6",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/o/OpenVPNTechnologies/OpenVPN/2.7.601",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.7.6-I001-x86.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.7.6-I001-x86.msi",
+          "sha256": "78bc80d2751b527feca2e53246942a366361321e5767d951c40d0ee9c5de4a3f",
+          "product_code": "{0047DAC9-37BF-409A-B3E9-43D782E84D94}",
+          "switches": {
+            "install_location": "PRODUCTDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "ovpn"
+          ],
+          "commands": [
+            "openvpn"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "OpenVPN 2.7.6-I001 x86",
+              "product_code": "{0047DAC9-37BF-409A-B3E9-43D782E84D94}",
+              "upgrade_code": "{1195A47B-A37A-4055-9D34-B7A691F7E97B}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.7.6-I001-amd64.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.7.6-I001-amd64.msi",
+          "sha256": "48c96ac092a81c6303f059eace51c7bf878794e9575b329e82894848e0e529fc",
+          "product_code": "{0047DAC9-37BF-409A-B3E9-43D782E84D94}",
+          "switches": {
+            "install_location": "PRODUCTDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "ovpn"
+          ],
+          "commands": [
+            "openvpn"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "OpenVPN 2.7.6-I001 amd64",
+              "product_code": "{0047DAC9-37BF-409A-B3E9-43D782E84D94}",
+              "upgrade_code": "{461BDF86-D389-4471-BF36-99806B64C127}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.7.6-I001-arm64.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.7.6-I001-arm64.msi",
+          "sha256": "577d9bc20cd3e42447a0f94b063dd470a110e9d340b594515a2f4aba1b34485e",
+          "product_code": "{0047DAC9-37BF-409A-B3E9-43D782E84D94}",
+          "switches": {
+            "install_location": "PRODUCTDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "ovpn"
+          ],
+          "commands": [
+            "openvpn"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "OpenVPN 2.7.6-I001 arm64",
+              "product_code": "{0047DAC9-37BF-409A-B3E9-43D782E84D94}",
+              "upgrade_code": "{1E8C4DDC-9E93-4AE2-9495-DF86821EAA3A}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2.7.501",
+      "release_notes": "Security fixes:\n- openvpnserv (windows): fix DNS SearchList state pollution on (dis)connect.\n  specific combinations of --dns config entries plus local DNS config\n  could lead to corruption of pre-openvpn DNS config (CVE-2026-13379)\n  Bug found by 章鱼哥 (www.aipyaipy.com).\n- Fix use-after-free bug in ack_write_buf(), triggerable by a well-timed\n  sequence of control channel + authentication packets (CVE-2026-12996)\n  Bug found by multiple researchers:\n  - 章鱼哥 (www.aipyaipy.com)\n  - Haiyang Huang\n  - Haruki Oyama (Waseda University)\n- Fix use-after-free bug in tls_wrap_reneg(), triggerable by suitable\n  sequence of dynamic tls-crypt control-channel packets (CVE-2026-13117)\n  Bug found by multiple researchers:\n  - Trace37 Labs (github.com/trace37labs)\n  - Haiyang Huang\n- Fix server crash on reception of suitably malformed auth-token, if\n  --auth-gen-token external-auth is active (CVE-2026-13122)\n  Bug found by Haiyang Huang.\n- Fix memory-leak in tls-crypt-v2 client key handling that could lead\n  to out-of-memory situations and subsequent server crashes (CVE-2026-12932)\n  Bug found by Valton Tahiri.\n- Fix possible 1-byte buffer overrun on NTLMv2 proxy responses.\n  (CVE-2026-11771)\n  Bug found by Tristan Madani (@TristanInSec).\n- Fix another memory leak on reception of suitable tls-crypt-v2 packets\n  that could lead to an out of memory situation and server crash\n  (CVE-2026-13698)\n  Bug found by Max Fillinger. Overlaps with a report\n  from Valton Tahiri that we believe to\n  be fixed by this bugfix as well.\nBugfixes:\n- Windows: fix plugin trusted-dir check prefix bypass\n  (this fixes a bug in the path checking logic we do on Windows for\n  \"is loading a plugin from this path allowed?\", but since we could\n  not find a way to exploit this unless starting with admin privs or\n  a social engineering attack, not classified as a security fix)\n- Windows: openvpnserv: rework ConvertItfDnsDomains and tests\n  (this fixes a buffer overread that is not exploitable and as such\n  not classified as security fix)\n- options: fix use-after-free of DNS options on client connect\n  (using suitable --dns or --dhcp-option DNS options in a server\n  config - not pushed, but applying to the server itself - triggers a\n  double free() and use-after-free condition, possibly crashing the\n  server) (Github: OpenVPN/openvpn#1060)\n- dns: Fix memory leak in dns_server_addr_parse, if too many server\n  addresses are configured (Github: OpenVPN/openvpn#1055)\n- improve multi-socket event handling further - multiple open UDP sockets\n  with concurrent traffic could lead to inefficient processing, and the\n  old code was also very hard to follow.\n  (This was initially triggered by a report from Joshua Rogers using ZeroPath,\n  but turned out to be \"just bad code\" not a security vulnerability)\n- Null-terminate tls-crypt client keys when testing - non-exploitable\n  strlen() on a buffer that is not null-terminated\n- mudp: send HMAC reset reply synchronously\n  this fixes a bug where multiple incoming tls-crypt-v2 RESET packets\n  on different sockets could end up overwriting each other's control\n  structures, leading to initial handshake packets (HMAC reset reply)\n  being sent to the wrong client IP, or on a non-suitable socket\n  (\"v4 packet on a v6 socket\"). Since the overall flow here is stateless\n  by nature, do not artificially create state by creating elaborate\n  queues, just send-or-drop.\n- fix port-share and multi-socket interaction - port-share needs TCP\n  listeners, but the check was wrong. So \"as long as any of the listening\n  sockets is TCP, port-share can be used\" (Github: OpenVPN/openvpn#1027)\n- Ensure pushed tun-mtu is no lower than TUN_MTU_MIN - this fixes a bug\n  where a server can push a suitable combination of options and make the\n  client ASSERT().\n  (Reported as security issue by Haiyang Huang,\n  but it was decided that the server always has means to make the client\n  \"not function properly\", and it can not be exploited beyond that)\n- Windows: socket: assert buffer length before reading prepended sockaddr\n  family - a misbehaviour in the windows DCO driver could trigger an\n  overread in the userland client. No such bug exists, which this was\n  not treated as a security vulnerability\nDocumentation improvements:\n- improve documentation for --float (Github: OpenVPN/openvpn#358)\n- add documentation for --preresolve (Github: OpenVPN/openvpn#532)\n- impove documentation around DNS config (Github: OpenVPN/openvpn#937)\nFor details see Changes.rst\nWindows Client: Community MSI installer for Windows client can be found at Community Downloads.\nLinux Packages: Instructions for installing community-maintained Linux packages can be found in the Community Wiki.\nFull Changelog: https://github.com/OpenVPN/openvpn/compare/v2.7.4...v2.7.5",
+      "release_notes_url": "https://github.com/OpenVPN/openvpn/releases/tag/v2.7.5",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/o/OpenVPNTechnologies/OpenVPN/2.7.501",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.7.5-I001-x86.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.7.5-I001-x86.msi",
+          "sha256": "070f6077337acd6385ee81e43d24f30b1c0c981cf00e8e4d9cba3845a35f6c29",
+          "product_code": "{B766B97E-E81C-4B7D-8948-067E4D42C88A}",
+          "switches": {
+            "install_location": "PRODUCTDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "ovpn"
+          ],
+          "commands": [
+            "openvpn"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "OpenVPN 2.7.5-I001 x86",
+              "product_code": "{B766B97E-E81C-4B7D-8948-067E4D42C88A}",
+              "upgrade_code": "{1195A47B-A37A-4055-9D34-B7A691F7E97B}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.7.5-I001-amd64.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.7.5-I001-amd64.msi",
+          "sha256": "20a9b2831cc3be26c250caf60891c230f3bf3e1e7bd6e17b4e182f166026377a",
+          "product_code": "{B766B97E-E81C-4B7D-8948-067E4D42C88A}",
+          "switches": {
+            "install_location": "PRODUCTDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "ovpn"
+          ],
+          "commands": [
+            "openvpn"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "OpenVPN 2.7.5-I001 amd64",
+              "product_code": "{B766B97E-E81C-4B7D-8948-067E4D42C88A}",
+              "upgrade_code": "{461BDF86-D389-4471-BF36-99806B64C127}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.7.5-I001-arm64.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.7.5-I001-arm64.msi",
+          "sha256": "425d0b87651a7c58e3f8e6ffed0fa0b7d6f5fc45d51b654a337e8bda1b2dd211",
+          "product_code": "{B766B97E-E81C-4B7D-8948-067E4D42C88A}",
+          "switches": {
+            "install_location": "PRODUCTDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "ovpn"
+          ],
+          "commands": [
+            "openvpn"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "OpenVPN 2.7.5-I001 arm64",
+              "product_code": "{B766B97E-E81C-4B7D-8948-067E4D42C88A}",
+              "upgrade_code": "{1E8C4DDC-9E93-4AE2-9495-DF86821EAA3A}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2.7.402",
+      "release_notes": "Bugfixes:\n- using --dns server ... style configs on Windows with win-dco would\n  lead to erroneously enabling \"DnsSecValidationRequired : True\", possibly\n  breaking VPN DNS resolution. Pushing --dns server ... dnssec no\n  can be used as a workaround until clients can be updated.\n  (Github: openvpn#1024)\n- correct comments in the --dns-up-down platform scripts relating to\n  dns_server_..._dnssec values.\n- fix release-only build of pkcs11-helper vcpkg port, do not try to\n  install files from debug build.\n- mbedTLS builds will now provide a proper error message if a\n  tls-group statement with no valid groups is encountered\n  (used to run into SSL handshake failure later on).\n-  --enable-strict and --enable-strict-options configure flags have\n  been removed (because they did not actually do anything anymore)\nFor details see Changes.rst\nWindows Client: Community MSI installer for Windows client can be found at Community Downloads.\nLinux Packages: Instructions for installing community-maintained Linux packages can be found in the Community Wiki.\nFull Changelog: https://github.com/OpenVPN/openvpn/compare/v2.7.3...v2.7.4",
+      "release_notes_url": "https://github.com/OpenVPN/openvpn/releases/tag/v2.7.4",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/o/OpenVPNTechnologies/OpenVPN/2.7.402",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.7.4-I002-x86.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.7.4-I002-x86.msi",
+          "sha256": "973872ec9a6f1074d5f23b24f5cb1eebdabea0d5b714a4898134aad4185dc6b2",
+          "product_code": "{1CA30ACD-C907-4C32-AEA5-2AB33D8DA7FD}",
+          "switches": {
+            "install_location": "PRODUCTDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "ovpn"
+          ],
+          "commands": [
+            "openvpn"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "OpenVPN 2.7.4-I002 x86",
+              "product_code": "{1CA30ACD-C907-4C32-AEA5-2AB33D8DA7FD}",
+              "upgrade_code": "{1195A47B-A37A-4055-9D34-B7A691F7E97B}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.7.4-I002-amd64.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.7.4-I002-amd64.msi",
+          "sha256": "9bd1e0b7b41fd33f9f8499ba0872dbca9e59fea52c994f0b2f84934865508329",
+          "product_code": "{1CA30ACD-C907-4C32-AEA5-2AB33D8DA7FD}",
+          "switches": {
+            "install_location": "PRODUCTDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "ovpn"
+          ],
+          "commands": [
+            "openvpn"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "OpenVPN 2.7.4-I002 amd64",
+              "product_code": "{1CA30ACD-C907-4C32-AEA5-2AB33D8DA7FD}",
+              "upgrade_code": "{461BDF86-D389-4471-BF36-99806B64C127}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.7.4-I002-arm64.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.7.4-I002-arm64.msi",
+          "sha256": "9e65e2e6cd8130582fad7170c69e0b1ee35bbd239a58e2226db27fba8c9e7aa8",
+          "product_code": "{1CA30ACD-C907-4C32-AEA5-2AB33D8DA7FD}",
+          "switches": {
+            "install_location": "PRODUCTDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "ovpn"
+          ],
+          "commands": [
+            "openvpn"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "OpenVPN 2.7.4-I002 arm64",
+              "product_code": "{1CA30ACD-C907-4C32-AEA5-2AB33D8DA7FD}",
+              "upgrade_code": "{1E8C4DDC-9E93-4AE2-9495-DF86821EAA3A}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2.7.401",
+      "release_notes": "Bugfixes:\n- using --dns server ... style configs on Windows with win-dco would\n  lead to erroneously enabling \"DnsSecValidationRequired : True\", possibly\n  breaking VPN DNS resolution. Pushing --dns server ... dnssec no\n  can be used as a workaround until clients can be updated.\n  (Github: openvpn#1024)\n- correct comments in the --dns-up-down platform scripts relating to\n  dns_server_..._dnssec values.\n- fix release-only build of pkcs11-helper vcpkg port, do not try to\n  install files from debug build.\n- mbedTLS builds will now provide a proper error message if a\n  tls-group statement with no valid groups is encountered\n  (used to run into SSL handshake failure later on).\n-  --enable-strict and --enable-strict-options configure flags have\n  been removed (because they did not actually do anything anymore)\nFor details see Changes.rst\nWindows Client: Community MSI installer for Windows client can be found at Community Downloads.\nLinux Packages: Instructions for installing community-maintained Linux packages can be found in the Community Wiki.\nFull Changelog: https://github.com/OpenVPN/openvpn/compare/v2.7.3...v2.7.4",
+      "release_notes_url": "https://github.com/OpenVPN/openvpn/releases/tag/v2.7.4",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/o/OpenVPNTechnologies/OpenVPN/2.7.401",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.7.4-I001-x86.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.7.4-I001-x86.msi",
+          "sha256": "2612761d78a76e7acde992123922325e501f07e22d97fcb9dc1cfccb29739555",
+          "product_code": "{03E668C6-6B45-4446-BAAA-5299DD8A6419}",
+          "switches": {
+            "install_location": "PRODUCTDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "ovpn"
+          ],
+          "commands": [
+            "openvpn"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "OpenVPN 2.7.4-I001 x86",
+              "product_code": "{03E668C6-6B45-4446-BAAA-5299DD8A6419}",
+              "upgrade_code": "{1195A47B-A37A-4055-9D34-B7A691F7E97B}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.7.4-I001-amd64.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.7.4-I001-amd64.msi",
+          "sha256": "7b70d592b421c20744d704d66a9c7b0c0fff6b23c76a90f6ab52d9d2cecfaf25",
+          "product_code": "{03E668C6-6B45-4446-BAAA-5299DD8A6419}",
+          "switches": {
+            "install_location": "PRODUCTDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "ovpn"
+          ],
+          "commands": [
+            "openvpn"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "OpenVPN 2.7.4-I001 amd64",
+              "product_code": "{03E668C6-6B45-4446-BAAA-5299DD8A6419}",
+              "upgrade_code": "{461BDF86-D389-4471-BF36-99806B64C127}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.7.4-I001-arm64.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.7.4-I001-arm64.msi",
+          "sha256": "c7c02ab04d0769213f358ef71e250e8c1c44a4c8bca2bc5cfdfe198bb3dd7d5b",
+          "product_code": "{03E668C6-6B45-4446-BAAA-5299DD8A6419}",
+          "switches": {
+            "install_location": "PRODUCTDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "ovpn"
+          ],
+          "commands": [
+            "openvpn"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "OpenVPN 2.7.4-I001 arm64",
+              "product_code": "{03E668C6-6B45-4446-BAAA-5299DD8A6419}",
+              "upgrade_code": "{1E8C4DDC-9E93-4AE2-9495-DF86821EAA3A}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2.7.301",
+      "release_notes": "Bugfixes:\n- in combination with --management-query-passwords, setups using\n  --auth-user-pass file or inline auth-user-pass would no longer\n  use the configured passwords and prompt on the management interface\n  instead (OpenVPN GUI would then provide an empty user/password prompt)\n  (Github: openpvn#1021).\nFor details see Changes.rst\nWindows Client: Community MSI installer for Windows client can be found at Community Downloads.\nLinux Packages: Instructions for installing community-maintained Linux packages can be found in the Community Wiki.\nFull Changelog: https://github.com/OpenVPN/openvpn/compare/v2.7.2...v2.7.3",
+      "release_notes_url": "https://github.com/OpenVPN/openvpn/releases/tag/v2.7.3",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/o/OpenVPNTechnologies/OpenVPN/2.7.301",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.7.3-I001-x86.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.7.3-I001-x86.msi",
+          "sha256": "eee9a113c8f844c5cb78f3766ca96017d2e46b7cf81309a373624267069b3511",
+          "product_code": "{B1A32283-AEFE-4B7E-84E7-5E1906C3EB18}",
+          "switches": {
+            "install_location": "PRODUCTDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "ovpn"
+          ],
+          "commands": [
+            "openvpn"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "OpenVPN 2.7.3-I001 x86",
+              "product_code": "{B1A32283-AEFE-4B7E-84E7-5E1906C3EB18}",
+              "upgrade_code": "{1195A47B-A37A-4055-9D34-B7A691F7E97B}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.7.3-I001-amd64.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.7.3-I001-amd64.msi",
+          "sha256": "62782a364bae82d2560941f109d0a38fe3237c488337eaff1ee6abd3702a4131",
+          "product_code": "{B1A32283-AEFE-4B7E-84E7-5E1906C3EB18}",
+          "switches": {
+            "install_location": "PRODUCTDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "ovpn"
+          ],
+          "commands": [
+            "openvpn"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "OpenVPN 2.7.3-I001 amd64",
+              "product_code": "{B1A32283-AEFE-4B7E-84E7-5E1906C3EB18}",
+              "upgrade_code": "{461BDF86-D389-4471-BF36-99806B64C127}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.7.3-I001-arm64.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.7.3-I001-arm64.msi",
+          "sha256": "63d004685733a34dd7802048df69fb80e9a8a688355e439c9ea0f25d81bb07a8",
+          "product_code": "{B1A32283-AEFE-4B7E-84E7-5E1906C3EB18}",
+          "switches": {
+            "install_location": "PRODUCTDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "ovpn"
+          ],
+          "commands": [
+            "openvpn"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "OpenVPN 2.7.3-I001 arm64",
+              "product_code": "{B1A32283-AEFE-4B7E-84E7-5E1906C3EB18}",
+              "upgrade_code": "{1E8C4DDC-9E93-4AE2-9495-DF86821EAA3A}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2.7.201",
+      "release_notes": "Security fixes:\n- CVE-2026-40215: fix race condition in TLS handshake that could lead to leaking of\n  packet data from a previous handshake under specific circumstances\n- CVE-2026-35058: fix server ASSERT() on receiving a suitably malformed packet with\n  a valid tls-crypt-v2 key\nNew features:\n- management interface: permit input of very long passwords in\n  base64-encoded multiline format. Signal support to management\n  clients via \"management version 6\".\nUser-visible Changes:\n- improve error messages on --verify-x509-name failures\n- improve error logging when overlong username or passwords can not\n  be written to TLS buffer\nBugfixes:\n- when using a config file with inlined username and no password,\n  fix prompting for the password from management interface.\n- Windows: fix DNSSEC flag handling - this got never applied due to\n  a bad comparison being always false.\n- Windows: fix deinstallation progress bar on adapter deletion.\nFor details see Changes.rst\nWindows Client: Community MSI installer for Windows client can be found at Community Downloads.\nLinux Packages: Instructions for installing community-maintained Linux packages can be found in the Community Wiki.\nFull Changelog: https://github.com/OpenVPN/openvpn/compare/v2.7.1...v2.7.2",
+      "release_notes_url": "https://github.com/OpenVPN/openvpn/releases",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/o/OpenVPNTechnologies/OpenVPN/2.7.201",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.7.2-I001-x86.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.7.2-I001-x86.msi",
+          "sha256": "179dc3d2c2e425d3df24b689f49aafe84422b84196ecf6b7680434b58a51a72b",
+          "product_code": "{04B2F44F-BB10-40F5-A020-8B2A0C5D16B5}",
+          "switches": {
+            "install_location": "PRODUCTDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "ovpn"
+          ],
+          "commands": [
+            "openvpn"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "OpenVPN 2.7.2-I001 x86",
+              "product_code": "{04B2F44F-BB10-40F5-A020-8B2A0C5D16B5}",
+              "upgrade_code": "{1195A47B-A37A-4055-9D34-B7A691F7E97B}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.7.2-I001-amd64.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.7.2-I001-amd64.msi",
+          "sha256": "3eccd24ba6955011866b8a40e9a4e53b30693a922f9a8e4cfb2e351804d0fcef",
+          "product_code": "{04B2F44F-BB10-40F5-A020-8B2A0C5D16B5}",
+          "switches": {
+            "install_location": "PRODUCTDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "ovpn"
+          ],
+          "commands": [
+            "openvpn"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "OpenVPN 2.7.2-I001 amd64",
+              "product_code": "{04B2F44F-BB10-40F5-A020-8B2A0C5D16B5}",
+              "upgrade_code": "{461BDF86-D389-4471-BF36-99806B64C127}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.7.2-I001-arm64.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.7.2-I001-arm64.msi",
+          "sha256": "02bc2128615b07a2c0784c71f00920d421d427949d1d6515d1f1b3026a994b57",
+          "product_code": "{04B2F44F-BB10-40F5-A020-8B2A0C5D16B5}",
+          "switches": {
+            "install_location": "PRODUCTDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "ovpn"
+          ],
+          "commands": [
+            "openvpn"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "OpenVPN 2.7.2-I001 arm64",
+              "product_code": "{04B2F44F-BB10-40F5-A020-8B2A0C5D16B5}",
+              "upgrade_code": "{1E8C4DDC-9E93-4AE2-9495-DF86821EAA3A}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2.7.101",
+      "release_notes": "New features:\n- Add a new username-only flag argument to --auth-user-pass which\n  will now make OpenVPN only query for username and send a dummy password\n  to the server. This is only useful if auth schemes are used on the\n  server side that will do some sort of external challenge base on username,\n  and not password authentication. See discussion in\n  GH OpenVPN/openvpn#501\n  (starting Jan 30, 2024).\n- Increase default sizing of internal hash maps to 4 * --max-clients.\n  The default used to be 256 with a --max-clients default of\n  1024 - this is bad for performance, while the memory savings are\n  minimal. On a very memory constrained system, reduce --max-clients.\nUser-visible Changes:\n- When compiled with the AWS-LC SSL library, using --tls-cert-profile\n  will now print a run-time warning - the library does not support it,\n  so it would silently do nothing.\n- Systemd unit files: change LimitNPROC to TasksMax and increase limit\n  (GH: OpenVPN/openvpn#929)\n- Documentation improvements.\n- port-share: log incoming connections at verb 3, not on error\n  level anymore (GH: OpenVPN/openvpn#976).\nBugfixes:\n- Fix usage of --lport inside a <connection> block - this got\n  broken with the multi-socket patchset (GH: OpenVPN/openvpn#995)\n- Do not try to run auto-pam unit test when cross-compiling.\n- Do not break private-key passphrases of length >= 64\n  (GH: OpenVPN/openvpn#993)\n- Fix obscure ASSERT() crash on TCP connects with TAP and no ip config.\n- Make DCO work on FreeBSD systems that have no IPv4 support in kernel\n  (FreeBSD PR 286263)\n- Make DCO work on Linux on big endian systems (namely, MIPS and PowerPC)\n  (GH: OpenVPN/ovpn-dco#96)\n- Fixup responses to management interface version command (for >= 4)\n- Make --enable-async-push work on FreeBSD 15 (which has native\n  inotify support, and consequently no libinotify.pc anymore)\n- Adjust some code parts to new \"const\" handling on string function\n  returns (ISO C23, as implemented by glibc 2.43 and newer).\nFor details see Changes.rst\nWindows Client: Community MSI installer for Windows client can be found at Community Downloads.\nLinux Packages: Instructions for installing community-maintained Linux packages can be found in the Community Wiki.\nFull Changelog: https://github.com/OpenVPN/openvpn/compare/v2.7.0...v2.7.1",
+      "release_notes_url": "https://github.com/OpenVPN/openvpn/releases/tag/v2.7.1",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/o/OpenVPNTechnologies/OpenVPN/2.7.101",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.7.1-I001-x86.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.7.1-I001-x86.msi",
+          "sha256": "589fa121a55c524aca51bf716ec4ce711dd4802c20a0f0ec5af267e34e667ecc",
+          "product_code": "{EC1BC50A-9D71-4A30-98D2-85D042C5DD6E}",
+          "switches": {
+            "install_location": "PRODUCTDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "ovpn"
+          ],
+          "commands": [
+            "openvpn"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "OpenVPN 2.7.1-I001 x86",
+              "product_code": "{EC1BC50A-9D71-4A30-98D2-85D042C5DD6E}",
+              "upgrade_code": "{1195A47B-A37A-4055-9D34-B7A691F7E97B}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.7.1-I001-amd64.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.7.1-I001-amd64.msi",
+          "sha256": "821415899fda40063b2740fa239c557435965c5c9df5a6260cc6f684f02e65b8",
+          "product_code": "{EC1BC50A-9D71-4A30-98D2-85D042C5DD6E}",
+          "switches": {
+            "install_location": "PRODUCTDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "ovpn"
+          ],
+          "commands": [
+            "openvpn"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "OpenVPN 2.7.1-I001 amd64",
+              "product_code": "{EC1BC50A-9D71-4A30-98D2-85D042C5DD6E}",
+              "upgrade_code": "{461BDF86-D389-4471-BF36-99806B64C127}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.7.1-I001-arm64.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.7.1-I001-arm64.msi",
+          "sha256": "039191156e49c964ed9250c0a191177a15ef963f2d5553bb94038ca711771ae7",
+          "product_code": "{EC1BC50A-9D71-4A30-98D2-85D042C5DD6E}",
+          "switches": {
+            "install_location": "PRODUCTDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "ovpn"
+          ],
+          "commands": [
+            "openvpn"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "OpenVPN 2.7.1-I001 arm64",
+              "product_code": "{EC1BC50A-9D71-4A30-98D2-85D042C5DD6E}",
+              "upgrade_code": "{1E8C4DDC-9E93-4AE2-9495-DF86821EAA3A}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2.7.017",
+      "release_notes": "Highlights of 2.7\n- Multi-socket support for servers -- Handle multiple addresses/ports/protocols within one server\n- Improved Client support for DNS options\n  - Client implementations for Linux/BSD/macOS, included with the default install\n  - New client implementation for Windows, adding support for features like split DNS and DNSSEC\n- Architectural improvements on Windows\n  - The block-local flag is now enforced with WFP filters\n  - Windows network adapters are now generated on demand\n  - Windows automatic service now runs as an unpriviledged user\n  - Support for server mode in win-dco driver\n  - Note: Support for the wintun driver has been removed. win-dco is now the default, tap-windows6 is the fallback solution for use-cases not covered by win-dco.\n- Improved data channel\n  - Enforcement of AES-GCM usage limit\n  - Epoch data keys and packet format\n- Support for new upstream DCO Linux kernel module\n  - This release supports the new ovpn DCO Linux kernel module which will be available in future upstream Linux kernel releases. Backports of the new module to current kernels are available via the ovpn-backports project.\n- Client-side support for new PUSH_UPDATE control-channel message\n  - This allows servers to send updates to options like routing and DNS config without triggering a reconnect.\n- PUSH_UPDATE server support (minimal)\n  - New management interface commands push-update-broad and push-update-cid to send PUSH_UPDATE option updates.\n- TLS 1.3 support with bleeding-edge mbedTLS versions\n- Support for mbedTLS version 4\n- Two new environment variables have been introduced to communicate desired default gateway redirection to plugins like Network Manager.\n- Support for Epoch data channel on Windows, using the win-dco driver (2.8.0+)\n- \"Recursive Routing\" check is now more granular, and will only drop packets-in-tunnel if destination IP, protocol and port matches with those needed to reach the VPN server.\n- COPYING: license details only relevant to our Windows installers have been updated and moved to the openvpn-build repo\nFor details see Changes.rst\nWindows Client: Community MSI installer for Windows client can be found at Community Downloads.\nLinux Packages: Instructions for installing community-maintained Linux packages can be found in the Community Wiki.\nChanges since last release candidate: https://github.com/OpenVPN/openvpn/compare/v2.7_rc6...v2.7.0",
+      "release_notes_url": "https://github.com/OpenVPN/openvpn/releases/tag/v2.7.0",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/o/OpenVPNTechnologies/OpenVPN/2.7.017",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.7.0-I017-x86.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.7.0-I017-x86.msi",
+          "sha256": "07bb54b16202bc13fe8913b68fe7f6fa0c90139114624fe83c6bb2d73ba4122e",
+          "product_code": "{1D38EA36-6A31-446E-8F9B-3AC71F6B0FB1}",
+          "switches": {
+            "install_location": "PRODUCTDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "ovpn"
+          ],
+          "commands": [
+            "openvpn"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "OpenVPN 2.7.0-I017 x86",
+              "product_code": "{1D38EA36-6A31-446E-8F9B-3AC71F6B0FB1}",
+              "upgrade_code": "{1195A47B-A37A-4055-9D34-B7A691F7E97B}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.7.0-I017-amd64.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.7.0-I017-amd64.msi",
+          "sha256": "ea933318c32c440334332e884d59f7f1676465be357d986205d3172a85c04f2c",
+          "product_code": "{1D38EA36-6A31-446E-8F9B-3AC71F6B0FB1}",
+          "switches": {
+            "install_location": "PRODUCTDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "ovpn"
+          ],
+          "commands": [
+            "openvpn"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "OpenVPN 2.7.0-I017 amd64",
+              "product_code": "{1D38EA36-6A31-446E-8F9B-3AC71F6B0FB1}",
+              "upgrade_code": "{461BDF86-D389-4471-BF36-99806B64C127}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.7.0-I017-arm64.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.7.0-I017-arm64.msi",
+          "sha256": "d2324ae55eab984ae6dae89d7a52461341bc9cd808a180ce6cad31445fa13a5d",
+          "product_code": "{1D38EA36-6A31-446E-8F9B-3AC71F6B0FB1}",
+          "switches": {
+            "install_location": "PRODUCTDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "ovpn"
+          ],
+          "commands": [
+            "openvpn"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "OpenVPN 2.7.0-I017 arm64",
+              "product_code": "{1D38EA36-6A31-446E-8F9B-3AC71F6B0FB1}",
+              "upgrade_code": "{1E8C4DDC-9E93-4AE2-9495-DF86821EAA3A}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2.7.016",
+      "release_notes": "Highlights of 2.7\n- Multi-socket support for servers -- Handle multiple addresses/ports/protocols within one server\n- Improved Client support for DNS options\n  - Client implementations for Linux/BSD/macOS, included with the default install\n  - New client implementation for Windows, adding support for features like split DNS and DNSSEC\n- Architectural improvements on Windows\n  - The block-local flag is now enforced with WFP filters\n  - Windows network adapters are now generated on demand\n  - Windows automatic service now runs as an unpriviledged user\n  - Support for server mode in win-dco driver\n  - Note: Support for the wintun driver has been removed. win-dco is now the default, tap-windows6 is the fallback solution for use-cases not covered by win-dco.\n- Improved data channel\n  - Enforcement of AES-GCM usage limit\n  - Epoch data keys and packet format\n- Support for new upstream DCO Linux kernel module\n  - This release supports the new ovpn DCO Linux kernel module which will be available in future upstream Linux kernel releases. Backports of the new module to current kernels are available via the ovpn-backports project.\n- Client-side support for new PUSH_UPDATE control-channel message\n  - This allows servers to send updates to options like routing and DNS config without triggering a reconnect.\n- PUSH_UPDATE server support (minimal)\n  - New management interface commands push-update-broad and push-update-cid to send PUSH_UPDATE option updates.\n- TLS 1.3 support with bleeding-edge mbedTLS versions\n- Support for mbedTLS version 4\n- Two new environment variables have been introduced to communicate desired default gateway redirection to plugins like Network Manager.\n- Support for Epoch data channel on Windows, using the win-dco driver (2.8.0+)\n- \"Recursive Routing\" check is now more granular, and will only drop packets-in-tunnel if destination IP, protocol and port matches with those needed to reach the VPN server.\n- COPYING: license details only relevant to our Windows installers have been updated and moved to the openvpn-build repo\nFor details see Changes.rst\nWindows Client: Community MSI installer for Windows client can be found at Community Downloads.\nLinux Packages: Instructions for installing community-maintained Linux packages can be found in the Community Wiki.\nChanges since last release candidate: https://github.com/OpenVPN/openvpn/compare/v2.7_rc6...v2.7.0",
+      "release_notes_url": "https://github.com/OpenVPN/openvpn/releases/tag/v2.7.0",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/o/OpenVPNTechnologies/OpenVPN/2.7.016",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.7.0-I016-x86.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.7.0-I016-x86.msi",
+          "sha256": "9e7e09064d6a7533a997b4e6dc2cea8563b012b2965d094c09769850d4b67445",
+          "product_code": "{DB831017-5EC5-4E96-AAA6-0AE5F23EE685}",
+          "switches": {
+            "install_location": "PRODUCTDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "ovpn"
+          ],
+          "commands": [
+            "openvpn"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "OpenVPN 2.7.0-I016 x86",
+              "product_code": "{DB831017-5EC5-4E96-AAA6-0AE5F23EE685}",
+              "upgrade_code": "{1195A47B-A37A-4055-9D34-B7A691F7E97B}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.7.0-I016-amd64.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.7.0-I016-amd64.msi",
+          "sha256": "268956df0f5668b7cde6e2e6cc05c288de7c7470ad1e744a0d5a08395fb6723a",
+          "product_code": "{DB831017-5EC5-4E96-AAA6-0AE5F23EE685}",
+          "switches": {
+            "install_location": "PRODUCTDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "ovpn"
+          ],
+          "commands": [
+            "openvpn"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "OpenVPN 2.7.0-I016 amd64",
+              "product_code": "{DB831017-5EC5-4E96-AAA6-0AE5F23EE685}",
+              "upgrade_code": "{461BDF86-D389-4471-BF36-99806B64C127}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.7.0-I016-arm64.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.7.0-I016-arm64.msi",
+          "sha256": "ba42c6864bbf5dddfb52abbb82e7f8192def41df39d0278e10c494929e643438",
+          "product_code": "{DB831017-5EC5-4E96-AAA6-0AE5F23EE685}",
+          "switches": {
+            "install_location": "PRODUCTDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "ovpn"
+          ],
+          "commands": [
+            "openvpn"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "OpenVPN 2.7.0-I016 arm64",
+              "product_code": "{DB831017-5EC5-4E96-AAA6-0AE5F23EE685}",
+              "upgrade_code": "{1E8C4DDC-9E93-4AE2-9495-DF86821EAA3A}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2.6.1901",
+      "release_notes_url": "https://github.com/OpenVPN/openvpn/releases",
+      "manifest_version": "1.12.0",
+      "manifest_dir": "manifests/o/OpenVPNTechnologies/OpenVPN/2.6.1901",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.6.19-I001-x86.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.6.19-I001-x86.msi",
+          "sha256": "0e3a8be95ae5db4d1a792c2560f8706f721315f38f58ea3e837d03e0c7f13071",
+          "product_code": "{6B6C2F4B-D194-4DC0-87D1-018FB80C9642}",
+          "switches": {
+            "install_location": "PRODUCTDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "ovpn"
+          ],
+          "commands": [
+            "openvpn"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "OpenVPN 2.6.19-I001 x86",
+              "product_code": "{6B6C2F4B-D194-4DC0-87D1-018FB80C9642}",
+              "upgrade_code": "{1195A47B-A37A-4055-9D34-B7A691F7E97B}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.6.19-I001-amd64.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.6.19-I001-amd64.msi",
+          "sha256": "fe9bde20bb03ec5b6e150c89dcd90e2d484cd5bb00266ffeaf47e2d3131473b2",
+          "product_code": "{6B6C2F4B-D194-4DC0-87D1-018FB80C9642}",
+          "switches": {
+            "install_location": "PRODUCTDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "ovpn"
+          ],
+          "commands": [
+            "openvpn"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "OpenVPN 2.6.19-I001 amd64",
+              "product_code": "{6B6C2F4B-D194-4DC0-87D1-018FB80C9642}",
+              "upgrade_code": "{461BDF86-D389-4471-BF36-99806B64C127}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.6.19-I001-arm64.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.6.19-I001-arm64.msi",
+          "sha256": "46a5f679ea343120b8bbdabe5654bfd0621d58b14e461f75b0f620417d60a0e5",
+          "product_code": "{6B6C2F4B-D194-4DC0-87D1-018FB80C9642}",
+          "switches": {
+            "install_location": "PRODUCTDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "ovpn"
+          ],
+          "commands": [
+            "openvpn"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "OpenVPN 2.6.19-I001 arm64",
+              "product_code": "{6B6C2F4B-D194-4DC0-87D1-018FB80C9642}",
+              "upgrade_code": "{1E8C4DDC-9E93-4AE2-9495-DF86821EAA3A}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2.6.1701",
+      "release_date": "2025-11-28",
+      "release_notes": "Security fixes:\n- CVE-2025-13751: Windows/interactive service: fix erroneous exit on error that could be\n  used by a local Windows users to achieve a local denial-of-service\nBug fixes:\n- Windows/interactive service: improve service pipe robustness against\n  file access races (uuid) and access by unauthorized processes (ACL).\n- upgrade bundled build instruction (vcpkg and patch) for pkcs11-helper\n  to 1.31, fixing a parser bug\nWindows Client: Community MSI installer for Windows client can be found at Community Downloads.\nLinux Packages: Instructions for installing community-maintained Linux packages can be found in the Community Wiki.\nFull Changelog: https://github.com/OpenVPN/openvpn/compare/v2.6.16...v2.6.17",
+      "release_notes_url": "https://github.com/OpenVPN/openvpn/releases",
+      "manifest_version": "1.10.0",
+      "manifest_dir": "manifests/o/OpenVPNTechnologies/OpenVPN/2.6.1701",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.6.17-I001-x86.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.6.17-I001-x86.msi",
+          "sha256": "e5bc8fe5464ca5412d502505a0aa025a35436776f4df07ae2c436ecc973b2638",
+          "product_code": "{0B89690A-92BE-4803-A246-7DC807464BF7}",
+          "switches": {
+            "install_location": "PRODUCTDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "ovpn"
+          ],
+          "commands": [
+            "openvpn"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "OpenVPN 2.6.17-I001 x86",
+              "product_code": "{0B89690A-92BE-4803-A246-7DC807464BF7}",
+              "upgrade_code": "{1195A47B-A37A-4055-9D34-B7A691F7E97B}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.6.17-I001-amd64.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.6.17-I001-amd64.msi",
+          "sha256": "961e38b4872f022cc63160bd1490af74e3adc88ec1f2e366964f1bbfaff6fce8",
+          "product_code": "{0B89690A-92BE-4803-A246-7DC807464BF7}",
+          "switches": {
+            "install_location": "PRODUCTDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "ovpn"
+          ],
+          "commands": [
+            "openvpn"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "OpenVPN 2.6.17-I001 amd64",
+              "product_code": "{0B89690A-92BE-4803-A246-7DC807464BF7}",
+              "upgrade_code": "{461BDF86-D389-4471-BF36-99806B64C127}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.6.17-I001-arm64.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.6.17-I001-arm64.msi",
+          "sha256": "1e24a1148bb16ba2d337b49110332b04848df1835aca8e4e70b7a6754e212593",
+          "product_code": "{0B89690A-92BE-4803-A246-7DC807464BF7}",
+          "switches": {
+            "install_location": "PRODUCTDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "ovpn"
+          ],
+          "commands": [
+            "openvpn"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "OpenVPN 2.6.17-I001 arm64",
+              "product_code": "{0B89690A-92BE-4803-A246-7DC807464BF7}",
+              "upgrade_code": "{1E8C4DDC-9E93-4AE2-9495-DF86821EAA3A}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2.6.1601",
+      "release_notes_url": "https://github.com/OpenVPN/openvpn/releases",
+      "manifest_version": "1.10.0",
+      "manifest_dir": "manifests/o/OpenVPNTechnologies/OpenVPN/2.6.1601",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.6.16-I001-x86.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.6.16-I001-x86.msi",
+          "sha256": "53937ca2bb54054decf357805394520d39461c5cc868942693f8eff6e7c651ff",
+          "product_code": "{BFE6605D-0667-4DA1-BF64-01EFD452CEF9}",
+          "switches": {
+            "install_location": "PRODUCTDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "ovpn"
+          ],
+          "commands": [
+            "openvpn"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "OpenVPN 2.6.16-I001 x86",
+              "product_code": "{BFE6605D-0667-4DA1-BF64-01EFD452CEF9}",
+              "upgrade_code": "{1195A47B-A37A-4055-9D34-B7A691F7E97B}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.6.16-I001-amd64.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.6.16-I001-amd64.msi",
+          "sha256": "607b6767923d0353a066891283d6654f4c0a18ebc2f096eced9fa1b66cd834e4",
+          "product_code": "{BFE6605D-0667-4DA1-BF64-01EFD452CEF9}",
+          "switches": {
+            "install_location": "PRODUCTDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "ovpn"
+          ],
+          "commands": [
+            "openvpn"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "OpenVPN 2.6.16-I001 amd64",
+              "product_code": "{BFE6605D-0667-4DA1-BF64-01EFD452CEF9}",
+              "upgrade_code": "{461BDF86-D389-4471-BF36-99806B64C127}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.6.16-I001-arm64.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.6.16-I001-arm64.msi",
+          "sha256": "7b4a7b5a04682f7638fc4bb3c27653ce70c4c154f57dad52c8b87dcd8ab0b21f",
+          "product_code": "{BFE6605D-0667-4DA1-BF64-01EFD452CEF9}",
+          "switches": {
+            "install_location": "PRODUCTDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "ovpn"
+          ],
+          "commands": [
+            "openvpn"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "OpenVPN 2.6.16-I001 arm64",
+              "product_code": "{BFE6605D-0667-4DA1-BF64-01EFD452CEF9}",
+              "upgrade_code": "{1E8C4DDC-9E93-4AE2-9495-DF86821EAA3A}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2.6.1501",
+      "release_notes_url": "https://github.com/OpenVPN/openvpn/releases",
+      "manifest_version": "1.10.0",
+      "manifest_dir": "manifests/o/OpenVPNTechnologies/OpenVPN/2.6.1501",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.6.15-I001-x86.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.6.15-I001-x86.msi",
+          "sha256": "5a2b880ba0a82462d14079ad78af67aafdca535011aef62fd87c9d1614c85609",
+          "product_code": "{86469515-EF76-40E9-9F71-732C6B17888C}",
+          "switches": {
+            "install_location": "PRODUCTDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "ovpn"
+          ],
+          "commands": [
+            "openvpn"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "OpenVPN 2.6.15-I001 x86",
+              "product_code": "{86469515-EF76-40E9-9F71-732C6B17888C}",
+              "upgrade_code": "{1195A47B-A37A-4055-9D34-B7A691F7E97B}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.6.15-I001-amd64.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.6.15-I001-amd64.msi",
+          "sha256": "e41a785c7bf776378ef3977c5968131521e7b69c2219e11cf7ccf1e6cffe0613",
+          "product_code": "{86469515-EF76-40E9-9F71-732C6B17888C}",
+          "switches": {
+            "install_location": "PRODUCTDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "ovpn"
+          ],
+          "commands": [
+            "openvpn"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "OpenVPN 2.6.15-I001 amd64",
+              "product_code": "{86469515-EF76-40E9-9F71-732C6B17888C}",
+              "upgrade_code": "{461BDF86-D389-4471-BF36-99806B64C127}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.6.15-I001-arm64.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.6.15-I001-arm64.msi",
+          "sha256": "0338150ad11a857bd45b6302131a5b9ef43d9e94af3e68339ed4e6659baa8bd3",
+          "product_code": "{86469515-EF76-40E9-9F71-732C6B17888C}",
+          "switches": {
+            "install_location": "PRODUCTDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "ovpn"
+          ],
+          "commands": [
+            "openvpn"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "OpenVPN 2.6.15-I001 arm64",
+              "product_code": "{86469515-EF76-40E9-9F71-732C6B17888C}",
+              "upgrade_code": "{1E8C4DDC-9E93-4AE2-9495-DF86821EAA3A}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2.6.1404",
+      "release_notes": "Security fixes:\n- CVE-2025-2704: fix possible ASSERT() on OpenVPN servers using --tls-crypt-v2\n  Security scope: OpenVPN servers between 2.6.1 and 2.6.13 using\n  --tls-crypt-v2 can be made to abort with an ASSERT() message by\n  sending a particular combination of authenticated and malformed packets.\n  To trigger the bug, a valid tls-crypt-v2 client key is needed, or\n  network observation of a handshake with a valid tls-crypt-v2 client key.\n  No crypto integrity is violated, no data is leaked, and no remote\n  code execution is possible.\n  This bug does not affect OpenVPN clients.\n  (Bug found by internal QA at OpenVPN Inc)\nBug fixes:\n- Linux DCO: repair source IP selection for --multihome (Qingfang Deng)\nWindows Client: Community MSI installer for Windows client can be found at Community Downloads.\nLinux Packages: Instructions for installing community-maintained Linux packages can be found in the Community Wiki.\nFull Changelog: https://github.com/OpenVPN/openvpn/compare/v2.6.13...v2.6.14",
+      "release_notes_url": "https://github.com/OpenVPN/openvpn/releases/tag/v2.6.14",
+      "manifest_version": "1.10.0",
+      "manifest_dir": "manifests/o/OpenVPNTechnologies/OpenVPN/2.6.1404",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.net/community/releases/OpenVPN-2.6.14-I004-x86.msi",
+          "host": "swupdate.openvpn.net",
+          "filename": "OpenVPN-2.6.14-I004-x86.msi",
+          "sha256": "4cd994a846b75ad7042658919bad8038369c1b6798eb8e5341612c95e0f20e06",
+          "product_code": "{AA90790B-B437-4368-B920-DFC5991900D5}",
+          "switches": {
+            "install_location": "PRODUCTDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "ovpn"
+          ],
+          "commands": [
+            "openvpn"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "OpenVPN 2.6.14-I004 x86",
+              "product_code": "{AA90790B-B437-4368-B920-DFC5991900D5}",
+              "upgrade_code": "{1195A47B-A37A-4055-9D34-B7A691F7E97B}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.6.14-I004-amd64.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.6.14-I004-amd64.msi",
+          "sha256": "a4ffb3fb94c7ff5240fbf165f008856b6fd84741848b7273f6d337d7732ee2b3",
+          "product_code": "{AA90790B-B437-4368-B920-DFC5991900D5}",
+          "switches": {
+            "install_location": "PRODUCTDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "ovpn"
+          ],
+          "commands": [
+            "openvpn"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "OpenVPN 2.6.14-I004 amd64",
+              "product_code": "{AA90790B-B437-4368-B920-DFC5991900D5}",
+              "upgrade_code": "{461BDF86-D389-4471-BF36-99806B64C127}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.net/community/releases/OpenVPN-2.6.14-I004-arm64.msi",
+          "host": "swupdate.openvpn.net",
+          "filename": "OpenVPN-2.6.14-I004-arm64.msi",
+          "sha256": "681b74b70a44063cae519e4a7ec4a43f001def25e9619e8de537e3cee12e35f3",
+          "product_code": "{AA90790B-B437-4368-B920-DFC5991900D5}",
+          "switches": {
+            "install_location": "PRODUCTDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "ovpn"
+          ],
+          "commands": [
+            "openvpn"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "OpenVPN 2.6.14-I004 arm64",
+              "product_code": "{AA90790B-B437-4368-B920-DFC5991900D5}",
+              "upgrade_code": "{1E8C4DDC-9E93-4AE2-9495-DF86821EAA3A}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2.6.1402",
+      "release_notes": "Security fixes:\n- CVE-2025-2704: fix possible ASSERT() on OpenVPN servers using --tls-crypt-v2\n  Security scope: OpenVPN servers between 2.6.1 and 2.6.13 using\n  --tls-crypt-v2 can be made to abort with an ASSERT() message by\n  sending a particular combination of authenticated and malformed packets.\n  To trigger the bug, a valid tls-crypt-v2 client key is needed, or\n  network observation of a handshake with a valid tls-crypt-v2 client key.\n  No crypto integrity is violated, no data is leaked, and no remote\n  code execution is possible.\n  This bug does not affect OpenVPN clients.\n  (Bug found by internal QA at OpenVPN Inc)\nBug fixes:\n- Linux DCO: repair source IP selection for --multihome (Qingfang Deng)\nWindows Client: Community MSI installer for Windows client can be found at Community Downloads.\nLinux Packages: Instructions for installing community-maintained Linux packages can be found in the Community Wiki.\nFull Changelog: https://github.com/OpenVPN/openvpn/compare/v2.6.13...v2.6.14",
+      "release_notes_url": "https://github.com/OpenVPN/openvpn/releases/tag/v2.6.14",
+      "manifest_version": "1.10.0",
+      "manifest_dir": "manifests/o/OpenVPNTechnologies/OpenVPN/2.6.1402",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.net/community/releases/OpenVPN-2.6.14-I002-x86.msi",
+          "host": "swupdate.openvpn.net",
+          "filename": "OpenVPN-2.6.14-I002-x86.msi",
+          "sha256": "ba7a46348213e6d97c5b62d3dd0ac8c00c653371706f4e12b815f51445085476",
+          "product_code": "{9BE36F6C-258C-47FD-B966-65D2D0F47E0E}",
+          "switches": {
+            "install_location": "PRODUCTDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "ovpn"
+          ],
+          "commands": [
+            "openvpn"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "OpenVPN 2.6.14-I002 x86",
+              "product_code": "{9BE36F6C-258C-47FD-B966-65D2D0F47E0E}",
+              "upgrade_code": "{1195A47B-A37A-4055-9D34-B7A691F7E97B}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.6.14-I002-amd64.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.6.14-I002-amd64.msi",
+          "sha256": "d98ec174db2ab72874f2beb3c39464f0966aaa9e53d7f9a93363cdbbd7c5666b",
+          "product_code": "{9BE36F6C-258C-47FD-B966-65D2D0F47E0E}",
+          "switches": {
+            "install_location": "PRODUCTDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "ovpn"
+          ],
+          "commands": [
+            "openvpn"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "OpenVPN 2.6.14-I002 amd64",
+              "product_code": "{9BE36F6C-258C-47FD-B966-65D2D0F47E0E}",
+              "upgrade_code": "{461BDF86-D389-4471-BF36-99806B64C127}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.net/community/releases/OpenVPN-2.6.14-I002-arm64.msi",
+          "host": "swupdate.openvpn.net",
+          "filename": "OpenVPN-2.6.14-I002-arm64.msi",
+          "sha256": "5f6b31decef33c108eec3acb85bd72f60cfc8f46ecb7a81beda6c705077fcd51",
+          "product_code": "{9BE36F6C-258C-47FD-B966-65D2D0F47E0E}",
+          "switches": {
+            "install_location": "PRODUCTDIR=\"<INSTALLPATH>\""
+          },
+          "upgrade_behavior": "install",
+          "file_extensions": [
+            "ovpn"
+          ],
+          "commands": [
+            "openvpn"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "OpenVPN 2.6.14-I002 arm64",
+              "product_code": "{9BE36F6C-258C-47FD-B966-65D2D0F47E0E}",
+              "upgrade_code": "{1E8C4DDC-9E93-4AE2-9495-DF86821EAA3A}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2.6.1401",
+      "release_date": "2025-04-02",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/o/OpenVPNTechnologies/OpenVPN/2.6.1401",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.6.14-I001-x86.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.6.14-I001-x86.msi",
+          "sha256": "3bc803edac9e702ff8472d02955732909325f869536ff2123f80942339e6739a",
+          "product_code": "{CD1DCDF3-BCAC-4233-A1CC-5DAFEE1E604E}",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "commands": [
+            "openvpn.exe"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "OpenVPN 2.6.14-I001 x86",
+              "product_code": "{CD1DCDF3-BCAC-4233-A1CC-5DAFEE1E604E}",
+              "upgrade_code": "{1195A47B-A37A-4055-9D34-B7A691F7E97B}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.6.14-I001-amd64.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.6.14-I001-amd64.msi",
+          "sha256": "19bca902826ef0dc9a6cf849297ce43ba8b2844bdb913c37230308d3274c953c",
+          "product_code": "{CD1DCDF3-BCAC-4233-A1CC-5DAFEE1E604E}",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "commands": [
+            "openvpn.exe"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "OpenVPN 2.6.14-I001 amd64",
+              "product_code": "{CD1DCDF3-BCAC-4233-A1CC-5DAFEE1E604E}",
+              "upgrade_code": "{461BDF86-D389-4471-BF36-99806B64C127}"
+            }
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "wix",
+          "scope": "machine",
+          "locale": "en-US",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.6.14-I001-arm64.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.6.14-I001-arm64.msi",
+          "sha256": "76c7a6026f1186033affbe1cb3b3691fc47971f5d9c83bc56821863053ae9bd4",
+          "product_code": "{CD1DCDF3-BCAC-4233-A1CC-5DAFEE1E604E}",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "commands": [
+            "openvpn.exe"
+          ],
+          "apps_and_features": [
+            {
+              "display_name": "OpenVPN 2.6.14-I001 arm64",
+              "product_code": "{CD1DCDF3-BCAC-4233-A1CC-5DAFEE1E604E}",
+              "upgrade_code": "{1E8C4DDC-9E93-4AE2-9495-DF86821EAA3A}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2.6.1301",
+      "manifest_version": "1.9.0",
+      "manifest_dir": "manifests/o/OpenVPNTechnologies/OpenVPN/2.6.1301",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.6.13-I001-amd64.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.6.13-I001-amd64.msi",
+          "sha256": "0f066adb9060ff792102d487f508137f52f93fd2817ff535cae536c77bc9cd38",
+          "product_code": "{8274048B-FF59-47CC-802A-8A7E6325D2D5}",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "commands": [
+            "openvpn.exe"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.6.13-I001-x86.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.6.13-I001-x86.msi",
+          "sha256": "96f03b6ccb90bd525aafd102000704c7de50d17b4caf70ef4c1aa2574bc89a28",
+          "product_code": "{8274048B-FF59-47CC-802A-8A7E6325D2D5}",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "commands": [
+            "openvpn.exe"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.6.13-I001-arm64.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.6.13-I001-arm64.msi",
+          "sha256": "dac7f218f2ef6e7e11eda0ec1d803a75d414276d82c1896fe4e0756b085f183c",
+          "product_code": "{8274048B-FF59-47CC-802A-8A7E6325D2D5}",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "commands": [
+            "openvpn.exe"
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2.6.1201",
+      "manifest_version": "1.6.0",
+      "manifest_dir": "manifests/o/OpenVPNTechnologies/OpenVPN/2.6.1201",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.6.12-I001-amd64.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.6.12-I001-amd64.msi",
+          "sha256": "525759fe9e52a77a7d2cad99f5af1923d7d3027cab775ccfb7469ce0fd2b1758",
+          "product_code": "{68900C00-D1AC-4940-B63A-CABA2BF18B17}",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "commands": [
+            "openvpn.exe"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.6.12-I001-x86.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.6.12-I001-x86.msi",
+          "sha256": "bf602bc08b9231dc59c19019ee91e35b9a70e66b2a076a170950380c91e80562",
+          "product_code": "{68900C00-D1AC-4940-B63A-CABA2BF18B17}",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "commands": [
+            "openvpn.exe"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.6.12-I001-arm64.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.6.12-I001-arm64.msi",
+          "sha256": "4c37a6d855c5f63ff5988d2bc24b619f55338f98799e1497f657e5e777544c8b",
+          "product_code": "{68900C00-D1AC-4940-B63A-CABA2BF18B17}",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "commands": [
+            "openvpn.exe"
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2.6.1101",
+      "manifest_version": "1.6.0",
+      "manifest_dir": "manifests/o/OpenVPNTechnologies/OpenVPN/2.6.1101",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.6.11-I001-amd64.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.6.11-I001-amd64.msi",
+          "sha256": "bc489c057faf1f1b41128291b8424ac5231e7e6cacef2dfae961cdc989c153a0",
+          "product_code": "{534786E0-D08A-4E56-946D-E82D47EDB796}",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "commands": [
+            "openvpn.exe"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.6.11-I001-x86.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.6.11-I001-x86.msi",
+          "sha256": "aa126982866897ef3d3267ac670f967fd061f6eef1f0967535297046b61fc01d",
+          "product_code": "{534786E0-D08A-4E56-946D-E82D47EDB796}",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "commands": [
+            "openvpn.exe"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.6.11-I001-arm64.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.6.11-I001-arm64.msi",
+          "sha256": "f8af218d9a38c610be6799c812c3d24ed98dc4bdd82c8b121473a0b098f79a67",
+          "product_code": "{534786E0-D08A-4E56-946D-E82D47EDB796}",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "commands": [
+            "openvpn.exe"
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2.6.1001",
+      "manifest_version": "1.5.0",
+      "manifest_dir": "manifests/o/OpenVPNTechnologies/OpenVPN/2.6.1001",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.6.10-I001-amd64.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.6.10-I001-amd64.msi",
+          "sha256": "013fcdda42e7b2f53c7296da2bc1e5a8a7dd7b15efb3f811746e7f10ffa700c6",
+          "product_code": "{F8F0FB6A-DC3A-45C3-9A5E-88BCCDA5DF71}",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "commands": [
+            "openvpn.exe"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.6.10-I001-x86.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.6.10-I001-x86.msi",
+          "sha256": "680875455742c962b52fd14c89cb8f8e9938589505c219629dca7b16c922e039",
+          "product_code": "{F8F0FB6A-DC3A-45C3-9A5E-88BCCDA5DF71}",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "commands": [
+            "openvpn.exe"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.6.10-I001-arm64.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.6.10-I001-arm64.msi",
+          "sha256": "4023ddfb0a354a3e83d3a38e465eab6e001cfbc9026985352fe476520439b4f6",
+          "product_code": "{F8F0FB6A-DC3A-45C3-9A5E-88BCCDA5DF71}",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "commands": [
+            "openvpn.exe"
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2.6.901",
+      "manifest_version": "1.5.0",
+      "manifest_dir": "manifests/o/OpenVPNTechnologies/OpenVPN/2.6.901",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.6.9-I001-amd64.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.6.9-I001-amd64.msi",
+          "sha256": "0b1dda1aaba754467a6d7ac4e64e178e783aec5e7fd717882cf5b296a40320ab",
+          "product_code": "{F8F0FB6A-DC3A-45C3-9A5E-88BCCDA5DF71}",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "commands": [
+            "openvpn.exe"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.6.9-I001-x86.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.6.9-I001-x86.msi",
+          "sha256": "02ef80dedb34805acadcc5cf09b29d077a166fbd3770293f0c9732e7743d97ed",
+          "product_code": "{F8F0FB6A-DC3A-45C3-9A5E-88BCCDA5DF71}",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "commands": [
+            "openvpn.exe"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.6.9-I001-arm64.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.6.9-I001-arm64.msi",
+          "sha256": "400ed4516ee6512815879a646bd684ec9496ad76b62c39f8ad98128121e7d9f7",
+          "product_code": "{F8F0FB6A-DC3A-45C3-9A5E-88BCCDA5DF71}",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "commands": [
+            "openvpn.exe"
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2.6.801",
+      "release_date": "2023-11-17",
+      "release_notes": "Bug fixes / Code cleanup\n------------------------\n- SIGSEGV crash: Do not check key_state buffers that are in S_UNDEF state\n  (Github #449) - the new sanity check function introduced in 2.6.7\n  sometimes tried to use a NULL pointer after an unsuccessful TLS handshake\n\n- Windows: --dns option did not work when tap-windows6 driver was used,\n  because internal flag for \"apply DNS option to DHCP server\" wasn't set\n  (Github #447)\n\n- Windows: fix status/log file permissions, caused by regression after\n  changing to CMake build system (Github: #454, Trac: #1430)\n\n- Windows: fix --chdir failures, also caused by error in CMake build system\n  (Github #448)\n\n- doc: fix typos in documentation\n\nUser visible changes\n--------------------\n- Windows: print warning if pushed options require DHCP (e.g. DOMAIN-SEARCH)\n  and driver in use does not use DHCP (wintun, dco).",
+      "release_notes_url": "https://github.com/OpenVPN/openvpn/releases/tag/v2.6.8",
+      "manifest_version": "1.5.0",
+      "manifest_dir": "manifests/o/OpenVPNTechnologies/OpenVPN/2.6.801",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.6.8-I001-amd64.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.6.8-I001-amd64.msi",
+          "sha256": "f6e9c5f83593ba4be289f1710b1f5ad1b867910ae74402eccfc2ed68e892c930",
+          "product_code": "{D3CE8B53-D2D0-4164-8075-34F4238D48C8}",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "commands": [
+            "openvpn.exe"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.6.8-I001-x86.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.6.8-I001-x86.msi",
+          "sha256": "ae7e0028a7b2e3790a49683aacb0d6bb52d2d86385381ed35706679d065c3cda",
+          "product_code": "{D3CE8B53-D2D0-4164-8075-34F4238D48C8}",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "commands": [
+            "openvpn.exe"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.6.8-I001-arm64.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.6.8-I001-arm64.msi",
+          "sha256": "084900f96f28adff35fd8d957c5c4f2ebd82267d790b6d395224c459c9fe4c7e",
+          "product_code": "{D3CE8B53-D2D0-4164-8075-34F4238D48C8}",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "commands": [
+            "openvpn.exe"
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2.6.701",
+      "release_date": "2023-11-08",
+      "release_notes": "Antonio Quartulli (1):\n    dco: fix crash when --multihome is used with --proto tcp\n\nArne Schwabe (8):\n    Mock openvpn_exece on win32 also for test_tls_crypt\n    Add warning for the --show-groups command that some groups are missing\n    Print peer temporary key details\n    Add warning if a p2p NCP client connects to a p2mp server\n    Remove openssl engine method for loading the key\n    Remove saving initial frame code\n    Double check that we do not use a freed buffer when freeing a session\n    Fix using to_link buffer after freed\n\nFrank Lichtenheld (7):\n    GHA: do not trigger builds in openvpn-build anymore\n    GHA: new workflow to submit scan to Coverity Scan service\n    buffer: use memcpy in buf_catrunc\n    vcpkg-ports/pkcs11-helper: Backport MinGW series from master to release/2.6\n    CMake: backport CMake buildsystem from master to release/2.6\n    Remove all traces of the previous MSVC build system\n    doc: fix argument name in --route-delay documentation\n\nHeiko Hund (1):\n    dns option: remove support for exclude-domains\n\nLev Stipakov (3):\n    Warn user if INFO control command is too long\n    dco-win: get driver version\n    dco: warn if DATA_V1 packets are sent to userspace\n\nSelva Nair (2):\n    Make cert_data.h and test_cryptoapi/pkcs11.c MSVC compliant\n    Log OpenSSL errors on failure to set certificate\n\norbea (1):\n    configure: disable engines if OPENSSL_NO_ENGINE is defined",
+      "release_notes_url": "https://github.com/OpenVPN/openvpn/releases/tag/v2.6.7",
+      "manifest_version": "1.5.0",
+      "manifest_dir": "manifests/o/OpenVPNTechnologies/OpenVPN/2.6.701",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.6.7-I001-amd64.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.6.7-I001-amd64.msi",
+          "sha256": "8d2894ee850033901f39404b9b317c8b7f20b4ac0065fec703cd9f208ade479e",
+          "product_code": "{1716DD6C-A89F-4C31-9078-FDC36059D7B5}",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "commands": [
+            "openvpn.exe"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.6.7-I001-x86.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.6.7-I001-x86.msi",
+          "sha256": "aa9acf07b44996e007e68d37b47d8ef86493a03249e45924ee5d3553a09ef716",
+          "product_code": "{1716DD6C-A89F-4C31-9078-FDC36059D7B5}",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "commands": [
+            "openvpn.exe"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.6.7-I001-arm64.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.6.7-I001-arm64.msi",
+          "sha256": "d24d29d6113014ceae0781956b171a34806ad27289a0480cf05ec53ea102c9f8",
+          "product_code": "{1716DD6C-A89F-4C31-9078-FDC36059D7B5}",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "commands": [
+            "openvpn.exe"
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2.6.601",
+      "release_date": "2023-08-14",
+      "release_notes": "Antonio Quartulli (1):\n    configure.ac: fix typ0 in LIBCAPNG_CFALGS\n\nArne Schwabe (8):\n    Avoid unused function warning/error on FreeBSD (and potientially others)\n    fix warning with gcc 12.2.0 (compiler bug?)\n    Fix CR_RESPONSE mangaement message using wrong key_id\n    Print a more user-friendly error when tls-crypt-v2 client auth fails\n    Ignore Ipv6 route delete request on Android and set ipv4 verbosity to 7\n    Revert commit 423ced962d\n    Implement using --peer-fingerprint without CA certificates\n    show extra info for OpenSSL errors\n\nDavid Sommerseth (1):\n    ntlm: Clarify details on NTLM phase 3 decoding\n\nFrank Lichtenheld (8):\n    dist: add more missing files only used in the MSVC build\n    dist: Include all documentation in distribution\n    unit_tests: Add missing cert_data.h to source list for unit tests\n    test_tls_crypt: Improve mock() usage to be more portable\n    Remove old Travis CI related files\n    options: Do not hide variables from parent scope\n    pkcs11_openssl: Disable unused code\n    route: Fix overriding return value of add_route3\n\nGeorge Pchelkin (1):\n    fix typo: dhcp-options to dhcp-option in vpn-network-options.rst\n\nGert Doering (1):\n    Make received OCC exit messages more visible in log.\n\nHeiko Hund (1):\n    work around false positive warning with mingw 12\n\nLev Stipakov (3):\n    tun.c: enclose DNS domain in single quotes in WMIC call\n    manage.c: document missing KID parameter\n    Set WINS servers via interactice service\n\nSergey Korolev (1):\n    dco-linux: fix counter print format",
+      "release_notes_url": "https://github.com/OpenVPN/openvpn/releases/tag/v2.6.6",
+      "manifest_version": "1.5.0",
+      "manifest_dir": "manifests/o/OpenVPNTechnologies/OpenVPN/2.6.601",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.6.6-I001-amd64.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.6.6-I001-amd64.msi",
+          "sha256": "c4bca5e45b0f90882d84965db6eaa29fe8688e7e05f9ca65de6363848c627c02",
+          "product_code": "{BE31D738-DC52-49C3-9CB1-8978B5FC788B}",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "commands": [
+            "openvpn.exe"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.6.6-I001-x86.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.6.6-I001-x86.msi",
+          "sha256": "f3963f47870e22c67641c0030f99afc3d08e251c8fcfb06471ef3fc573a99110",
+          "product_code": "{BE31D738-DC52-49C3-9CB1-8978B5FC788B}",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "commands": [
+            "openvpn.exe"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.6.6-I001-arm64.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.6.6-I001-arm64.msi",
+          "sha256": "b0af60d9745a9e833ca7c88bdb45c6a82714dc91ce84a35f9a8ea13597a96770",
+          "product_code": "{BE31D738-DC52-49C3-9CB1-8978B5FC788B}",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "commands": [
+            "openvpn.exe"
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2.6.501",
+      "release_date": "2023-06-13",
+      "release_notes": "Arne Schwabe (1):\n    Fix use-after-free with EVP_CIPHER_free\n\nFrank Lichtenheld (6):\n    dco_linux: properly close dco version file\n    DCO: fix memory leak in dco_get_peer_stats_multi for Linux\n    Fix two unused assignments\n    sample-plugins: Fix memleak in client-connect example plugin\n    options: remove --key-method from usage message\n    msvc-generate: include version.m4.in in tarball\n\nIlya Shipitsin (1):\n    src/openvpn/dco_freebsd.c: handle malloc failure\n\nLev Stipakov (2):\n    dco-win: support for --dev-node\n    tapctl: generate driver-specific adapter names\n\nSelva Nair (2):\n    Correctly handle Unicode names for exit event\n    Interactive service: do not force a target desktop for openvpn.exe",
+      "release_notes_url": "https://github.com/OpenVPN/openvpn/releases/tag/v2.6.5",
+      "manifest_version": "1.4.0",
+      "manifest_dir": "manifests/o/OpenVPNTechnologies/OpenVPN/2.6.501",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.6.5-I001-amd64.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.6.5-I001-amd64.msi",
+          "sha256": "6b67db51ebcfaf9e0a9e28ad7a5ff59df4326315e9ea063facd93c4e918ac002",
+          "product_code": "{940590BF-593E-418B-809D-F48EA0EC751E}",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "commands": [
+            "openvpn.exe"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.6.5-I001-x86.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.6.5-I001-x86.msi",
+          "sha256": "44ab283ae5b125aa3c0cfef839b2d1aeeaf00282aabb217354c0036569deb33f",
+          "product_code": "{940590BF-593E-418B-809D-F48EA0EC751E}",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "commands": [
+            "openvpn.exe"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.6.5-I001-arm64.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.6.5-I001-arm64.msi",
+          "sha256": "576d7db1112365381dc01f4cba4d56007d6cc0b4a4dcc370a8627d34d616cd5f",
+          "product_code": "{940590BF-593E-418B-809D-F48EA0EC751E}",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "commands": [
+            "openvpn.exe"
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2.6.401",
+      "release_date": "2023-05-11",
+      "release_notes": "Arne Schwabe (3):\n    Remove unused variable line\n    Add Apache2 linking with for new commits\n    Fix compile error on TARGET_ANDROID\n\nFrank Lichtenheld (2):\n    man page: Remove cruft from --topology documentation\n    tests: do not include t_client.sh in dist\n\nKristof Provost (1):\n    DCO: support key rotation notifications\n\nMichael Nix (1):\n    fix typo in help text: --ignore-unknown-option\n\nSelva Nair (2):\n    Format Windows error message in Unicode\n    Bugfix: dangling pointer passed to pkcs11-helper",
+      "release_notes_url": "https://github.com/OpenVPN/openvpn/releases/tag/v2.6.4",
+      "manifest_version": "1.4.0",
+      "manifest_dir": "manifests/o/OpenVPNTechnologies/OpenVPN/2.6.401",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.6.4-I001-amd64.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.6.4-I001-amd64.msi",
+          "sha256": "4539689a6571c98a190bceee43f67d92895a409213fc0a0ca6aa8a6e292ad4c6",
+          "product_code": "{DA690DC0-602F-4903-BD44-07B814AE9340}",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "commands": [
+            "openvpn.exe"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.6.4-I001-x86.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.6.4-I001-x86.msi",
+          "sha256": "f6cf2c29f05784fa8c023ed9af9e51aa12089e1a7790531a2b801708c6c31a83",
+          "product_code": "{DA690DC0-602F-4903-BD44-07B814AE9340}",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "commands": [
+            "openvpn.exe"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.6.4-I001-arm64.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.6.4-I001-arm64.msi",
+          "sha256": "6ef549f4a44f30820536d745828e0f558e2f963fdc6ec48842c970685cb9cb34",
+          "product_code": "{DA690DC0-602F-4903-BD44-07B814AE9340}",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "commands": [
+            "openvpn.exe"
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2.6.303",
+      "release_date": "2023-04-27",
+      "release_notes": "Frank Lichtenheld (3):\n    GHA: remove Ubuntu 18.04 builds\n    vcpkg: request \"tools\" feature of openssl for MSVC build\n    doc: run rst2* with --strict to catch warnings\n\nLev Stipakov (1):\n    Support of DNS domain for DHCP-less drivers\n\nSelva Nair (1):\n    Bug-fix: segfault in dco_get_peer_stats()",
+      "release_notes_url": "https://github.com/OpenVPN/openvpn/releases/tag/v2.6.3",
+      "manifest_version": "1.4.0",
+      "manifest_dir": "manifests/o/OpenVPNTechnologies/OpenVPN/2.6.303",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.6.3-I003-amd64.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.6.3-I003-amd64.msi",
+          "sha256": "66e1757e6b11873ded534d95f6229b85deca4ef7255dbdc1a54d5ff4212aa2c4",
+          "product_code": "{31EEE27D-9C67-46D6-BC89-0DCC5F538462}",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "commands": [
+            "openvpn.exe"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.6.3-I003-x86.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.6.3-I003-x86.msi",
+          "sha256": "7288725e82fc760bf9bce97e27ad720e0afcfaa38e974c66f6923411628f15c9",
+          "product_code": "{31EEE27D-9C67-46D6-BC89-0DCC5F538462}",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "commands": [
+            "openvpn.exe"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.6.3-I003-arm64.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.6.3-I003-arm64.msi",
+          "sha256": "3d381feeabe20d3ba9b100379031dc09620dfd27dfe666f3e637448efa20790f",
+          "product_code": "{31EEE27D-9C67-46D6-BC89-0DCC5F538462}",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "commands": [
+            "openvpn.exe"
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2.6.301",
+      "release_date": "2023-04-13",
+      "release_notes": "Frank Lichtenheld (3):\n    GHA: remove Ubuntu 18.04 builds\n    vcpkg: request \"tools\" feature of openssl for MSVC build\n    doc: run rst2* with --strict to catch warnings\n\nLev Stipakov (1):\n    Support of DNS domain for DHCP-less drivers\n\nSelva Nair (1):\n    Bug-fix: segfault in dco_get_peer_stats()",
+      "release_notes_url": "https://github.com/OpenVPN/openvpn/releases/tag/v2.6.3",
+      "manifest_version": "1.4.0",
+      "manifest_dir": "manifests/o/OpenVPNTechnologies/OpenVPN/2.6.301",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.6.3-I001-amd64.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.6.3-I001-amd64.msi",
+          "sha256": "daa5b0271cd39ae88395f45120a3cb4adaa8f0bb68cc94627fdebf15425c0079",
+          "product_code": "{C58E9B75-B861-4867-B456-051A26368057}",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "commands": [
+            "openvpn.exe"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.6.3-I001-x86.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.6.3-I001-x86.msi",
+          "sha256": "95ce78d8d3358234c6cfa66e5c25546c88bc56730be370cd165ec4dcb853ac29",
+          "product_code": "{C58E9B75-B861-4867-B456-051A26368057}",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "commands": [
+            "openvpn.exe"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.6.3-I001-arm64.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.6.3-I001-arm64.msi",
+          "sha256": "b9122196ca6644968009a0d4eec220b8bcd9f74148d1b6ceacd0acf5914a41d1",
+          "product_code": "{C58E9B75-B861-4867-B456-051A26368057}",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "commands": [
+            "openvpn.exe"
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2.6.201",
+      "release_date": "2023-03-24",
+      "release_notes": "Antonio Quartulli (6):\n    dco: don't use NetLink to exchange control packets\n    dco: print version to log if available\n    dco-linux: remove M_ERRNO flag when printing netlink error message\n    multi: don't call DCO APIs if DCO is disabled\n    dco-freebsd: use m->instances[] instead of m->hash\n    dco-linux: implement dco_get_peer_stats{, multi} API\n\nArne Schwabe (12):\n    Set netlink socket to be non-blocking\n    Ensure n = 2 is set in key2 struct in tls_crypt_v2_unwrap_client_key\n    Fix memory leaks in open_tun_dco()\n    Fix memory leaks in HMAC initial packet generation\n    Use key_state instead of multi for tls_send_payload parameter\n    Make sending plain text control message session aware\n    Only update frame calculation if we have a valid link sockets\n    Improve description of compat-mode\n    Simplify --compress parsing in options.c\n    Refuse connection if server pushes an option contradicting allow-compress\n    Add 'allow-compression stub-only' internally for DCO\n    Parse compression options and bail out when compression is disabled\n\nFrank Lichtenheld (1):\n    tests/unit_tests: Fix 'make distcheck' with subdir-objects enabled\n\nGert Doering (1):\n    preparing release 2.6.2\n\nHeiko Hund (1):\n    dns option: allow up to eight addresses per server\n\nKristof Provost (1):\n    dco: print FreeBSD version\n\nLev Stipakov (4):\n    Support --inactive option for DCO\n    Fix '--inactive <time> 0' behavior for DCO\n    Print DCO client stats on SIGUSR2\n    Don't overwrite socket flags when using DCO on Windows\n\nMichael Baentsch (1):\n    using OpenSSL3 API for EVP PKEY type name reporting\n\nSelva Nair (8):\n    Bugfix: Convert ECDSA signature form pkcs11-helper to DER encoded form\n    Import some sample certificates into Windows store for testing\n    Add tests for finding certificates in Windows cert store\n    Refactor SSL_CTX_use_CryptoAPI_certificate()\n    Add a test for signing with certificates in Windows store\n    Unit tests: add test for SSL_CTX_use_Cryptoapi_certificate()\n    Improve error message on short read from socks proxy\n    Make error in setting metric for IPv6 interface non-fatal",
+      "release_notes_url": "https://github.com/OpenVPN/openvpn/releases/tag/v2.6.2",
+      "manifest_version": "1.4.0",
+      "manifest_dir": "manifests/o/OpenVPNTechnologies/OpenVPN/2.6.201",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.6.2-I001-amd64.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.6.2-I001-amd64.msi",
+          "sha256": "46d0cb8af188ff7f66a044c526bf09ec0572717177018204a6db9163bf01780f",
+          "product_code": "{901E3639-3083-4908-BA71-31E51AA0E14E}",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "commands": [
+            "openvpn.exe"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.6.2-I001-x86.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.6.2-I001-x86.msi",
+          "sha256": "6ceb043c155938ff1be267791107f2896ec7d8aaad291bd7bbd8357ad1078941",
+          "product_code": "{901E3639-3083-4908-BA71-31E51AA0E14E}",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "commands": [
+            "openvpn.exe"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.6.2-I001-arm64.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.6.2-I001-arm64.msi",
+          "sha256": "ab0055d51ad74ec47717c5ca25f69935b8819bfe871cdafd089649a8fd4a16df",
+          "product_code": "{901E3639-3083-4908-BA71-31E51AA0E14E}",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "commands": [
+            "openvpn.exe"
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2.6.101",
+      "release_date": "2023-03-09",
+      "release_notes": "Arne Schwabe (13):\n    Fix unaligned access in auth-token\n    Update LibreSSL to 3.7.0 in Github actions\n    Add printing USAN stack trace on github actions\n    Fix LibreSSL not building in Github Actions\n    Add missing stdint.h includes in unit tests files\n    Combine extra_tun/frame parameter of frame_calculate_payload_overhead\n    Update the last sections in the man page to a be a bit less outdated\n    Add building unit tests with mingw to github actions\n    Revise the cipher negotiation info about OpenVPN3 in the man page\n    Exit if a proper message instead of segfault on Android without management\n    Use proper print format/casting when converting msg_channel handle\n    Reduce initialisation spam from verb <= 3 and print summary instead\n    Dynamic tls-crypt for secure soft_reset/session renegotiation\n\nFrank Lichtenheld (8):\n    Changes.rst: document removal of --keysize\n    Windows: fix unused function setenv_foreign_option\n    Windows: fix unused variables in delete_route_ipv6\n    Windows: fix wrong printf format in x_check_status\n    Windows: fix unused variable in win32_get_arch\n    configure: enable DCO by default on FreeBSD/Linux\n    Windows: fix signedness errors with recv/send\n    configure: fix formatting of --disable-lz4 and --enable-comp-stub\n\nGert Doering (2):\n    Get rid of unused 'bool tuntap_buffer' arguments.\n    FreeBSD 12.x workaround for IPv6 ifconfig is needed on 12.4 as well\n\nKristof Provost (3):\n    options.c: enforce a minimal fragment size\n    configure: improve FreeBSD DCO check\n    dco: define OVPN_DEL_PEER_REASON_TRANSPORT_DISCONNECT on FreeBSD\n\nLev Stipakov (6):\n    Allow certain DHCP options to be used without DHCP server\n    dco-win: use proper calling convention on x86\n    Improve format specifier for socket handle in Windows\n    Disable DCO if proxy is set via management\n    Add logging for windows driver selection process\n    Avoid management log loop with verb >= 6\n\nMatthias Andree (1):\n    make dist: Ship ovpn_dco_freebsd.h, too\n\nSelva Nair (9):\n    block-dns using iservice: fix a potential double free\n    Conditionally add subdir-objects option to automake\n    Build unit tests in mingw Windows build\n    cyryptapi.c: log the selected certificate's name\n    cryptoapi.c: remove pre OpenSSL-3.01 support\n    cryptoapi.c: simplify parsing of thumbprint hex string\n    Option --cryptoapicert: support issuer name as a selector\n    Add a unit test for functions in cryptoapi.c\n    Do not save pointer to 'struct passwd' returned by getpwnam etc.",
+      "release_notes_url": "https://github.com/OpenVPN/openvpn/releases/tag/v2.6.1",
+      "manifest_version": "1.4.0",
+      "manifest_dir": "manifests/o/OpenVPNTechnologies/OpenVPN/2.6.101",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.6.1-I001-amd64.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.6.1-I001-amd64.msi",
+          "sha256": "3a14a365743ab9fd378c3c346499ac01eb4f8a9a009c859ead535daf70ef2439",
+          "product_code": "{5834A81C-3094-4DA2-AA1C-2415C0CCDB13}",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "commands": [
+            "openvpn.exe"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.6.1-I001-x86.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.6.1-I001-x86.msi",
+          "sha256": "8e6dd47e86e414a4b0ccc54ffcaa0ba2b082fac6fc85ec0b2c076b9f313eb264",
+          "product_code": "{5834A81C-3094-4DA2-AA1C-2415C0CCDB13}",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "commands": [
+            "openvpn.exe"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.6.1-I001-arm64.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.6.1-I001-arm64.msi",
+          "sha256": "1793318c4607e15c2887af880b00c181278c330396e9b37011a0416f8204f2d4",
+          "product_code": "{5834A81C-3094-4DA2-AA1C-2415C0CCDB13}",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "commands": [
+            "openvpn.exe"
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2.6.010",
+      "release_notes": "Antonio Quartulli (1):\n    dco_linux: update license for ovpn_dco_linux.h\n\nArne Schwabe (1):\n    Workaround: make ovpn-dco more reliable\n\nGert Doering (3):\n    Fix OVPN_DEL_PEER_REASON_TRANSPORT_DISCONNECT breakage on FreeBSD+DCO\n    Repair special-casing of EEXIST for Linux/SITNL route install\n    preparing release 2.6.0\n\nLev Stipakov (3):\n    openvpnmsica: remove dco installer custom actions\n    openvpnmsica: remove unused declarations\n    openvpnmsica: fix adapters discovery logic for DCO\n\nSelva Nair (4):\n    Define and use macros for route addition status code\n    Warn when pkcs11-id or pkcs11-id-management options are ignored\n    Cleanup route error and debug logging on Windows\n    Fix one more 'existing route may get deleted' case\n\nTimo Rothenpieler (1):\n    Don't clear capability bounding set on capng_change_id\n\nOpenVPN Data Channel Offload for Windows\n    Move WSK initialization into OVPN_IOCTL_NEW_PEER ioctl\n    Use \"nolower\" binding to avoid filter driver incompatibilities\n    https://github.com/OpenVPN/ovpn-dco-win/issues/31\n    Fix BSOD after resume from Legacy Standby (S3)\n    https://github.com/OpenVPN/ovpn-dco-win/issues/36",
+      "release_notes_url": "https://github.com/OpenVPN/openvpn/releases/tag/v2.6.0",
+      "manifest_version": "1.4.0",
+      "manifest_dir": "manifests/o/OpenVPNTechnologies/OpenVPN/2.6.010",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.6.0-I005-amd64.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.6.0-I005-amd64.msi",
+          "sha256": "ecd741739db4aa9efdb7372c028e9e5fdb7ea6d05501361abdc7fdd394fbaad1",
+          "product_code": "{2D34A54C-E3E7-4962-B932-62FC0B144C3C}",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "commands": [
+            "openvpn.exe"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.6.0-I005-x86.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.6.0-I005-x86.msi",
+          "sha256": "b9981b68845b8045a65c89598de480eaa8601f93750b0614357af08eaf4cdc13",
+          "product_code": "{2D34A54C-E3E7-4962-B932-62FC0B144C3C}",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "commands": [
+            "openvpn.exe"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.6.0-I005-arm64.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.6.0-I005-arm64.msi",
+          "sha256": "1a2b4fd2e3f060ab7248bf39013d95beed54c7f898a061609f27db0cf193aca9",
+          "product_code": "{2D34A54C-E3E7-4962-B932-62FC0B144C3C}",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "commands": [
+            "openvpn.exe"
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2.6.009",
+      "release_notes": "Antonio Quartulli (1):\n    dco_linux: update license for ovpn_dco_linux.h\n\nArne Schwabe (1):\n    Workaround: make ovpn-dco more reliable\n\nGert Doering (3):\n    Fix OVPN_DEL_PEER_REASON_TRANSPORT_DISCONNECT breakage on FreeBSD+DCO\n    Repair special-casing of EEXIST for Linux/SITNL route install\n    preparing release 2.6.0\n\nLev Stipakov (3):\n    openvpnmsica: remove dco installer custom actions\n    openvpnmsica: remove unused declarations\n    openvpnmsica: fix adapters discovery logic for DCO\n\nSelva Nair (4):\n    Define and use macros for route addition status code\n    Warn when pkcs11-id or pkcs11-id-management options are ignored\n    Cleanup route error and debug logging on Windows\n    Fix one more 'existing route may get deleted' case\n\nTimo Rothenpieler (1):\n    Don't clear capability bounding set on capng_change_id\n\nOpenVPN Data Channel Offload for Windows\n  Move WSK initialization into OVPN_IOCTL_NEW_PEER ioctl",
+      "release_notes_url": "https://github.com/OpenVPN/openvpn/releases/tag/v2.6.0",
+      "manifest_version": "1.2.0",
+      "manifest_dir": "manifests/o/OpenVPNTechnologies/OpenVPN/2.6.009",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.6.0-I004-amd64.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.6.0-I004-amd64.msi",
+          "sha256": "13305e33bc43ac2df2eaa5d7e05680bf09067b574ab0561a1e88cca37812ec19",
+          "product_code": "{A662F537-DB6E-4F00-9C2F-7946CBD3F807}",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "commands": [
+            "openvpn.exe"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.6.0-I004-x86.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.6.0-I004-x86.msi",
+          "sha256": "905c1965b7c797b5ddd74dc8f2be148ff8f5a664aec41ac4fffd23e5cc74ba98",
+          "product_code": "{A662F537-DB6E-4F00-9C2F-7946CBD3F807}",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "commands": [
+            "openvpn.exe"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.6.0-I004-arm64.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.6.0-I004-arm64.msi",
+          "sha256": "155a1ca9ba41ec72893bba2477a7bcaf47c154b292c0fa00fca8c85cd4d264ab",
+          "product_code": "{A662F537-DB6E-4F00-9C2F-7946CBD3F807}",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "commands": [
+            "openvpn.exe"
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2.5.040",
+      "manifest_version": "1.2.0",
+      "manifest_dir": "manifests/o/OpenVPNTechnologies/OpenVPN/2.5.040",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.5.8-I604-amd64.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.5.8-I604-amd64.msi",
+          "sha256": "906336e234889a607d6346b78d69ba979d4dc7f7dd5f0639ed6caba9d592dc9c",
+          "product_code": "{FCADF89D-0D43-488D-BC24-B068C474F40D}",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "commands": [
+            "openvpn.exe"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.5.8-I604-x86.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.5.8-I604-x86.msi",
+          "sha256": "66f932afdbbaacc31f7c97139db3c35a6bc74bf960edcf013ad0d0710117b782",
+          "product_code": "{FCADF89D-0D43-488D-BC24-B068C474F40D}",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "commands": [
+            "openvpn.exe"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.5.8-I604-arm64.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.5.8-I604-arm64.msi",
+          "sha256": "bb3852570e5f79c058981cd6920e9428111477b90e244f3f82bd04baad099a17",
+          "product_code": "{FCADF89D-0D43-488D-BC24-B068C474F40D}",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "commands": [
+            "openvpn.exe"
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2.5.036",
+      "release_date": "2022-05-31",
+      "release_notes": "Antonio Quartulli (4):\n  networking: use OPENVPN_ETH_ALEN instead of ETH_ALEN\n  networking_iproute2: don't pass M_WARN to openvpn_execve_check()\n  t_net.sh: delete dummy iface using iproute command\n  auth-pam.c: add missing include limits.h\n\nArne Schwabe (11):\n  Add insecure tls-cert-profile options\n  Refactor early initialisation and uninitialisation into methods\n  Allow loading of non default providers\n  Add ubuntu 22.04 to Github Actions\n  Add macos OpenSSL 3.0 and ASAN builds\n  Add --with-openssl-engine autoconf option (auto|yes|no)\n  Fix allowing/showing unsupported ciphers and digests\n  Remove dependency on BF-CBC existance from test_ncp\n  Add message when decoding PKCS12 file fails.\n  Translate OpenSSL 3.0 digest names to OpenSSL 1.1 digest names\n  Fix client-pending-auth error message to say ERROR instead of SUCCESS\n\nGert Doering (1):\n  Preparing release 2.5.7\n\nJan Mikkelsen (1):\n  cipher-negotiation.rst missing from doc/Makefile.am\n\nLev Stipakov (5):\n  vcpkg-ports\\pkcs11-helper: shorten patch filename\n  msvc: adjust build options to harden binaries\n  vcpkg-ports: remove openssl port\n  vcpkg: switch to manifest\n  Fix M_ERRNO behavior on Windows\n\nMarc Becker (1):\n  vcpkg-ports/pkcs11-helper: bump to release 1.29\n\nSimon Rozman (1):\n  tapctl: Resolve MSVC C4996 warnings",
+      "release_notes_url": "https://github.com/OpenVPN/openvpn/releases/tag/v2.5.7",
+      "manifest_version": "1.1.0",
+      "manifest_dir": "manifests/o/OpenVPNTechnologies/OpenVPN/2.5.036",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.5.7-I602-amd64.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.5.7-I602-amd64.msi",
+          "sha256": "5212a707c137cf8b133a21cab458a03d81592a4b713cfb7bc668a661e604313f",
+          "product_code": "{C57B257B-3D92-4AC0-8FE8-7D6FF81AEF73}",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "commands": [
+            "openvpn.exe"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.5.7-I602-x86.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.5.7-I602-x86.msi",
+          "sha256": "5c4aca7c40ce460969ad4590731fbde42817cedd036fac7cde8e888196d162e6",
+          "product_code": "{C57B257B-3D92-4AC0-8FE8-7D6FF81AEF73}",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "commands": [
+            "openvpn.exe"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.5.7-I602-arm64.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.5.7-I602-arm64.msi",
+          "sha256": "647d7ad2065d7def3fe468f4fa4f28bae7473cd4297de9eb7b3e0b2e4f2888b2",
+          "product_code": "{C57B257B-3D92-4AC0-8FE8-7D6FF81AEF73}",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "commands": [
+            "openvpn.exe"
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2.5.029",
+      "release_date": "2021-12-14",
+      "manifest_version": "1.1.0",
+      "manifest_dir": "manifests/o/OpenVPNTechnologies/OpenVPN/2.5.029",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.5.6-I601-amd64.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.5.6-I601-amd64.msi",
+          "sha256": "bda1e8039649990d8198d949f4da73142035ab8c37338d2818a8bd469c4ed86e",
+          "product_code": "{F69213F0-C729-C1BC-6234-7B824B6A4267}",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "commands": [
+            "openvpn.exe"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.5.6-I601-x86.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.5.6-I601-x86.msi",
+          "sha256": "0c86e0eb25f3c321b9613ccee40fb079ee1f3f5902bc9696452c07eabb3b6cbb",
+          "product_code": "{F69213F0-C729-C1BC-6234-7B824B6A4267}",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "commands": [
+            "openvpn.exe"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.5.6-I601-arm64.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.5.6-I601-arm64.msi",
+          "sha256": "cf8a01f7d826396da270f4d429a351316758c06ef4acbd17cdca95e5b4bcff24",
+          "product_code": "{F69213F0-C729-C1BC-6234-7B824B6A4267}",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "commands": [
+            "openvpn.exe"
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2.5.028",
+      "release_date": "2021-12-14",
+      "manifest_version": "1.1.0",
+      "manifest_dir": "manifests/o/OpenVPNTechnologies/OpenVPN/2.5.028",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.5.5-I602-amd64.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.5.5-I602-amd64.msi",
+          "sha256": "8e3c1b02c8a33bb982b45ab80d14a117c624ddc4ab6e849897848e256487f16f",
+          "product_code": "{ECDEB23C-E72D-F54F-081D-D2180DBF1497}",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "commands": [
+            "openvpn.exe"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.5.5-I602-x86.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.5.5-I602-x86.msi",
+          "sha256": "1b41448508ad0e2eab5dedd18472cdad7694f88af4ecda7e65a2650f5f5f7511",
+          "product_code": "{ECDEB23C-E72D-F54F-081D-D2180DBF1497}",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "commands": [
+            "openvpn.exe"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.5.5-I602-arm64.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.5.5-I602-arm64.msi",
+          "sha256": "875ce38ce8f21436b53dac2132aba2a82a82f6eeb6d3da73861d1499910db5ef",
+          "product_code": "{ECDEB23C-E72D-F54F-081D-D2180DBF1497}",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "commands": [
+            "openvpn.exe"
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2.5.025",
+      "release_date": "2021-10-05",
+      "manifest_version": "1.1.0",
+      "manifest_dir": "manifests/o/OpenVPNTechnologies/OpenVPN/2.5.025",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.5.4-I604-amd64.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.5.4-I604-amd64.msi",
+          "sha256": "aff73b39a2a5bacdef096e1e89f9714fb32e302274baa12d5500578a21c0d1a6",
+          "product_code": "{1BED99F6-0143-9742-0100-04318AB5EC76}",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "commands": [
+            "openvpn.exe"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.5.4-I604-x86.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.5.4-I604-x86.msi",
+          "sha256": "f2ddd41956c0950008199dfed741e6c0c7167bc3d63eb3ac1d8fa726a013d037",
+          "product_code": "{1BED99F6-0143-9742-0100-04318AB5EC76}",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "commands": [
+            "openvpn.exe"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.5.4-I604-arm64.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.5.4-I604-arm64.msi",
+          "sha256": "f32fd584c0dc1e0b268bd60f8a99d23e00a7540a9514135184d23294fce2ca1d",
+          "product_code": "{1BED99F6-0143-9742-0100-04318AB5EC76}",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "commands": [
+            "openvpn.exe"
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2.5.022",
+      "release_date": "2021-06-17",
+      "manifest_version": "1.1.0",
+      "manifest_dir": "manifests/o/OpenVPNTechnologies/OpenVPN/2.5.022",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.5.3-I601-amd64.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.5.3-I601-amd64.msi",
+          "sha256": "3b51e9d0ee2a859a9dd4f0124683340161ac5fc9bf499129a81a13b28ddb21ce",
+          "product_code": "{E5931AF4-2A8F-48A5-AFC8-460348F480E8}",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "commands": [
+            "openvpn.exe"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.5.3-I601-x86.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.5.3-I601-x86.msi",
+          "sha256": "4c89b303f55a628a4053db104c930ed0255fdd08ad6fa29f5601d40ea283fa74",
+          "product_code": "{E5931AF4-2A8F-48A5-AFC8-460348F480E8}",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "commands": [
+            "openvpn.exe"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "arm64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.5.3-I601-arm64.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.5.3-I601-arm64.msi",
+          "sha256": "9c622160a367bc75e7b0c4473b825d8c5b7ecbc673a9c08c05de2bdbdf57fc1d",
+          "product_code": "{E5931AF4-2A8F-48A5-AFC8-460348F480E8}",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "commands": [
+            "openvpn.exe"
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2.5.021",
+      "release_date": "2021-04-20",
+      "manifest_version": "1.1.0",
+      "manifest_dir": "manifests/o/OpenVPNTechnologies/OpenVPN/2.5.021",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.5.2-I601-amd64.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.5.2-I601-amd64.msi",
+          "sha256": "ed839826006f046020252a41ac87b87728e08497dd5afd01444369bc0247d790",
+          "product_code": "{E5931AF4-2A8F-48A5-AFC8-0E8A268358A0}",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "commands": [
+            "openvpn.exe"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.5.2-I601-x86.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.5.2-I601-x86.msi",
+          "sha256": "8c44be6598f939ec39aa8edc081f7cf8cbac32d6b59aaef752c4c15052657d7f",
+          "product_code": "{E5931AF4-2A8F-48A5-AFC8-0E8A268358A0}",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "commands": [
+            "openvpn.exe"
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "2.5.020",
+      "release_date": "2021-02-24",
+      "manifest_version": "1.1.0",
+      "manifest_dir": "manifests/o/OpenVPNTechnologies/OpenVPN/2.5.020",
+      "installers": [
+        {
+          "platform": "windows",
+          "architecture": "x64",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.5.1-I601-amd64.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.5.1-I601-amd64.msi",
+          "sha256": "1af6bf5fcc4d92419d43b528000cda8b18881a676275746b2261c75943b8b974",
+          "product_code": "{E5931AF4-2A8F-48A5-AFC8-CE9B79C4B19D}",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "commands": [
+            "openvpn.exe"
+          ]
+        },
+        {
+          "platform": "windows",
+          "architecture": "x86",
+          "type": "wix",
+          "scope": "machine",
+          "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.5.1-I601-x86.msi",
+          "host": "swupdate.openvpn.org",
+          "filename": "OpenVPN-2.5.1-I601-x86.msi",
+          "sha256": "e0b9638885675bdbf9c4cdebfe9979e17d092d7f860097fb7e0a5adb2ba3f9bc",
+          "product_code": "{E5931AF4-2A8F-48A5-AFC8-CE9B79C4B19D}",
+          "min_os_version": "10.0.0.0",
+          "install_modes": [
+            "interactive",
+            "silent",
+            "silentWithProgress"
+          ],
+          "upgrade_behavior": "install",
+          "commands": [
+            "openvpn.exe"
+          ]
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "level": 0,
+    "label": "Hashes copied from upstream package manifests (winget-pkgs, Homebrew cask). Not independently re-computed; signatures not checked.",
+    "checks": {
+      "hash_in_manifest": true,
+      "hash_recomputed": false,
+      "signature_checked": false
+    }
+  },
+  "provenance": [
+    {
+      "source": "winget-pkgs",
+      "platform": "windows",
+      "repo": "https://github.com/microsoft/winget-pkgs",
+      "commit": "7b4afd621ca1c15bc2b2f51930bfbf24e113546d",
+      "retrieved_at": "2026-12-31T14:34:38.227Z",
+      "path": "manifests/o/OpenVPNTechnologies/OpenVPN"
+    }
+  ]
+}

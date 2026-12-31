@@ -1,0 +1,72 @@
+{
+  "slug": "jackett",
+  "reviewed": "2026-12-31",
+  "best_for": "People who already run an app such as Radarr or Lidarr on a Windows PC and need it to search torrent trackers it does not support by itself.",
+  "description": "Jackett is an open-source proxy server, developed by its contributors on GitHub, that sits between your media apps and torrent trackers. An app sends it a search, Jackett asks each tracker in the way that site expects, and the results come back in one standard format.\n\nYou manage it from a page in your web browser. There you add trackers, run a manual search to check that one works, and copy the address and API key that your other apps ask for. It can also pass on a tracker's latest uploads, much like an RSS feed. Results are kept for a short time, so repeated searches put less load on the sites.",
+  "points": [
+    {
+      "title": "It searches, and nothing more",
+      "text": "Jackett does not download files or organize a library. It hands results to apps such as Radarr, Lidarr, Sonarr and qBittorrent, and those do the rest."
+    },
+    {
+      "title": "Hundreds of trackers, some without upkeep",
+      "text": "The project's list has public, semi-private and private trackers. Private ones need your own login. Those marked \"invite needed\" have no active maintainer and may be broken."
+    },
+    {
+      "title": "Each app is set up by hand",
+      "text": "You paste a tracker's feed address into every app that should use it. A combined \"all\" feed is quicker, but it is capped at 1,000 results and one slow tracker holds up the rest. Prowlarr, a similar tool, copies trackers to your apps for you."
+    },
+    {
+      "title": "Some sites need a second program",
+      "text": "Jackett cannot get past Cloudflare checks by itself. For trackers that use them, you install FlareSolverr separately and enter its address in the settings. Most trackers do not need it."
+    },
+    {
+      "title": "Runs as a service or from the tray",
+      "text": "Setup can add a Windows service, so Jackett starts with the PC. Otherwise it runs from a tray icon. The page opens at port 9117 and is reachable only from the same PC unless you allow outside access; set an admin password if you do."
+    },
+    {
+      "title": "What the Windows installer needs",
+      "text": "Windows 10 version 1607 or later and administrator rights. There are x86 and Arm64 installers, both machine-wide with a silent mode."
+    },
+    {
+      "title": "New builds every few days",
+      "text": "Trackers change often, so updates do too, and Jackett updates itself unless you turn that off. The Windows listing keeps 100 versions, which reach back only to September 2026. The project supports only the 0.25 series."
+    },
+    {
+      "title": "Mac and Linux builds are on GitHub",
+      "text": "This listing covers Windows only. The project also publishes builds for macOS 15 or later and for Linux, and points to a Docker image."
+    }
+  ],
+  "links": [
+    "radarr",
+    "lidarr",
+    "prowlarr",
+    "qbittorrent"
+  ],
+  "sources": [
+    {
+      "label": "Jackett README",
+      "url": "https://github.com/Jackett/Jackett"
+    },
+    {
+      "label": "Jackett 0.25.388 release",
+      "url": "https://github.com/Jackett/Jackett/releases/tag/v0.25.388"
+    },
+    {
+      "label": "Troubleshooting wiki",
+      "url": "https://github.com/Jackett/Jackett/wiki/Troubleshooting"
+    },
+    {
+      "label": "Dashboard page source",
+      "url": "https://github.com/Jackett/Jackett/blob/master/src/Jackett.Common/Content/index.html"
+    },
+    {
+      "label": "Installer script",
+      "url": "https://github.com/Jackett/Jackett/blob/master/Installer.iss"
+    },
+    {
+      "label": "Prowlarr quick start guide",
+      "url": "https://wiki.servarr.com/prowlarr/quick-start-guide"
+    }
+  ]
+}
